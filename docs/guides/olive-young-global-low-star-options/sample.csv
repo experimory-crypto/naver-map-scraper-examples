@@ -1,0 +1,4 @@
+﻿요청 상품 ID,리뷰 대상 ID,구매 옵션,별점,메모 예시
+DEMO-SET,DEMO-SET,2개 세트,1,구성품 누락
+DEMO-SET,DEMO-SINGLE,단품,2,용기 누수
+DEMO-SET,DEMO-SET,,,별점과 옵션 미확인

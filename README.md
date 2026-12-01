@@ -41,6 +41,8 @@ curl -X POST "https://api.apify.com/v2/acts/magenta_courser~naver-place-search-s
 
 ## Examples
 
+[한국어 실무 가이드와 엑셀 예제](https://experimory-crypto.github.io/naver-map-scraper-examples/) · Practical guides for Korean commerce and review workflows.
+
 - [python/places_and_reviews.py](python/places_and_reviews.py) — search places, then fetch reviews of the top results
 - [node/places-and-reviews.mjs](node/places-and-reviews.mjs) — the same flow in Node.js
 - [claude/README.md](claude/README.md) — use the data from Claude through MCP
