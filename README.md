@@ -45,6 +45,7 @@ curl -X POST "https://api.apify.com/v2/acts/magenta_courser~naver-place-search-s
 - [node/places-and-reviews.mjs](node/places-and-reviews.mjs) — the same flow in Node.js
 - [claude/README.md](claude/README.md) — use the data from Claude through MCP
 - [Claude + Apify MCP: 네이버 블로그·카페 브랜드 언급 표 만들기](blog/apify-mcp-01-naver-brand-monitor-ko.md) (한국어) · 공개된 예시 두 줄로 결과부터 확인. 읽는 데 Apify 계정은 필요 없고, 내 키워드로 수집할 때만 연결이 필요합니다.
+- [Apify MCP + 엑셀: 네이버 쇼핑 순위 두 번 비교하기](blog/apify-mcp-02-naver-shopping-rank-ko.md) (한국어) · 로그인 없이 가상 결과로 이전 순위와 변동을 확인합니다. 내 검색어로 실행할 때만 Apify 계정이 필요합니다.
 - [chatgpt/README.md](chatgpt/README.md) — build a custom GPT with these Actors as actions
 - [blog/how-to-get-naver-map-data.md](blog/how-to-get-naver-map-data.md) — why Naver Map, and a step-by-step walkthrough
 
