@@ -1,0 +1,4 @@
+﻿Branch,Review key,Previous,Current,Action
+Example Gangnam branch,DEMO-R1,Unanswered,Reply confirmed,Review checked
+Example Seongsu branch,DEMO-R2,Unanswered,Not observed in scope,Reply status unknown
+Example Seongsu branch,DEMO-R3,,New and unanswered,Ask the branch to review

@@ -1,0 +1,2 @@
+﻿示例结果
+虚构案例：A、B 都显示完成，但 A 的 windowFullyScanned 为 true、B 为 false，不能把 B 的零条当作没有变化。

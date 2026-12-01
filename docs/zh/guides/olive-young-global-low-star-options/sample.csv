@@ -1,0 +1,4 @@
+﻿请求商品 ID,评价商品 ID,购买选项,星级,备注示例
+DEMO-SET,DEMO-SET,两件套,1,缺少配件
+DEMO-SET,DEMO-SINGLE,单品,2,容器漏液
+DEMO-SET,DEMO-SET,,,星级和选项未确认

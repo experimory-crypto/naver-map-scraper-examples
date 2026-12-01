@@ -1,0 +1,740 @@
+[
+  {
+    "slug": "naver-organic-shelf-share",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "검색 진열",
+      "title": "네이버 쇼핑 첫 화면의 브랜드별 순위 슬롯 계산",
+      "summary": "상위 노출 자리를 브랜드별로 세고 확인 불가 상품을 분리합니다.",
+      "example": "가상 상위 5개는 A가 2개, B가 2개, 미확인 1개입니다. A의 관측 슬롯 비중은 40%입니다.",
+      "steps": [
+        "키워드 하나와 REL 정렬로 상위 5개를 수집합니다.",
+        "nvMid마다 판매 페이지에서 확인한 브랜드를 매칭합니다.",
+        "전체 5자리를 분모로 브랜드별 결과와 미확인 수를 표기합니다."
+      ],
+      "caution": "순위 슬롯 비중은 광고 노출률, 주문량, 시장점유율이 아닙니다."
+    },
+    "en": {
+      "topic": "Search shelf",
+      "title": "Count brand slots on Naver Shopping’s first screen",
+      "summary": "Count top positions by brand while keeping unverified products visible.",
+      "example": "In an illustrative top five, A has two, B has two, and one is unknown. A occupies 40% of observed slots.",
+      "steps": [
+        "Collect the top five for one keyword under REL sorting.",
+        "Match each nvMid to a brand checked on its listing.",
+        "Use all five slots as the denominator and report unknowns."
+      ],
+      "caution": "Slot share is not advertising reach, orders, or market share."
+    },
+    "zh": {
+      "topic": "搜索货架",
+      "title": "统计 Naver Shopping 首页各品牌占据的排名位置",
+      "summary": "按品牌统计靠前的位置，并单列品牌未确认的商品。",
+      "example": "虚构前五名里，A 有两项、B 有两项、另有一项未知。A 占已观察位置的 40%。",
+      "steps": [
+        "选一个关键词和 REL 排序，采集前五名。",
+        "按 nvMid 匹配已在商品页核实的品牌。",
+        "以全部五个位置为分母，列出品牌结果及未知数。"
+      ],
+      "caution": "排名位置占比不是广告曝光率、订单量或市场份额。"
+    }
+  },
+  {
+    "slug": "naver-brand-filter-vs-broad-rank",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "검색 진열",
+      "title": "브랜드 필터 순위와 전체 검색 순위 비교",
+      "summary": "같은 키워드라도 브랜드 필터가 있으면 순위의 기준이 달라집니다.",
+      "example": "가상 상품이 브랜드 필터에서 2위, 전체 결과에서 24위라면 두 수치를 다른 열에 기록합니다.",
+      "steps": [
+        "Naver에서 브랜드를 선택한 검색 URL을 복사합니다.",
+        "searchUrls에 해당 주소를 넣고 별도로 필터 없는 결과를 받습니다.",
+        "두 표의 nvMid를 맞추고 각 열에 검색 범위를 적습니다."
+      ],
+      "caution": "필터 안 2위와 전체 24위 차이를 순위 상승으로 표시하지 않습니다."
+    },
+    "en": {
+      "topic": "Search shelf",
+      "title": "Compare brand-filtered and broad Naver Shopping ranks",
+      "summary": "The same keyword can give ranks with different denominators when a brand filter is applied.",
+      "example": "If a fictional product ranks 2nd with a brand filter and 24th overall, record two separate columns.",
+      "steps": [
+        "Copy the Naver search URL after selecting the brand.",
+        "Use the address in searchUrls and collect an unfiltered result separately.",
+        "Join both tables by nvMid and label the scope of each column."
+      ],
+      "caution": "Do not present 2nd in the filtered list versus 24th overall as a rank gain."
+    },
+    "zh": {
+      "topic": "搜索货架",
+      "title": "区分 Naver Shopping 品牌筛选排名和全量搜索排名",
+      "summary": "同一个关键词在品牌筛选后，排名对应的商品范围不同。",
+      "example": "虚构商品在品牌筛选中排第 2、在未筛选结果中排第 24，两项应分列。",
+      "steps": [
+        "在 Naver 选定品牌后复制搜索网址。",
+        "把网址填入 searchUrls，另取一次不筛选的结果。",
+        "按 nvMid 关联两表，并注明每列的搜索范围。"
+      ],
+      "caution": "筛选后第 2 与全量第 24 的差距不是排名上涨。"
+    }
+  },
+  {
+    "slug": "naver-rank-drop-exception-queue",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "검색 운영",
+      "title": "네이버 쇼핑 순위 급락만 검토 대기열로 보내기",
+      "summary": "완료된 스캔끼리 비교해 팀이 확인할 급락 항목을 골라냅니다.",
+      "example": "가상 상품 A가 9위에서 22위로 내려갔다면 기준 10칸을 넘어 검토합니다.",
+      "steps": [
+        "같은 키워드, 정렬, 범위, historyStoreName을 유지합니다.",
+        "rankDropAlertThreshold를 10으로 지정하고 완료 상태를 확인합니다.",
+        "isRankDropAlert가 참인 항목을 마지막 정상 관측 시각과 함께 검토합니다."
+      ],
+      "caution": "이 플래그는 이메일이나 메시지를 자동 전송하지 않으며, 순위 하락 원인도 알려주지 않습니다."
+    },
+    "en": {
+      "topic": "Search operations",
+      "title": "Route only large Naver Shopping rank drops to review",
+      "summary": "Compare completed scans and triage the declines that warrant attention.",
+      "example": "If fictional listing A moves from 9th to 22nd, it passes a 10-position review threshold.",
+      "steps": [
+        "Keep the keyword, sort, scan depth, and historyStoreName consistent.",
+        "Set rankDropAlertThreshold to 10 and confirm that the scan completed.",
+        "Review rows flagged by isRankDropAlert alongside the last valid observation time."
+      ],
+      "caution": "The flag does not automatically send a message or explain the cause of the decline."
+    },
+    "zh": {
+      "topic": "搜索运营",
+      "title": "把 Naver Shopping 的明显排名下跌送入复核队列",
+      "summary": "比较已完成的扫描，筛出值得团队检查的明显下跌。",
+      "example": "虚构商品 A 从第 9 降到第 22，超过下跌 10 位的复核门槛。",
+      "steps": [
+        "固定关键词、排序、扫描深度和 historyStoreName。",
+        "将 rankDropAlertThreshold 设为 10，并核对扫描完成状态。",
+        "复核 isRankDropAlert 为真的行，同时记录上次有效观察时间。"
+      ],
+      "caution": "标记不会自动发消息，也不能解释下跌原因。"
+    }
+  },
+  {
+    "slug": "naver-delivery-price-shortlist",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "상품 비교",
+      "title": "가격대와 무료 배송 조건으로 상품 후보 좁히기",
+      "summary": "Naver Shopping 결과에서 가격과 배송 조건을 충족한 상품만 고릅니다.",
+      "example": "가상 후보가 16,000원에 무료 배송이고 원래 순위가 13위라면, 후보 표에서도 13위로 남깁니다.",
+      "steps": [
+        "키워드와 LOW_PRICE 정렬을 선택합니다.",
+        "minPrice와 maxPrice를 정하고 FREE_SHIPPING 필터를 적용합니다.",
+        "내보낸 후보의 원래 rank를 보존한 채 상세 페이지에서 배송 조건을 확인합니다."
+      ],
+      "caution": "상품별 지역과 옵션에 따라 배송 조건이 바뀔 수 있으며, 보존 순위는 후보 표 내 순서가 아닙니다."
+    },
+    "en": {
+      "topic": "Product comparison",
+      "title": "Shortlist products by price band and free shipping",
+      "summary": "Keep Naver Shopping candidates that meet a price and shipping requirement.",
+      "example": "A fictional free-shipping result at ₩16,000 keeps its original rank of 13 in the shortlist.",
+      "steps": [
+        "Choose one keyword and LOW_PRICE sorting.",
+        "Set minPrice and maxPrice and apply FREE_SHIPPING.",
+        "Retain each saved rank and check delivery conditions on the listing."
+      ],
+      "caution": "Shipping can vary by location and option, and retained ranks are not shortlist positions."
+    },
+    "zh": {
+      "topic": "商品比较",
+      "title": "按价格区间和包邮条件筛选商品",
+      "summary": "在 Naver Shopping 结果中保留符合价格和配送要求的商品。",
+      "example": "虚构商品价格为 16,000 韩元并包邮，原排名第 13；入选后仍保留第 13。",
+      "steps": [
+        "选择关键词和 LOW_PRICE 排序。",
+        "设置 minPrice、maxPrice，并加上 FREE_SHIPPING。",
+        "导出时保留原 rank，再到商品页核实配送条件。"
+      ],
+      "caution": "配送条件会因地区和规格而变，保留的排名也不是筛选名单里的序号。"
+    }
+  },
+  {
+    "slug": "naver-sort-discovery-overlap",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "검색 진열",
+      "title": "관련도와 리뷰순에 공통으로 뜨는 상품 찾기",
+      "summary": "다른 정렬에서 반복 노출되는 상품과 한쪽에만 나타나는 상품을 분리합니다.",
+      "example": "가상 상위 10개 목록 두 개에서 4개가 겹치면 공통 군 4개, 각 정렬 전용 군 6개입니다.",
+      "steps": [
+        "같은 키워드에 REL과 REVIEW를 지정하고 같은 깊이로 읽습니다.",
+        "각 결과를 sort 기준으로 분리하고 nvMid를 중복 제거합니다.",
+        "공통 집합과 한쪽 전용 집합을 따로 내보냅니다."
+      ],
+      "caution": "정렬 간 순위 차이는 시간에 따른 변화가 아니며, 불완전 결과는 비교하지 않습니다."
+    },
+    "en": {
+      "topic": "Search shelf",
+      "title": "Find products shared by relevance and review sorting",
+      "summary": "Separate products appearing under both sorts from those unique to each.",
+      "example": "Two fictional top-10 lists sharing four IDs have four shared products and six exclusive to each sort.",
+      "steps": [
+        "Run REL and REVIEW against the same keyword and scan depth.",
+        "Split results by sort and deduplicate nvMid within each set.",
+        "Export shared and exclusive sets separately."
+      ],
+      "caution": "A difference across sorts is not a change over time; exclude incomplete scans."
+    },
+    "zh": {
+      "topic": "搜索货架",
+      "title": "找出相关度排序和评价排序共有的商品",
+      "summary": "区分两种排序都出现的商品和只在一侧出现的商品。",
+      "example": "两份虚构前十名名单重叠 4 个 ID，则共有 4 个，每种排序独有 6 个。",
+      "steps": [
+        "对同一关键词使用 REL 和 REVIEW，设置相同扫描深度。",
+        "按 sort 分组，在各组内对 nvMid 去重。",
+        "分别导出共有商品和各排序独有商品。"
+      ],
+      "caution": "不同排序之间的差值不代表时间变化；不要比较不完整扫描。"
+    }
+  },
+  {
+    "slug": "naver-changes-only-review-inbox",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "검색 운영",
+      "title": "네이버 쇼핑 변경 행만 보는 주간 검토함 만들기",
+      "summary": "첫 수집은 기준표로 보관하고 이후 변경 행만 검토 대상으로 사용합니다.",
+      "example": "가상 기준표 30행 이후 변경 행이 3개라면 3개만 검토하고, 나머지가 사라졌다고 표시하지 않습니다.",
+      "steps": [
+        "동일 조건과 같은 이력 저장소로 첫 수집의 전체 결과를 보관합니다.",
+        "후속 작업에서 outputMode를 changesOnly로 설정합니다.",
+        "보고서에 변경 행 개수와 RUN_SUMMARY 상태를 함께 남깁니다."
+      ],
+      "caution": "변경 행이 없거나 누락된 상품이 있어도 완전한 현재 목록이나 상위권 이탈로 해석하지 않습니다."
+    },
+    "en": {
+      "topic": "Search operations",
+      "title": "Build a changes-only inbox for Naver Shopping",
+      "summary": "Keep the first collection as a baseline and use later changed rows as an inbox.",
+      "example": "If a fictional 30-row baseline is followed by three emitted changes, review three rows without marking the other products missing.",
+      "steps": [
+        "Save the initial snapshot under matching settings and one history store.",
+        "Set outputMode to changesOnly for follow-up collections.",
+        "Report the emitted row count alongside RUN_SUMMARY status."
+      ],
+      "caution": "An empty or abbreviated change feed is not a full current list or evidence of a top-rank exit."
+    },
+    "zh": {
+      "topic": "搜索运营",
+      "title": "建立只看变化的 Naver Shopping 周报队列",
+      "summary": "先保留基线，后续只把发生变化的商品送审。",
+      "example": "虚构基线有 30 行，之后只输出 3 行变化，则只复核 3 行，不把其余商品标为消失。",
+      "steps": [
+        "用相同条件和同一历史存储保存首轮完整快照。",
+        "后续采集把 outputMode 设置为 changesOnly。",
+        "同时记录输出行数和 RUN_SUMMARY 状态。"
+      ],
+      "caution": "空白或精简的变化列表不是完整现况，也不能证明商品跌出排名。"
+    }
+  },
+  {
+    "slug": "naver-own-store-vs-hero-sku",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "상품 운영",
+      "title": "대표 SKU 노출과 내 스토어 노출을 분리해 점검",
+      "summary": "동일 검색어에서 대표 상품이 보이는지와 동일 매장의 다른 상품이 보이는지를 구분합니다.",
+      "example": "가상 대표 SKU는 상위 50위에서 보이지 않지만 같은 스토어의 다른 상품은 12위에 있습니다. 대표 상품만 점검 대상입니다.",
+      "steps": [
+        "myProductIds에 정확한 대표 상품 ID를 넣습니다.",
+        "myStoreNames에는 Naver에 표시된 스토어를 입력합니다.",
+        "myProductSummary와 myStoreSummary를 나란히 읽고 완료 범위를 확인합니다."
+      ],
+      "caution": "매장 상품이 노출된다고 지정 상품도 노출된 것이 아니며, 상위 범위 미관측은 판매 종료를 뜻하지 않습니다."
+    },
+    "en": {
+      "topic": "Product operations",
+      "title": "Separate hero-SKU visibility from store visibility",
+      "summary": "Distinguish whether a specific SKU appears and whether another product from the same store appears.",
+      "example": "A fictional hero SKU is unseen in the top 50, but a sibling item from its store is 12th. Review the specific SKU.",
+      "steps": [
+        "Enter the exact hero SKU identifier in myProductIds.",
+        "Put the displayed Naver store in myStoreNames.",
+        "Read myProductSummary alongside myStoreSummary and check scan completeness."
+      ],
+      "caution": "Store visibility does not establish SKU visibility, and a bounded miss does not show sales ended."
+    },
+    "zh": {
+      "topic": "商品运营",
+      "title": "分别检查主推商品和自家店铺的搜索可见性",
+      "summary": "在同一关键词下区分指定商品的可见性和同店其他商品的可见性。",
+      "example": "虚构主推商品未出现在前 50 名，但同店另一个商品排第 12，因此只排查主推商品。",
+      "steps": [
+        "在 myProductIds 填入正确的主推商品 ID。",
+        "在 myStoreNames 输入 Naver 显示的店铺。",
+        "并排核对 myProductSummary 和 myStoreSummary，检查扫描是否完成。"
+      ],
+      "caution": "店铺有商品出现不代表指定商品可见；前若干名未发现也不表示已停售。"
+    }
+  },
+  {
+    "slug": "naver-catalog-offer-scope-qa",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers",
+    "ko": {
+      "topic": "카탈로그 QA",
+      "title": "카탈로그가 부분 수집인지 운영 표에 표시하기",
+      "summary": "한도에 닿은 목록을 완전한 비교 결과로 전달하지 않는 절차입니다.",
+      "example": "가상 결과 20개에 stopReason이 offerLimit이면 목록을 부분으로 표기하고 최저가 결론을 보류합니다.",
+      "steps": [
+        "대상 카탈로그 ID와 maxOffersPerCatalog 값을 저장합니다.",
+        "RUN_SUMMARY에서 카탈로그별 complete와 stopReason을 가져옵니다.",
+        "행 수와 상태를 검토표에 붙이고 부분 목록을 별도 구역으로 옮깁니다."
+      ],
+      "caution": "행이 많아도 종단 확인이 없으면 완전한 목록으로 보지 않습니다."
+    },
+    "en": {
+      "topic": "Catalog QA",
+      "title": "Flag partial catalogs in an operations sheet",
+      "summary": "Prevent capped catalog lists from being handed off as complete comparisons.",
+      "example": "A fictional 20-offer output with stopReason offerLimit stays partial; withhold the lowest-price conclusion.",
+      "steps": [
+        "Record the catalog ID and maxOffersPerCatalog setting.",
+        "Read complete and stopReason for each catalog in RUN_SUMMARY.",
+        "Add row count and status to the review sheet and isolate partial lists."
+      ],
+      "caution": "A large row count does not establish that the end of the list was reached."
+    },
+    "zh": {
+      "topic": "目录质检",
+      "title": "在运营表标记只采集到部分报价的目录",
+      "summary": "避免把达到上限的目录报价当成完整对比。",
+      "example": "虚构目录返回 20 个报价，stopReason 为 offerLimit，应标为部分结果并暂缓给出最低价结论。",
+      "steps": [
+        "记录目录 ID 和 maxOffersPerCatalog 设置。",
+        "在 RUN_SUMMARY 读取各目录的 complete 和 stopReason。",
+        "把行数与状态放进复核表，单列部分结果。"
+      ],
+      "caution": "报价行再多，没有证据表明到达列表末尾，就不能视为完整。"
+    }
+  },
+  {
+    "slug": "naver-catalog-offers-per-store",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers",
+    "ko": {
+      "topic": "카탈로그 조달",
+      "title": "카탈로그 판매 오퍼와 실제 판매처 수 구분하기",
+      "summary": "하나의 스토어가 여러 오퍼를 내는 경우 공급처 수를 별도로 셉니다.",
+      "example": "가상 오퍼 8개 중 판매처 ID A가 4개, B가 3개, 미확인 1개면 확인된 판매처는 2곳입니다.",
+      "steps": [
+        "동일 카탈로그의 저장 오퍼를 내보냅니다.",
+        "스토어 ID가 있는 행만 고유 ID로 묶습니다.",
+        "오퍼 수, 확인된 판매처 수, ID 없는 행 수를 함께 전달합니다."
+      ],
+      "caution": "판매처 ID가 없다고 개별 신규 판매처로 계산하지 않습니다."
+    },
+    "en": {
+      "topic": "Catalog sourcing",
+      "title": "Distinguish catalog offers from distinct stores",
+      "summary": "Count suppliers separately when one store has several offers for the same catalog.",
+      "example": "Of eight fictional offers, four have store ID A, three B, and one is unknown: two verified stores.",
+      "steps": [
+        "Export saved offers for a single catalog.",
+        "Group rows with a store identifier by distinct ID.",
+        "Report offer count, verified store count, and unattributed rows separately."
+      ],
+      "caution": "Do not count a missing store ID as a separate new store."
+    },
+    "zh": {
+      "topic": "目录采购",
+      "title": "区分目录报价数和实际店铺数",
+      "summary": "同一店铺可有多条报价，供应方数量需要单独计算。",
+      "example": "8 条虚构报价中 4 条店铺 ID 为 A、3 条为 B、1 条未知，已确认店铺数为 2。",
+      "steps": [
+        "导出一个目录已保存的报价。",
+        "将有店铺 ID 的行按唯一 ID 归组。",
+        "分别报告报价数、已确认店铺数和无 ID 行数。"
+      ],
+      "caution": "不要把店铺 ID 缺失的行当作一家新的店铺。"
+    }
+  },
+  {
+    "slug": "naver-catalog-observed-price-floor",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers",
+    "ko": {
+      "topic": "카탈로그 시계열",
+      "title": "직접 관측한 카탈로그 최저 표시가로 매입 검토하기",
+      "summary": "일관된 관측 이력에서 표시 최저가가 내부 기준 아래인지 확인합니다.",
+      "example": "가상 관측가가 42,000원, 41,000원, 39,000원이고 기준이 40,000원이면 마지막 관측만 검토합니다.",
+      "steps": [
+        "동일한 catalogUrls와 historyStoreName을 유지합니다.",
+        "완전 수집 관측의 PRICE_HISTORY에서 날짜와 최저 표시가를 읽습니다.",
+        "내부 기준가 아래인 날짜를 표시한 뒤 판매 조건을 별도 확인합니다."
+      ],
+      "caution": "이력은 실행 이후 기록이며 배송비, 쿠폰 및 수집 전 가격을 포함하지 않습니다."
+    },
+    "en": {
+      "topic": "Catalog history",
+      "title": "Use an observed catalog price floor for procurement review",
+      "summary": "Check whether the observed lowest listed price falls below an internal threshold.",
+      "example": "With fictional observations of ₩42,000, ₩41,000 and ₩39,000 against a ₩40,000 threshold, review only the last one.",
+      "steps": [
+        "Keep catalogUrls and historyStoreName unchanged.",
+        "Read dates and lowest listed prices in PRICE_HISTORY for complete observations.",
+        "Flag dates below the internal threshold, then check individual sale conditions."
+      ],
+      "caution": "History starts with collection and excludes delivery fees, coupons, and earlier prices."
+    },
+    "zh": {
+      "topic": "目录时序",
+      "title": "用自行观测的目录最低标价辅助采购复核",
+      "summary": "检查持续观测的最低标价是否低于内部采购门槛。",
+      "example": "虚构观测价依次为 42,000、41,000、39,000 韩元，门槛是 40,000 韩元，只需复核最后一次。",
+      "steps": [
+        "保持 catalogUrls 和 historyStoreName 不变。",
+        "从 PRICE_HISTORY 读取完整采集对应的日期和最低标价。",
+        "标记低于门槛的日期，再核对各报价的成交条件。"
+      ],
+      "caution": "历史自采集开始，不含配送费、优惠券或首次观测前的价格。"
+    }
+  },
+  {
+    "slug": "naver-catalog-mismatch-procurement",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers",
+    "ko": {
+      "topic": "카탈로그 QA",
+      "title": "카탈로그 ID 불일치를 매입 비교 전에 차단하기",
+      "summary": "다른 상품군이 섞였다는 상태가 나오면 그 결과를 구매 결정에서 격리합니다.",
+      "example": "가상 카탈로그 7001에 catalogMismatch가 기록되면 7001을 보류하고 다른 정상 카탈로그만 검토합니다.",
+      "steps": [
+        "내부 품목표의 모델과 Naver 카탈로그 ID를 사전 확인합니다.",
+        "RUN_SUMMARY에 catalogMismatch가 있는지 확인합니다.",
+        "불일치 카탈로그는 비교표에서 제외하고 입력 URL과 수집 범위를 재확인합니다."
+      ],
+      "caution": "해당 상태는 용량이나 모델이 정확히 같음을 판정하는 기능이 아닙니다."
+    },
+    "en": {
+      "topic": "Catalog QA",
+      "title": "Keep catalog-ID mismatches out of procurement comparisons",
+      "summary": "Quarantine a result if collection signals that a different catalog contaminated the scope.",
+      "example": "If fictional catalog 7001 reports catalogMismatch, hold 7001 and review only unaffected catalogs.",
+      "steps": [
+        "Confirm the model in the item sheet and its Naver catalog ID before collection.",
+        "Check RUN_SUMMARY for catalogMismatch.",
+        "Remove mismatches from comparisons and recheck the original URL and scope."
+      ],
+      "caution": "A clean status does not certify that a model or pack size matches your purchasing specification."
+    },
+    "zh": {
+      "topic": "目录质检",
+      "title": "采购比价前排除目录编号不匹配的结果",
+      "summary": "采集提示混入其他目录时，先隔离该目录的结果。",
+      "example": "虚构目录 7001 返回 catalogMismatch，则暂停采用 7001，只复核其他状态正常的目录。",
+      "steps": [
+        "先核对内部货品表的型号和 Naver 目录编号。",
+        "检查 RUN_SUMMARY 是否存在 catalogMismatch。",
+        "将异常目录从对比表移出，复查输入网址和采集范围。"
+      ],
+      "caution": "没有异常也不代表型号或包装规格符合采购要求。"
+    }
+  },
+  {
+    "slug": "naver-catalog-daily-observation-close",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers",
+    "ko": {
+      "topic": "카탈로그 시계열",
+      "title": "하루에 여러 번 본 카탈로그 가격의 마감값 맞추기",
+      "summary": "관측 시각과 보고서 시간대를 정해 날짜가 엇갈리는 문제를 줄입니다.",
+      "example": "가상 오전 9시 41,000원과 밤 11시 40,500원은 둘 다 KST 같은 날이므로 마지막 관측을 40,500원으로 적습니다.",
+      "steps": [
+        "PRICE_HISTORY의 개별 관측 시각을 추출합니다.",
+        "시각을 보고서 기준 시간대로 변환하고 같은 날짜를 묶습니다.",
+        "가장 늦은 유효 관측과 날짜 기준을 보고서에 명시합니다."
+      ],
+      "caution": "Actor의 dailyPriceHistory는 UTC 기준이며, 거래소 종가나 판매처의 실제 하루 마감가가 아닙니다."
+    },
+    "en": {
+      "topic": "Catalog history",
+      "title": "Align daily closing observations for catalog prices",
+      "summary": "Define the reporting time zone before rolling repeated observations into a daily value.",
+      "example": "Fictional observations at 9 a.m. and 11 p.m. KST are ₩41,000 and ₩40,500; the latter is that KST day’s final observation.",
+      "steps": [
+        "Extract timestamps for individual PRICE_HISTORY observations.",
+        "Convert timestamps into the reporting zone and group by local date.",
+        "Record the latest valid observation and label the time-zone convention."
+      ],
+      "caution": "The Actor’s dailyPriceHistory uses UTC; it is not an official daily closing price."
+    },
+    "zh": {
+      "topic": "目录时序",
+      "title": "把一天多次目录价格观测汇总到同一时区",
+      "summary": "先统一报表时区，再取每天的最后一次有效观测值。",
+      "example": "虚构观测为韩国时间上午 9 点 41,000 韩元、晚上 11 点 40,500 韩元；该日本地最后记录为 40,500 韩元。",
+      "steps": [
+        "提取 PRICE_HISTORY 里的各次观测时间。",
+        "将时间转为报表规定的时区，按本地日期分组。",
+        "记录当天最后一次有效观测，并注明时区。"
+      ],
+      "caution": "Actor 的 dailyPriceHistory 按 UTC 归组，不是官方收盘价或店铺结算价。"
+    }
+  },
+  {
+    "slug": "naver-brand-option-stock-gap",
+    "actor": "naver-product-detail-scraper",
+    "source": "https://apify.com/magenta_courser/naver-product-detail-scraper",
+    "ko": {
+      "topic": "상품 운영",
+      "title": "대표 상품 재고와 옵션별 재고 사이의 공백 찾기",
+      "summary": "브랜드스토어 상품 전체가 판매 중이어도 특정 옵션은 주문 가능 상태가 다를 수 있습니다.",
+      "example": "가상 상품에 재고 20개가 표시되지만 파랑 옵션 수량은 0이고 회색만 20개라면 파랑을 별도로 점검합니다.",
+      "steps": [
+        "검증된 브랜드스토어 상품 URL을 입력합니다.",
+        "제품 행의 options JSON 문자열을 파싱합니다.",
+        "옵션 재고와 상품 stockQuantity를 따로 표기하고 미확인을 별도 처리합니다."
+      ],
+      "caution": "공개 재고 표시는 주문 보장이나 창고 실재고가 아니며, 비어 있는 값은 0으로 바꾸지 않습니다."
+    },
+    "en": {
+      "topic": "Product operations",
+      "title": "Detect gaps between product and variant stock",
+      "summary": "A Naver Brand Store product can remain listed while one option is unavailable.",
+      "example": "A fictional product shows 20 in stock, but blue has zero and gray has 20. Review blue separately.",
+      "steps": [
+        "Start with a verified Naver Brand Store product URL.",
+        "Parse the product row’s options JSON string.",
+        "Report option stock and product stockQuantity in separate columns, with an unknown state."
+      ],
+      "caution": "Public stock is not warehouse stock or a fulfillment guarantee; missing is not zero."
+    },
+    "zh": {
+      "topic": "商品运营",
+      "title": "识别商品总库存和各规格库存的差异",
+      "summary": "Naver 品牌店商品仍在销售时，某个规格也可能缺货。",
+      "example": "虚构商品显示库存 20，蓝色为 0、灰色为 20，则单独复核蓝色。",
+      "steps": [
+        "使用已确认的品牌店商品网址。",
+        "解析商品行中以 JSON 字符串保存的 options。",
+        "将规格库存和商品 stockQuantity 分列，并保留未知状态。"
+      ],
+      "caution": "公开库存不是仓库实物数量或履约保证；缺失不能填成零。"
+    }
+  },
+  {
+    "slug": "naver-brand-price-field-audit",
+    "actor": "naver-product-detail-scraper",
+    "source": "https://apify.com/magenta_courser/naver-product-detail-scraper",
+    "ko": {
+      "topic": "가격 QA",
+      "title": "표시가와 할인가가 다른 상품을 가격 표에서 점검하기",
+      "summary": "상품마다 가격 필드의 의미를 부분적으로라도 검증하고 자동 치환을 피합니다.",
+      "example": "가상 displaySalePrice가 32,000원이고 discountedSalePrice가 28,000원이면 두 값과 화면에서 확인한 기준을 함께 둡니다.",
+      "steps": [
+        "같은 상품 행의 salePrice, discountedSalePrice, displaySalePrice를 내보냅니다.",
+        "화면 Capture 시각을 표시한 표에서 세 값을 대조합니다.",
+        "장기 비교에는 정한 필드를 일관되게 쓰고 예외 상품을 표시합니다."
+      ],
+      "caution": "PRICE_HISTORY는 displaySalePrice를 기록하며, 쿠폰이나 회원 결제가는 보장하지 않습니다."
+    },
+    "en": {
+      "topic": "Price QA",
+      "title": "Audit listings where the displayed and discounted prices differ",
+      "summary": "Verify which price fields describe a listing instead of substituting one for another.",
+      "example": "When fictional displaySalePrice is ₩32,000 and discountedSalePrice is ₩28,000, retain both and label which one the page shows.",
+      "steps": [
+        "Export salePrice, discountedSalePrice and displaySalePrice from the same product row.",
+        "Check the three values against the listing at a recorded observation time.",
+        "Use the chosen field consistently for long-term reporting and mark exceptions."
+      ],
+      "caution": "PRICE_HISTORY records displaySalePrice, not guaranteed coupon or member checkout prices."
+    },
+    "zh": {
+      "topic": "价格质检",
+      "title": "复核标价与折扣价不同的商品",
+      "summary": "先确认各价格字段代表什么，不要用一个字段自动替代另一个。",
+      "example": "虚构 displaySalePrice 为 32,000 韩元、discountedSalePrice 为 28,000 韩元，应保留两值并注明页面实际展示哪一个。",
+      "steps": [
+        "从同一商品行导出 salePrice、discountedSalePrice 和 displaySalePrice。",
+        "在记录观测时间的表里与商品页面逐项对照。",
+        "长期比较使用同一选定字段，并标记例外。"
+      ],
+      "caution": "PRICE_HISTORY 记录 displaySalePrice，并不保证优惠券价或会员结算价。"
+    }
+  },
+  {
+    "slug": "naver-brand-detail-asset-checklist",
+    "actor": "naver-product-detail-scraper",
+    "source": "https://apify.com/magenta_courser/naver-product-detail-scraper",
+    "ko": {
+      "topic": "상품 콘텐츠",
+      "title": "브랜드스토어 갤러리와 상세 이미지 URL을 구분해 QA하기",
+      "summary": "상품 콘텐츠 인수인계에서 역할이 다른 이미지 목록을 분리합니다.",
+      "example": "가상 갤러리 URL 4개와 상세 URL 12개가 있다면 담당자는 갤러리 4개만 대상으로 썸네일 검토를 합니다.",
+      "steps": [
+        "상품 행에서 galleryImageUrls와 detailImageUrls를 별도 파싱합니다.",
+        "RUN_SUMMARY의 이미지 필드 범위 상태를 확인합니다.",
+        "검수 표에는 목록 종류와 URL 수를 기록하고 링크를 원문에서 확인합니다."
+      ],
+      "caution": "이미지 파일 다운로드나 원본 HTML, 이미지 재게시 권리를 제공하는 기능은 아닙니다."
+    },
+    "en": {
+      "topic": "Product content",
+      "title": "QA gallery and detail-image URLs separately",
+      "summary": "Make content handoffs clear by keeping image lists with different purposes apart.",
+      "example": "With four fictional gallery URLs and twelve detail URLs, the thumbnail reviewer checks the four gallery items only.",
+      "steps": [
+        "Parse galleryImageUrls and detailImageUrls separately.",
+        "Check the corresponding image coverage in RUN_SUMMARY.",
+        "Label each list and URL count in a QA sheet and check the original listing links."
+      ],
+      "caution": "The Actor does not download image files, provide original HTML, or confer reuse rights."
+    },
+    "zh": {
+      "topic": "商品内容",
+      "title": "分开质检品牌店主图和详情图片网址",
+      "summary": "内容交接时，将承担不同用途的图片列表单独检查。",
+      "example": "虚构商品有 4 个主图网址和 12 个详情图网址，缩略图复核只检查 4 个主图。",
+      "steps": [
+        "分别解析 galleryImageUrls 和 detailImageUrls。",
+        "在 RUN_SUMMARY 核对相应图片字段的覆盖情况。",
+        "在质检表标记列表类型和网址数量，并核对商品页的原链接。"
+      ],
+      "caution": "Actor 不下载图片文件、不提供原始 HTML，也不授予图片转载权。"
+    }
+  },
+  {
+    "slug": "naver-brand-answer-faq-audit",
+    "actor": "naver-product-detail-scraper",
+    "source": "https://apify.com/magenta_courser/naver-product-detail-scraper",
+    "ko": {
+      "topic": "상품 콘텐츠",
+      "title": "공개 상품 문의에서 자주 빠지는 안내 찾기",
+      "summary": "공개 질문 표본으로 상품 페이지에 보강할 안내를 고릅니다.",
+      "example": "가상 공개 질문 12건 중 4건이 세척법이라면, 답변 상태를 검토한 뒤 상세 페이지 세척 안내를 보강합니다.",
+      "steps": [
+        "includeQuestions를 켜고 maxQuestionsPerProduct로 범위를 정합니다.",
+        "question 행에서 질문 주제를 분류하고 hasSellerAnswer를 따로 기록합니다.",
+        "같은 주제가 반복되면 문의 문장을 재게시하지 않고 요약해 FAQ 후보로 보냅니다."
+      ],
+      "caution": "표본은 전체 문의량이 아니며 비밀 문의나 문의자 정보는 수집 대상이 아닙니다."
+    },
+    "en": {
+      "topic": "Product content",
+      "title": "Find gaps in product guidance through public Q&A",
+      "summary": "Use a sample of public questions to pick instructions worth adding to a product page.",
+      "example": "If four of twelve fictional public questions ask about cleaning, check reply coverage before improving the cleaning instructions.",
+      "steps": [
+        "Enable includeQuestions and bound the sample with maxQuestionsPerProduct.",
+        "Classify topics from question rows and record hasSellerAnswer separately.",
+        "Summarize repeated topics for FAQ review without republishing question text."
+      ],
+      "caution": "A sample is not total support volume and excludes private questions and asker identities."
+    },
+    "zh": {
+      "topic": "商品内容",
+      "title": "从公开商品问答发现说明缺口",
+      "summary": "用公开提问样本确定商品页应补充的说明。",
+      "example": "12 条虚构公开问题中 4 条问清洁方法，先看卖家是否答复，再补充清洁说明。",
+      "steps": [
+        "启用 includeQuestions，用 maxQuestionsPerProduct 限定样本。",
+        "从 question 行分类问题主题，并另记 hasSellerAnswer。",
+        "把重复主题概括给常见问题编辑，不逐字转载原提问。"
+      ],
+      "caution": "样本不是客服总量，不包含非公开提问或提问者身份。"
+    }
+  },
+  {
+    "slug": "naver-brand-photo-review-sample",
+    "actor": "naver-product-detail-scraper",
+    "source": "https://apify.com/magenta_courser/naver-product-detail-scraper",
+    "ko": {
+      "topic": "상품 리뷰",
+      "title": "포토 리뷰만 따로 확인할 때 표본 조건 남기기",
+      "summary": "브랜드스토어의 사진·영상 리뷰만 골라 상세 페이지와 소비자 사용 상황을 점검합니다.",
+      "example": "가상 사진·영상 별점 5 리뷰 20개 중 6개가 실내 사용 사례라면 콘텐츠 사례 조사의 단서로만 씁니다.",
+      "steps": [
+        "includeReviews를 켜고 reviewType을 PHOTO_VIDEO로 설정합니다.",
+        "필요한 경우 ratingFilters와 최대 행 수를 정하고 정렬 기준을 기록합니다.",
+        "리뷰 행의 imageCount·videoCount로 표본 유형을 확인해 요약합니다."
+      ],
+      "caution": "별점과 매체 조건이 있는 표본을 전체 평가나 실제 사용 비율로 일반화하지 않습니다."
+    },
+    "en": {
+      "topic": "Product reviews",
+      "title": "Document your sampling rules for photo and video reviews",
+      "summary": "Use a media-only Brand Store sample to inspect real-world contexts described by reviewers.",
+      "example": "If six of twenty fictional five-star media reviews describe indoor use, treat them as leads for content research only.",
+      "steps": [
+        "Enable includeReviews and set reviewType to PHOTO_VIDEO.",
+        "Set ratingFilters and a row cap if needed, and record the sort order.",
+        "Check imageCount and videoCount on review rows before summarizing the sample."
+      ],
+      "caution": "A media- and rating-filtered sample does not measure overall sentiment or usage rates."
+    },
+    "zh": {
+      "topic": "商品评价",
+      "title": "检查带图或视频评价时记录抽样规则",
+      "summary": "用品牌店的媒体评价样本了解评论提及的使用情境。",
+      "example": "虚构的 20 条五星媒体评价中 6 条提到室内使用，只能作为内容研究线索。",
+      "steps": [
+        "启用 includeReviews，并将 reviewType 设为 PHOTO_VIDEO。",
+        "按需设置 ratingFilters 和行数上限，并记录排序。",
+        "在汇总前核对评价行里的 imageCount 和 videoCount。"
+      ],
+      "caution": "按媒体和星级筛过的样本不能代表整体评价或实际使用比例。"
+    }
+  },
+  {
+    "slug": "naver-brand-return-fee-matrix",
+    "actor": "naver-product-detail-scraper",
+    "source": "https://apify.com/magenta_courser/naver-product-detail-scraper",
+    "ko": {
+      "topic": "구매 운영",
+      "title": "배송비와 반품비를 분리한 브랜드스토어 조건표 만들기",
+      "summary": "브랜드스토어별 주문 조건을 비교할 때 최초 배송과 반품 비용을 분리합니다.",
+      "example": "가상 A의 배송비 3,000원과 반품비 6,000원을 별도 열에 두고, 반품비가 없는 B는 확인 보류로 둡니다.",
+      "steps": [
+        "상품 행의 deliveryFee와 returnDeliveryFee를 읽습니다.",
+        "배송비 유형과 무료배송 기준이 확인되면 함께 기록합니다.",
+        "반품 또는 교환 전 판매 페이지에서 해당 주문의 지역 및 예외 조건을 확인합니다."
+      ],
+      "caution": "값이 비어 있으면 무료라는 뜻이 아니며, 정책은 시점·주문별로 달라질 수 있습니다."
+    },
+    "en": {
+      "topic": "Purchase operations",
+      "title": "Build a shipping-and-return-fee matrix for Brand Store listings",
+      "summary": "Keep outbound shipping and return costs separate when evaluating listings.",
+      "example": "A fictional listing A shows ₩3,000 shipping and ₩6,000 for returns; listing B has no observed return fee and stays pending.",
+      "steps": [
+        "Read deliveryFee and returnDeliveryFee from each product row.",
+        "Document shipping fee type and the free-shipping threshold if available.",
+        "Confirm location and order-specific exclusions on the listing before returning or exchanging an item."
+      ],
+      "caution": "A missing fee does not mean free, and conditions can vary by order and time."
+    },
+    "zh": {
+      "topic": "采购运营",
+      "title": "把品牌店运费和退货费分开建表",
+      "summary": "比较商品购买条件时，将首次配送与退货成本单列。",
+      "example": "虚构商品 A 运费 3,000 韩元、退货费 6,000 韩元，两项分列；商品 B 未观测到退货费，记为待核实。",
+      "steps": [
+        "从商品行读取 deliveryFee 和 returnDeliveryFee。",
+        "若可取得，记录运费类型和免运费门槛。",
+        "在退换货前，到商品页核实订单地区及特殊限制。"
+      ],
+      "caution": "金额缺失不等于免费，政策也会因时间和订单而异。"
+    }
+  }
+]

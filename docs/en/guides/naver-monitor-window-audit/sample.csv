@@ -1,0 +1,2 @@
+﻿Example result
+"Fictional: Both branches report completion, but A has windowFullyScanned=true and B false; do not report B’s zero as no changes."

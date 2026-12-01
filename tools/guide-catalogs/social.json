@@ -1,0 +1,740 @@
+[
+  {
+    "slug": "threads-public-link-roster",
+    "actor": "threads-post-tracker",
+    "source": "https://apify.com/magenta_courser/threads-post-tracker",
+    "ko": {
+      "topic": "소셜 감사",
+      "title": "Threads 협업 게시물 제출 누락 찾기",
+      "summary": "편집표에 승인된 공개 링크만 놓고 실제 관측과 대조하세요.",
+      "example": "가상 사례: 편집표 8개 중 결과 7개. 빠진 링크 1개를 파트너에게 확인합니다.",
+      "steps": [
+        "공개 게시물 직접 링크를 한 줄씩 입력합니다.",
+        "결과의 게시물 URL을 의뢰 목록과 맞춥니다.",
+        "성공 관측, 오류, 미제출을 서로 다른 상태로 저장합니다."
+      ],
+      "caution": "누락이 삭제나 계약 위반을 뜻하지는 않습니다."
+    },
+    "en": {
+      "topic": "Social audit",
+      "title": "Reconcile a Threads deliverables roster",
+      "summary": "Check an approved public-post roster against observed rows.",
+      "example": "Fictional: Seven of eight roster links return results; ask the partner about the unresolved link.",
+      "steps": [
+        "Enter the approved public post URLs directly.",
+        "Join the output post URLs to the deliverables roster.",
+        "Keep observed, error and not submitted as separate states."
+      ],
+      "caution": "A missing result does not establish deletion or a contract breach."
+    },
+    "zh": {
+      "topic": "社交核对",
+      "title": "核对 Threads 合作帖交付清单",
+      "summary": "把已获授权的公开链接清单与观测结果逐项核对。",
+      "example": "虚构示例：八条交付链接中七条有结果，向合作方确认尚未核实的一条。",
+      "steps": [
+        "直接输入获授权的公开帖链接。",
+        "将结果中的帖子链接与交付清单对应。",
+        "分别记录已观测、出错和未提交。"
+      ],
+      "caution": "缺少结果并不等于帖子已删除或合作方违约。"
+    }
+  },
+  {
+    "slug": "threads-replies-vs-likes-triage",
+    "actor": "threads-post-tracker",
+    "source": "https://apify.com/magenta_courser/threads-post-tracker",
+    "ko": {
+      "topic": "커뮤니티 운영",
+      "title": "Threads 질문이 몰린 게시물 우선 검토",
+      "summary": "좋아요가 많은 글보다 답글 확인이 필요한 글을 먼저 찾습니다.",
+      "example": "가상 사례: A의 좋아요 50·답글 2, B의 좋아요 12·답글 9. 운영자는 B를 먼저 읽습니다.",
+      "steps": [
+        "운영 중인 공개 게시물의 직접 링크를 넣습니다.",
+        "답글 수와 좋아요 수를 각각 열에 저장합니다.",
+        "답글 수로 정렬한 뒤 실제 공개 대화를 읽고 필요한 후속 조치를 적습니다."
+      ],
+      "caution": "답글 수로 질문 내용, 감정, 고유 인원을 알 수 없습니다."
+    },
+    "en": {
+      "topic": "Community operations",
+      "title": "Prioritize Threads posts for reply review",
+      "summary": "Sort the public reply queue rather than assuming the most-liked post needs attention.",
+      "example": "Fictional: A has 50 likes and two replies; B has 12 likes and nine replies, so review B first.",
+      "steps": [
+        "Enter direct URLs for the public posts you manage.",
+        "Keep reply counts and likes in separate columns.",
+        "Sort by replies, then read the public discussion to log any needed follow-up."
+      ],
+      "caution": "Counts do not reveal questions, sentiment or unique participants."
+    },
+    "zh": {
+      "topic": "社群运营",
+      "title": "确定优先查看回复的 Threads 帖子",
+      "summary": "按公开回复量安排阅读顺序，而不是优先处理点赞最多的帖子。",
+      "example": "虚构示例：A 有 50 个点赞、2 条回复；B 有 12 个点赞、9 条回复，因此先看 B。",
+      "steps": [
+        "输入自己负责的公开帖直链。",
+        "分别记录回复数和点赞数。",
+        "按回复数排序，再阅读公开讨论并记下待办事项。"
+      ],
+      "caution": "评论数量无法说明具体问题、情绪或独立参与人数。"
+    }
+  },
+  {
+    "slug": "instagram-reel-comment-review-queue",
+    "actor": "instagram-reel-tracker",
+    "source": "https://apify.com/magenta_courser/instagram-reel-tracker",
+    "ko": {
+      "topic": "콘텐츠 운영",
+      "title": "인스타그램 릴스 시청 규모가 다른 댓글 검토 우선순위",
+      "summary": "비슷한 공개 시청 수에서 댓글이 더 많이 붙은 릴스를 찾습니다.",
+      "example": "가상 사례: 재생 2,000회인 A에 댓글 30개, B에 6개. 시청 규모가 같아 A를 우선 검토합니다.",
+      "steps": [
+        "두 공개 릴스의 직접 링크를 등록합니다.",
+        "뷰와 댓글이 모두 나온 행만 같은 게시 후 시간대의 표에 놓습니다.",
+        "댓글 수를 뷰로 나눠 우선순위를 정하고 실제 공개 댓글은 별도로 확인합니다."
+      ],
+      "caution": "댓글률은 운영용 비율이며 만족도나 고유 이용자 비율이 아닙니다."
+    },
+    "en": {
+      "topic": "Content operations",
+      "title": "Triage Instagram Reel comments at comparable view counts",
+      "summary": "Find the reel that deserves a comment review when public view counts are comparable.",
+      "example": "Fictional: A and B have 2,000 views each; A has 30 comments and B has six. Review A first.",
+      "steps": [
+        "Enter the two direct public Reel links.",
+        "Keep rows with both views and comments, observed at comparable post ages.",
+        "Use comments per view for triage; inspect the actual public discussion separately."
+      ],
+      "caution": "This operational ratio is not satisfaction or a unique-user rate."
+    },
+    "zh": {
+      "topic": "内容运营",
+      "title": "在播放量相近时优先审核 Instagram Reels 评论",
+      "summary": "在公开播放规模相近的作品中找出更需要查看评论的一条。",
+      "example": "虚构示例：A、B 都有 2,000 次播放，A 有 30 条评论，B 有 6 条，因此先看 A。",
+      "steps": [
+        "输入两条公开 Reel 的直链。",
+        "只把同时有播放数和评论数、且发布时长相近的记录放进比较表。",
+        "用评论数除以播放数辅助排序，再单独查看公开评论。"
+      ],
+      "caution": "该比值不代表满意度或独立用户比例。"
+    }
+  },
+  {
+    "slug": "instagram-reel-missing-view-report",
+    "actor": "instagram-reel-tracker",
+    "source": "https://apify.com/magenta_courser/instagram-reel-tracker",
+    "ko": {
+      "topic": "데이터 품질",
+      "title": "인스타그램 릴스 리포트에서 미표시 뷰를 0과 분리",
+      "summary": "뷰 수가 반환되지 않아도 관측된 다른 지표는 활용합니다.",
+      "example": "가상 사례: A는 뷰 미표시·좋아요 17, B는 뷰 200·좋아요 8. A는 뷰 평균에서 제외합니다.",
+      "steps": [
+        "공개 릴스 직접 링크로 표본을 수집합니다.",
+        "행마다 반환된 숫자와 비어 있는 필드를 다르게 표시합니다.",
+        "뷰 통계에는 값이 확인된 행 수와 전체 제출 링크 수를 함께 씁니다."
+      ],
+      "caution": "한 지표가 없다고 작품 전체가 실패했거나 뷰가 0인 것은 아닙니다."
+    },
+    "en": {
+      "topic": "Data quality",
+      "title": "Keep unavailable Instagram Reel views out of zero buckets",
+      "summary": "Use visible metrics without forcing unavailable view counts into reporting.",
+      "example": "Fictional: A has no view count and 17 likes; B has 200 views and eight likes. Exclude A from the view average.",
+      "steps": [
+        "Collect a small set of direct public Reel URLs.",
+        "Mark observed numbers and absent fields differently on each row.",
+        "Publish the count of valid view rows alongside the total number of submitted links."
+      ],
+      "caution": "One absent metric does not mean the whole observation failed or the reel had zero views."
+    },
+    "zh": {
+      "topic": "数据质量",
+      "title": "把 Instagram Reel 未返回的播放数与零分开",
+      "summary": "保留已看到的其他指标，同时避免把不可用的播放数写成零。",
+      "example": "虚构示例：A 无播放数、有 17 个点赞；B 有 200 次播放、8 个点赞。计算平均播放时排除 A。",
+      "steps": [
+        "用公开 Reel 直链收集小样本。",
+        "逐行区分实际数字和缺失字段。",
+        "同时报告可用播放记录数与提交链接总数。"
+      ],
+      "caution": "一个指标缺失不代表整条观测失败，也不代表零播放。"
+    }
+  },
+  {
+    "slug": "facebook-reel-rounded-plays-reconcile",
+    "actor": "facebook-reel-tracker",
+    "source": "https://apify.com/magenta_courser/facebook-reel-tracker",
+    "ko": {
+      "topic": "보고서 검수",
+      "title": "페이스북 릴스 화면의 반올림 재생 수와 숫자 대조",
+      "summary": "화면의 약식 표기와 공개 결과의 정수 값을 같은 시각에 비교합니다.",
+      "example": "가상 사례: 화면은 12.3K, 결과의 재생 수는 12,341회. 보고서에는 12,341이라고 기록합니다.",
+      "steps": [
+        "보고서 대상 공개 릴스 직접 링크를 넣습니다.",
+        "반환된 재생 수와 화면 표기의 확인 시각을 기록합니다.",
+        "화면 약식 표기는 참고로만 남기고 보고서에는 확인된 같은 지표를 씁니다."
+      ],
+      "caution": "재생은 고유 시청자가 아니며, 공유 수는 근삿값일 수 있습니다."
+    },
+    "en": {
+      "topic": "Report QA",
+      "title": "Reconcile rounded Facebook Reel counters with observed plays",
+      "summary": "Compare compact interface labels with the integer play field at a common observation time.",
+      "example": "Fictional: The interface says 12.3K and the result shows 12,341 plays; use 12,341 in the report.",
+      "steps": [
+        "Enter the direct public Reel URL.",
+        "Record the reported play count and when you inspected the interface.",
+        "Keep the abbreviated display for reference and report the same confirmed metric."
+      ],
+      "caution": "Plays are not unique viewers; share counts can be approximate."
+    },
+    "zh": {
+      "topic": "报表核查",
+      "title": "核对 Facebook Reel 的缩写显示与实际返回播放数",
+      "summary": "在相近时间比较界面缩写和结果中返回的整数播放数。",
+      "example": "虚构示例：界面显示 12.3K，结果为 12,341 次播放，报表写 12,341。",
+      "steps": [
+        "输入报表所需公开 Reel 直链。",
+        "记录返回的播放数与查看界面的时间。",
+        "缩写只作参考，报表使用已经核实的同一指标。"
+      ],
+      "caution": "播放次数不是独立观众数，分享数也可能只是近似值。"
+    }
+  },
+  {
+    "slug": "facebook-reel-share-reaction-priorities",
+    "actor": "facebook-reel-tracker",
+    "source": "https://apify.com/magenta_courser/facebook-reel-tracker",
+    "ko": {
+      "topic": "콘텐츠 기획",
+      "title": "페이스북 릴스 공유와 반응을 별도 목표로 보기",
+      "summary": "확산 소재와 반응 소재에 같은 순위표를 강제로 쓰지 않습니다.",
+      "example": "가상 사례: A가 반응 90·공유 약 4, B가 반응 30·공유 약 15. B를 공유형 소재 분석에 넣습니다.",
+      "steps": [
+        "동일 캠페인의 공개 릴스 직접 링크를 넣습니다.",
+        "반응과 공개 공유 수를 다른 열에 기록하고 근삿값에 표시합니다.",
+        "공유 수 차이가 명확한 후보만 선별해 소재를 직접 비교합니다."
+      ],
+      "caution": "공유 근삿값은 작은 차이 판단이나 도달·전환 계산에 쓰지 않습니다."
+    },
+    "en": {
+      "topic": "Content planning",
+      "title": "Separate share-oriented and reaction-oriented Facebook Reels",
+      "summary": "Use different shortlists for distribution and reactions rather than one engagement score.",
+      "example": "Fictional: A has 90 reactions and about four shares; B has 30 reactions and about 15 shares. Examine B for share-oriented creative.",
+      "steps": [
+        "Submit direct public links from one campaign.",
+        "Record reactions and visible shares separately and flag approximations.",
+        "Use only clear share differences for a shortlist, then inspect the creative."
+      ],
+      "caution": "Approximate shares cannot resolve tiny differences or measure reach and conversion."
+    },
+    "zh": {
+      "topic": "内容策划",
+      "title": "分别筛选适合分享和容易获得回应的 Facebook Reels",
+      "summary": "把分享与回应分开看，不合成一个互动分数。",
+      "example": "虚构示例：A 有 90 次回应、约 4 次分享；B 有 30 次回应、约 15 次分享，先研究 B 的分享素材。",
+      "steps": [
+        "输入同一活动的公开 Reel 直链。",
+        "分别记录回应数和公开分享数，并标记近似值。",
+        "只用差异明显的素材入选，再检查内容本身。"
+      ],
+      "caution": "近似分享数不适合比较细微差异，也不能计算触达或转化。"
+    }
+  },
+  {
+    "slug": "weibo-repost-campaign-pickup",
+    "actor": "weibo-post-tracker",
+    "source": "https://apify.com/magenta_courser/weibo-post-tracker",
+    "ko": {
+      "topic": "중국 캠페인",
+      "title": "웨이보 공지에서 재게시가 이어지는 소재 고르기",
+      "summary": "고정된 공지 링크 묶음의 재게시 증가로 후속 점검 대상을 고릅니다.",
+      "example": "가상 사례: 하루 동안 A는 재게시 23→45, B는 300→304. A는 +22라서 후속 확산 점검 후보입니다.",
+      "steps": [
+        "공개 캠페인 게시물의 직접 링크만 저장합니다.",
+        "같은 링크 묶음을 같은 기준으로 다시 관측합니다.",
+        "재게시 증가량을 보고 원본 문구와 공유 맥락을 별도로 확인합니다."
+      ],
+      "caution": "재게시 증가는 고유 도달, 매출, 유기적 확산의 증명이 아닙니다."
+    },
+    "en": {
+      "topic": "China campaigns",
+      "title": "Find Weibo campaign posts still gaining reposts",
+      "summary": "Use changes on fixed announcement links to choose what to investigate next.",
+      "example": "Fictional: A goes 23→45 reposts and B goes 300→304 in a day. Investigate A’s +22 gain.",
+      "steps": [
+        "Save only the direct URLs of the public campaign posts.",
+        "Observe the same link set again using the same criteria.",
+        "Sort by repost gains and separately inspect the original text and sharing context."
+      ],
+      "caution": "Repost gains do not prove unique reach, sales or organic spread."
+    },
+    "zh": {
+      "topic": "中国市场活动",
+      "title": "找出仍在增加转发的微博活动帖",
+      "summary": "对固定公告链接观察转发增量，决定下一步检查哪条内容。",
+      "example": "虚构示例：一天内 A 的转发从 23 增至 45，B 从 300 增至 304，优先检查增加 22 次的 A。",
+      "steps": [
+        "只保存活动帖的公开直链。",
+        "按照相同条件再次观测同一组链接。",
+        "按转发增量排序，再单独查看原帖和转发语境。"
+      ],
+      "caution": "转发增长不能证明独立触达、销售或自然传播。"
+    }
+  },
+  {
+    "slug": "weibo-unavailable-link-handoff",
+    "actor": "weibo-post-tracker",
+    "source": "https://apify.com/magenta_courser/weibo-post-tracker",
+    "ko": {
+      "topic": "중국 캠페인",
+      "title": "웨이보 미확인 링크를 주간 보고서에서 따로 넘기기",
+      "summary": "잘못된 링크와 관측 실패를 덮어쓰지 않는 인수인계 표를 만듭니다.",
+      "example": "가상 사례: 지난주 37회 좋아요였던 링크가 이번 주 접근 불가. 37은 이전값으로 남기고 현재값은 ‘미확인’으로 둡니다.",
+      "steps": [
+        "승인된 공개 게시물 링크와 최근 성공 날짜를 보관합니다.",
+        "이번 수집에서 관측되지 않은 링크를 검토용 목록으로 분리합니다.",
+        "이전 관측값을 덮어쓰지 말고 링크 소유자에게 공개 여부를 확인할 수 있게 전달합니다."
+      ],
+      "caution": "접근 불가는 삭제와 다르며 접근 제한을 우회하지 않습니다."
+    },
+    "en": {
+      "topic": "China campaigns",
+      "title": "Hand off unavailable Weibo links without corrupting reports",
+      "summary": "Keep an exception list rather than overwriting the last known observation.",
+      "example": "Fictional: A link last showed 37 likes and is unavailable now; retain 37 as historical, leave current as unknown.",
+      "steps": [
+        "Store approved public links and their last successful observation dates.",
+        "Move links without a current observation to an exception list.",
+        "Preserve prior values and hand the public-link check to the relevant owner."
+      ],
+      "caution": "Unavailable does not necessarily mean deleted; do not bypass access restrictions."
+    },
+    "zh": {
+      "topic": "中国市场活动",
+      "title": "交接不可用微博链接时保留历史数据",
+      "summary": "把本次异常单独列出，避免覆盖最近一次成功观测。",
+      "example": "虚构示例：某链接上周有 37 个点赞，本周不可访问；保留历史的 37，当前值写未核实。",
+      "steps": [
+        "保存获授权的公开链接与最近成功日期。",
+        "把本次没有观测结果的链接移至异常清单。",
+        "保留历史数据，交由负责人核实公开链接。"
+      ],
+      "caution": "不可访问不一定是删除，不要绕过访问限制。"
+    }
+  },
+  {
+    "slug": "bilibili-favorites-vs-likes-editorial",
+    "actor": "bilibili-video-tracker",
+    "source": "https://apify.com/magenta_courser/bilibili-video-tracker",
+    "ko": {
+      "topic": "영상 편집",
+      "title": "Bilibili 튜토리얼의 저장 반응을 좋아요와 구분",
+      "summary": "비슷한 조회수에서 공개 즐겨찾기 수를 비교해 참고형 콘텐츠 후보를 찾습니다.",
+      "example": "가상 사례: 조회수 1,000회인 A는 즐겨찾기 90, B는 15. A의 단계 설명과 목차를 검토합니다.",
+      "steps": [
+        "공개 튜토리얼 영상 링크를 입력합니다.",
+        "같은 게시 후 기간의 조회수, 좋아요, 즐겨찾기를 표에 놓습니다.",
+        "즐겨찾기 비율이 높은 후보의 구성과 공개 설명을 직접 확인합니다."
+      ],
+      "caution": "즐겨찾기는 실제 재시청이나 학습 성과를 증명하지 않습니다."
+    },
+    "en": {
+      "topic": "Video editing",
+      "title": "Separate Bilibili tutorial favorites from likes",
+      "summary": "Compare visible favorites at similar view counts to shortlist useful reference formats.",
+      "example": "Fictional: Two tutorials have 1,000 views; A has 90 favorites, B 15. Review A’s structure and chaptering.",
+      "steps": [
+        "Submit public tutorial video URLs.",
+        "Record views, likes and favorites at comparable post ages.",
+        "Inspect the structure and public description of tutorials with a high favorites ratio."
+      ],
+      "caution": "Favorites do not prove repeat viewing or learning outcomes."
+    },
+    "zh": {
+      "topic": "视频编辑",
+      "title": "把 B 站教程收藏与点赞分开分析",
+      "summary": "在播放量相近时比较公开收藏数，筛选值得研究的参考类内容。",
+      "example": "虚构示例：两条教程各有 1,000 次播放，A 有 90 个收藏，B 有 15 个，优先研究 A 的结构与目录。",
+      "steps": [
+        "输入公开教程视频链接。",
+        "在相近发布时长记录播放、点赞和收藏。",
+        "查看收藏比例较高的教程结构和公开简介。"
+      ],
+      "caution": "收藏不能证明重复观看或学习效果。"
+    }
+  },
+  {
+    "slug": "bilibili-category-without-label",
+    "actor": "bilibili-video-tracker",
+    "source": "https://apify.com/magenta_courser/bilibili-video-tracker",
+    "ko": {
+      "topic": "보고서 설계",
+      "title": "Bilibili 분류명이 비어 있어도 분류별 검토표 만들기",
+      "summary": "표시 이름이 빠진 영상을 버리지 않고 공식 식별자로 묶습니다.",
+      "example": "가상 사례: 두 영상의 category가 비어 있지만 categoryId가 둘 다 153입니다. 검증한 분류명으로 묶되 이름 원본 칸은 비워 둡니다.",
+      "steps": [
+        "대상 영상의 공개 링크를 입력합니다.",
+        "반환된 categoryId와 category를 원래 상태로 저장합니다.",
+        "플랫폼에서 확인한 ID 매핑을 별도로 연결하고 검증하지 못한 ID는 미분류로 남깁니다."
+      ],
+      "caution": "이름이 비어 있다는 이유로 실제 분류가 없다고 결론내리지 않습니다."
+    },
+    "en": {
+      "topic": "Report design",
+      "title": "Group Bilibili videos when the category label is missing",
+      "summary": "Group videos by the returned category identifier without discarding unlabeled rows.",
+      "example": "Fictional: Two videos lack a category name but both return categoryId 153. Use a verified display label separately and leave the original names blank.",
+      "steps": [
+        "Enter the relevant public video URLs.",
+        "Preserve the returned categoryId and category as supplied.",
+        "Join a separately verified platform mapping and retain unverified IDs as unclassified."
+      ],
+      "caution": "A blank label does not prove a video falls outside all partitions."
+    },
+    "zh": {
+      "topic": "报表设计",
+      "title": "B 站分区名称缺失时按分区编号整理视频",
+      "summary": "保留没有名称的记录，用返回的分区标识把作品分组。",
+      "example": "虚构示例：两条视频的分区名称都为空，categoryId 都是 153。单独附上已核实的名称，原始名称字段留空。",
+      "steps": [
+        "输入相关公开视频直链。",
+        "原样保存返回的 categoryId 和 category。",
+        "关联单独核验的平台分区表，未核验编号保留为待分类。"
+      ],
+      "caution": "名称为空不代表视频没有分区。"
+    }
+  },
+  {
+    "slug": "youtube-video-subscriber-dedup",
+    "actor": "youtube-video-tracker",
+    "source": "https://apify.com/magenta_courser/youtube-video-tracker",
+    "ko": {
+      "topic": "채널 리포트",
+      "title": "유튜브 영상 행에서 채널 구독자를 중복 집계하지 않기",
+      "summary": "같은 채널의 영상 여러 개에 달린 구독자 필드를 한 번만 보고합니다.",
+      "example": "가상 사례: 한 채널의 동영상 두 행에 모두 12,000명 표시. 채널 표에는 12,000명 한 행만 둡니다.",
+      "steps": [
+        "동일 채널의 공개 영상 링크를 입력합니다.",
+        "영상 관측값과 채널 지표를 별도 표로 분리합니다.",
+        "검증한 채널 식별값과 같은 관측일을 기준으로 구독자를 한 건만 보관합니다."
+      ],
+      "caution": "영상별 구독 유입은 공개 채널 총 구독자로 계산할 수 없습니다."
+    },
+    "en": {
+      "topic": "Channel reporting",
+      "title": "Avoid double-counting YouTube subscribers in video exports",
+      "summary": "Treat a subscriber count repeated on several video rows as a channel metric.",
+      "example": "Fictional: Two video rows repeat 12,000 subscribers for one channel. Store one 12,000 entry in the channel table.",
+      "steps": [
+        "Enter public video URLs from the same channel.",
+        "Separate video observations from channel-level metrics.",
+        "Keep one subscriber record per verified channel and observation day."
+      ],
+      "caution": "A public channel subscriber total cannot attribute subscriptions to specific videos."
+    },
+    "zh": {
+      "topic": "频道报表",
+      "title": "避免在 YouTube 视频导出中重复统计频道订阅者",
+      "summary": "多个视频行重复显示的订阅量属于频道层级。",
+      "example": "虚构示例：同一频道的两行视频都显示 12,000 名订阅者，频道表仅保留一条 12,000。",
+      "steps": [
+        "输入同一频道的公开视频链接。",
+        "分开保存视频观测值与频道指标。",
+        "按核实的频道标识和观测日期只保留一条订阅记录。"
+      ],
+      "caution": "公开频道订阅总量不能归因到单条视频。"
+    }
+  },
+  {
+    "slug": "youtube-shorts-format-cohort",
+    "actor": "youtube-video-tracker",
+    "source": "https://apify.com/magenta_courser/youtube-video-tracker",
+    "ko": {
+      "topic": "영상 분석",
+      "title": "유튜브 쇼츠와 일반 영상 초기 성과를 분리",
+      "summary": "같은 관측 시점에도 형식이 다른 콘텐츠를 별도 집단으로 둡니다.",
+      "example": "가상 사례: 쇼츠 3편의 중앙값 2,400회, 일반 영상 3편의 중앙값 920회. 다음 쇼츠는 쇼츠 기준과만 비교합니다.",
+      "steps": [
+        "공개 영상과 쇼츠의 직접 링크를 모읍니다.",
+        "링크별 형식을 직접 확인해 기록하고 게시 후 비슷한 시간에 관측합니다.",
+        "형식별 조회수 요약과 표본 수를 따로 제시합니다."
+      ],
+      "caution": "표본이 작으면 결론을 유보하며 조회만으로 시청 지속 시간은 알 수 없습니다."
+    },
+    "en": {
+      "topic": "Video analysis",
+      "title": "Split early YouTube Shorts and standard-video baselines",
+      "summary": "Group videos by format instead of mixing their first observations.",
+      "example": "Fictional: Three Shorts have a 2,400-view median, three standard videos 920. Compare the next Short only with the Shorts baseline.",
+      "steps": [
+        "Collect direct links to public Shorts and standard videos.",
+        "Verify each link’s format and observe at comparable post ages.",
+        "Report view summaries and sample sizes separately for each format."
+      ],
+      "caution": "Small cohorts are not definitive, and views alone do not measure watch time."
+    },
+    "zh": {
+      "topic": "视频分析",
+      "title": "分开建立 YouTube Shorts 与普通视频的初期基线",
+      "summary": "按视频形式分组，不把首次观测混在一起。",
+      "example": "虚构示例：三条 Shorts 的播放中位数为 2,400，三条普通视频为 920。下一条 Shorts 只与 Shorts 基线比较。",
+      "steps": [
+        "收集公开 Shorts 和普通视频的直链。",
+        "核实每条链接的形式，并在相近的发布时长观测。",
+        "按形式分别报告播放摘要和样本数。"
+      ],
+      "caution": "小样本不足以下定论，播放量本身也不是观看时长。"
+    }
+  },
+  {
+    "slug": "encar-budget-shortlist-mileage",
+    "actor": "encar-listing-monitor",
+    "source": "https://apify.com/magenta_courser/encar-listing-monitor",
+    "ko": {
+      "topic": "중고차 조사",
+      "title": "엔카 매물에서 예산과 주행거리 기준을 동시에 적용하기",
+      "summary": "공개 호가와 주행거리를 나란히 놓고 확인할 차량을 추립니다.",
+      "example": "가상 사례: 1,800만원 차량은 11만 km, 1,860만원 차량은 7만 km. 1,900만원·8만 km 기준이면 후자만 선정합니다.",
+      "steps": [
+        "엔카 검색 URL 또는 제조사·모델·연식·가격 조건을 입력합니다.",
+        "받은 호가는 원화, 주행거리는 km로 정리합니다.",
+        "예산과 주행거리 기준을 각기 충족하는 행만 원문을 확인합니다."
+      ],
+      "caution": "호가는 거래가가 아니며 차량 상태와 비용은 별도로 확인합니다."
+    },
+    "en": {
+      "topic": "Used-car research",
+      "title": "Apply both budget and mileage gates to an Encar shortlist",
+      "summary": "Combine visible asking prices and mileage to decide which listings to inspect.",
+      "example": "Fictional: One car asks KRW 18M at 110,000 km and another KRW 18.6M at 70,000 km. A KRW 19M and 80,000 km limit keeps only the second.",
+      "steps": [
+        "Enter an Encar search URL or make, model, year and price filters.",
+        "Keep asking prices in KRW and mileage in kilometers.",
+        "Inspect source listings only for rows meeting both your budget and mileage limits."
+      ],
+      "caution": "An advertised price is not a transaction price; verify vehicle condition and fees separately."
+    },
+    "zh": {
+      "topic": "二手车研究",
+      "title": "用预算和里程双条件筛选 Encar 车源",
+      "summary": "结合公开挂牌价与里程，决定哪些车源值得进一步查看。",
+      "example": "虚构示例：一辆挂牌 1,800 万韩元、11 万公里；另一辆为 1,860 万韩元、7 万公里。限价 1,900 万韩元且不超过 8 万公里时只留后者。",
+      "steps": [
+        "输入 Encar 搜索地址，或选择品牌、车型、年份与价格条件。",
+        "将挂牌价保留为韩元，里程保留为公里。",
+        "只回看同时符合预算与里程要求的原车源。"
+      ],
+      "caution": "挂牌价不是成交价，车况和费用需另行确认。"
+    }
+  },
+  {
+    "slug": "encar-listing-disappearance-audit",
+    "actor": "encar-listing-monitor",
+    "source": "https://apify.com/magenta_courser/encar-listing-monitor",
+    "ko": {
+      "topic": "중고차 조사",
+      "title": "엔카에서 안 보이는 매물을 판매 완료로 세지 않기",
+      "summary": "고정 조건의 관측 기록에서 사라진 매물과 판매가 확인된 매물을 구분합니다.",
+      "example": "가상 사례: 지난 20개 중 한 매물이 안 보이고 이번 검색은 한도에 걸렸습니다. 매물 상태를 ‘확인 필요’로 남깁니다.",
+      "steps": [
+        "매번 같은 저장 검색 URL을 사용합니다.",
+        "이전·이번 결과를 매물 식별값으로 맞추고 이번 검색 범위를 확인합니다.",
+        "이번 범위에서 안 보이는 행을 따로 보관하고 원문이나 다른 공신력 있는 출처로 상태를 검토합니다."
+      ],
+      "caution": "제거·미관측 신호만으로 판매 또는 재고 소진을 판단하지 않습니다."
+    },
+    "en": {
+      "topic": "Used-car research",
+      "title": "Avoid counting absent Encar listings as sold cars",
+      "summary": "Distinguish listings no longer observed in a fixed query from confirmed sales.",
+      "example": "Fictional: One of 20 earlier listings is absent and this search hit a cap. Mark the listing for verification.",
+      "steps": [
+        "Reuse the same saved search URL each time.",
+        "Match prior and current results by listing identity and check current search coverage.",
+        "Separate absent rows for review; verify status from the source or other reliable evidence."
+      ],
+      "caution": "Removal or non-observation alone does not establish sale or stock depletion."
+    },
+    "zh": {
+      "topic": "二手车研究",
+      "title": "不要把消失的 Encar 车源直接统计为成交",
+      "summary": "区分固定搜索中未再次观测到的车源与已确认成交。",
+      "example": "虚构示例：之前 20 个车源中有一个不见了，本次查询达到上限，状态标为待核实。",
+      "steps": [
+        "每次复用同一个保存的搜索链接。",
+        "按车源标识对应前后结果，并检查本次搜索范围。",
+        "把未再次看到的记录单列，从源页面或其他可靠来源进一步核实。"
+      ],
+      "caution": "移除或没有观测到，不足以证明成交或库存售罄。"
+    }
+  },
+  {
+    "slug": "taobao-display-discount-audit",
+    "actor": "taobao-price-monitor",
+    "source": "https://apify.com/magenta_courser/taobao-price-monitor",
+    "ko": {
+      "topic": "상품 조사",
+      "title": "타오바오 표시 할인율 후보를 확인할 때 계산 기준 고정",
+      "summary": "위안화 원가와 현재 표시가를 구분해 정확한 후보만 남깁니다.",
+      "example": "가상 사례: 120위안에서 96위안인 행은 표시 기준 20% 차이, 원가 미확인 행은 계산하지 않습니다.",
+      "steps": [
+        "비교할 키워드 또는 상점 ID를 넣고 제품 행을 저장합니다.",
+        "상품 ID별로 현재 표시가와 원가를 위안화로 기록합니다.",
+        "양쪽 값이 있고 같은 옵션임을 확인한 행만 차이를 계산하고 원문에서 확인합니다."
+      ],
+      "caution": "표시 할인은 결제 할인이나 쿠폰 적용가를 보장하지 않습니다."
+    },
+    "en": {
+      "topic": "Product research",
+      "title": "Audit displayed Taobao discounts with a fixed price basis",
+      "summary": "Separate the CNY original and current display prices before estimating a difference.",
+      "example": "Fictional: A CNY 120 original and CNY 96 display price differ by 20%; skip an item with no original price.",
+      "steps": [
+        "Submit the selected keyword or shop ID and export product rows.",
+        "Save current and original prices in CNY by item ID.",
+        "Calculate only for rows with both prices and a matched option, then review the source."
+      ],
+      "caution": "A display discount does not guarantee the checkout or coupon price."
+    },
+    "zh": {
+      "topic": "商品研究",
+      "title": "用统一的价格口径核对淘宝显示折扣",
+      "summary": "区分人民币原价和当前展示价后再计算差异。",
+      "example": "虚构示例：原价 120 元、展示价 96 元，差异为 20%；缺少原价则不计算。",
+      "steps": [
+        "输入选定关键词或店铺 ID，并保存商品结果。",
+        "按商品 ID 记录人民币展示价和原价。",
+        "只对双价格齐全且规格一致的行计算，再核对原页面。"
+      ],
+      "caution": "展示折扣不保证结算价或使用优惠券后的价格。"
+    }
+  },
+  {
+    "slug": "taobao-shop-vs-keyword-coverage",
+    "actor": "taobao-price-monitor",
+    "source": "https://apify.com/magenta_courser/taobao-price-monitor",
+    "ko": {
+      "topic": "상품 조사",
+      "title": "타오바오 키워드에서 만나는 상점과 상점 목록을 분리",
+      "summary": "검색 노출과 상점 관측 목록을 따로 저장해 조사 공백을 확인합니다.",
+      "example": "가상 사례: 키워드에 나타난 7개 제품 중 3개가 상점 표 12개에도 있습니다. 겹친 3개만 검색 발견으로 기록합니다.",
+      "steps": [
+        "키워드 결과와 지정 상점 ID 결과를 별도 수집으로 저장합니다.",
+        "확인 가능한 상품 ID를 기준으로 두 표를 맞춥니다.",
+        "공통·키워드에만 관측·상점에만 관측한 그룹을 나눠 추가 조사 대상을 고릅니다."
+      ],
+      "caution": "검색에 보이지 않는 상품을 상점에서 내려갔다고 단정하지 않습니다."
+    },
+    "en": {
+      "topic": "Product research",
+      "title": "Separate Taobao keyword visibility from shop observations",
+      "summary": "Keep search discovery and observed shop listings in different tables to see coverage gaps.",
+      "example": "Fictional: A keyword shows seven items; three also appear in a 12-item shop scan. Record only those three as discovered by both.",
+      "steps": [
+        "Save keyword results and a chosen shop-ID result in separate collections.",
+        "Join the two tables by confirmed item ID.",
+        "Split the results into overlap, keyword-only and shop-only, then select further checks."
+      ],
+      "caution": "Items absent from search are not necessarily removed from the shop."
+    },
+    "zh": {
+      "topic": "商品研究",
+      "title": "区分淘宝关键词曝光与店铺商品观测",
+      "summary": "分开保存搜索发现和已观测店铺商品，以识别调查范围差异。",
+      "example": "虚构示例：关键词结果有七件商品，其中三件也出现在十二件的店铺样本中。只有这三件记为双方同时发现。",
+      "steps": [
+        "将关键词结果和指定店铺 ID 的结果分开收集。",
+        "按已确认的商品 ID 对应两张表。",
+        "分为共同出现、仅搜索出现、仅店铺出现，再选择需要复查的项目。"
+      ],
+      "caution": "搜索中没出现不代表店铺已下架。"
+    }
+  },
+  {
+    "slug": "youtube-publish-date-precision",
+    "actor": "youtube-video-tracker",
+    "source": "https://apify.com/magenta_courser/youtube-video-tracker",
+    "ko": {
+      "topic": "편집 일정 검수",
+      "title": "유튜브 공개 시각 검수에서 날짜 정밀도 구분하기",
+      "summary": "날짜만 나온 행으로 시간 단위 출시 성과를 계산하지 않습니다.",
+      "example": "가상 사례: A는 11월 3일만 공개되고 B는 11월 3일 18:20까지 확인됩니다. 분 단위 타임라인에는 B만 넣습니다.",
+      "steps": [
+        "검수할 공개 영상 링크를 입력하고 공개일과 수집 시각을 내보냅니다.",
+        "dateIsApprox 표시를 확인해 날짜 단위와 정밀 시각을 구분합니다.",
+        "정밀 시각 행에만 분 단위 분석을 적용하고 원본 시각대도 기록합니다."
+      ],
+      "caution": "수집 시각을 공개 시각으로 메꾸거나 날짜를 자정 공개로 추정하지 않습니다."
+    },
+    "en": {
+      "topic": "Editorial schedule QA",
+      "title": "Check YouTube publication-date precision before timing analysis",
+      "summary": "Keep date-only readings out of hour-by-hour launch analysis.",
+      "example": "Fictional: A shows only Nov 3, while B shows Nov 3 at 18:20. Use only B in the minute-level timeline.",
+      "steps": [
+        "Enter the public video URLs and export publication and scrape timestamps.",
+        "Check dateIsApprox to distinguish date-only readings from precise timestamps.",
+        "Apply minute-level analysis only to precise rows and record the source time zone."
+      ],
+      "caution": "Do not backfill the upload time with the scrape time or assume date-only values mean midnight."
+    },
+    "zh": {
+      "topic": "发布排期核查",
+      "title": "在分析发布时间前检查 YouTube 日期精度",
+      "summary": "不要把只公开日期的记录纳入逐小时发布表现分析。",
+      "example": "虚构示例：A 只显示 11 月 3 日，B 显示 11 月 3 日 18:20。分钟级时间线只纳入 B。",
+      "steps": [
+        "输入相关公开视频直链并导出发布日期与抓取时间。",
+        "查看 dateIsApprox，区分仅有日期和有精确时间的记录。",
+        "只对时间精确的行做分钟级分析，并注明来源时区。"
+      ],
+      "caution": "不要用抓取时间补发布时刻，也不要把仅有日期的记录当成午夜发布。"
+    }
+  },
+  {
+    "slug": "threads-quote-and-repost-separation",
+    "actor": "threads-post-tracker",
+    "source": "https://apify.com/magenta_courser/threads-post-tracker",
+    "ko": {
+      "topic": "커뮤니티 분석",
+      "title": "Threads에서 인용과 재게시를 한 숫자로 합치지 않기",
+      "summary": "인용 확인이 필요한 글을 단순 재게시가 많은 글과 구분합니다.",
+      "example": "가상 사례: A는 인용 4건·재게시 1건, B는 인용 0건·재게시 20건. 실무팀은 A의 인용 문맥을 먼저 확인합니다.",
+      "steps": [
+        "검토할 공개 Threads 게시물 직접 링크를 넣습니다.",
+        "인용 수와 재게시 수가 반환되는지 확인하고 각각 따로 저장합니다.",
+        "인용 반응이 확인된 게시물만 문맥 점검 목록에 넣고 공개 대화를 직접 확인합니다."
+      ],
+      "caution": "누락된 인용 필드는 0으로 바꾸지 않고, 인용 수로 논조나 고유 도달을 추정하지 않습니다."
+    },
+    "en": {
+      "topic": "Community analysis",
+      "title": "Keep Threads quotes separate from reposts",
+      "summary": "Distinguish posts to review for quote context from those with many plain reposts.",
+      "example": "Fictional: A has four quotes and one repost; B has zero quotes and 20 reposts. Review A’s quote context first.",
+      "steps": [
+        "Enter direct public post URLs for the review set.",
+        "Check which quote and repost counts are visible, and store them separately.",
+        "Queue confirmed quoted posts for context review, then inspect the public conversation directly."
+      ],
+      "caution": "Do not turn missing quote counts into zero or infer sentiment and unique reach from quotes."
+    },
+    "zh": {
+      "topic": "社群分析",
+      "title": "把 Threads 引用和转帖分开统计",
+      "summary": "区分需要查看引用语境的帖子与普通转帖较多的帖子。",
+      "example": "虚构示例：A 有 4 次引用和 1 次转帖；B 有 0 次引用和 20 次转帖。先查看 A 的引用语境。",
+      "steps": [
+        "输入待查公开帖直链。",
+        "检查引用数与转帖数是否可用，并分别保存。",
+        "把确有引用的帖子列入语境检查表，再直接查看公开讨论。"
+      ],
+      "caution": "不要把缺失的引用数写成零，也不要从引用数推断情绪或独立触达。"
+    }
+  }
+]

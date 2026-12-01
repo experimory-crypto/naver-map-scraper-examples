@@ -1,0 +1,958 @@
+{
+  "naver-shopping-rank-excel": {
+    "en": {
+      "topic": "Shopping search",
+      "title": "How to track Naver Shopping keyword rankings in Excel",
+      "summary": "Collect Naver Plus Store rankings twice for the same keyword and sort order, then compare how each product moved.",
+      "headers": [
+        "Product ID",
+        "Previous rank",
+        "Current rank",
+        "Interpretation"
+      ],
+      "rows": [
+        [
+          "DEMO-101",
+          "8",
+          "5",
+          "Up 3 positions"
+        ],
+        [
+          "DEMO-102",
+          "4",
+          "",
+          "Inconclusive if collection was incomplete"
+        ],
+        [
+          "DEMO-103",
+          "2",
+          "4",
+          "Down 2 positions"
+        ]
+      ],
+      "steps": [
+        [
+          "Keep the comparison settings fixed",
+          "Record the keyword, sort order and collection depth. Use the same history store name for both runs, but replace the example name with a name unique to you."
+        ],
+        [
+          "Join on product ID, not name",
+          "Use nvMid to match the two tables in Excel. Subtract the current rank from the previous rank. A positive result means the product moved up."
+        ],
+        [
+          "Separate missing products",
+          "Mark a product “not observed in the top N” only if both runs completed with comparable coverage. If a filter, limit or interrupted run affected coverage, leave it inconclusive."
+        ]
+      ],
+      "caution": "This covers organic product rankings in Naver Plus Store. Keep integrated search and ad placements separate. The previous value comes from the last comparable run, not necessarily last week."
+    },
+    "zh": {
+      "topic": "购物搜索",
+      "title": "如何用 Excel 跟踪 Naver 购物关键词排名变化",
+      "summary": "用相同关键词和排序方式采集两次 Naver Plus Store 排名，再比较每个商品的升降。",
+      "headers": [
+        "商品 ID",
+        "上次排名",
+        "本次排名",
+        "判定"
+      ],
+      "rows": [
+        [
+          "DEMO-101",
+          "8",
+          "5",
+          "上升 3 位"
+        ],
+        [
+          "DEMO-102",
+          "4",
+          "",
+          "采集不完整时暂不判定"
+        ],
+        [
+          "DEMO-103",
+          "2",
+          "4",
+          "下降 2 位"
+        ]
+      ],
+      "steps": [
+        [
+          "固定比较条件",
+          "记下关键词、排序方式和采集范围。两次运行使用同一个历史存储名称，但把示例名称换成自己专用的名称。"
+        ],
+        [
+          "用商品 ID 而非名称匹配",
+          "在 Excel 中按 nvMid 匹配两张表。用上次排名减去本次排名，正数表示上升。"
+        ],
+        [
+          "单独标注未找到的商品",
+          "仅当两次采集均已完整结束且范围可比时，才标记为“前 N 位未观察到”。如果受筛选、上限或中途失败影响，则暂不判定。"
+        ]
+      ],
+      "caution": "示例仅适用于 Naver Plus Store 的自然商品排名，请勿与综合搜索或广告排名混用。上次排名取自最近一次可比运行，不一定是上周。"
+    }
+  },
+  "naver-brand-mentions-weekly-report": {
+    "en": {
+      "topic": "Brand monitoring",
+      "title": "How to turn Naver Blog and Cafe brand mentions into a weekly report",
+      "summary": "Group posts found through brand and product queries by their original links, then keep only what your team needs to review.",
+      "headers": [
+        "Source",
+        "Search term",
+        "Example headline",
+        "Review note"
+      ],
+      "rows": [
+        [
+          "Blog",
+          "Fictional brand",
+          "Trying out a new product",
+          "Check the original for sponsorship"
+        ],
+        [
+          "Cafe",
+          "Fictional brand product A",
+          "Question after unboxing",
+          "Check for recurring questions"
+        ],
+        [
+          "News",
+          "Fictional brand",
+          "New product announcement",
+          "Keep news separate from reviews"
+        ]
+      ],
+      "steps": [
+        [
+          "Split search terms into two groups",
+          "Start with brand names and product names. When a brand overlaps with another name or a common word, review results that include clarifying context first."
+        ],
+        [
+          "Record the original and the type",
+          "Save the title, original URL, publication date, query and source type: Blog, Cafe or News. Count repeated original URLs only once and retain all matching queries."
+        ],
+        [
+          "Mark what is new this week",
+          "Compare original URLs against your last table. Pick in advance whether the report uses publication date or the date your team first saw the post."
+        ]
+      ],
+      "caution": "Search results are a review queue, not a complete record of mentions. Do not infer no mentions from an empty search or classify sponsorship from a title or summary alone."
+    },
+    "zh": {
+      "topic": "品牌监测",
+      "title": "如何把 Naver 博客和 Cafe 的品牌提及整理成周报",
+      "summary": "把按品牌名和商品名找到的帖子按原文链接归并，只保留团队需要核查的项目。",
+      "headers": [
+        "来源",
+        "搜索词",
+        "示例标题",
+        "核查备注"
+      ],
+      "rows": [
+        [
+          "博客",
+          "虚构品牌",
+          "新品试用",
+          "回原文核查是否有赞助"
+        ],
+        [
+          "Cafe",
+          "虚构品牌商品 A",
+          "开箱后如何使用",
+          "核查是否为重复问题"
+        ],
+        [
+          "新闻",
+          "虚构品牌",
+          "新品发布消息",
+          "将媒体报道与使用评价分开"
+        ]
+      ],
+      "steps": [
+        [
+          "将搜索词分成两组",
+          "先区分品牌名与商品名。品牌名容易与别的名称或常见词混淆时，优先核查含商品名等明确上下文的结果。"
+        ],
+        [
+          "记录原文与来源类型",
+          "保留标题、原文链接、发布日期、搜索词，以及博客、Cafe 或新闻分类。不同搜索词命中同一原文时只计一次，并保留全部命中词。"
+        ],
+        [
+          "标出本周新增的核查项",
+          "将原文链接与上次表格比较。提前约定按发布时间统计，还是按团队首次发现的时间统计。"
+        ]
+      ],
+      "caution": "搜索结果只是待核查清单。搜不到不等于没有提及，也不要仅凭标题或摘要认定内容有赞助。"
+    }
+  },
+  "olive-young-global-low-star-options": {
+    "en": {
+      "topic": "Review analysis",
+      "title": "How to separate bundles from singles in Olive Young Global low-star reviews",
+      "summary": "Distinguish the product requested from the product reviewed before deciding whether a complaint applies to a bundle or a single item.",
+      "headers": [
+        "Requested product ID",
+        "Reviewed product ID",
+        "Purchase option",
+        "Stars",
+        "Example note"
+      ],
+      "rows": [
+        [
+          "DEMO-SET",
+          "DEMO-SET",
+          "Two-item set",
+          "1",
+          "Missing component"
+        ],
+        [
+          "DEMO-SET",
+          "DEMO-SINGLE",
+          "Single item",
+          "2",
+          "Container leak"
+        ],
+        [
+          "DEMO-SET",
+          "DEMO-SET",
+          "",
+          "",
+          "Rating and option unknown"
+        ]
+      ],
+      "steps": [
+        [
+          "Start with one Global product ID",
+          "Pick an Olive Young Global product to inspect. Do not mix Korean or US storefront product IDs into the same sample."
+        ],
+        [
+          "Keep both product IDs side by side",
+          "Compare productId and reviewedProductId and check optionName when it is present. An empty option does not mean the purchase was a single item."
+        ],
+        [
+          "Count only recent confirmed low ratings",
+          "Count rows as recent one- or two-star reviews only if both date and rating are known. Check which configurations show repeated complaints before choosing whether to investigate the product page, packaging or the item."
+        ]
+      ],
+      "caution": "Global storefront reviews are not necessarily from US buyers. Its displayed total may include Korean reviews, so do not use that total as the denominator for low-star Global reviews. The sample is fictional."
+    },
+    "zh": {
+      "topic": "评价分析",
+      "title": "如何区分 Olive Young 全球站低星评价对应的套装与单品",
+      "summary": "区分请求采集的商品与评价实际对应的商品，再判断问题出在套装配置还是单品。",
+      "headers": [
+        "请求商品 ID",
+        "评价商品 ID",
+        "购买选项",
+        "星级",
+        "备注示例"
+      ],
+      "rows": [
+        [
+          "DEMO-SET",
+          "DEMO-SET",
+          "两件套",
+          "1",
+          "缺少配件"
+        ],
+        [
+          "DEMO-SET",
+          "DEMO-SINGLE",
+          "单品",
+          "2",
+          "容器漏液"
+        ],
+        [
+          "DEMO-SET",
+          "DEMO-SET",
+          "",
+          "",
+          "星级和选项未确认"
+        ]
+      ],
+      "steps": [
+        [
+          "先选定一个全球站商品 ID",
+          "在 Olive Young 全球站选一个待核查商品。不要混入韩国站或美国站的商品 ID。"
+        ],
+        [
+          "并排记录两个商品 ID",
+          "比较 productId 和 reviewedProductId，有 optionName 时一起查看。选项为空不等于购买了单品。"
+        ],
+        [
+          "只计入日期和星级均已确认的近期差评",
+          "只有日期和星级都明确的记录才能计入近期 1 至 2 星评价。观察同类问题在哪种配置中反复出现，再决定先检查详情页、包装还是商品本身。"
+        ]
+      ],
+      "caution": "全球站评价不等于美国消费者评价。页面总评价数可能包含韩国站评价，不能将其作为全球站低星比例的分母。示例均为虚构。"
+    }
+  },
+  "naver-place-unanswered-reviews": {
+    "en": {
+      "topic": "Store operations",
+      "title": "How to manage unanswered Naver Place reviews across branches",
+      "summary": "Track unanswered reviews and confirmed replies so headquarters and individual branches can use the same checklist.",
+      "headers": [
+        "Branch",
+        "Review key",
+        "Previous",
+        "Current",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Example Gangnam branch",
+          "DEMO-R1",
+          "Unanswered",
+          "Reply confirmed",
+          "Review checked"
+        ],
+        [
+          "Example Seongsu branch",
+          "DEMO-R2",
+          "Unanswered",
+          "Not observed in scope",
+          "Reply status unknown"
+        ],
+        [
+          "Example Seongsu branch",
+          "DEMO-R3",
+          "",
+          "New and unanswered",
+          "Ask the branch to review"
+        ]
+      ],
+      "steps": [
+        [
+          "Match branch names to place IDs",
+          "Different branches can share a name. Confirm each street address and Naver Place ID, then retain the verified list."
+        ],
+        [
+          "Prioritize reviews by branch",
+          "Check both the unanswered count and the age of the oldest unanswered review. Review volume alone does not measure how well a branch responds."
+        ],
+        [
+          "Distinguish a missing review from a reply",
+          "Close the reply check only after you confirm that the same review at the same branch has a reply. If it is absent from the current scope, leave its status unresolved."
+        ]
+      ],
+      "caution": "A confirmed reply does not show that the underlying complaint was resolved. Exclude branches with incomplete coverage from unanswered-count comparisons."
+    },
+    "zh": {
+      "topic": "门店运营",
+      "title": "如何用一张表管理多个 Naver Place 门店的未回复评价",
+      "summary": "按门店区分未回复评价和已核实的回复，让总部和门店使用相同的核查标准。",
+      "headers": [
+        "门店",
+        "评价编号",
+        "上次",
+        "本次",
+        "行动"
+      ],
+      "rows": [
+        [
+          "虚构江南店",
+          "DEMO-R1",
+          "未回复",
+          "已确认回复",
+          "核查完成"
+        ],
+        [
+          "虚构圣水店",
+          "DEMO-R2",
+          "未回复",
+          "本次范围内未观察到",
+          "暂不判定是否回复"
+        ],
+        [
+          "虚构圣水店",
+          "DEMO-R3",
+          "",
+          "新增未回复",
+          "请门店核查"
+        ]
+      ],
+      "steps": [
+        [
+          "先匹配门店名称和地点 ID",
+          "门店可能重名。核对街道地址和 Naver Place ID，保存确认后的门店名单。"
+        ],
+        [
+          "按门店排定核查顺序",
+          "同时看未回复数量及最早的未回复评价已等待多久。不要仅凭评价数量判断门店的回复质量。"
+        ],
+        [
+          "区分评价未出现和已回复",
+          "仅当确认同一门店的同一条评价新增回复时，才标记为已回复。之前见过的评价不在本次范围内时，保留待确认状态。"
+        ]
+      ],
+      "caution": "已确认回复不等于实际投诉已经解决。采集范围不完整的门店应从未回复数量比较中单列。"
+    }
+  },
+  "naver-shopping-catalog-seller-prices": {
+    "en": {
+      "topic": "Price monitoring",
+      "title": "How to compare seller prices and shipping for the same Naver Shopping product",
+      "summary": "Collect offers from one Naver Shopping catalog and distinguish the displayed lowest price from the delivered price.",
+      "headers": [
+        "Seller",
+        "Displayed price",
+        "Shipping",
+        "Total for comparison"
+      ],
+      "rows": [
+        [
+          "Fictional Store A",
+          "19900",
+          "3000",
+          "22900"
+        ],
+        [
+          "Fictional Store B",
+          "20900",
+          "0",
+          "20900"
+        ],
+        [
+          "Fictional Store C",
+          "18900",
+          "",
+          "Check shipping"
+        ]
+      ],
+      "steps": [
+        [
+          "Confirm a single catalog",
+          "Check the Naver catalog ID, model, size and configuration rather than relying on the product name. Seller and catalog URLs are different inputs."
+        ],
+        [
+          "Keep price and shipping in separate columns",
+          "Add shipping only where its charge is known. A blank shipping value means unknown, not free."
+        ],
+        [
+          "Check coverage on the next run",
+          "Compare the same catalog, but distinguish all-offer collection from a partial sample. Do not call a result the overall lowest price if coverage is unknown."
+        ]
+      ],
+      "caution": "These are prices displayed in the catalog. Member-only coupons, checkout shipping and stock for specific seller options should be checked separately."
+    },
+    "zh": {
+      "topic": "价格监测",
+      "title": "如何比较 Naver 购物同一商品的各卖家价格和运费",
+      "summary": "汇总同一 Naver 购物商品目录中的卖家报价，将页面标价最低与加运费后的总价分开。",
+      "headers": [
+        "卖家",
+        "页面标价",
+        "运费",
+        "合计比较"
+      ],
+      "rows": [
+        [
+          "虚构 A 店",
+          "19900",
+          "3000",
+          "22900"
+        ],
+        [
+          "虚构 B 店",
+          "20900",
+          "0",
+          "20900"
+        ],
+        [
+          "虚构 C 店",
+          "18900",
+          "",
+          "运费待核实"
+        ]
+      ],
+      "steps": [
+        [
+          "确定一个商品目录",
+          "不要只看商品名，同时核对 Naver 目录 ID、型号、容量和配置。卖家页面与目录链接是不同的输入。"
+        ],
+        [
+          "将价格和运费分别保存",
+          "只为运费明确的记录计算合计。运费空白应标记为未知，而不是免运费。"
+        ],
+        [
+          "下次采集时核对范围",
+          "比较同一个目录，同时区分采集了全部报价还是仅有部分样本。范围不明时不要将本次结果称为全站最低价。"
+        ]
+      ],
+      "caution": "这里是目录中观察到的标价。会员专用券、结算时的运费以及卖家具体选项的库存都应另行确认。"
+    }
+  },
+  "naver-place-branch-address-matching": {
+    "en": {
+      "topic": "Store data",
+      "title": "How to distinguish same-name franchise branches by address on Naver Map",
+      "summary": "Build a branch list without mixing different stores that happen to share a name.",
+      "headers": [
+        "Branch label",
+        "Example street address",
+        "Place key",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Fictional Coffee Central",
+          "12 Example-ro",
+          "DEMO-P1",
+          "Add to list"
+        ],
+        [
+          "Fictional Coffee Central",
+          "8 Demo-gil",
+          "DEMO-P2",
+          "Separate branch"
+        ],
+        [
+          "Fictional Coffee",
+          "Address unavailable",
+          "DEMO-P3",
+          "Needs verification"
+        ]
+      ],
+      "steps": [
+        [
+          "Add a location to the search term",
+          "Search for the brand with the city, district or neighborhood. Do not treat the first page as a complete franchise directory."
+        ],
+        [
+          "Record the name, street address and placeId",
+          "Use the address and branch label to distinguish matches with the same name. If the same candidate appears under multiple keywords, merge only if its placeId matches."
+        ],
+        [
+          "Review branch changes separately",
+          "Do not automatically merge a new address or a new placeId at an old address with the previous branch. Check the place page and the official branch directory first."
+        ]
+      ],
+      "caution": "A missing search result does not establish that a branch has closed. The verified ID list can serve as the starting point for review collection."
+    },
+    "zh": {
+      "topic": "门店数据",
+      "title": "如何在 Naver 地图上按地址区分同名连锁门店",
+      "summary": "建立分店清单时核对分店名称和地址，不把同名门店混为一谈。",
+      "headers": [
+        "分店名称",
+        "街道地址示例",
+        "地点编号",
+        "判定"
+      ],
+      "rows": [
+        [
+          "虚构咖啡中央店",
+          "示例路 12 号",
+          "DEMO-P1",
+          "加入清单"
+        ],
+        [
+          "虚构咖啡中央店",
+          "虚构街 8 号",
+          "DEMO-P2",
+          "单独的分店"
+        ],
+        [
+          "虚构咖啡",
+          "无地址",
+          "DEMO-P3",
+          "待核实"
+        ]
+      ],
+      "steps": [
+        [
+          "给搜索词加上地区",
+          "用品牌名加城市、行政区或街区来找候选门店。不要把第一页结果当作全部加盟店。"
+        ],
+        [
+          "同时记录名称、街道地址和 placeId",
+          "遇到同名结果时，用地址和分店标识区分。一个候选项出现在多个关键词下时，只合并 placeId 相同的结果。"
+        ],
+        [
+          "单独核查有变动的门店",
+          "地址变更，或同一地址出现新 placeId 时，不要自动与原门店合并。先核对地点页面和官方分店资料。"
+        ]
+      ],
+      "caution": "搜索不到不能作为闭店证据。已验证的地点 ID 可作为评价采集的起点。"
+    }
+  },
+  "naver-place-new-branch-search-visibility": {
+    "en": {
+      "topic": "Map search",
+      "title": "How to check if a new Naver Place branch shows up in local searches",
+      "summary": "Pick one branch and measure its visibility for local searches your customers would use.",
+      "headers": [
+        "Example search",
+        "Place key",
+        "Checked scope",
+        "Example finding"
+      ],
+      "rows": [
+        [
+          "Demo-dong coffee",
+          "DEMO-P1",
+          "Top 30",
+          "Rank 12"
+        ],
+        [
+          "Demo-dong brunch",
+          "DEMO-P1",
+          "Top 30 checked in full",
+          "Not observed in scope"
+        ],
+        [
+          "Demo Station cafe",
+          "DEMO-P1",
+          "Collection interrupted",
+          "Inconclusive"
+        ]
+      ],
+      "steps": [
+        [
+          "Choose customer searches, not your brand name",
+          "Pick about three area-and-category combinations. Confirm the branch address and placeId and use the same branch as your target."
+        ],
+        [
+          "Record depth and run time",
+          "Note how far you checked for each search. If found, record the rank. If a complete search did not find it, mark it as not observed within that scope."
+        ],
+        [
+          "Use comparable before-and-after checks",
+          "Before and after a change to hours or store information, use the same queries and scope. A rank change does not establish that one edit caused it."
+        ]
+      ],
+      "caution": "These are observations for specific search conditions. Do not mix Naver Map search results with other search surfaces or ad exposure."
+    },
+    "zh": {
+      "topic": "地图搜索",
+      "title": "如何确认 Naver Place 新店是否出现在本地搜索中",
+      "summary": "选定一家实际门店，检查客户会用的本地搜索词中可见的范围。",
+      "headers": [
+        "搜索词示例",
+        "地点编号",
+        "核查范围",
+        "结果示例"
+      ],
+      "rows": [
+        [
+          "虚构洞 咖啡",
+          "DEMO-P1",
+          "前 30 位",
+          "第 12 位"
+        ],
+        [
+          "虚构洞 早午餐",
+          "DEMO-P1",
+          "已完整核查前 30 位",
+          "范围内未观察到"
+        ],
+        [
+          "虚构站 咖啡馆",
+          "DEMO-P1",
+          "采集中途停止",
+          "暂不判定"
+        ]
+      ],
+      "steps": [
+        [
+          "选择顾客会用的词，而非门店名",
+          "选三个左右的地区与行业组合。核实门店地址和 placeId，始终以同一家门店为目标。"
+        ],
+        [
+          "记录核查范围与运行时间",
+          "记下各搜索词核查到第几位。找到时记录排名，完整核查仍没找到时标记为范围内未观察到。"
+        ],
+        [
+          "用相同标准做前后比较",
+          "修改营业时间或门店介绍前后，使用相同的搜索词和范围。即使排名有变，也不能认定单项修改就是原因。"
+        ]
+      ],
+      "caution": "这些结果只反映指定的搜索条件。不要混合 Naver 地图搜索、其他搜索入口及广告曝光。"
+    }
+  },
+  "olive-young-global-review-triage": {
+    "en": {
+      "topic": "Review analysis",
+      "title": "How to triage Olive Young Global low-star reviews by packaging, formula and delivery",
+      "summary": "Turn low ratings into a checklist for the teams responsible for the next improvement.",
+      "headers": [
+        "Review key",
+        "Observed issue",
+        "Category",
+        "Follow-up"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "Damaged cap",
+          "Packaging",
+          "Check for recurrence in the same option"
+        ],
+        [
+          "DEMO-R2",
+          "Pilling after application",
+          "Formula or usage",
+          "Check which other products were used"
+        ],
+        [
+          "DEMO-R3",
+          "Vague text",
+          "Unclassified",
+          "Do not guess the cause"
+        ]
+      ],
+      "steps": [
+        [
+          "Fix the market, window and product first",
+          "Use one Global storefront and confirmed one- or two-star reviews from the past two weeks. Put undated or unrated rows in a separate table."
+        ],
+        [
+          "Allow more than one tag per review",
+          "Keep packaging, formula or usage, and delivery separate. A review may get multiple labels, so the sum of category totals may exceed the number of unique reviews."
+        ],
+        [
+          "Keep evidence for the owner",
+          "Record the option, whether the issue appears in several reviews, and whether it precedes or follows a product configuration change. A single comment does not establish a defect rate."
+        ]
+      ],
+      "caution": "The sample is fictional rather than reproduced customer reviews. The low-rating sample does not represent sales or the complaint rate for all buyers."
+    },
+    "zh": {
+      "topic": "评价分析",
+      "title": "如何将 Olive Young 全球站低星评价分为包装、配方和配送问题",
+      "summary": "不要只统计低星数字，还要把问题分给可落实后续改进的团队。",
+      "headers": [
+        "评价编号",
+        "观察到的问题",
+        "类别",
+        "后续核查"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "瓶盖破损",
+          "包装",
+          "核查同一选项是否重复出现"
+        ],
+        [
+          "DEMO-R2",
+          "涂抹后搓泥",
+          "配方或使用方法",
+          "确认同时使用的其他产品"
+        ],
+        [
+          "DEMO-R3",
+          "内容含糊",
+          "暂不分类",
+          "不猜测原因"
+        ]
+      ],
+      "steps": [
+        [
+          "先固定市场、时间段和商品",
+          "只看一个全球站，采集最近两周内确定为 1 至 2 星的评价。缺日期或星级的记录另放一张表。"
+        ],
+        [
+          "允许一条评价有多个标签",
+          "区分包装、配方或使用方法、配送。一条评价可有多个标签，因此各类别合计可能超过去重后的评价数。"
+        ],
+        [
+          "给处理人员留下核查证据",
+          "保留购买选项、是否多次出现，以及发生在产品配置调整之前还是之后。不要把单条意见说成整个产品的缺陷率。"
+        ]
+      ],
+      "caution": "示例为虚构，未转载真实用户评价。低星样本不代表销量，也不代表全体买家的投诉率。"
+    }
+  },
+  "ats-job-post-revision-watch": {
+    "en": {
+      "topic": "Recruiting data",
+      "title": "How to compare location changes in Workday and Greenhouse job postings",
+      "summary": "Check the same company job board twice and send revised entries to an editor for review.",
+      "headers": [
+        "Posting key",
+        "Previous location",
+        "Current location",
+        "Editorial decision"
+      ],
+      "rows": [
+        [
+          "DEMO-J1",
+          "Seoul",
+          "Seoul or remote",
+          "Open original and update"
+        ],
+        [
+          "DEMO-J2",
+          "Busan",
+          "Busan",
+          "No change"
+        ],
+        [
+          "DEMO-J3",
+          "Seoul",
+          "",
+          "Inconclusive if collection was partial"
+        ]
+      ],
+      "steps": [
+        [
+          "Save a baseline from the same board",
+          "Confirm the exact ATS board URL and save the first result. Keep the board list and your team’s historyStoreName unchanged, and run the two collections in sequence."
+        ],
+        [
+          "Join by posting key",
+          "Send postings with isChanged set to true to the review queue. Use recordKey to match the old and new rows and identify the exact edits."
+        ],
+        [
+          "Check board status before interpreting gaps",
+          "Check per-board status and historyAvailable in RUN_SUMMARY. Failures, partial collection or unavailable history do not mean a missing entry closed or that nothing changed."
+        ]
+      ],
+      "caution": "The Actor does not emit a closed-job event or a per-field diff. The example is not a real job posting."
+    },
+    "zh": {
+      "topic": "招聘数据",
+      "title": "如何比较 Workday 和 Greenhouse 职位的工作地点变更",
+      "summary": "核查同一公司招聘看板两次，将改动后的职位提交给编辑审核。",
+      "headers": [
+        "职位编号",
+        "上次地点",
+        "本次地点",
+        "编辑处理"
+      ],
+      "rows": [
+        [
+          "DEMO-J1",
+          "首尔",
+          "首尔或远程",
+          "打开原帖确认后更新"
+        ],
+        [
+          "DEMO-J2",
+          "釜山",
+          "釜山",
+          "无变更"
+        ],
+        [
+          "DEMO-J3",
+          "首尔",
+          "",
+          "采集不完整时暂不判定"
+        ]
+      ],
+      "steps": [
+        [
+          "保存同一看板的基线",
+          "确认 ATS 看板的准确地址并保存第一次结果。保持看板列表和团队专用 historyStoreName 不变，两次运行按顺序执行。"
+        ],
+        [
+          "按职位编号匹配两个结果",
+          "将 isChanged 为 true 的职位送入待审核列表。用 recordKey 匹配前后记录，核对具体哪些字段变更。"
+        ],
+        [
+          "先检查看板状态",
+          "在 RUN_SUMMARY 中查看各看板状态和 historyAvailable。失败、部分采集或历史存储不可用时，不要把未找到的职位判为关闭，也不要判定没有变化。"
+        ]
+      ],
+      "caution": "该 Actor 不会直接输出职位关闭事件或字段级差异。示例并非真实招聘信息。"
+    }
+  },
+  "naver-news-competitor-announcement-sheet": {
+    "en": {
+      "topic": "Competitor research",
+      "title": "How to build a weekly competitor announcement sheet from Naver News",
+      "summary": "Group articles about the same announcement as one event while preserving source links and publication dates.",
+      "headers": [
+        "Event key",
+        "Source type",
+        "Example item",
+        "Review note"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "Company announcement",
+          "New store plans",
+          "Distinguish plans from store openings"
+        ],
+        [
+          "DEMO-N1",
+          "Media follow-up",
+          "Article about the plans",
+          "Group under the same event"
+        ],
+        [
+          "DEMO-N2",
+          "News report",
+          "Possible CEO change",
+          "Await official confirmation"
+        ]
+      ],
+      "steps": [
+        [
+          "Search the company and announcement type together",
+          "Add the industry or brand if the company name is common. Set your time period and collect titles, publishers, publication dates and original URLs."
+        ],
+        [
+          "Deduplicate URLs, then group events",
+          "Count repeated original URLs once. If separate outlets cite the same announcement, assign one event key but keep each outlet’s link."
+        ],
+        [
+          "Separate reporting from implementation",
+          "Use distinct statuses for plans, official announcement and actual implementation. Do not automatically change an event’s status when a new article adds nothing verifiable."
+        ]
+      ],
+      "caution": "News search does not cover every publication. Summarize in your own words rather than reprinting an article, and link to the original."
+    },
+    "zh": {
+      "topic": "竞品研究",
+      "title": "如何用 Naver 新闻把竞争对手的公告整理成每周核查表",
+      "summary": "把围绕同一公告的多篇报道归为一个事件，同时保留新闻来源和发布日期。",
+      "headers": [
+        "事件编号",
+        "来源类型",
+        "内容示例",
+        "核查备注"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "企业公告",
+          "新店计划",
+          "区分发布计划和实际开业"
+        ],
+        [
+          "DEMO-N1",
+          "媒体跟进",
+          "介绍新店计划",
+          "归入同一公告"
+        ],
+        [
+          "DEMO-N2",
+          "媒体报道",
+          "负责人可能变更",
+          "等待官方确认"
+        ]
+      ],
+      "steps": [
+        [
+          "同时搜索公司名和公告类型",
+          "公司名常见时，补充行业或品牌名。指定时间段，收集文章标题、媒体名称、发布日期和原文链接。"
+        ],
+        [
+          "先按原文去重，再按事件归组",
+          "同一原文链接只计一次。不同媒体引用同一公告时共享事件编号，但保留各自链接。"
+        ],
+        [
+          "区分报道与实际实施",
+          "将计划、正式公告和实际落地分别记录。新文章没有可核实的新信息时，不要自动修改已有事件的状态。"
+        ]
+      ],
+      "caution": "新闻搜索无法涵盖所有报道。用自己的话概述，不转载文章正文，并链接到原文。"
+    }
+  }
+}

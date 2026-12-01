@@ -1,0 +1,740 @@
+[
+  {
+    "slug": "oliveyoung-review-origin-study",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "올리브영 리뷰",
+      "title": "리뷰 작성 몰과 상품을 조회한 몰을 구분하는 법",
+      "summary": "한국몰과 글로벌몰의 리뷰가 섞이는 보고서에서 출처가 다른 행을 분리합니다.",
+      "example": "가상: 한국몰·글로벌몰 상품을 함께 조회한 12행에서 한국몰 작성 4행과 글로벌몰 작성 8행을 다른 표로 저장합니다.",
+      "steps": [
+        "상품 조회 몰을 source로 기록합니다.",
+        "reviewOrigin별로 리뷰 건수를 따로 셉니다.",
+        "같은 리뷰는 작성 몰과 reviewId를 함께 확인해 중복 집계를 막습니다."
+      ],
+      "caution": "작성 몰이 곧 사용자 국적은 아닙니다."
+    },
+    "en": {
+      "topic": "Olive Young reviews",
+      "title": "Separate the requested storefront from where reviews were written",
+      "summary": "Split reviews by their writing storefront rather than the storefront used for collection.",
+      "example": "Fictional: A combined Korea and Global product request returns 12 rows; keep four Korea-origin rows and eight Global-origin rows in separate groups.",
+      "steps": [
+        "Record the requested storefront using source.",
+        "Count reviews in separate reviewOrigin groups.",
+        "Check writing storefront and reviewId together before deduplicating."
+      ],
+      "caution": "A writing storefront does not identify a reviewer's nationality."
+    },
+    "zh": {
+      "topic": "Olive Young 评论",
+      "title": "区分请求商品所在站点与评论发布站点",
+      "summary": "按评论发布站点拆分结果，不按请求商品所在站点直接归类。",
+      "example": "虚构案例：韩国站与全球站商品混合请求返回 12 行，按评论来源将韩国站的 4 行与全球站的 8 行分别统计。",
+      "steps": [
+        "通过 source 记录商品所在站点。",
+        "按 reviewOrigin 分组计数。",
+        "去重前同时核对发布站点和 reviewId。"
+      ],
+      "caution": "发布站点并不代表评论者的国籍。"
+    }
+  },
+  {
+    "slug": "oliveyoung-korea-month-use-sample",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "올리브영 리뷰",
+      "title": "올리브영 한국몰 한 달 사용 리뷰의 비교 표 만들기",
+      "summary": "장기 사용 표시가 있는 리뷰를 별도 검토하되 전체 구매 경험으로 일반화하지 않습니다.",
+      "example": "가상: 같은 상품 30행에서 한 달 사용 표시가 있는 5행을 사용성 점검에 먼저 씁니다.",
+      "steps": [
+        "같은 한국몰 상품 ID와 날짜 범위를 고정합니다.",
+        "isOneMonthUse가 true인 행과 확인 불가 행을 분리합니다.",
+        "원문을 읽어 장기 사용에서 나온 의견만 따로 적습니다."
+      ],
+      "caution": "태그가 없다고 단기 사용이 확인된 것은 아닙니다."
+    },
+    "en": {
+      "topic": "Olive Young reviews",
+      "title": "Build a one-month-use review sample on Olive Young Korea",
+      "summary": "Separate explicitly marked longer-use reviews without treating them as representative of buyers.",
+      "example": "Fictional: Use the five one-month-tagged rows out of 30 for an initial usability review.",
+      "steps": [
+        "Fix a Korea product ID and date window.",
+        "Separate isOneMonthUse=true from unavailable values.",
+        "Read the reviews and record claims about longer use separately."
+      ],
+      "caution": "A missing tag does not confirm short-term use."
+    },
+    "zh": {
+      "topic": "Olive Young 评论",
+      "title": "在 Olive Young 韩国站建立使用一个月的评论样本",
+      "summary": "单独检查明确标记长期使用的评论，不将其推及所有买家。",
+      "example": "虚构案例：30 行评论中有 5 行标记使用一个月，先阅读它们以检查使用体验。",
+      "steps": [
+        "固定韩国站商品 ID 和日期范围。",
+        "将 isOneMonthUse=true 与未知值分开。",
+        "阅读正文，只单独记录长时间使用相关的意见。"
+      ],
+      "caution": "没有标签不等于只使用过短时间。"
+    }
+  },
+  {
+    "slug": "oliveyoung-review-photo-verification-sample",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "올리브영 리뷰",
+      "title": "올리브영 상품 사진 리뷰의 검토 표본 고르기",
+      "summary": "사진이 있는 줄을 제품 외관이나 구성 검토의 시작점으로 삼습니다.",
+      "example": "가상: 최신 20건 중 사진이 있는 6건에서 구성품 표기가 보이는 2건만 시각 근거 후보로 남깁니다.",
+      "steps": [
+        "한 상품의 최신 리뷰와 수집 범위를 기록합니다.",
+        "hasPhoto가 참인 행에서 photoCount와 링크를 확인합니다.",
+        "목표를 보여주는 자료만 내부 검토 목록에 넣습니다."
+      ],
+      "caution": "사진 존재만으로 실제 옵션, 제품 결함, 재게시 권한을 입증할 수 없습니다."
+    },
+    "en": {
+      "topic": "Olive Young reviews",
+      "title": "Choose an Olive Young photo-review verification sample",
+      "summary": "Use photo-bearing rows as a starting point for reviewing visible packaging or contents.",
+      "example": "Fictional: Six of the latest 20 reviews have photos; keep two with visible package markings as evidence candidates.",
+      "steps": [
+        "Export recent reviews for one product and record the scope.",
+        "Inspect photoCount and links for rows flagged hasPhoto.",
+        "Retain only images that show the target evidence in the internal review list."
+      ],
+      "caution": "A photo does not prove an option, a defect, or a right to republish it."
+    },
+    "zh": {
+      "topic": "Olive Young 评论",
+      "title": "如何选取 Olive Young 带图评论作核对样本",
+      "summary": "把带图评论作为检查包装或配件外观的起点。",
+      "example": "虚构案例：最近 20 行中有 6 行带图，只有两张能看到包装标记，将它们列入候选证据。",
+      "steps": [
+        "导出单个商品的近期评论，记录范围。",
+        "对 hasPhoto 为真的行检查 photoCount 和链接。",
+        "仅将拍到目标细节的资料列入内部核对表。"
+      ],
+      "caution": "带图不等于可确认规格或瑕疵，也不意味着可转载。"
+    }
+  },
+  {
+    "slug": "oliveyoung-option-stock-ledger",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper",
+    "ko": {
+      "topic": "올리브영 상품",
+      "title": "품목 전체 재고와 옵션별 품절을 구분하는 법",
+      "summary": "옵션별 상태를 먼저 확인해 상품 전체 수치가 품절 옵션을 가리는 일을 막습니다.",
+      "example": "가상: 세럼 두 옵션 중 A 재고 40개, B 품절로 표시되면 B만 홍보 후보에서 제외합니다.",
+      "steps": [
+        "상품 상세를 확인해 options를 가져옵니다.",
+        "optionId마다 isSoldOut과 stockQty를 별도로 기록합니다.",
+        "재고가 미확인인 옵션은 추가 확인 대상으로 보냅니다."
+      ],
+      "caution": "표시 수량은 조회 시점 온라인 값이며 매장이나 출고 가능 수량이 아닙니다."
+    },
+    "en": {
+      "topic": "Olive Young products",
+      "title": "Separate product stock from sold-out options",
+      "summary": "Check individual options so a nonzero product total does not hide an unavailable option.",
+      "example": "Fictional: Option A shows 40 units and B is marked sold out; remove only B from the campaign shortlist.",
+      "steps": [
+        "Collect options with product details.",
+        "Record isSoldOut and stockQty per optionId.",
+        "Route options with unknown quantities for manual confirmation."
+      ],
+      "caution": "Displayed stock is an online snapshot, not store inventory or fulfilment capacity."
+    },
+    "zh": {
+      "topic": "Olive Young 商品",
+      "title": "区分商品总库存和规格缺货",
+      "summary": "先查看各规格，避免商品总库存掩盖个别规格缺货。",
+      "example": "虚构案例：规格 A 显示有 40 件，规格 B 显示售罄，则只把 B 从推广名单移除。",
+      "steps": [
+        "通过商品详情获取 options。",
+        "按 optionId 分别记录 isSoldOut 和 stockQty。",
+        "对库存未知的规格安排人工复核。"
+      ],
+      "caution": "页面数量仅为线上快照，不代表门店库存或可发货数。"
+    }
+  },
+  {
+    "slug": "oliveyoung-unit-price-comparison",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper",
+    "ko": {
+      "topic": "올리브영 상품",
+      "title": "용량이 다른 올리브영 상품을 단위가로 비교하는 법",
+      "summary": "판매가가 아닌 동일 용량당 금액으로 같은 유형의 상품을 비교합니다.",
+      "example": "가상: 50mL에 15,000원과 80mL에 19,200원이면 10mL당 3,000원과 2,400원으로 후자가 낮습니다.",
+      "steps": [
+        "같은 몰과 화폐의 상세 상품을 선택합니다.",
+        "unitPriceBasis를 맞추거나 판매가와 실제 본품 용량으로 환산합니다.",
+        "정규화 금액과 계산에 사용한 용량을 함께 표시합니다."
+      ],
+      "caution": "증정용, 묶음, g와 mL가 섞이거나 용량이 불명확하면 비교에서 제외합니다."
+    },
+    "en": {
+      "topic": "Olive Young products",
+      "title": "Compare Olive Young prices across pack sizes",
+      "summary": "Normalize prices to the same unit before comparing similar products.",
+      "example": "Fictional: KRW 15,000 for 50 mL and KRW 19,200 for 80 mL work out to 3,000 and 2,400 per 10 mL; the latter is lower.",
+      "steps": [
+        "Select product details from the same storefront and currency.",
+        "Align unitPriceBasis or calculate from sale price and verified main-product volume.",
+        "Report normalized price alongside the input volume."
+      ],
+      "caution": "Exclude unclear gift or bundle volumes and never treat grams as millilitres."
+    },
+    "zh": {
+      "topic": "Olive Young 商品",
+      "title": "如何比较不同容量的 Olive Young 商品单价",
+      "summary": "用相同计量单位比较同类商品，不只看标价。",
+      "example": "虚构案例：50 毫升 15,000 韩元与 80 毫升 19,200 韩元，每 10 毫升分别是 3,000 和 2,400 韩元，后者更低。",
+      "steps": [
+        "选同一站点、同一币种的商品详情。",
+        "匹配 unitPriceBasis，或用售价和核实的正装容量换算。",
+        "将换算单价与所用容量一起列出。"
+      ],
+      "caution": "赠品、套装或容量不明时不要直接比较；克与毫升不可互换。"
+    }
+  },
+  {
+    "slug": "oliveyoung-product-ingredient-change-check",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper",
+    "ko": {
+      "topic": "올리브영 상품",
+      "title": "올리브영 상품 표기 성분 변경을 검토하는 법",
+      "summary": "같은 상품 상세의 두 관측을 비교해 표기 변경 후보를 골라냅니다.",
+      "example": "가상: 같은 30mL 세럼 상세에서 성분 19개가 20개로 바뀌면, 추가 성분을 공식 라벨로 확인할 때까지 변경 후보로 둡니다.",
+      "steps": [
+        "같은 몰과 상품 ID·옵션의 상세 데이터를 보관합니다.",
+        "ingredientList가 있는 두 시점에서 표기 차이를 비교합니다.",
+        "상품 라벨이나 제조사 안내로 차이를 확인합니다."
+      ],
+      "caution": "성분 배열 차이만으로 리뉴얼, 함량 또는 안전성을 단정할 수 없습니다."
+    },
+    "en": {
+      "topic": "Olive Young products",
+      "title": "Review changes to Olive Young ingredient listings",
+      "summary": "Compare two comparable product-detail observations to find candidates for label verification.",
+      "example": "Fictional: A 30 mL serum goes from 19 to 20 listed ingredients; hold it as an unverified change pending the official label.",
+      "steps": [
+        "Save detail records for the same storefront, product ID and option.",
+        "Compare the published ingredientList across two available snapshots.",
+        "Confirm any difference against the label or manufacturer notice."
+      ],
+      "caution": "A changed array alone cannot establish formulation, concentration, or safety changes."
+    },
+    "zh": {
+      "topic": "Olive Young 商品",
+      "title": "如何核对 Olive Young 的成分标示变化",
+      "summary": "比较可比的商品详情快照，筛选需要核对的变化。",
+      "example": "虚构案例：同一款 30 毫升精华从列出 19 种成分变成 20 种，核对官方标签前先记作待确认。",
+      "steps": [
+        "保存同一站点、商品 ID 和规格的详情。",
+        "对照两次都非空的 ingredientList。",
+        "与商品标签或厂商公告核实差异。"
+      ],
+      "caution": "列表改变不等于配方、含量或安全性已经改变。"
+    }
+  },
+  {
+    "slug": "oliveyoung-ranking-launch-entry-audit",
+    "actor": "oliveyoung-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-ranking-scraper",
+    "ko": {
+      "topic": "올리브영 랭킹",
+      "title": "올리브영 순위의 신규 진입과 실제 출시를 구분하는 법",
+      "summary": "이전 완료 목록과 비교해 신규 관측 상품을 찾되 출시일은 별도 확인합니다.",
+      "example": "가상: 스킨케어 상품이 지난 완료 목록에 없고 이번 24위이며 isNewEntry=true라면 ‘순위 신규 진입’으로 표시합니다.",
+      "steps": [
+        "같은 몰과 카테고리의 두 완료 구간을 확인합니다.",
+        "이전 순위가 없으면 isNewEntry와 비교 기준을 확인합니다.",
+        "실제 출시일은 별도 출처로 확인한 뒤 등록합니다."
+      ],
+      "caution": "비교 목록에 없었다는 점은 신제품 출시나 신규 판매를 입증하지 않습니다."
+    },
+    "en": {
+      "topic": "Olive Young rankings",
+      "title": "Distinguish a new Olive Young ranking entrant from a product launch",
+      "summary": "Identify new observations against a complete comparator without inventing launch dates.",
+      "example": "Fictional: A skincare item absent from the prior resolved list appears at rank 24 with isNewEntry=true; mark it as a ranking entrant.",
+      "steps": [
+        "Check completed snapshots for the same market and category.",
+        "If previousRank is absent, inspect isNewEntry and the actual comparator.",
+        "Record a launch date only when independently verified."
+      ],
+      "caution": "Not appearing in the comparator is not proof a product was just launched or first sold."
+    },
+    "zh": {
+      "topic": "Olive Young 榜单",
+      "title": "区分 Olive Young 榜单新进与商品首次上市",
+      "summary": "用完整的对照榜单找出新进商品，不推测上市日期。",
+      "example": "虚构案例：某护肤品未出现在上次完整榜单，本次排第 24 且 isNewEntry=true，将其标记为榜单新进。",
+      "steps": [
+        "核对同一站点和分类的完整快照。",
+        "previousRank 缺失时检查 isNewEntry 和实际对照批次。",
+        "仅在获得独立证据后记录上市日期。"
+      ],
+      "caution": "未出现在对照榜单不代表刚上市或首次销售。"
+    }
+  },
+  {
+    "slug": "oliveyoung-ranking-promotion-exposure",
+    "actor": "oliveyoung-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-ranking-scraper",
+    "ko": {
+      "topic": "올리브영 랭킹",
+      "title": "상위 랭킹의 쿠폰·증정 노출을 따로 집계하는 법",
+      "summary": "같은 랭킹 구간에서 쿠폰과 증정 표기를 별도 집계합니다.",
+      "example": "가상: 상위 20개 중 쿠폰 7개와 증정 4개가 있고 2개가 겹치면 한 가지 이상 표시된 상품은 9개입니다.",
+      "steps": [
+        "한 시장·카테고리에서 완료된 상위 20개를 저장합니다.",
+        "쿠폰과 증정 확인 여부를 서로 다른 열에 기록합니다.",
+        "겹치는 상품을 중복 제거해 전체 프로모션 표시 수를 셉니다."
+      ],
+      "caution": "표시 여부만으로 실제 쿠폰 이용률이나 순위 상승 원인을 알 수 없습니다."
+    },
+    "en": {
+      "topic": "Olive Young rankings",
+      "title": "Count coupon and gift tags in an Olive Young ranking cohort",
+      "summary": "Track visible coupon and gift tags independently within an agreed rank window.",
+      "example": "Fictional: Seven coupon-tagged and four gift-tagged products overlap twice in the top 20; nine have either tag.",
+      "steps": [
+        "Save a completed top-20 slice for one market and category.",
+        "Record coupon and gift flags in separate columns.",
+        "Deduplicate overlapping products when counting either tag."
+      ],
+      "caution": "Visible tags do not establish redemptions or explain ranking gains."
+    },
+    "zh": {
+      "topic": "Olive Young 榜单",
+      "title": "分别统计 Olive Young 榜单上的优惠券和赠品标签",
+      "summary": "在固定排名区间分别记录优惠券与赠品展示。",
+      "example": "虚构案例：前 20 名有 7 个优惠券标签和 4 个赠品标签，其中 2 个重叠；有任一标签的商品是 9 个。",
+      "steps": [
+        "保存一个站点和分类中的完整前 20 名。",
+        "将优惠券与赠品标记分别入列。",
+        "统计任一标签时对重叠商品去重。"
+      ],
+      "caution": "页面标签不能说明优惠使用率或排名上升的原因。"
+    }
+  },
+  {
+    "slug": "oliveyoung-global-review-count-audit",
+    "actor": "oliveyoung-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-ranking-scraper",
+    "ko": {
+      "topic": "올리브영 랭킹",
+      "title": "한국·글로벌 랭킹 리뷰 수를 한 열로 합치지 않는 법",
+      "summary": "몰별 리뷰 수 필드를 구분해 인기 지표를 잘못 더하지 않습니다.",
+      "example": "가상: 한국몰 800건과 글로벌몰 230건이 같은 이름이어도, 상품 구성과 집계 기준이 같다고 가정하지 않고 두 값으로 유지합니다.",
+      "steps": [
+        "source를 기준으로 한국몰과 글로벌몰 행을 분리합니다.",
+        "reviewCount와 globalReviewCount를 각 출처 열에 저장합니다.",
+        "비교가 필요하면 브랜드·용량·구성을 확인하고 비교 불가 행을 표시합니다."
+      ],
+      "caution": "리뷰 수는 고유 구매자 수나 판매량이 아니며 몰 간 상품 ID가 다릅니다."
+    },
+    "en": {
+      "topic": "Olive Young rankings",
+      "title": "Keep Korea and Global ranking review counts separate",
+      "summary": "Use storefront-specific review-count fields instead of pooling popularity metrics.",
+      "example": "Fictional: Keep Korea’s 800 and Global’s 230 as separate observations even if listing names look alike.",
+      "steps": [
+        "Split ranking rows by source.",
+        "Save reviewCount and globalReviewCount in separate source columns.",
+        "Verify brand, volume and pack before comparing; flag non-comparable rows."
+      ],
+      "caution": "Review counts are not unique purchasers or sales, and IDs differ by storefront."
+    },
+    "zh": {
+      "topic": "Olive Young 榜单",
+      "title": "为何不应合并韩国站与全球站的榜单评论数",
+      "summary": "按站点使用各自的评论数字段，不直接汇总热度。",
+      "example": "虚构案例：韩国站 800 条、全球站 230 条，即使商品名称相似也保留为两个观测值。",
+      "steps": [
+        "按 source 拆分榜单行。",
+        "将 reviewCount 和 globalReviewCount 分别放在各自站点的列。",
+        "比较前核对品牌、容量和包装，不可比则标记。"
+      ],
+      "caution": "评论数不是独立购买者数量或销量，站点间的商品 ID 也不同。"
+    }
+  },
+  {
+    "slug": "naver-review-visit-vs-written-timeline",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper",
+    "ko": {
+      "topic": "네이버 장소 리뷰",
+      "title": "방문일과 리뷰 작성일을 분리해 운영 사건을 검토하는 법",
+      "summary": "매장 운영 변경 전후의 방문을 연결할 때는 작성일이 아닌 방문일을 기준으로 삼습니다.",
+      "example": "가상: 메뉴가 12월 8일에 바뀌었고 10일에 게시된 리뷰의 방문일이 5일이면 변경 전 방문으로 분류합니다.",
+      "steps": [
+        "visitedAt과 createdAt을 별도 열로 저장합니다.",
+        "시간을 한국 시간으로 변환한 뒤 변경일 전후의 방문을 구분합니다.",
+        "방문일을 모르는 리뷰는 별도 검토 묶음에 넣습니다."
+      ],
+      "caution": "방문일과 작성일 일치 여부를 추정하지 말고 예약 리뷰는 예약 시각일 수 있음을 남깁니다."
+    },
+    "en": {
+      "topic": "Naver Place reviews",
+      "title": "Separate visit and posting dates in Naver reviews",
+      "summary": "Use the visit date rather than the posting date for operational before-and-after cohorts.",
+      "example": "Fictional: A review posted December 10 describes a December 5 visit, so it predates the December 8 menu change.",
+      "steps": [
+        "Keep visitedAt and createdAt in separate columns.",
+        "Convert timestamps to Korea time and group visits around the change.",
+        "Put rows without a known visit date in a separate review bucket."
+      ],
+      "caution": "Do not infer dates from each other; booking reviews may use the booked slot."
+    },
+    "zh": {
+      "topic": "Naver 地点评论",
+      "title": "区分到访日期和发帖日期以检查运营变化",
+      "summary": "比较运营变更前后时，按到访日期分组，而不是发帖日期。",
+      "example": "虚构案例：12 月 10 日发布的评论记录的是 5 日到访，应归入 8 日上新菜单之前。",
+      "steps": [
+        "将 visitedAt 与 createdAt 分列保存。",
+        "换算为韩国时间，再按变更日期前后分组。",
+        "到访日期未知的评论另列复核。"
+      ],
+      "caution": "不可互相推断两个日期；预约评论可能使用预约时段。"
+    }
+  },
+  {
+    "slug": "naver-review-verification-channel-mix",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper",
+    "ko": {
+      "topic": "네이버 장소 리뷰",
+      "title": "영수증·결제·예약 표기가 붙은 리뷰를 나눠 보는 법",
+      "summary": "검증 표기별로 묶어 서로 다른 고객 접점에서 질문을 고릅니다.",
+      "example": "가상: 관측 20행 중 영수증 12행, 예약 5행, 미확인 3행이면 예약 5행에서만 예약 안내의 문제를 탐색합니다.",
+      "steps": [
+        "대상 지점의 리뷰 행과 수집 구간을 저장합니다.",
+        "verificationType을 receipt·payment·booking·미확인으로 구분합니다.",
+        "문의 주제별로 관련 확인 방식의 표본만 읽습니다."
+      ],
+      "caution": "검증 표기는 작성자의 신원, 진정성, 경험의 대표성을 보증하지 않습니다."
+    },
+    "en": {
+      "topic": "Naver Place reviews",
+      "title": "Group Naver reviews by receipt, payment, and booking labels",
+      "summary": "Separate platform verification labels before picking evidence for a customer touchpoint.",
+      "example": "Fictional: Of 20 observed rows, 12 are receipt, five booking and three unknown; use the booking five for initial booking feedback.",
+      "steps": [
+        "Save review rows and collection scope for the branch.",
+        "Group verificationType as receipt, payment, booking or unknown.",
+        "Read the relevant verification group for each operational question."
+      ],
+      "caution": "Labels do not guarantee identity, authenticity, or a representative experience."
+    },
+    "zh": {
+      "topic": "Naver 地点评论",
+      "title": "按收据、付款、预约标签拆分 Naver 评论",
+      "summary": "在挑选运营证据前，分开不同的平台验证标记。",
+      "example": "虚构案例：20 行中 12 行为收据、5 行为预约、3 行未知；先阅读预约的 5 行了解预约流程。",
+      "steps": [
+        "保存该门店评论行和采集范围。",
+        "将 verificationType 按 receipt、payment、booking 或未知分类。",
+        "按运营问题阅读相关的标签分组。"
+      ],
+      "caution": "验证标记不能保证身份、真实性或体验代表性。"
+    }
+  },
+  {
+    "slug": "naver-review-menu-testing-list",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper",
+    "ko": {
+      "topic": "네이버 장소 리뷰",
+      "title": "메뉴 태그로 매장 현장 점검 목록 만들기",
+      "summary": "메뉴별 이용자 언급을 분리해 실제 시식·응대 점검의 순서를 정합니다.",
+      "example": "가상: 두 지점에서 같은 메뉴 8행 중 3행이 대기 관련이라면 한정된 리뷰 근거로 주문 동선을 먼저 점검합니다.",
+      "steps": [
+        "같은 기간의 방문 리뷰와 menuItem을 보관합니다.",
+        "이름을 정규화하되 메뉴가 불명확한 행은 따로 분류합니다.",
+        "구조화된 visitContext와 본문을 읽어 반복 신호를 검토합니다."
+      ],
+      "caution": "메뉴 언급 비중은 판매 비중이 아니며 가능한 태그에 편중될 수 있습니다."
+    },
+    "en": {
+      "topic": "Naver Place reviews",
+      "title": "Build an on-site menu check list from Naver review tags",
+      "summary": "Group observations by menu item to prioritize an on-site service check.",
+      "example": "Fictional: Three of eight observed reviews for one item across two outlets mention waiting; check its order flow first.",
+      "steps": [
+        "Save visitor reviews and menuItem for a matched period.",
+        "Normalize names while keeping ambiguous menu rows separate.",
+        "Review visitContext and text for recurring signals."
+      ],
+      "caution": "Mention share is not sales share and can be skewed by available tags."
+    },
+    "zh": {
+      "topic": "Naver 地点评论",
+      "title": "用菜单标签建立门店现场核查清单",
+      "summary": "按菜品拆分反馈，安排现场试吃和服务验证的先后顺序。",
+      "example": "虚构案例：两家门店同一菜品的 8 条样本中有 3 条提到等待，先现场核查点单流程。",
+      "steps": [
+        "保存相同时间段的到访评论及 menuItem。",
+        "归一化菜名，名称不清楚的行另列。",
+        "结合 visitContext 与评论正文检查重复信号。"
+      ],
+      "caution": "评论提及比例不是销售占比，也可能受可选标签影响。"
+    }
+  },
+  {
+    "slug": "naver-monitor-reply-edit-audit",
+    "actor": "multi-location-review-monitor",
+    "source": "https://apify.com/magenta_courser/multi-location-review-monitor",
+    "ko": {
+      "topic": "네이버 멀티지점",
+      "title": "처음 달린 답변과 이미 달린 답변의 수정 구분하기",
+      "summary": "지점 교육용 로그에서 답변 신규 등록과 문구 편집을 분리합니다.",
+      "example": "가상: 지점 A에 ownerReplyAdded 2건과 ownerReplyChanged 1건이 잡히면 신규 응답 2건과 문구 검토 1건으로 분류합니다.",
+      "steps": [
+        "같은 historyStoreName과 지점 ID로 후속 수집합니다.",
+        "eventType별로 추가와 수정을 별개 집계합니다.",
+        "수정 건은 저장한 이전 문구와 대조해 교육용 사유를 수기로 적습니다."
+      ],
+      "caution": "공개 답변이 추가됐다고 고객 이슈가 해결된 것은 아닙니다."
+    },
+    "en": {
+      "topic": "Naver multi-location monitor",
+      "title": "Distinguish new replies from edits in the Naver reply audit",
+      "summary": "Separate first replies from text edits in a branch coaching log.",
+      "example": "Fictional: Two ownerReplyAdded and one ownerReplyChanged events mean two first replies and one edit for review.",
+      "steps": [
+        "Repeat collection with the same historyStoreName and place IDs.",
+        "Count added and changed eventType values separately.",
+        "Compare edited replies with your stored prior text for coaching."
+      ],
+      "caution": "A new public reply does not prove the customer issue was resolved."
+    },
+    "zh": {
+      "topic": "Naver 多门店监控",
+      "title": "区分 Naver 新增商家回复和回复编辑",
+      "summary": "在门店培训日志中分开首次回复与后续文案编辑。",
+      "example": "虚构案例：2 条 ownerReplyAdded 和 1 条 ownerReplyChanged 分别记为两条首次回复、一条待审核编辑。",
+      "steps": [
+        "使用相同的 historyStoreName 和门店 ID 继续采集。",
+        "按 eventType 分别统计新增和修改。",
+        "对修改项核对原先保存的回复，并手动填写审核说明。"
+      ],
+      "caution": "公开回复出现不等于客户问题已解决。"
+    }
+  },
+  {
+    "slug": "naver-monitor-history-baseline-qa",
+    "actor": "multi-location-review-monitor",
+    "source": "https://apify.com/magenta_courser/multi-location-review-monitor",
+    "ko": {
+      "topic": "네이버 멀티지점",
+      "title": "지점 모니터링 첫 수집을 신규 알림과 분리하는 법",
+      "summary": "처음 보이는 기존 리뷰를 실제 신규 문서로 잘못 알리지 않도록 기준선 자료를 분리합니다.",
+      "example": "가상: 첫 실행의 14행이 모두 isBaseline=true라면 신규 알림은 보내지 않고 14행을 기준선으로 보관합니다.",
+      "steps": [
+        "첫 수집에서 emitExistingOnFirstRun 여부를 기록합니다.",
+        "isBaseline=true인 이벤트는 알림 집계에서 제외합니다.",
+        "다음 실행에서는 동일한 저장소를 쓰고 RUN_SUMMARY의 historyAvailable을 확인합니다."
+      ],
+      "caution": "이력 실패 뒤의 결과는 이전 실행과 비교 가능한 변경 집계가 아닙니다."
+    },
+    "en": {
+      "topic": "Naver multi-location monitor",
+      "title": "Keep the Naver first-run baseline out of new-review alerts",
+      "summary": "Prevent the first observation of existing reviews from being misread as new activity.",
+      "example": "Fictional: All 14 first-run rows have isBaseline=true; store the 14 as a baseline and send no new-review alert.",
+      "steps": [
+        "Record whether emitExistingOnFirstRun was enabled.",
+        "Exclude isBaseline=true rows from alert totals.",
+        "Reuse the same store and check historyAvailable in RUN_SUMMARY next time."
+      ],
+      "caution": "A fallback after a history failure is not a comparable change count."
+    },
+    "zh": {
+      "topic": "Naver 多门店监控",
+      "title": "避免把 Naver 首次采集基线当成新评论提醒",
+      "summary": "首次看见的存量评论应单独保存，不能当作刚出现的动态。",
+      "example": "虚构案例：首次运行的 14 行全部为 isBaseline=true，只归档为基线，不发送新评论提醒。",
+      "steps": [
+        "记录是否开启 emitExistingOnFirstRun。",
+        "从提醒统计中排除 isBaseline=true 的行。",
+        "下次沿用同一存储，并查看 RUN_SUMMARY 的 historyAvailable。"
+      ],
+      "caution": "历史存储不可用后的结果不能当作可对比的变更数。"
+    }
+  },
+  {
+    "slug": "naver-monitor-window-audit",
+    "actor": "multi-location-review-monitor",
+    "source": "https://apify.com/magenta_courser/multi-location-review-monitor",
+    "ko": {
+      "topic": "네이버 멀티지점",
+      "title": "지점 리뷰의 방문일 관측 구간이 다 읽혔는지 확인하기",
+      "summary": "완료로 보이는 실행도 실제 방문일 구간을 끝까지 확인했는지 따로 검사합니다.",
+      "example": "가상: 두 지점 모두 완료이나 A는 windowFullyScanned=true, B는 false면 B의 0건을 ‘변경 없음’으로 보지 않습니다.",
+      "steps": [
+        "지점별 windowStart와 windowDays를 기록합니다.",
+        "windowFullyScanned와 stopReason을 함께 확인합니다.",
+        "완료했지만 구간이 잘린 지점은 별도로 표시합니다."
+      ],
+      "caution": "이 관측 구간은 방문일 기준으로, 작성일 기준 기간과 동일하지 않습니다."
+    },
+    "en": {
+      "topic": "Naver multi-location monitor",
+      "title": "Verify whether a Naver visit-date monitoring window was fully scanned",
+      "summary": "Audit observation-window coverage independently of the run’s completion flag.",
+      "example": "Fictional: Both branches report completion, but A has windowFullyScanned=true and B false; do not report B’s zero as no changes.",
+      "steps": [
+        "Record windowStart and windowDays per branch.",
+        "Check windowFullyScanned alongside stopReason.",
+        "Label branches with a truncated window separately."
+      ],
+      "caution": "The window uses visit dates, not necessarily the dates reviews were written."
+    },
+    "zh": {
+      "topic": "Naver 多门店监控",
+      "title": "确认是否完整扫描了 Naver 评论的到访时间窗",
+      "summary": "将观测范围完整性与运行完成状态分开检查。",
+      "example": "虚构案例：A、B 都显示完成，但 A 的 windowFullyScanned 为 true、B 为 false，不能把 B 的零条当作没有变化。",
+      "steps": [
+        "分别记录各门店的 windowStart 和 windowDays。",
+        "共同核对 windowFullyScanned 与 stopReason。",
+        "把时间窗未读全的门店单独标记。"
+      ],
+      "caution": "此窗口按到访日期，不一定等于评论写出日期。"
+    }
+  },
+  {
+    "slug": "kakao-review-editor-selection-bias",
+    "actor": "kakaomap-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/kakaomap-reviews-scraper",
+    "ko": {
+      "topic": "카카오맵 리뷰",
+      "title": "카카오맵 사장님 선택 리뷰를 따로 집계하는 법",
+      "summary": "소유자가 선택한 리뷰와 나머지 리뷰를 분리해 점검 표본이 한쪽으로 치우치지 않게 합니다.",
+      "example": "가상: 15행 중 3행이 isOwnerPick=true면 3행을 따로 표시하고 일반 표본 12행의 주제도 확인합니다.",
+      "steps": [
+        "대상 장소의 review 행만 고릅니다.",
+        "isOwnerPick 상태별로 나눠 주제 분포를 비교합니다.",
+        "표본 크기와 원래 리뷰 범위를 표기합니다."
+      ],
+      "caution": "사장님 선택 표시가 있다고 협찬이거나 실제 효과가 검증된 것은 아닙니다."
+    },
+    "en": {
+      "topic": "Kakao Map reviews",
+      "title": "Separate owner-picked reviews in Kakao Map",
+      "summary": "Keep owner-picked reviews separate so a review sample does not overrepresent them.",
+      "example": "Fictional: Three of 15 rows have isOwnerPick=true; label them and also inspect themes in the remaining 12.",
+      "steps": [
+        "Filter to review rows for the target place.",
+        "Group by isOwnerPick and compare recurring themes.",
+        "Document group sizes and original collection scope."
+      ],
+      "caution": "An owner pick does not establish sponsorship or verified effectiveness."
+    },
+    "zh": {
+      "topic": "Kakao 地图评论",
+      "title": "如何单独统计 Kakao 地图的商家精选评论",
+      "summary": "将商家精选与其他评论分开，避免样本被精选内容主导。",
+      "example": "虚构案例：15 行中有 3 行 isOwnerPick=true，单独标注这三行，也检查其他 12 行常见主题。",
+      "steps": [
+        "仅保留目标地点的 review 行。",
+        "按 isOwnerPick 分组比对主题。",
+        "记录分组样本量和原始采集范围。"
+      ],
+      "caution": "标记为商家精选不等于赞助，也不证明某项效果。"
+    }
+  },
+  {
+    "slug": "kakao-review-edit-log",
+    "actor": "kakaomap-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/kakaomap-reviews-scraper",
+    "ko": {
+      "topic": "카카오맵 리뷰",
+      "title": "카카오맵 리뷰가 편집됐을 때 사내 기록 갱신하기",
+      "summary": "작성일, 수정일, 신규 여부를 분리해 수정된 리뷰를 중복 신규로 넣지 않습니다.",
+      "example": "가상: 장소 X의 리뷰 R1은 이전에도 있었고 updatedAt만 12월 3일로 바뀌었으므로 신규가 아닌 수정 검토 대상으로 둡니다.",
+      "steps": [
+        "placeId와 reviewId로 기존 내부 기록을 찾습니다.",
+        "createdAt과 updatedAt을 서로 바꾸지 않고 isEdited를 참고합니다.",
+        "보관한 이전 행이 있을 때만 실제 문구 차이를 확인합니다."
+      ],
+      "caution": "Actor가 편집 이전의 여러 버전을 내려준다고 가정하지 않습니다."
+    },
+    "en": {
+      "topic": "Kakao Map reviews",
+      "title": "Update a Kakao Map review log when a review is edited",
+      "summary": "Distinguish original publication and updates to avoid counting an edit as another review.",
+      "example": "Fictional: Place X review R1 existed before; updatedAt moves to December 3, so review it as an edit, not a new review.",
+      "steps": [
+        "Find the stored row using placeId and reviewId.",
+        "Keep createdAt and updatedAt distinct and inspect isEdited.",
+        "Check actual wording differences only if you stored the previous row."
+      ],
+      "caution": "Do not assume the Actor returns earlier versions of edited reviews."
+    },
+    "zh": {
+      "topic": "Kakao 地图评论",
+      "title": "Kakao 评论修改后如何更新内部日志",
+      "summary": "分开原始发布与后续修改，防止把同一条评论再次算作新评论。",
+      "example": "虚构案例：地点 X 的评论 R1 先前已存在，updatedAt 改为 12 月 3 日，只放入编辑核查队列。",
+      "steps": [
+        "根据 placeId 和 reviewId 查找内部旧行。",
+        "将 createdAt 与 updatedAt 分开，并查看 isEdited。",
+        "仅在保留历史行时对照真实文案差异。"
+      ],
+      "caution": "不要假设 Actor 会输出该评论的历史版本。"
+    }
+  },
+  {
+    "slug": "kakao-review-keyword-vote-denominator",
+    "actor": "kakaomap-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/kakaomap-reviews-scraper",
+    "ko": {
+      "topic": "카카오맵 리뷰",
+      "title": "카카오맵 장소 키워드 투표를 리뷰 본문 수와 분리하는 법",
+      "summary": "리뷰 데이터 행과 별개인 장소 요약 투표 통계를 혼동하지 않도록 분모를 표시합니다.",
+      "example": "가상: 리뷰 30행 수집, keywordVoterCount 80명, 친절 25표라면 친절 비율은 투표자 기준 25/80으로 표시합니다.",
+      "steps": [
+        "장소별 placeSummary에서 keywordVotes와 keywordVoterCount를 읽습니다.",
+        "수집한 리뷰 행 수는 별도 열에 기록합니다.",
+        "투표자 기준 지표를 만들 때 분모를 표기하고 키워드 합계는 따로 보여줍니다."
+      ],
+      "caution": "복수 키워드 선택이 가능하므로 각 키워드 비율의 합이 100%라고 가정하지 않습니다."
+    },
+    "en": {
+      "topic": "Kakao Map reviews",
+      "title": "Use the right denominator for Kakao Map keyword votes",
+      "summary": "Distinguish location-level keyword votes from the count of collected review rows.",
+      "example": "Fictional: A dataset has 30 review rows, 80 keyword voters, and 25 kindness votes; show kindness as 25/80 of keyword voters.",
+      "steps": [
+        "Read keywordVotes and keywordVoterCount from each placeSummary.",
+        "Record collected review-row count in a separate column.",
+        "Label the voter denominator and present keyword totals separately."
+      ],
+      "caution": "Do not assume keyword percentages sum to 100% when voters can choose multiple tags."
+    },
+    "zh": {
+      "topic": "Kakao 地图评论",
+      "title": "为 Kakao 地图关键词投票使用正确的分母",
+      "summary": "区分地点级关键词投票统计与已采集评论行数。",
+      "example": "虚构案例：共采集 30 行、有 80 位关键词投票者、其中 25 票提及热情，显示为 25/80 位投票者。",
+      "steps": [
+        "在每个 placeSummary 读取 keywordVotes 和 keywordVoterCount。",
+        "在另一列保存采集到的评论行数。",
+        "写明投票者分母，并单列关键词总数。"
+      ],
+      "caution": "允许多选时，不要假设各关键词比例相加等于 100%。"
+    }
+  }
+]

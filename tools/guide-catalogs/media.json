@@ -1,0 +1,740 @@
+[
+  {
+    "slug": "blog-cafe-paid-label-evidence",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "검색 결과 검수",
+      "title": "네이버 블로그의 광고 표시를 따로 검토하는 법",
+      "summary": "브랜드 운영팀이 검색 화면에 표시된 광고와 확인되지 않은 협찬을 구분한다.",
+      "example": "가상 검색에서 블로그 결과 12개 중 광고 표시 2개만 별도 검토하고 카페 4개는 미확인으로 남긴다.",
+      "steps": [
+        "같은 키워드에서 Blog와 Cafe 결과를 분리한다.",
+        "블로그에서 isAd가 true인 행에 광고 표시를 적는다.",
+        "isAd가 false 또는 null인 행에는 협찬 여부를 단정하지 않는다."
+      ],
+      "caution": "이 필드는 네이버 검색 결과의 표시를 반영할 뿐, 본문 협찬이나 구매를 증명하지 않는다."
+    },
+    "en": {
+      "topic": "Search QA",
+      "title": "Audit ad labels in Naver Blog results",
+      "summary": "Separate visibly labeled ads from posts whose sponsorship is unknown.",
+      "example": "In a fictional search, review two labeled ads among 12 Blog results and leave four Cafe results unclassified.",
+      "steps": [
+        "Separate Blog and Cafe rows for the same keyword.",
+        "Flag Blog rows where isAd is true.",
+        "Keep false and null rows out of any verified sponsorship count."
+      ],
+      "caution": "The field reflects a search label, not a disclosure in the post body or proof of purchase."
+    },
+    "zh": {
+      "topic": "搜索核验",
+      "title": "核验 Naver 博客搜索结果的广告标签",
+      "summary": "将明确标注的广告与赞助情况未知的帖子分开。",
+      "example": "假设取回 12 条博客结果，单独审核其中标注广告的 2 条，4 条咖啡社区结果保持未知。",
+      "steps": [
+        "按同一关键词区分博客和社区结果。",
+        "将博客中 isAd 为 true 的记录标为有广告标签。",
+        "不要把 false 或 null 写进已确认赞助统计。"
+      ],
+      "caution": "字段只反映搜索结果标签，不证明正文披露了赞助，也不证明购买。"
+    }
+  },
+  {
+    "slug": "blog-search-window-precision",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "게시일 검수",
+      "title": "네이버 검색 결과로 출시일 전후 타임라인을 만들 때 날짜 오차 줄이기",
+      "summary": "홍보 담당자가 게시일 정밀도가 낮은 결과를 출시일 전후 집계에서 분리한다.",
+      "example": "가상 출시일 9월 15일에 대해 정확한 9월 14일 글은 전날로 분류하지만 주 단위 표시만 있는 글은 보류한다.",
+      "steps": [
+        "dateFrom과 dateTo를 한국 시간의 완충 기간으로 잡는다.",
+        "결과의 publishedAtPrecision을 남기고 일 단위 이상으로 확인된 행을 구분한다.",
+        "출시일 경계에 걸린 주·월 단위 행을 별도 확인 목록에 둔다."
+      ],
+      "caution": "주·월 단위 날짜는 가능한 마지막 날을 나타낼 수 있어 실제 게시일과 다르다."
+    },
+    "en": {
+      "topic": "Publication dates",
+      "title": "Build a launch timeline without overreading Naver search dates",
+      "summary": "Separate low-precision dates before counting posts before and after a launch.",
+      "example": "For a fictional September 15 launch, count an exact September 14 date as pre-launch but hold a week-precision result for review.",
+      "steps": [
+        "Set dateFrom and dateTo to a buffered window in Korea time.",
+        "Export publishedAtPrecision alongside each date and distinguish day-or-finer records.",
+        "Queue week- or month-precision records that could straddle the cutoff."
+      ],
+      "caution": "A week- or month-precision timestamp can represent the latest possible day, not the exact publication date."
+    },
+    "zh": {
+      "topic": "发布时间",
+      "title": "用 Naver 搜索结果制作发布前后时间线",
+      "summary": "在统计产品发布前后的讨论之前，分离精度不足的日期。",
+      "example": "假设产品 9 月 15 日发布，明确标为 9 月 14 日的帖子归入发布前，仅有周精度的记录先待核。",
+      "steps": [
+        "以韩国时间设置带缓冲的 dateFrom 和 dateTo。",
+        "保留 publishedAtPrecision，区分精确到日或更细的记录。",
+        "把可能跨越分界日的周或月精度记录放入待核清单。"
+      ],
+      "caution": "周或月精度日期可能只是最晚可能日，并非确切发布时间。"
+    }
+  },
+  {
+    "slug": "blog-cafe-alias-dedup",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "검색 자료 정리",
+      "title": "별칭 두 개로 찾은 네이버 글을 중복 없이 검토하는 법",
+      "summary": "조사팀이 여러 검색어에서 반복된 글은 한 번만 읽고 어떤 별칭에 걸렸는지는 남긴다.",
+      "example": "가상 제품 별칭 A와 B에서 같은 id가 1개씩 나와, 검토 목록은 한 행으로 합치고 별칭 두 개를 기록한다.",
+      "steps": [
+        "확인 가능한 두 별칭을 동일 소스와 기간으로 검색한다.",
+        "결과를 내보낸 뒤 id가 동일한 행을 한 검토 건으로 묶는다.",
+        "원래 keyword 목록을 묶음에 남기고 id가 비면 URL을 따로 확인한다."
+      ],
+      "caution": "다른 URL의 복제 글까지 같은 글로 자동 판정하지 않는다."
+    },
+    "en": {
+      "topic": "Search data cleanup",
+      "title": "Deduplicate Naver posts found under two aliases",
+      "summary": "Review each matching post once while retaining the aliases that surfaced it.",
+      "example": "Two fictional aliases each return one row with the same id; merge them into one review item carrying both aliases.",
+      "steps": [
+        "Search both approved aliases over the same sources and dates.",
+        "Export rows and group exact id matches into one review item.",
+        "Keep all contributing keywords and inspect URLs separately when the id is missing."
+      ],
+      "caution": "A copied post at a different URL is not automatically the same record."
+    },
+    "zh": {
+      "topic": "搜索数据整理",
+      "title": "合并用两个别名搜到的重复 Naver 帖子",
+      "summary": "只审核一次重复帖子，同时保留触发该结果的别名。",
+      "example": "假设两个别名各返回一条 id 相同的记录，审核清单合并为一行，保留两个别名。",
+      "steps": [
+        "在相同来源和日期范围内搜索两个已确认别名。",
+        "导出结果，将 id 完全一致的记录合并为一个审核项。",
+        "保留触发的关键词；如果 id 缺失，则另外核对网址。"
+      ],
+      "caution": "不同网址上的转载不能自动当作同一条记录。"
+    }
+  },
+  {
+    "slug": "cafe-public-snippet-question-triage",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "고객 문의 조사",
+      "title": "네이버 카페 공개 검색에서 FAQ 보완 후보 뽑는 법",
+      "summary": "공개 제목과 검색 요약으로 질문의 주제를 분류해 제품 FAQ 수정 후보를 고른다.",
+      "example": "가상 결과 8개 중 제목에서 설치 규격이 명확한 3개만 해당 항목에 넣고 문맥이 부족한 2개는 보류한다.",
+      "steps": [
+        "제품명과 설치·호환 같은 문의어를 Cafe 소스로 검색한다.",
+        "제목과 summary에서 주제가 명확한 행만 질문 유형으로 분류한다.",
+        "각 유형별 공개 URL을 남기고 담당자가 공식 FAQ와 대조한다."
+      ],
+      "caution": "비공개 글에 접근하지 않으며 검색 요약만으로 고객 전체의 수요나 게시자의 의도를 추정하지 않는다."
+    },
+    "en": {
+      "topic": "FAQ research",
+      "title": "Find FAQ gaps in public Naver Cafe search snippets",
+      "summary": "Use visible titles and snippets to shortlist questions for a product FAQ revision.",
+      "example": "Of eight fictional results, classify three explicit installation-size questions and hold two ambiguous snippets for review.",
+      "steps": [
+        "Search the Cafe source for a product name plus installation or compatibility terms.",
+        "Classify only rows whose title and summary make the question clear.",
+        "Keep a public link for each example and compare the themes with the current official FAQ."
+      ],
+      "caution": "Do not open private posts or infer overall customer demand or author intent from snippets."
+    },
+    "zh": {
+      "topic": "常见问题调研",
+      "title": "用 Naver 咖啡社区公开摘要寻找 FAQ 缺口",
+      "summary": "使用可见标题和摘要，筛选适合补充到产品 FAQ 的问题。",
+      "example": "假设 8 条结果中有 3 条明确提到安装尺寸，归入安装类；2 条表意模糊，暂不归类。",
+      "steps": [
+        "在 Cafe 来源中搜索产品名加安装或兼容词。",
+        "仅归类标题和摘要已明确表达的问题。",
+        "为示例保留公开链接，并与现有官方 FAQ 对照。"
+      ],
+      "caution": "不要访问非公开帖子，也不要用摘要推断所有客户的需求或作者意图。"
+    }
+  },
+  {
+    "slug": "news-content-status-audit",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "뉴스 아카이브",
+      "title": "네이버 뉴스 본문이 없는 행을 이유별로 나누는 법",
+      "summary": "자료관리 담당자가 본문 미지원과 가져오기 실패를 분리해 아카이브에서 누락을 설명한다.",
+      "example": "가상 기사 10개 중 ok 6개, unsupported 3개, failed 1개라면 접근 실패 1개만 별도 확인한다.",
+      "steps": [
+        "필요한 기사만 선정한 뒤 includeArticleContent 설정을 확인한다.",
+        "본문 결과에서 contentStatus별로 건수를 집계한다.",
+        "unsupported는 링크만 보관하고 failed는 확인 대기로 표기한다."
+      ],
+      "caution": "본문을 받았더라도 재배포할 권한이 생기는 것은 아니다."
+    },
+    "en": {
+      "topic": "News archive",
+      "title": "Separate reasons for missing Naver News article text",
+      "summary": "Distinguish unsupported article copies from retrieval failures in an archive handoff.",
+      "example": "Of 10 fictional articles, six are ok, three unsupported and one failed; queue only the failure for a retrieval check.",
+      "steps": [
+        "Select only required articles and review includeArticleContent.",
+        "Count rows by contentStatus after export.",
+        "Keep links for unsupported rows and mark failed rows as pending review."
+      ],
+      "caution": "Receiving text does not grant a right to redistribute it."
+    },
+    "zh": {
+      "topic": "新闻归档",
+      "title": "按原因区分 Naver 新闻正文缺失",
+      "summary": "归档交接时，将不支持的正文与抓取失败分开。",
+      "example": "假设 10 篇文章中 6 篇正常、3 篇不支持、1 篇失败，仅将失败的一篇列为获取待核。",
+      "steps": [
+        "仅选取需要的文章，检查 includeArticleContent 设置。",
+        "导出后按 contentStatus 分类计数。",
+        "对不支持的记录保留链接，将失败记录标记为待核。"
+      ],
+      "caution": "获得正文不代表有权再次发布。"
+    }
+  },
+  {
+    "slug": "news-publisher-ranking-brief",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "매체 리서치",
+      "title": "언론사별 네이버 뉴스 인기 목록을 따로 비교하는 법",
+      "summary": "편집팀이 매체마다 어떤 주제가 인기 목록에 등장했는지를 확인한다.",
+      "example": "가상 A·B 매체 상위 5개를 저장했더니 모두 2위에 같은 주제의 다른 기사가 있어 공통 주제로 표시한다.",
+      "steps": [
+        "pressIds를 기준으로 보고 싶은 매체를 선정한다.",
+        "mostViewed 목록을 동일 관측 시각과 범위로 저장한다.",
+        "기사 제목과 링크의 주제를 분류하되 순위는 매체별로 유지한다."
+      ],
+      "caution": "순위는 해당 매체 화면의 상대 위치이므로 기사별 조회수나 전체 독자수를 비교하지 않는다."
+    },
+    "en": {
+      "topic": "Publisher research",
+      "title": "Compare publisher-specific Naver News ranking lists",
+      "summary": "See which subjects appeared on each publisher's ranked list without blending ranks.",
+      "example": "In fictional top-five lists for A and B, different articles on the same subject each rank second; mark the subject as shared.",
+      "steps": [
+        "Select publishers by pressIds.",
+        "Capture mostViewed lists at the same observation time and depth.",
+        "Classify topics by headline and link while retaining publisher-specific ranks."
+      ],
+      "caution": "Rank is position within that publisher view, not comparable readership or article view counts."
+    },
+    "zh": {
+      "topic": "媒体调研",
+      "title": "分别比较 Naver 新闻的各媒体热门榜",
+      "summary": "观察哪些主题出现在不同媒体榜单，保留各自排名。",
+      "example": "假设 A 和 B 的前五名都在第 2 位收录同一主题的不同文章，将其记为共同主题。",
+      "steps": [
+        "用 pressIds 选择媒体。",
+        "按相同观测时间和列表深度保存 mostViewed 榜单。",
+        "根据标题和链接分类，同时保留各媒体自己的排名。"
+      ],
+      "caution": "排名只代表该媒体页面的位置，不能比较阅读人数或文章浏览量。"
+    }
+  },
+  {
+    "slug": "news-update-review-queue",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "뉴스 수정 확인",
+      "title": "네이버 뉴스에서 초기 게시와 이후 수정 시각을 분리하는 법",
+      "summary": "편집팀이 이미 검토한 기사 중 업데이트 시간이 바뀐 문서만 다시 확인한다.",
+      "example": "가상 기사 A는 최초 게시 10시, 첫 검토 뒤 수정 표시는 12시 20분이라 재확인한다. 수정 시각이 없는 B는 미확인이다.",
+      "steps": [
+        "검토 대상 네이버 뉴스 URL과 기사 id를 기록한다.",
+        "publishedAt과 updatedAt을 분리하고 첫 검토 시각도 저장한다.",
+        "나중에 updatedAt이 달라진 행은 원문을 다시 읽고 수정 내역을 사람이 판단한다."
+      ],
+      "caution": "수정 시각만으로 내용을 알 수 없으며 null은 수정되지 않았다는 증거가 아니다."
+    },
+    "en": {
+      "topic": "Article updates",
+      "title": "Separate publication and revision times in Naver News",
+      "summary": "Recheck previously reviewed articles whose displayed update timestamp has changed.",
+      "example": "Fictional article A was published at 10:00 and now shows an update at 12:20 after review; reopen it. B has no update time and stays unknown.",
+      "steps": [
+        "Record the selected Naver News URL and article id.",
+        "Save publishedAt, updatedAt and your own first-review time separately.",
+        "When updatedAt changes, reread the source and assess the change manually."
+      ],
+      "caution": "A timestamp does not reveal what changed; null does not prove the article was untouched."
+    },
+    "zh": {
+      "topic": "文章更新",
+      "title": "分开记录 Naver 新闻的首发与修改时间",
+      "summary": "仅对修改时间变化的已审文章安排复查。",
+      "example": "假设 A 文章 10:00 首发，初审后显示 12:20 更新，安排复查；B 无时间，标记未知。",
+      "steps": [
+        "记录要审核的 Naver 新闻网址和文章 id。",
+        "分别保存 publishedAt、updatedAt 和自己的初审时间。",
+        "updatedAt 变化时重新阅读原文，由人工确认改动。"
+      ],
+      "caution": "更新时间不能说明改了什么，空值也不能证明没有修改。"
+    }
+  },
+  {
+    "slug": "datalab-spelling-group-demand",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper",
+    "ko": {
+      "topic": "검색어 조사",
+      "title": "네이버 데이터랩에서 한글 표기 변형을 한 추세로 합치기",
+      "summary": "콘텐츠 기획자가 표기 차이보다 주제별 상대 관심도 변화를 보고 발행 계획을 세운다.",
+      "example": "가상 ‘선크림·썬크림’ 묶음 점수 60, ‘선스틱’ 묶음 30인 주에는 후자에도 자료를 남기되 전자 글을 먼저 준비한다.",
+      "steps": [
+        "한 줄에 같은 의미의 표기만 쉼표로 묶고 라벨을 지정한다.",
+        "비교할 다른 주제 묶음도 같은 기간·장치 조건으로 요청한다.",
+        "결과의 searchTerms와 ratio를 보관해 그룹 정의 변경을 추적한다."
+      ],
+      "caution": "점수의 2배가 판매량 2배라는 뜻은 아니며 서로 다른 의미의 단어를 묶지 않는다."
+    },
+    "en": {
+      "topic": "Keyword planning",
+      "title": "Group Korean spelling variants in Naver DataLab",
+      "summary": "Plan content using topic interest instead of splitting equivalent spellings.",
+      "example": "If the fictional sunscreen spelling group scores 60 and the sun stick group 30 in one week, prepare the sunscreen guide first without dropping sun sticks.",
+      "steps": [
+        "Put equivalent spellings on one comma-separated line and assign a label.",
+        "Request other topic groups for the same dates and device setting.",
+        "Keep searchTerms and ratio so later changes to the group are visible."
+      ],
+      "caution": "Twice the index does not mean twice the sales; do not group terms with different meanings."
+    },
+    "zh": {
+      "topic": "关键词规划",
+      "title": "在 Naver DataLab 合并同义韩语拼写",
+      "summary": "避免把同一主题的不同拼写拆成互不相干的趋势。",
+      "example": "假设某周防晒霜词组为 60，防晒棒为 30，先准备防晒霜内容，但保留防晒棒主题。",
+      "steps": [
+        "将语义相同的拼写用逗号放在同一行，并加标签。",
+        "用同一日期与设备条件请求其他主题组。",
+        "保留 searchTerms 与 ratio，方便追踪分组规则变化。"
+      ],
+      "caution": "指数两倍不代表销量两倍，不要把含义不同的词合在一起。"
+    }
+  },
+  {
+    "slug": "datalab-seasonal-content-calendar",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper",
+    "ko": {
+      "topic": "콘텐츠 계절 기획",
+      "title": "네이버 데이터랩 주간 추세로 계절성 콘텐츠 준비 주 잡는 법",
+      "summary": "연말·계절 주제의 반복 상승 구간을 보고 공개일이 아니라 제작 착수일을 정한다.",
+      "example": "가상 방한용품 관심도가 두 해 연속 11월 둘째 주부터 올라, 제작 시작을 10월 말로 잡는다.",
+      "steps": [
+        "같은 표현과 필터로 최소 두 계절을 포함한 기간을 고른다.",
+        "주 단위 데이터를 내보내 주 시작일을 기준으로 상승 구간을 표시한다.",
+        "반복되는 주보다 앞에 제작 여유 기간을 둔다."
+      ],
+      "caution": "공휴일이나 단기 이슈가 한 해의 상승을 설명할 수 있어 미래 수요를 보장하지 않는다."
+    },
+    "en": {
+      "topic": "Seasonal planning",
+      "title": "Use weekly Naver DataLab trends to time content preparation",
+      "summary": "Look for repeated seasonal ramps and work backward to a production date.",
+      "example": "In a fictional two-year chart, winter gear interest starts rising in the second week of November both times; begin production in late October.",
+      "steps": [
+        "Choose a window spanning two seasons with the same wording and filters.",
+        "Export weekly data and mark rising stretches by week start.",
+        "Add production lead time before the recurring ramp."
+      ],
+      "caution": "Holidays or one-off events can explain a spike; a repeat pattern does not guarantee future demand."
+    },
+    "zh": {
+      "topic": "季节内容规划",
+      "title": "用 Naver DataLab 周趋势安排内容制作",
+      "summary": "找到多次出现的季节性上涨，再倒推制作时间。",
+      "example": "假设两年数据都在 11 月第二周出现防寒用品关注上涨，将制作启动放在 10 月底。",
+      "steps": [
+        "在关键词和筛选条件一致的情况下选择覆盖两个季节的区间。",
+        "导出周数据，以周起始日标记连续上涨区段。",
+        "在重复上涨阶段之前留出制作时间。"
+      ],
+      "caution": "假期或偶发事件也可能形成峰值，重复趋势并不保证未来需求。"
+    }
+  },
+  {
+    "slug": "datalab-device-season-shape",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper",
+    "ko": {
+      "topic": "검색 채널 조사",
+      "title": "네이버 데이터랩에서 PC와 모바일의 피크 시점만 비교하기",
+      "summary": "기획팀이 기기별 지수 크기 대신 상승 시점 차이를 보고 공개 순서를 논의한다.",
+      "example": "가상 모바일 추세는 6월 첫 주, PC는 셋째 주에 각자 최대라 모바일 안내를 먼저 준비한다.",
+      "steps": [
+        "같은 키워드와 기간을 사용해 PC와 모바일을 별도로 요청한다.",
+        "각 시계열에서 자체 최고점의 주간 날짜를 기록한다.",
+        "시점 차이를 편집 일정에 반영하고 지수 값 차이는 보고서에서 제외한다."
+      ],
+      "caution": "별도 기기 실행은 각자 정규화될 수 있어 100 대 70을 기기별 검색량 차이로 해석하지 않는다."
+    },
+    "en": {
+      "topic": "Device research",
+      "title": "Compare peak timing, not index size, across DataLab devices",
+      "summary": "Use the timing of mobile and desktop interest to plan which instructions go live first.",
+      "example": "Fictional mobile interest peaks in the first week of June and desktop in the third; prepare the mobile instructions first.",
+      "steps": [
+        "Run the same terms and dates once for mobile and once for desktop.",
+        "Record the peak week within each series.",
+        "Use the timing difference for scheduling and leave cross-run index magnitude out of the report."
+      ],
+      "caution": "Separate device runs can be independently normalized; 100 versus 70 is not a traffic difference."
+    },
+    "zh": {
+      "topic": "设备趋势调研",
+      "title": "比较 DataLab 的移动端和桌面端峰值时点",
+      "summary": "用关注高峰发生时间安排内容顺序，不直接比较指数大小。",
+      "example": "假设移动端在 6 月第一周达到自身峰值，桌面端在第三周；先准备移动端指引。",
+      "steps": [
+        "使用相同关键词与日期，分别查询移动端和桌面端。",
+        "记录各自序列达到峰值的周。",
+        "按时点差安排制作，报告不比较不同运行的指数大小。"
+      ],
+      "caution": "不同设备运行可能各自归一化，100 对 70 不是搜索量差距。"
+    }
+  },
+  {
+    "slug": "datalab-anchor-group-check",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper",
+    "ko": {
+      "topic": "분석 품질 관리",
+      "title": "데이터랩에 키워드 여섯 개 이상 넣을 때 기준어 점검하기",
+      "summary": "여러 비교 묶음을 합친 추세가 비교 가능한지 기준어의 겹치는 구간으로 확인한다.",
+      "example": "가상 기준어가 첫 그룹과 다음 그룹 모두 5월에 관측되면 합산을 검토하고, 겹치는 값이 없는 그룹은 따로 보고한다.",
+      "steps": [
+        "기간 안에 충분히 관측되는 비교용 용어를 첫 입력 줄에 둔다.",
+        "비교 그룹과 isRescaled를 기록하고 기준어가 겹치는 유효 구간을 살핀다.",
+        "보정되었는지 확인하지 못한 그룹은 통합 표에서 분리한다."
+      ],
+      "caution": "보정된 ratio가 100을 넘을 수 있으며 절대 검색량으로 환산하지 않는다."
+    },
+    "en": {
+      "topic": "Analysis QA",
+      "title": "Check the anchor before comparing six or more DataLab lines",
+      "summary": "Audit overlapping anchor periods before combining trend groups.",
+      "example": "In a fictional report, the anchor has May observations in both groups, so review comparability; keep a group with no shared anchor observations separate.",
+      "steps": [
+        "Put a term with meaningful observations across the window on the first input line.",
+        "Record the comparison group and isRescaled and review valid overlapping anchor periods.",
+        "Keep groups whose rescaling cannot be confirmed out of the combined report."
+      ],
+      "caution": "A rescaled ratio can exceed 100 and is not an absolute search count."
+    },
+    "zh": {
+      "topic": "分析质检",
+      "title": "对比六条以上 DataLab 趋势时先检查锚词",
+      "summary": "合并趋势分组之前，检查锚词是否有重叠观测期。",
+      "example": "假设两个组在 5 月都有锚词观测，检查是否可比；没有共同观测的组单独报告。",
+      "steps": [
+        "将观察期内有稳定数据的词放在第一输入行作为锚点。",
+        "保留比较组和 isRescaled 信息，核对锚词的重叠有效区段。",
+        "无法确认是否完成重缩放的组不放入同一汇总表。"
+      ],
+      "caution": "缩放后 ratio 可能超过 100，不能换算成绝对搜索量。"
+    }
+  },
+  {
+    "slug": "search-ad-organic-separate-visibility",
+    "actor": "naver-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-search-scraper",
+    "ko": {
+      "topic": "검색 결과 분석",
+      "title": "네이버 통합검색 리포트에서 광고와 자연 순위를 분리하기",
+      "summary": "SEO 담당자가 같은 페이지 안의 광고 표기 위치를 자연 검색 순위로 잘못 보고하지 않는다.",
+      "example": "가상 결과에서 상단 광고 1개와 자연 결과 2개가 나오면 광고는 광고 표에, 자연 결과는 별도 순위표에 둔다.",
+      "steps": [
+        "내부에서 검토할 키워드와 페이지 수를 정하고 검색 결과를 내보낸다.",
+        "결과 행의 광고 표시와 organicRank를 함께 확인한다.",
+        "광고와 자연 결과를 분리한 뒤 섹션·페이지 범위를 보고서에 적는다."
+      ],
+      "caution": "표시가 없거나 순위가 null인 행을 자동으로 자연 순위에 넣지 않는다."
+    },
+    "en": {
+      "topic": "Search results",
+      "title": "Separate ads from organic entries in a Naver SERP report",
+      "summary": "Avoid reporting paid placements as organic ranking positions.",
+      "example": "In a fictional page with one top ad and two organic results, send the ad to a labeled placements table and the organic entries to their own rank list.",
+      "steps": [
+        "Set the internal review keywords and page depth and export the results.",
+        "Check the ad flag and organicRank together on result rows.",
+        "Separate ad and organic views and record the sections and page range."
+      ],
+      "caution": "Do not automatically assign ambiguous flags or null ranks to organic positions."
+    },
+    "zh": {
+      "topic": "搜索结果分析",
+      "title": "在 Naver 综合搜索报告分开广告与自然结果",
+      "summary": "避免把付费展示写成自然排名。",
+      "example": "假设页面有 1 条顶部广告、2 条自然结果，广告进单独位置表，自然结果另列排名。",
+      "steps": [
+        "设置要审核的关键词和页数，导出结果。",
+        "同时检查结果的广告标记与 organicRank。",
+        "分别整理广告和自然结果，注明版块和页面范围。"
+      ],
+      "caution": "标记不明确或排名为空的记录不能自动归为自然排名。"
+    }
+  },
+  {
+    "slug": "search-section-content-brief",
+    "actor": "naver-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-search-scraper",
+    "ko": {
+      "topic": "콘텐츠 기획",
+      "title": "네이버 통합검색 섹션으로 어떤 형식의 콘텐츠를 검토할지 정하기",
+      "summary": "검색 페이지의 섹션 구성을 기록해 글과 영상 중 먼저 검토할 후보를 정한다.",
+      "example": "가상 쿼리 A에는 영상 섹션이 있고 B에는 뉴스와 웹 섹션이 있어 A 영상 가이드의 기존 사례부터 검토한다.",
+      "steps": [
+        "서로 다른 검색 목적을 가진 소수의 한국어 쿼리를 선정한다.",
+        "같은 페이지 깊이에서 나타난 section과 결과 위치를 기록한다.",
+        "반복 관측된 섹션을 근거로 기획 검토 목록을 만든다."
+      ],
+      "caution": "어떤 섹션이 한 번 나왔다고 해당 포맷의 클릭률이나 향후 노출이 보장되지는 않는다."
+    },
+    "en": {
+      "topic": "Editorial planning",
+      "title": "Use Naver SERP sections to choose formats to research",
+      "summary": "Record which sections show up before deciding whether to research articles or videos first.",
+      "example": "Fictional query A shows a video section while B shows news and web sections; review existing video guides for A first.",
+      "steps": [
+        "Choose a small set of Korean queries representing different intents.",
+        "Record the visible sections and their positions at the same page depth.",
+        "Use repeatedly observed sections to prioritize format research."
+      ],
+      "caution": "One section observation does not establish click-through rate or predict future exposure."
+    },
+    "zh": {
+      "topic": "内容策划",
+      "title": "通过 Naver 搜索版块决定先调研哪种内容形式",
+      "summary": "观察综合搜索页的版块布局，再决定先看文章还是视频。",
+      "example": "假设查询 A 有视频版块，B 有新闻和网页；先调研 A 对应的现有视频指南。",
+      "steps": [
+        "挑选少量代表不同意图的韩语搜索词。",
+        "在同样的页面深度记录可见版块及位置。",
+        "把反复出现的版块作为内容形式调研的排序依据。"
+      ],
+      "caution": "单次出现不代表点击率，也不保证未来曝光。"
+    }
+  },
+  {
+    "slug": "search-related-autocomplete-intent",
+    "actor": "naver-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-search-scraper",
+    "ko": {
+      "topic": "검색어 기획",
+      "title": "네이버 연관 검색과 자동완성을 섞지 않고 FAQ 주제 정리하기",
+      "summary": "서로 다른 제안 유형을 기록해 고객 질문 후보를 검토한다.",
+      "example": "가상 ‘정수기’ 검색에서 ‘필터 교체’가 연관 검색, ‘정수기 렌탈’이 자동완성으로 관측되어 FAQ와 상품 설명 후보로 따로 배정한다.",
+      "steps": [
+        "고객 질문의 핵심 제품어를 짧은 묶음으로 정한다.",
+        "연관 검색과 자동완성 옵션을 확인하고 내보낸 제안의 종류를 분리한다.",
+        "제안 문구를 제품 FAQ 또는 상품 설명 등으로 사람이 분류한다."
+      ],
+      "caution": "제안 목록은 절대 검색량이 아니며 그대로 FAQ의 사실 답변으로 쓰지 않는다."
+    },
+    "en": {
+      "topic": "Keyword planning",
+      "title": "Keep Naver related searches and autocomplete separate in FAQ research",
+      "summary": "Retain suggestion type while identifying candidate customer questions.",
+      "example": "If a fictional purifier query shows “filter replacement” as related and “purifier rental” as autocomplete, send them to FAQ and product-copy review respectively.",
+      "steps": [
+        "Select a short group of core product terms.",
+        "Check the related-search and autocomplete settings and separate the exported suggestion types.",
+        "Have an editor route terms to FAQ, product copy or another backlog."
+      ],
+      "caution": "Suggestions are not absolute search volumes and cannot be used as factual answers."
+    },
+    "zh": {
+      "topic": "关键词规划",
+      "title": "区分 Naver 相关搜索与自动补全做 FAQ 选题",
+      "summary": "保留建议类型，整理有待审核的客户问题。",
+      "example": "假设净水器查询中“更换滤芯”来自相关搜索，“净水器租赁”来自自动补全，分别纳入 FAQ 和产品说明。",
+      "steps": [
+        "选一小组核心产品词。",
+        "检查相关搜索和自动补全设置，导出后按建议类型分开。",
+        "由编辑将建议分派到 FAQ、产品说明或其他待办。"
+      ],
+      "caution": "建议不代表绝对搜索量，也不能直接作为事实答案。"
+    }
+  },
+  {
+    "slug": "search-own-domain-landing-audit",
+    "actor": "naver-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-search-scraper",
+    "ko": {
+      "topic": "유입 페이지 점검",
+      "title": "네이버 통합검색에 우리 사이트의 어떤 페이지가 보이는지 점검하기",
+      "summary": "웹 담당자가 주요 검색어에 의도한 URL 대신 예전 문서가 등장하는지 확인한다.",
+      "example": "가상 검색어에서 최신 안내 대신 2024년 공지 URL이 보여 오래된 문서 검토를 등록한다.",
+      "steps": [
+        "검색어별로 노출되길 바라는 회사 페이지를 한 개씩 적는다.",
+        "내보낸 결과에서 회사 도메인과 경로를 대조해 관측 URL을 기록한다.",
+        "예상과 다른 페이지는 문서의 최신성부터 확인하고 다음 수집에서도 함께 관측한다."
+      ],
+      "caution": "관측 범위에 없는 URL이 네이버 전체에서 색인되지 않았다고 결론 내리지 않는다."
+    },
+    "en": {
+      "topic": "Landing page QA",
+      "title": "Check which page from your domain appears in Naver search",
+      "summary": "Find cases where an old page appears instead of the intended landing page.",
+      "example": "A fictional key query returns a 2024 notice instead of the current guide, so add the old notice to the review queue.",
+      "steps": [
+        "List one intended company landing page per query.",
+        "Match your domain and path against exported result URLs.",
+        "Check freshness where the observed page differs, then repeat the same observation."
+      ],
+      "caution": "A URL outside the observed window is not proof that Naver has not indexed it."
+    },
+    "zh": {
+      "topic": "落地页核验",
+      "title": "检查 Naver 搜索实际显示了本站的哪个页面",
+      "summary": "发现旧页面替代当前目标页出现的情况。",
+      "example": "假设重点查询显示 2024 年公告而非最新指南，将旧公告加入复核清单。",
+      "steps": [
+        "为每个查询记下一条期望展示的本站页面。",
+        "在导出结果中按自有域名和路径比对实际链接。",
+        "不一致时先核查页面时效，再以同样条件复测。"
+      ],
+      "caution": "观测窗口内没有该网址，不等于 Naver 没有收录。"
+    }
+  },
+  {
+    "slug": "ai-briefing-citation-source-balance",
+    "actor": "naver-ai-briefing-scraper",
+    "source": "https://apify.com/magenta_courser/naver-ai-briefing-scraper",
+    "ko": {
+      "topic": "AI 출처 검수",
+      "title": "네이버 AI 브리핑에서 출처가 한 도메인에 몰렸는지 확인하기",
+      "summary": "리서치팀이 AI 답변을 그대로 믿기 전에 인용 출처의 쏠림을 확인한다.",
+      "example": "가상 브리핑의 인용 5개 중 같은 도메인이 4개라면 다른 독립 자료를 찾아 확인한다.",
+      "steps": [
+        "브리핑이 나온 쿼리의 인용 URL과 도메인을 내보낸다.",
+        "같은 도메인별 인용 건수를 세고 각 원문 링크를 유지한다.",
+        "한 출처에 집중된 주장에는 독립 자료 확인을 추가한다."
+      ],
+      "caution": "출처 도메인이 다르더라도 같은 발표를 옮긴 기사일 수 있고 공식 표시도 사실 확인을 대신하지 않는다."
+    },
+    "en": {
+      "topic": "AI citation review",
+      "title": "Check whether Naver AI Briefing cites mostly one domain",
+      "summary": "Audit citation concentration before relying on an AI answer.",
+      "example": "If four of five citations in a fictional briefing come from one domain, seek an independent source before using the claim.",
+      "steps": [
+        "Export citation URLs and domains for queries that returned a briefing.",
+        "Count citations by domain and retain the source links.",
+        "Verify concentrated claims against independently sourced material."
+      ],
+      "caution": "Different domains may repeat the same release, and an official-source flag is not a fact-check."
+    },
+    "zh": {
+      "topic": "AI 引用核验",
+      "title": "检查 Naver AI 简报的引文是否集中在一个域名",
+      "summary": "引用集中度异常时，先核查再使用 AI 答案。",
+      "example": "假设 5 个引文中 4 个来自同一域名，使用相关结论前先补查独立来源。",
+      "steps": [
+        "导出已出现简报的查询及引文网址、域名。",
+        "按域名统计引文，保留各条原文链接。",
+        "对依赖少数来源的论点补充独立证据。"
+      ],
+      "caution": "不同域名也可能只是转载同一发布；官方标记不能代替事实核查。"
+    }
+  },
+  {
+    "slug": "ai-briefing-target-domain-path",
+    "actor": "naver-ai-briefing-scraper",
+    "source": "https://apify.com/magenta_courser/naver-ai-briefing-scraper",
+    "ko": {
+      "topic": "AI 인용 점검",
+      "title": "회사 네이버 블로그만 AI 브리핑의 인용 대상으로 확인하기",
+      "summary": "네이버 블로그 전체가 아니라 조직이 관리하는 경로의 인용만 분리한다.",
+      "example": "가상 답변이 blog.naver.com/team-a와 blog.naver.com/other를 인용하면 team-a만 담당 블로그로 집계한다.",
+      "steps": [
+        "targetDomains에 회사가 관리하는 블로그의 호스트와 경로를 입력한다.",
+        "isTargetCited와 citedTargetDomains를 확인한 뒤 개별 인용 URL을 대조한다.",
+        "누락이나 이름이 비슷한 경로가 있으면 별도 확인하고 브리핑이 없던 행을 분리한다."
+      ],
+      "caution": "인용 여부는 클릭, 추천 순위, 구매 전환을 뜻하지 않는다."
+    },
+    "en": {
+      "topic": "AI citation tracking",
+      "title": "Check citations to your specific Naver Blog path",
+      "summary": "Track the blog your organization manages rather than all of blog.naver.com.",
+      "example": "If a fictional briefing cites blog.naver.com/team-a and blog.naver.com/other, count only team-a as your managed property.",
+      "steps": [
+        "Put the exact managed host and blog path in targetDomains.",
+        "Check isTargetCited and citedTargetDomains and compare individual cited URLs.",
+        "Review ambiguous paths separately and separate rows without a briefing."
+      ],
+      "caution": "A citation is not a click, ranking endorsement or sale."
+    },
+    "zh": {
+      "topic": "AI 引用追踪",
+      "title": "只统计 Naver AI 简报对自家博客路径的引用",
+      "summary": "追踪实际管理的博客，而不是统计整个 blog.naver.com。",
+      "example": "假设简报同时引用 blog.naver.com/team-a 和 blog.naver.com/other，仅把 team-a 计入自家博客。",
+      "steps": [
+        "在 targetDomains 填入自家博客的准确主机名和路径。",
+        "核对 isTargetCited、citedTargetDomains 以及列出的引用网址。",
+        "对有歧义的路径单独复核，并将未出现简报的记录分开。"
+      ],
+      "caution": "引用并不等于点击、排名推荐或成交。"
+    }
+  },
+  {
+    "slug": "ai-briefing-no-answer-separate-failure",
+    "actor": "naver-ai-briefing-scraper",
+    "source": "https://apify.com/magenta_courser/naver-ai-briefing-scraper",
+    "ko": {
+      "topic": "AI 검색 관측",
+      "title": "AI 브리핑 없음과 수집 실패를 분리한 재점검 표 만들기",
+      "summary": "검색 운영팀이 다시 확인해야 할 쿼리와 관측 당시 브리핑이 없던 쿼리를 구분한다.",
+      "example": "가상 10개 쿼리에서 5개 표시, 3개 미표시, 2개 실패가 나왔다면 표시율은 관측 성공한 8개 중 5개로 적는다.",
+      "steps": [
+        "고정 쿼리 목록과 관측 조건을 저장한다.",
+        "결과에서 브리핑 표시, 정상 미표시, 실행 또는 응답 실패를 각각 기록한다.",
+        "정상 관측 건수를 분모로 쓰고 실패 쿼리와 재점검 목록을 따로 보고한다."
+      ],
+      "caution": "미표시는 해당 시점의 관측이며 미래에도 브리핑이 없음을 뜻하지 않는다."
+    },
+    "en": {
+      "topic": "AI search monitoring",
+      "title": "Separate no briefing from failed Naver observation",
+      "summary": "Decide which queries need rechecking without treating failures as negative results.",
+      "example": "If 10 fictional queries produce five briefings, three valid negatives and two failures, report five of eight successfully observed queries.",
+      "steps": [
+        "Save the fixed query list and observation settings.",
+        "Record shown, valid not shown and failure as separate outcomes.",
+        "Use successfully observed queries as the denominator and list failures for recheck."
+      ],
+      "caution": "A valid no-briefing observation is time-specific, not a guarantee about other times."
+    },
+    "zh": {
+      "topic": "AI 搜索观测",
+      "title": "区分 Naver AI 简报未出现与观测失败",
+      "summary": "找出需要重查的查询，而不是把失败一律当作没有简报。",
+      "example": "假设 10 个查询中 5 个显示、3 个正常但未显示、2 个失败，报告在 8 个有效观测中有 5 个显示。",
+      "steps": [
+        "保存固定查询列表和观测条件。",
+        "分别记录已显示、正常未显示与获取失败。",
+        "用正常观测数作分母，并另列待复查的失败查询。"
+      ],
+      "caution": "未显示只代表当时的观测情况，不保证将来仍无简报。"
+    }
+  }
+]

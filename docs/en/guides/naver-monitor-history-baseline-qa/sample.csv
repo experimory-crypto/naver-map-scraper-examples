@@ -1,0 +1,2 @@
+﻿Example result
+Fictional: All 14 first-run rows have isBaseline=true; store the 14 as a baseline and send no new-review alert.

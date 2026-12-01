@@ -1,0 +1,4 @@
+﻿Requested product ID,Reviewed product ID,Purchase option,Stars,Example note
+DEMO-SET,DEMO-SET,Two-item set,1,Missing component
+DEMO-SET,DEMO-SINGLE,Single item,2,Container leak
+DEMO-SET,DEMO-SET,,,Rating and option unknown

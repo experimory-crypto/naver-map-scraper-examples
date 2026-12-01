@@ -71,3 +71,8 @@ write('index.html', frame('쇼핑·리뷰·브랜드 모니터링', summary, '',
 paths = [''] + [f'guides/{g["slug"]}/' for g in GUIDES]
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{BASE + p}</loc></url>' for p in paths) + '</urlset>\n')
 write('.nojekyll', '')
+
+# Keep one command for existing editorial batches and all locale routes.
+if (ROOT / 'tools' / 'guide-catalogs').is_dir():
+    from build_multilingual_guides import main as multilingual
+    multilingual()
