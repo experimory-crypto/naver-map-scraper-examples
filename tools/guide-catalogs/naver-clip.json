@@ -7,14 +7,35 @@
       "topic": "숏폼 기획",
       "title": "조회수 높은 영상 말고, 고객이 검색할 때 뜨는 네이버 클립을 찾는 법",
       "summary": "‘선크림 추천’에 경쟁 브랜드 영상이 뜬다면, 다음 촬영 전에 무엇을 볼까요? 네이버 클립에서 후보를 모으고, 통합검색에서도 같은 영상이 확인된 것부터 검토하세요.",
-      "headers": ["검색어", "클립 탭 순위", "통합검색 관측", "팀이 할 일"],
+      "headers": [
+        "검색어",
+        "클립 탭 순위",
+        "통합검색 관측",
+        "팀이 할 일"
+      ],
       "rows": [
-        ["선크림 추천", "2위", "클립 섹션 안 3위 · 동일 영상 확인", "첫 장면에서 어떤 질문을 던지는지 확인"],
-        ["선크림 추천", "5위", "확인한 범위에서 같은 영상 없음", "클립 탭 참고 소재로 보관"],
-        ["톤업 선크림", "", "수집 실패 · 미확인", "비교표에서 빼고 다시 확인"]
+        [
+          "선크림 추천",
+          "2위",
+          "클립 섹션 안 3위 · 동일 영상 확인",
+          "첫 장면에서 어떤 질문을 던지는지 확인"
+        ],
+        [
+          "선크림 추천",
+          "5위",
+          "확인한 범위에서 같은 영상 없음",
+          "클립 탭 참고 소재로 보관"
+        ],
+        [
+          "톤업 선크림",
+          "",
+          "수집 실패 · 미확인",
+          "비교표에서 빼고 다시 확인"
+        ]
       ],
       "steps": [
         "브랜드명 대신 고객이 살 때 묻는 질문 하나부터 고르세요. 예를 들어 Naver Clip Scraper 입력창에 query는 ‘선크림 추천’, maxItems는 10, sort는 relevance로 넣고, 영상 다운로드 옵션은 끈 채 시작합니다.",
+        "한 검색어로 결과를 확인했다면, 다음에는 일괄 검색에 queries: [\"선크림 추천\", \"톤업 선크림\"], maxItems: 10을 넣어 보세요. 검색어는 최대 10개이고 maxItems는 검색어별 한도이며 요청 합계는 500개 이하입니다. 일괄 검색에서는 변경 이력 추적을 지원하지 않습니다.",
         "결과에 검색어, 확인 시각, search_rank, 영상 링크를 남기세요. 다음으로 Naver Search Scraper에 같은 문구를 넣고 통합검색의 클립 행을 확인합니다. 통합검색은 클립 섹션 위치와 섹션 안 순위를 따로 적습니다.",
         "제목이 비슷하다고 합치지 마세요. 두 결과 링크에서 영상 ID와 서비스 유형이 모두 같은 경우에만 같은 영상으로 표시합니다. 확인된 영상 중 최대 3개만 열어 첫 장면·제품 시연·답변 방식 중 우리 영상에 빠진 요소를 고릅니다.",
         "다음 회의 때는 동일한 검색어·정렬·수집 범위로 다시 확인하세요. 빈 결과와 요청 제한·실패를 구분하고, 확인 범위 밖의 영상은 사라졌다고 적지 않습니다."
@@ -25,14 +46,35 @@
       "topic": "Short-form planning",
       "title": "Which Naver Clips show up when customers search for your product category?",
       "summary": "Build a filming shortlist from buyer queries. Find clips in the Clip tab, then prioritize exact video matches in Naver’s integrated results.",
-      "headers": ["Query", "Clip-tab rank", "Integrated search observation", "Next step"],
+      "headers": [
+        "Query",
+        "Clip-tab rank",
+        "Integrated search observation",
+        "Next step"
+      ],
       "rows": [
-        ["sunscreen recommendations", "2", "3 in the Clip section, same video verified", "Review the question posed in the opening shot"],
-        ["sunscreen recommendations", "5", "No exact match in checked scope", "Keep as Clip-tab reference"],
-        ["tone-up sunscreen", "", "Collection failed; unknown", "Exclude from the comparison and recheck"]
+        [
+          "sunscreen recommendations",
+          "2",
+          "3 in the Clip section, same video verified",
+          "Review the question posed in the opening shot"
+        ],
+        [
+          "sunscreen recommendations",
+          "5",
+          "No exact match in checked scope",
+          "Keep as Clip-tab reference"
+        ],
+        [
+          "tone-up sunscreen",
+          "",
+          "Collection failed; unknown",
+          "Exclude from the comparison and recheck"
+        ]
       ],
       "steps": [
         "Start with one buyer question, not just a competitor name. In Naver Clip Scraper, set query to 선크림 추천, maxItems to 10 and sort to relevance. Keep media downloads off for the first pass.",
+        "After checking the first query, try batch input with queries: [\"선크림 추천\", \"톤업 선크림\"] and maxItems: 10. Use up to 10 terms; maxItems is per term, with a requested total of at most 500. Batch mode does not support change history.",
         "Save the query, observation time, search_rank and video link. Check the same Korean query in Naver Search Scraper and record the integrated Clip section position separately from the rank inside the section.",
         "Match results only when the service type and video ID agree, not by similar titles. Review up to three verified matches for the opening shot, product demonstration or specific question the video answers. Pick one missing angle for your next shoot.",
         "Repeat with the same query, sort and collection scope before your next planning meeting. Keep failures and limits separate from clean empty results; an absent result is not a deletion."
@@ -43,14 +85,35 @@
       "topic": "短视频策划",
       "title": "消费者搜索品类时，会看到哪些 Naver Clip 短视频？",
       "summary": "从消费者实际搜索的问题出发，先在 Clip 标签页找候选，再优先复查综合搜索中核对为同一视频的结果。",
-      "headers": ["搜索词", "Clip 标签页排名", "综合搜索观察", "下一步"],
+      "headers": [
+        "搜索词",
+        "Clip 标签页排名",
+        "综合搜索观察",
+        "下一步"
+      ],
       "rows": [
-        ["防晒霜推荐", "第 2 位", "Clip 区块内第 3 位，已核对为同一视频", "复查开场画面提出的问题"],
-        ["防晒霜推荐", "第 5 位", "已检查范围内未找到同一视频", "保留为 Clip 标签页参考素材"],
-        ["提亮防晒霜", "", "采集失败，未确认", "从对比表移出并复查"]
+        [
+          "防晒霜推荐",
+          "第 2 位",
+          "Clip 区块内第 3 位，已核对为同一视频",
+          "复查开场画面提出的问题"
+        ],
+        [
+          "防晒霜推荐",
+          "第 5 位",
+          "已检查范围内未找到同一视频",
+          "保留为 Clip 标签页参考素材"
+        ],
+        [
+          "提亮防晒霜",
+          "",
+          "采集失败，未确认",
+          "从对比表移出并复查"
+        ]
       ],
       "steps": [
         "先选择一个消费者购买前会问的问题，而不只是竞品名称。在 Naver Clip Scraper 中将 query 设为 선크림 추천、maxItems 设为 10、sort 设为 relevance。首次先不启用媒体下载。",
+        "确认第一个搜索词的结果后，可尝试批量输入 queries: [\"선크림 추천\", \"톤업 선크림\"]、maxItems: 10。最多 10 个词，maxItems 是每个词的上限，请求总量不得超过 500 条。批量模式不支持变化历史。",
         "保留搜索词、观察时间、search_rank 和视频链接。在 Naver Search Scraper 搜索同一韩文词，分开记录综合搜索的 Clip 区块位置与区块内排名。",
         "只有平台服务类型和视频 ID 都一致时才合并记录。不要按相似标题合并。打开最多三个已复查的视频，比较开场、产品演示和问题解答，再选一个可补充的下期选题。",
         "下次开选题会前按相同搜索词、排序和采集范围复查。区分正常空结果、请求受限和采集失败；没观察到不等于已删除。"
