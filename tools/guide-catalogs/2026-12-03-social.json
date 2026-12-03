@@ -1,0 +1,936 @@
+[
+  {
+    "slug": "threads-history-first-observation",
+    "actor": "threads-post-tracker",
+    "source": "https://apify.com/magenta_courser/threads-post-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "Threads 신규 게시물과 첫 관측 구분하기",
+      "summary": "발행일과 이력의 최초 관측을 분리합니다.",
+      "steps": [
+        "공개 링크의 postedAt을 저장하세요.",
+        "같은 historyStoreName으로 관측을 이어가세요.",
+        "첫 관측과 새 발행 열을 나누세요."
+      ],
+      "caution": "이력 초기화도 첫 관측으로 보일 수 있습니다.",
+      "headers": [
+        "게시물",
+        "공개일",
+        "첫 관측일",
+        "보고"
+      ],
+      "rows": [
+        [
+          "A",
+          "12월 3일",
+          "12월 7일",
+          "4일 전 게시"
+        ],
+        [
+          "B",
+          "12월 7일",
+          "12월 7일",
+          "당일 게시"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Separate first observation from a new Threads post",
+      "summary": "Split publishing time from the first observation in the watch history.",
+      "steps": [
+        "Save postedAt from the public link.",
+        "Reuse the same historyStoreName.",
+        "Keep first seen and newly published in separate columns."
+      ],
+      "caution": "Resetting history can also produce a first observation.",
+      "headers": [
+        "Post",
+        "Publication date",
+        "First observed",
+        "Report as"
+      ],
+      "rows": [
+        [
+          "A",
+          "Dec 3",
+          "Dec 7",
+          "Published four days earlier"
+        ],
+        [
+          "B",
+          "Dec 7",
+          "Dec 7",
+          "Published that day"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "区分 Threads 首次观测与新发表",
+      "summary": "把发帖时间和监测历史中的首次观测分开。",
+      "steps": [
+        "保存公开链接返回的 postedAt。",
+        "后续观测沿用同一个 historyStoreName。",
+        "分别记录首次观测和新发表。"
+      ],
+      "caution": "重置历史也会产生首次观测。",
+      "headers": [
+        "帖子",
+        "发布日期",
+        "首次观察日",
+        "报告标记"
+      ],
+      "rows": [
+        [
+          "A",
+          "12月3日",
+          "12月7日",
+          "四天前发布"
+        ],
+        [
+          "B",
+          "12月7日",
+          "12月7日",
+          "当日发布"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "threads-embedded-link-destination-review",
+    "actor": "threads-post-tracker",
+    "source": "https://apify.com/magenta_courser/threads-post-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "Threads 공지의 외부 링크를 검수하기",
+      "summary": "공개 공지에 들어 있는 링크를 배포 계획과 대조합니다.",
+      "example": "가상 예시: A의 계획은 도움말, 실제 링크는 예전 이벤트 문서입니다. 게시물 소유자에게 수정 여부를 확인합니다.",
+      "steps": [
+        "공개 공지 URL로 게시물 행을 수집하세요.",
+        "반환된 links를 발행 계획의 목적지와 비교하세요.",
+        "불일치 링크만 원문에서 재확인하세요."
+      ],
+      "caution": "단축 URL의 최종 목적지나 접속 성공을 자동 확인한 것은 아닙니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Check outbound links in a Threads announcement",
+      "summary": "Compare links attached to public posts with your published-link plan.",
+      "example": "Fictional example: A was supposed to link to help, but links to an old event document. Ask the post owner about a correction.",
+      "steps": [
+        "Collect post rows from the public announcement URLs.",
+        "Compare returned links with planned destinations.",
+        "Review only mismatches back at the source."
+      ],
+      "caution": "This does not resolve every short link or confirm that its destination loads.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "核对 Threads 公告中的外链",
+      "summary": "用公开帖的实际链接核对发布计划。",
+      "example": "虚构示例：A 原计划链接帮助页，却链接到旧活动文档。请发帖负责人核实是否更正。",
+      "steps": [
+        "根据公开公告网址收集帖子记录。",
+        "将返回的 links 与计划目的地对照。",
+        "仅对不一致的链接回到原帖复查。"
+      ],
+      "caution": "这不代表已展开所有短链接或验证目的地可访问。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "threads-reference-hashtag-spelling",
+    "actor": "threads-post-tracker",
+    "source": "https://apify.com/magenta_courser/threads-post-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "Threads 협업 게시물에서 해시태그 오타 찾기",
+      "summary": "요청한 태그와 게시물에 실제로 노출된 태그를 대조합니다.",
+      "example": "가상 예시: A는 #DemoOpen, B는 #DemoOepn을 사용했습니다. B만 오타 확인 목록에 올립니다.",
+      "steps": [
+        "협업 포스트의 공개 직접 링크를 넣으세요.",
+        "hashtags에서 실제 태그를 보관하세요.",
+        "브리프에서 요구한 값과 정확히 대조하세요."
+      ],
+      "caution": "선택한 링크만 검수하므로 해시태그 전체를 조사한 것은 아닙니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Catch misspelled hashtags in Threads deliverables",
+      "summary": "Compare the requested tags with those returned for the public post.",
+      "example": "Fictional example: A uses #DemoOpen; B uses #DemoOepn. Only B enters the correction queue.",
+      "steps": [
+        "Enter direct public URLs for the campaign posts.",
+        "Preserve the observed hashtags.",
+        "Compare against the exact brief values."
+      ],
+      "caution": "Checking selected posts is not a hashtag-wide search.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "找出 Threads 合作帖标签拼写错误",
+      "summary": "按公开帖返回的标签核对合作要求。",
+      "example": "虚构示例：A 用 #DemoOpen，B 用 #DemoOepn，只有 B 列入校对清单。",
+      "steps": [
+        "输入合作帖的公开直链。",
+        "保留观测到的 hashtags。",
+        "逐字核对发布要求。"
+      ],
+      "caution": "抽查指定链接不等于检索标签的全部帖子。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "instagram-reel-late-growth-check",
+    "actor": "instagram-reel-tracker",
+    "source": "https://apify.com/magenta_courser/instagram-reel-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "인스타 릴스가 이틀째 더 퍼졌는지 보기",
+      "summary": "게시 뒤 같은 길이의 두 구간에서 추가 조회만 비교합니다.",
+      "example": "가상 예시: 12시간마다 400→520→760회면 +120과 +240입니다. 두 번째 구간의 증가를 편집 회고에 남깁니다.",
+      "steps": [
+        "공개 릴스의 직접 링크를 고정하세요.",
+        "같은 간격에 누적 조회와 관측 시각을 저장하세요.",
+        "비슷한 길이의 관측 구간에서 차이를 계산하세요."
+      ],
+      "caution": "누적 조회 증가는 광고 집행이나 추천 알고리즘의 효과를 증명하지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Check for a second wave of Instagram Reel views",
+      "summary": "Compare added views across two equal-length periods after publication.",
+      "example": "Fictional example: Three readings at 12-hour intervals are 400, 520 and 760. Log gains of 120 and 240 for the editorial review.",
+      "steps": [
+        "Keep the same direct public Reel URL.",
+        "Save the cumulative views and observation times at a fixed interval.",
+        "Subtract successive counts only across comparable intervals."
+      ],
+      "caution": "A gain does not establish paid promotion or algorithmic causes.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "判断 Instagram Reel 是否迎来第二波播放",
+      "summary": "在发布后的等长时段内比较新增播放。",
+      "example": "虚构示例：每隔 12 小时记录 400、520、760 次；两段分别增加 120 和 240，记入内容复盘。",
+      "steps": [
+        "固定同一公开 Reel 直链。",
+        "等间隔保存累计播放及观测时间。",
+        "只在时长可比的相邻区间计算差值。"
+      ],
+      "caution": "播放增长不能证明由投放或推荐带来。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "instagram-comment-decline-audit",
+    "actor": "instagram-reel-tracker",
+    "source": "https://apify.com/magenta_courser/instagram-reel-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "인스타 댓글 수가 감소했을 때 기록하기",
+      "summary": "감소를 보고서에서 지우지 않고 원인을 미확인으로 둡니다.",
+      "example": "가상 예시: 같은 릴스 댓글이 31→28이면 변화는 −3입니다. 삭제나 운영자 조치를 추정하지 않습니다.",
+      "steps": [
+        "동일 공개 릴스를 다시 관측하세요.",
+        "두 시점에 댓글 수가 모두 있는지 확인하세요.",
+        "표에 실제 음수 변화와 관측 시점을 남기세요."
+      ],
+      "caution": "공개 카운터 감소만으로 댓글 작성자, 삭제 사유, 운영자 조치를 알 수 없습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Log a decline in Instagram Reel comments honestly",
+      "summary": "Keep a negative change without assigning an unverified cause.",
+      "example": "Fictional example: The same Reel falls from 31 to 28 comments. Record −3; do not guess deletion or moderation.",
+      "steps": [
+        "Observe the same public Reel again.",
+        "Confirm both comment counts are available.",
+        "Record the negative difference and timestamps."
+      ],
+      "caution": "A counter decline identifies neither commenters nor the cause.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "如实记录 Instagram Reel 评论数下降",
+      "summary": "保留负向差值，不给未核实的原因。",
+      "example": "虚构示例：同一 Reel 的评论从 31 减到 28，记录 −3，不推测是删除或管理操作。",
+      "steps": [
+        "再次观测同一个公开 Reel。",
+        "确认两个时点的评论数都可用。",
+        "保存真实负差及观测时间。"
+      ],
+      "caution": "计数下降不能说明是谁删除、为何下降或是否有人管理。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "facebook-page-name-handoff",
+    "actor": "facebook-reel-tracker",
+    "source": "https://apify.com/magenta_courser/facebook-reel-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "페이스북 릴스 발행 페이지를 원본과 대조하기",
+      "summary": "가져온 링크가 협업 계정과 일치하는지 먼저 확인합니다.",
+      "example": "가상 예시: 캠페인 A의 예정 페이지는 Studio A인데, 공개 결과는 Studio B입니다. 조회 비교 전에 링크를 재확인합니다.",
+      "steps": [
+        "공개 릴스 직접 링크와 예정 페이지를 보관하세요.",
+        "반환된 페이지 이름을 의뢰 기록과 비교하세요.",
+        "다른 이름은 원문 페이지에서 확인하고 결과를 별도로 잠그세요."
+      ],
+      "caution": "표시 이름으로 계정 소유권이나 파트너 관계를 확정할 수 없습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Reconcile the Facebook Page behind a submitted Reel",
+      "summary": "Confirm the reported publishing Page before merging metrics into a partner report.",
+      "example": "Fictional example: A was planned for Studio A, but the public result names Studio B. Review the source link before comparing metrics.",
+      "steps": [
+        "Keep the direct public Reel URL and expected Page.",
+        "Compare the returned Page name with the campaign brief.",
+        "Verify mismatches on the source page and keep them separate until resolved."
+      ],
+      "caution": "Display names do not prove account ownership or a partner relationship.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "核对提交的 Facebook Reel 来自哪个主页",
+      "summary": "在合并指标前先核对公开结果里的发布主页。",
+      "example": "虚构示例：活动 A 原定 Studio A 发布，公开结果却是 Studio B。比较指标前先复查链接。",
+      "steps": [
+        "保存公开 Reel 直链和计划主页。",
+        "将返回的主页名称与合作计划对照。",
+        "回到原始主页核实差异，未确认前单独存放。"
+      ],
+      "caution": "显示名称无法证明账号所有权或合作关系。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "facebook-plays-vs-views-labels",
+    "actor": "facebook-reel-tracker",
+    "source": "https://apify.com/magenta_courser/facebook-reel-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "페이스북 재생과 조회를 다른 열에 저장하기",
+      "summary": "관측값 두 종류가 같은 숫자라고 가정하지 않습니다.",
+      "example": "가상 예시: A는 재생 240, 조회 190입니다. 캠페인 표에서 430으로 합치지 않습니다.",
+      "steps": [
+        "공개 영상 또는 릴스 직접 URL을 넣으세요.",
+        "반환된 재생과 조회를 원래 이름으로 저장하세요.",
+        "재실행할 때도 같은 이름의 지표끼리 비교하세요."
+      ],
+      "caution": "플랫폼이 두 값을 구분하므로 합을 사람 수나 도달로 보지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Keep Facebook plays and views in separate columns",
+      "summary": "Preserve the original metric labels instead of treating the counters as interchangeable.",
+      "example": "Fictional example: A shows 240 plays and 190 views. Do not report a combined 430.",
+      "steps": [
+        "Enter the direct public video or Reel URL.",
+        "Store plays and views under their original labels.",
+        "Compare like with like on repeat observations."
+      ],
+      "caution": "Do not turn the combined values into audience or reach.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "将 Facebook 播放数与观看数分开记录",
+      "summary": "保留指标原名，不把两个计数混为一谈。",
+      "example": "虚构示例：A 显示 240 次播放、190 次观看，不合计为 430。",
+      "steps": [
+        "输入公开视频或 Reel 的直链。",
+        "按返回含义分别保存播放与观看。",
+        "再次观测时仅比较同名指标。"
+      ],
+      "caution": "两者合计不代表观众人数或触达。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "weibo-video-play-eligibility",
+    "actor": "weibo-post-tracker",
+    "source": "https://apify.com/magenta_courser/weibo-post-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "웨이보 캠페인의 동영상과 텍스트 게시물 실적 분리",
+      "summary": "영상 재생 수는 같은 유형에서만 비교합니다.",
+      "example": "가상 예시: A 영상에 재생 860회가 있고 B 텍스트는 지표가 없습니다. B를 0회로 채워 평균하지 않습니다.",
+      "steps": [
+        "공개 게시물 URL과 기획서의 소재 유형을 같이 보관하세요.",
+        "실제 관측한 재생을 영상 묶음에만 넣으세요.",
+        "텍스트 묶음에는 재생 대신 별도 반응 표를 사용하세요."
+      ],
+      "caution": "영상이어도 재생 수가 반환되지 않으면 미확인입니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Separate video playback from text-post performance on Weibo",
+      "summary": "Compare playback only for eligible content formats.",
+      "example": "Fictional example: Video A shows 860 plays; text post B has no play metric. Do not average B as zero.",
+      "steps": [
+        "Keep public post URLs and their planned formats together.",
+        "Put observed playback only in the video cohort.",
+        "Use a separate reaction table for text posts."
+      ],
+      "caution": "A video without a returned play count is still unknown.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "分开评估微博视频和纯文字帖",
+      "summary": "只在适用的内容形式之间比较播放数。",
+      "example": "虚构示例：视频 A 有 860 次播放，文字帖 B 没有播放指标。不要把 B 填成 0 算平均。",
+      "steps": [
+        "同时保存公开帖子链接和内容形式。",
+        "只有视频组记录实际观测到的播放数。",
+        "文字组另用独立的互动表。"
+      ],
+      "caution": "即使是视频，未返回播放数也属于未知。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "bilibili-publish-day-beijing",
+    "actor": "bilibili-video-tracker",
+    "source": "https://apify.com/magenta_courser/bilibili-video-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "Bilibili 공개 시간을 중국 영업일로 묶기",
+      "summary": "같은 영상을 보고서마다 다른 날짜에 세지 않도록 시각대를 고정합니다.",
+      "example": "가상 예시: 가상 UTC 11월 5일 17:00은 베이징 11월 6일 01:00입니다. 중국 편집표에는 6일로 집계합니다.",
+      "steps": [
+        "공개 영상의 publishedAt 원본 UTC를 보관하세요.",
+        "베이징 UTC+8 열을 별도로 만드세요.",
+        "현지 날짜 집계와 원래 타임스탬프를 함께 남기세요."
+      ],
+      "caution": "날짜만 다시 쓰면 원래 시각대 정보를 잃습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Group Bilibili releases by Beijing business date",
+      "summary": "Keep one reporting time zone so the same release is not counted on different days.",
+      "example": "Fictional example: Nov 5 at 17:00 UTC is Nov 6 at 01:00 in Beijing. File it under the 6th in the China editorial calendar.",
+      "steps": [
+        "Keep the public video’s raw publishedAt UTC timestamp.",
+        "Create a separate Beijing UTC+8 timestamp.",
+        "Retain both the local grouping date and the original value."
+      ],
+      "caution": "Replacing the source timestamp with a date alone loses the original context.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "按北京时间归档 B 站发布日",
+      "summary": "统一报表的时区，避免同一视频在不同日期重复出现。",
+      "example": "虚构示例：UTC 11 月 5 日 17:00 是北京 11 月 6 日 01:00；中国编辑日历计入 6 日。",
+      "steps": [
+        "保留公开视频原始 publishedAt UTC 时间。",
+        "单独增加北京时间 UTC+8 一列。",
+        "同时保留本地归档日期和原始时间戳。"
+      ],
+      "caution": "只改写成日期会丢失原始时区信息。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "bilibili-duplicate-bv-archive",
+    "actor": "bilibili-video-tracker",
+    "source": "https://apify.com/magenta_courser/bilibili-video-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "Bilibili 영상의 여러 입력 주소를 BV ID로 합치기",
+      "summary": "편집자가 복사한 여러 주소가 같은 영상을 가리키면 한 편으로 셉니다.",
+      "example": "가상 예시: 두 입력 행의 bvid가 같은 가상 BV-A입니다. 영상 개수는 1개, 원래 링크는 2개 보관합니다.",
+      "steps": [
+        "검토 대상의 공개 영상 링크를 모으세요.",
+        "반환된 bvid와 원래 입력을 별도 열에 저장하세요.",
+        "영상 마스터는 bvid로 합치고 입력 별칭은 이력에 남기세요."
+      ],
+      "caution": "bvid가 비면 제목만으로 자동 합치지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Deduplicate Bilibili archive entries by BV ID",
+      "summary": "Count one video even when editors copied multiple links to it.",
+      "example": "Fictional example: Two input rows resolve to the same fictional BV-A. Count one video and retain both original links.",
+      "steps": [
+        "Collect public video links for the audit.",
+        "Store returned bvid and original input in separate columns.",
+        "Group the video index by bvid and retain input aliases."
+      ],
+      "caution": "Do not merge unchecked rows just because the titles match.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "按 BV ID 为 B 站视频档案去重",
+      "summary": "多个编辑链接指向同一视频时仍只计一条作品。",
+      "example": "虚构示例：两条输入都返回虚构 BV-A，视频计 1 条，保留 2 个原链接。",
+      "steps": [
+        "收集待核对的视频公开链接。",
+        "分列保存返回的 bvid 和原输入。",
+        "主档按 bvid 合并，历史中保留链接别名。"
+      ],
+      "caution": "bvid 缺失时，不根据标题自动合并。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "youtube-partial-video-editorial-handoff",
+    "actor": "youtube-video-tracker",
+    "source": "https://apify.com/magenta_courser/youtube-video-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "유튜브 부분 행을 콘텐츠 검수에서 분리하기",
+      "summary": "관측은 성공했어도 영상 상세가 부족한 행은 편집 검수를 미룹니다.",
+      "example": "가상 예시: A는 status=ok, detailLevel=partial입니다. 조회는 기록하되 상세 확인 목록에는 A를 남깁니다.",
+      "steps": [
+        "검토할 공개 영상 URL을 넣으세요.",
+        "status와 detailLevel을 서로 다른 열로 저장하세요.",
+        "다음 편집 단계에 필요한 필드가 비면 검수 대기로 표시하세요."
+      ],
+      "caution": "partial은 비공개를 뜻하지 않으며 빈 필드를 추정하지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Route partial YouTube rows to editorial review",
+      "summary": "Treat a readable observation and a complete metadata record as separate checks.",
+      "example": "Fictional example: A returns status=ok but detailLevel=partial. Keep its observed views and queue the metadata for review.",
+      "steps": [
+        "Submit the direct public video URLs.",
+        "Preserve status and detailLevel in different columns.",
+        "Mark rows pending when an editorially required field is missing."
+      ],
+      "caution": "Partial does not mean private; do not fill missing fields by guessing.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "把 YouTube 部分结果转给编辑复核",
+      "summary": "观测成功与元数据完整是两项独立检查。",
+      "example": "虚构示例：A 返回 status=ok、detailLevel=partial。保留已观测播放，元数据仍列为待查。",
+      "steps": [
+        "输入待查视频的公开直链。",
+        "分列保存 status 和 detailLevel。",
+        "缺少编辑所需字段时标为待核查。"
+      ],
+      "caution": "部分数据不等于私密，也不要猜测缺失字段。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "youtube-duration-slot-planning",
+    "actor": "youtube-video-tracker",
+    "source": "https://apify.com/magenta_courser/youtube-video-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "유튜브 재생 시간을 편집 슬롯 기준으로 정리하기",
+      "summary": "숫자가 있는 영상만 편집팀의 길이별 시청 계획에 넣습니다.",
+      "example": "가상 예시: A 95초, B 430초, C 길이 미표시입니다. 2분 검토 슬롯에는 A만 넣습니다.",
+      "steps": [
+        "공개 영상 링크를 넣고 columnFormat을 tracker로 고르세요.",
+        "durationSeconds를 초 단위로 정리하세요.",
+        "편집 슬롯 길이를 적용하되 길이 미확인 행은 따로 두세요."
+      ],
+      "caution": "동영상 길이는 평균 시청 시간이나 완료율이 아닙니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Use YouTube duration to plan editorial review slots",
+      "summary": "Schedule videos with observed duration rather than using engagement as a time estimate.",
+      "example": "Fictional example: A is 95 seconds, B is 430 and C is unknown. Put only A in a two-minute review slot.",
+      "steps": [
+        "Submit public links and choose the tracker column format.",
+        "Keep durationSeconds in seconds.",
+        "Apply the slot limit and hold rows with unknown duration separately."
+      ],
+      "caution": "Video length is not average watch time or completion rate.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "用 YouTube 视频时长分配编辑审看时段",
+      "summary": "按已观测时长安排审看，不用互动指标估算用时。",
+      "example": "虚构示例：A 为 95 秒、B 为 430 秒、C 时长未知；两分钟时段只安排 A。",
+      "steps": [
+        "输入公开视频链接并选择 tracker 列格式。",
+        "按秒保留 durationSeconds。",
+        "应用审看时限，未知时长单列。"
+      ],
+      "caution": "作品时长不等于平均观看时长或完播率。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "youtube-rounded-like-ties",
+    "actor": "youtube-video-tracker",
+    "source": "https://apify.com/magenta_courser/youtube-video-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "유튜브 좋아요 근삿값을 순위 결정에서 다루기",
+      "summary": "화면 반올림의 차이로 두 영상의 순서를 단정하지 않습니다.",
+      "example": "가상 예시: A와 B에 모두 ‘1.2K’가 나오고 근사 표시가 있습니다. 좋아요 순위는 공동 또는 미확정으로 둡니다.",
+      "steps": [
+        "확인할 공개 영상 직접 링크를 모으세요.",
+        "likesRaw와 likesIsApprox를 보고서에 보관하세요.",
+        "표시 정밀도가 부족하면 같은 구간으로 묶고 다른 근거를 확인하세요."
+      ],
+      "caution": "정밀도가 낮을 때 표시값을 정확한 개수로 다시 쓰면 안 됩니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Handle ties in rounded YouTube like counts",
+      "summary": "Avoid ranking videos by differences smaller than the counter’s usable precision.",
+      "example": "Fictional example: A and B both display “1.2K” with approximation flags. Mark their order tied or unresolved.",
+      "steps": [
+        "Collect direct public video links.",
+        "Save likesRaw and likesIsApprox in the review sheet.",
+        "Group counts at their available precision; consult a different signal for a decision."
+      ],
+      "caution": "A rounded display is not an exact count.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "处理 YouTube 近似点赞数导致的并列",
+      "summary": "不要按小于计数可用精度的差异给视频排名。",
+      "example": "虚构示例：A、B 都显示“1.2K”且有近似标记，排名标为并列或待定。",
+      "steps": [
+        "收集公开视频直链。",
+        "在复核表保留 likesRaw 与 likesIsApprox。",
+        "按可用精度分箱，必要时采用其他依据。"
+      ],
+      "caution": "舍入显示不是精确计数。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "tiktok-save-for-later-brief",
+    "actor": "tiktok-video-tracker",
+    "source": "https://apify.com/magenta_courser/tiktok-video-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "틱톡 저장과 좋아요로 재사용 소재 검토하기",
+      "summary": "참고용 시리즈를 편집할 때 저장 수를 좋아요와 분리합니다.",
+      "example": "가상 예시: A는 좋아요 220·저장 13, B는 좋아요 130·저장 70입니다. 가상 팀은 B의 설명 구성을 리뷰합니다.",
+      "steps": [
+        "확인할 공개 영상 주소를 직접 입력하세요.",
+        "저장 collectCount와 좋아요 diggCount를 분리해 표에 두세요.",
+        "시청 규모와 공개 후 시간이 비슷한 영상끼리 검토하세요."
+      ],
+      "caution": "저장은 실제 다시 보기, 구매 의사, 구매 전환의 증거가 아닙니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Use TikTok saves to shortlist reference-worthy formats",
+      "summary": "Separate saves from likes when planning a series people might keep for later.",
+      "example": "Fictional example: A has 220 likes and 13 saves; B has 130 likes and 70 saves. The sample team reviews B’s explanatory structure.",
+      "steps": [
+        "Enter direct public video URLs.",
+        "Keep collectCount and diggCount in separate columns.",
+        "Compare videos with similar play counts and time since publication."
+      ],
+      "caution": "A save does not prove a repeat view, buying intent or conversion.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "用 TikTok 收藏筛选值得研究的内容形式",
+      "summary": "计划参考型系列时，把收藏和点赞分开看。",
+      "example": "虚构示例：A 有 220 个赞、13 次收藏；B 有 130 个赞、70 次收藏。示例团队先看 B 的讲解结构。",
+      "steps": [
+        "直接输入公开视频链接。",
+        "分别保存 collectCount 和 diggCount。",
+        "在播放规模和发布时长相近的视频间做比较。"
+      ],
+      "caution": "收藏不证明重看、购买意愿或转化。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "tiktok-caption-language-triage",
+    "actor": "tiktok-video-tracker",
+    "source": "https://apify.com/magenta_courser/tiktok-video-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "틱톡 캡션 언어별 번역 대기열 만들기",
+      "summary": "반환된 캡션 언어를 검수 힌트로만 사용합니다.",
+      "example": "가상 예시: A의 textLanguage는 zh, B는 미표시입니다. A는 중국어 검수로, B는 언어 수동 확인으로 보냅니다.",
+      "steps": [
+        "검토 권한이 있는 공개 영상 직접 링크를 넣으세요.",
+        "text와 textLanguage를 함께 내보내세요.",
+        "언어 코드가 없거나 실제 캡션과 다르면 수동 검수로 넘기세요."
+      ],
+      "caution": "캡션 언어 코드로 작성자 국적이나 청중 위치를 판단할 수 없습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Build a TikTok caption translation queue",
+      "summary": "Use the returned caption language as a triage hint, not as demographic evidence.",
+      "example": "Fictional example: A returns zh and B has no code. Route A to Chinese copy review and B to manual language identification.",
+      "steps": [
+        "Submit authorized direct public video links.",
+        "Export text alongside textLanguage.",
+        "Manually check missing codes or conflicts with the visible caption."
+      ],
+      "caution": "Caption language does not establish creator nationality or audience location.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "建立 TikTok 字幕文案翻译队列",
+      "summary": "把返回的文案语言当作分流提示，不将其当作人口属性。",
+      "example": "虚构示例：A 返回 zh，B 没有代码。A 进入中文文案审核，B 交给人工识别语言。",
+      "steps": [
+        "输入获授权的公开视频直链。",
+        "一起导出 text 与 textLanguage。",
+        "代码缺失或和实际文案不符时人工确认。"
+      ],
+      "caution": "文案语言不代表作者国籍或受众所在地。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "tiktok-seven-day-measurement-sheet",
+    "actor": "tiktok-video-tracker",
+    "source": "https://apify.com/magenta_courser/tiktok-video-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "틱톡 7일 증분을 직전 관측 차이와 구분하기",
+      "summary": "가운데 관측이 있어도 주간 보고서는 지정한 양끝으로 계산합니다.",
+      "example": "가상 예시: 3일 800회, 6일 920회, 10일 1,100회입니다. 7일 변화는 +300이며 직전 변화 +180과 다릅니다.",
+      "steps": [
+        "같은 공개 영상 URL을 여러 번 관측해 저장하세요.",
+        "scrapedAt과 이전 관측 시각을 원본으로 남기세요.",
+        "정해 둔 시작·끝 관측값으로 원하는 기간 증분을 직접 계산하세요."
+      ],
+      "caution": "첫 관측 변화는 비어 있을 수 있고 직전 증분이 자동으로 주간 값을 뜻하지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Calculate a seven-day TikTok gain from the intended endpoints",
+      "summary": "Do not mistake a last-run change for a weekly gain when midweek readings exist.",
+      "example": "Fictional example: Counts are 800 on the 3rd, 920 on the 6th and 1,100 on the 10th. The seven-day gain is 300, not the last-step gain of 180.",
+      "steps": [
+        "Store repeat observations for the same public URL.",
+        "Keep scrapedAt and the prior observation timestamp.",
+        "Calculate the requested interval from its explicitly selected endpoint counts."
+      ],
+      "caution": "A first observation has no change; the previous-run change is not automatically weekly.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "用正确端点计算 TikTok 七天增量",
+      "summary": "一周内有中间读数时，不把本次对上次的差值当作周增量。",
+      "example": "虚构示例：3 日 800 次、6 日 920 次、10 日 1,100 次；七天增 300，并非最近一次增 180。",
+      "steps": [
+        "保存同一公开视频链接的多次观测。",
+        "保留 scrapedAt 和上次观测时间。",
+        "用选定区间起终点的计数计算变化。"
+      ],
+      "caution": "首次观测没有变化量，而上次差值也不会自动代表一周。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "google-ads-website-id-resolution",
+    "actor": "google-youtube-ads-scraper",
+    "source": "https://apify.com/magenta_courser/google-youtube-ads-scraper",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "구글 광고 조사에서 도메인과 광고주 ID를 대조하기",
+      "summary": "사이트로 시작한 예비 탐색 결과를 고정 광고주 관측으로 넘깁니다.",
+      "example": "가상 예시: 가상 도메인 조회에 Advertiser A가 나오지만 의뢰 기록은 B입니다. 두 결과를 섞지 않고 확인이 끝날 때까지 보류합니다.",
+      "steps": [
+        "공개 광고 투명성 자료에서 조사할 도메인과 광고주 이름을 확인하세요.",
+        "도메인 입력으로 반환된 광고주가 의뢰 대상과 맞는지 비교하세요.",
+        "확인 가능한 광고주 ID를 고정해 후속 결과를 별도 보관하세요."
+      ],
+      "caution": "사이트 연결이 보인다고 회사의 소유 관계나 국가별 광고 집행을 확정할 수 없습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Reconcile a website and advertiser ID before Google ad monitoring",
+      "summary": "Move from website discovery to a confirmed advertiser scope before comparing creatives.",
+      "example": "Fictional example: A fictional domain lookup surfaces Advertiser A, while the brief says B. Hold them apart until the entity check is done.",
+      "steps": [
+        "Review the target domain and advertiser name in public transparency materials.",
+        "Check that the website-based result matches the intended advertiser.",
+        "Use the verified advertiser ID for a separately labeled follow-up collection."
+      ],
+      "caution": "A domain association does not confirm company ownership or delivery in any country.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "监测 Google 广告前核对网站和广告主 ID",
+      "summary": "先用网站发现目标，确认广告主后再比较素材。",
+      "example": "虚构示例：虚构域名查到广告主 A，但任务指定广告主 B。主体未核实前不要合并。",
+      "steps": [
+        "在公开透明度资料中核对目标域名和广告主名称。",
+        "检查网站查询返回的广告主是否符合任务目标。",
+        "后续使用已核实的广告主 ID，并单独标记调查范围。"
+      ],
+      "caution": "域名关联不证明公司所有权或某国家实际投放。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "google-ads-creative-observed-changes",
+    "actor": "google-youtube-ads-scraper",
+    "source": "https://apify.com/magenta_courser/google-youtube-ads-scraper",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "구글 광고 관측 변화로 소재 검토 작업 만들기",
+      "summary": "두 관측에서 달라진 광고를 검토하되 게시 시작일이나 광고 성과는 추정하지 않습니다.",
+      "example": "가상 예시: 가상 소재 A가 두 번째 스냅샷에서 처음 관측됐습니다. A는 ‘신규 검토’로 분류하되 그날 시작했다고 쓰지 않습니다.",
+      "steps": [
+        "검증된 공개 광고주 ID나 사이트 범위를 기록하세요.",
+        "같은 범위의 두 관측 결과와 날짜를 비교하세요.",
+        "새로 관측하거나 상태가 달라진 소재만 사람이 확인할 목록으로 만드세요."
+      ],
+      "caution": "공개 관측 변화는 예산, 노출, 광고 시작 시점의 독립 증거가 아닙니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Turn observed Google ad changes into a creative review queue",
+      "summary": "Flag changed observations for inspection without guessing launch dates or performance.",
+      "example": "Fictional example: Fictional creative A first appears in the second snapshot. Queue A as newly observed rather than launched that day.",
+      "steps": [
+        "Record the verified public advertiser ID or website scope.",
+        "Compare two dated observations under the same scope.",
+        "Queue newly observed or changed creatives for a human review."
+      ],
+      "caution": "An observed change does not independently establish budget, impressions or a launch date.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "把 Google 广告观测变化整理成素材待审清单",
+      "summary": "只把变化送去审核，不猜启动日期或广告效果。",
+      "example": "虚构示例：虚构素材 A 在第二次快照首次出现。标记“新观测待审”，不写“当天启动”。",
+      "steps": [
+        "记录已核实的公开广告主 ID 或网站范围。",
+        "按同一范围比较有日期的两次观测。",
+        "把首次出现或发生变化的素材列入人工审核。"
+      ],
+      "caution": "观测变化不独立证明预算、曝光或启动日期。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "meta-ads-keyword-to-page-scope",
+    "actor": "meta-ads-library-scraper",
+    "source": "https://apify.com/magenta_courser/meta-ads-library-scraper",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "메타 광고 키워드 결과에서 비슷한 이름의 광고 페이지 분리하기",
+      "summary": "검색에서는 후보만 찾고 공식 페이지가 확인된 뒤 비교합니다.",
+      "example": "가상 예시: 키워드 ‘Demo Labs’에 가상 페이지 A와 B가 모두 나옵니다. 의뢰 대상은 A로 확인돼 A의 ID로만 후속 자료를 분리합니다.",
+      "steps": [
+        "공개 광고 라이브러리의 키워드로 후보를 좁히세요.",
+        "원문에서 참조할 페이지를 확인하고 페이지 ID를 기록하세요.",
+        "같은 페이지 ID의 결과만 후속 비교에 포함하세요."
+      ],
+      "caution": "비슷한 이름이나 검색어 일치는 회사나 광고주가 동일하다는 증거가 아닙니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Move from ambiguous Meta ad keywords to a verified Page scope",
+      "summary": "Treat keyword search as discovery, then use a verified Page for comparison.",
+      "example": "Fictional example: The fictional “Demo Labs” query returns Pages A and B. Only A matches the brief; use A’s verified ID for follow-up.",
+      "steps": [
+        "Narrow the candidate set using a public Ad Library keyword.",
+        "Confirm the relevant Page at the source and record its ID.",
+        "Limit later comparisons to the same verified Page scope."
+      ],
+      "caution": "A matching keyword or similar display name does not establish advertiser identity.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "从含糊的 Meta 广告关键词收敛到已核实主页",
+      "summary": "关键词只用来发现候选，后续比较使用已核实主页。",
+      "example": "虚构示例：虚构关键词“Demo Labs”同时返回 A、B 两个主页，只有 A 符合任务；后续仅用已核实的 A 主页 ID。",
+      "steps": [
+        "先用公开广告资料库的关键词缩小范围。",
+        "在来源核实目标主页并记录 ID。",
+        "后续仅比较同一已核实主页范围。"
+      ],
+      "caution": "关键词命中或名称相似不能证明广告主相同。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "weibo-repost-wrapper-ownership",
+    "actor": "weibo-post-tracker",
+    "source": "https://apify.com/magenta_courser/weibo-post-tracker",
+    "ko": {
+      "topic": "소셜·광고 운영",
+      "title": "웨이보 재게시 행에서 원본 영상 성과를 빼기",
+      "summary": "재게시 글 자체 수치와 원본 게시물 수치를 다른 기록으로 보관합니다.",
+      "example": "가상 예시: A는 isRepost=true이고 재게시 12회입니다. 원본 영상 B의 12회라고 기록하지 않습니다.",
+      "steps": [
+        "검토할 공개 게시물의 직접 URL을 넣으세요.",
+        "isRepost로 재게시 행과 원본 행을 구분하세요.",
+        "원본이 필요한 경우 별도로 확인한 원본 공개 링크로 관측하세요."
+      ],
+      "caution": "재게시 행의 자체 지표를 원본 영상과 합치지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Social and ad operations",
+      "title": "Keep Weibo repost-wrapper metrics with the wrapper",
+      "summary": "Preserve the repost’s own counters separately from the original post.",
+      "example": "Fictional example: A has isRepost=true and 12 reposts. Do not assign those 12 reposts to original video B.",
+      "steps": [
+        "Enter the documented direct public post URLs.",
+        "Use isRepost to separate wrappers from originals.",
+        "If needed, observe the separately verified direct public link of the original."
+      ],
+      "caution": "Do not add the wrapper’s counters to the original video’s metrics.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "社交与广告运营",
+      "title": "把微博转发帖的计数留在转发帖记录中",
+      "summary": "转发帖自身计数与原帖数据分开保存。",
+      "example": "虚构示例：A 的 isRepost=true，转发数为 12。不要把这 12 次归给原视频 B。",
+      "steps": [
+        "输入已核实的公开帖子直链。",
+        "用 isRepost 区分转发帖和原帖。",
+        "如需原帖指标，单独核实其公开直链再观测。"
+      ],
+      "caution": "不要把转发帖计数加进原视频指标。",
+      "example_only": true
+    }
+  }
+]

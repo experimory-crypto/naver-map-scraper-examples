@@ -1,0 +1,936 @@
+[
+  {
+    "slug": "daiso-box-quantity-ranking-brief",
+    "actor": "daiso-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/daiso-ranking-scraper",
+    "ko": {
+      "topic": "묶음 재고",
+      "title": "다이소 낱개 진열 후보에서 박스 상품 구분하기",
+      "summary": "같은 다이소 랭킹에서 낱개 진열 후보를 검토할 때 박스 상품의 영향을 분리합니다.",
+      "example": "가상 상위 5개 중 2개가 박스 전용이면, 낱개 진열 검토표에는 나머지 3개만 남깁니다.",
+      "steps": [
+        "bestsellers 모드에서 카테고리와 period를 정합니다.",
+        "excludeBoxProducts를 적용한 별도 내보내기를 만듭니다.",
+        "판매 단위를 상품 페이지에서 확인하고 낱개 진열 후보만 넘깁니다."
+      ],
+      "caution": "박스 상품 제외 결과는 새로운 전체 랭킹도 아니고 개당 가격 검증도 아닙니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Pack sourcing",
+      "title": "Separate box listings from Daiso single-item candidates",
+      "summary": "Keep box listings from distorting a shortlist for single-unit merchandising.",
+      "example": "If two of five fictional ranked items are box-only, hand off the other three for single-item review.",
+      "steps": [
+        "Choose a category and period in bestsellers mode.",
+        "Build a separate export using excludeBoxProducts.",
+        "Verify the selling unit on each listing before handing off candidates."
+      ],
+      "caution": "A box-excluded export is not a new overall ranking or a verified per-unit price.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "包装采购",
+      "title": "在大创单件陈列候选中剔除整箱商品",
+      "summary": "为单件陈列选品时，单独处理大创排行榜里的整箱商品。",
+      "example": "虚构前五名中两项只按整箱卖，单件陈列的审核名单保留其余三项。",
+      "steps": [
+        "在 bestsellers 模式选择品类和 period。",
+        "用 excludeBoxProducts 制作单独的导出表。",
+        "在商品页确认销售单位，再交接候选名单。"
+      ],
+      "caution": "剔除整箱后的结果不是新总榜，也不能验证单件价格。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "daiso-subcategory-mapping-control",
+    "actor": "daiso-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/daiso-ranking-scraper",
+    "ko": {
+      "topic": "상품 분류",
+      "title": "다이소 진열표와 세부 카테고리 코드 연결하기",
+      "summary": "카테고리 이름이 비슷할 때 부모 경로와 코드로 스캔 대상을 고정합니다.",
+      "example": "가상 내부 ‘정리함’ 담당자가 후보 두 개 중 부모가 ‘수납’인 코드만 선택합니다.",
+      "steps": [
+        "categoryTree 모드에서 name, parentName, categoryCode를 내보냅니다.",
+        "내부 진열 분류와 경로를 사람이 짝짓습니다.",
+        "선택한 categoryCodes를 category 모드에 넣고 SUMMARY 대상 목록을 확인합니다."
+      ],
+      "caution": "매장 진열 분류와 온라인 분류가 동일하다고 가정하지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Assortment mapping",
+      "title": "Map a shelf plan to exact Daiso subcategory codes",
+      "summary": "Use a parent category and exact code when similar labels are ambiguous.",
+      "example": "A fictional “organizers” planner chooses the code under “storage” rather than another similarly named branch.",
+      "steps": [
+        "Export name, parentName, and categoryCode in categoryTree mode.",
+        "Review and map the online path to your internal shelf taxonomy.",
+        "Use the selected categoryCodes in category mode and check the target list in SUMMARY."
+      ],
+      "caution": "The online taxonomy need not match a physical store’s shelf plan.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "品类映射",
+      "title": "给大创货架计划匹配准确的子品类代码",
+      "summary": "同名或近似名称有歧义时，用父类和代码锁定采集目标。",
+      "example": "虚构的“整理盒”有两个近似名称，选品人员只选父类为“收纳”的代码。",
+      "steps": [
+        "在 categoryTree 模式导出 name、parentName 和 categoryCode。",
+        "人工将线上路径与内部货架分类配对。",
+        "在 category 模式使用选定的 categoryCodes，并核对 SUMMARY 的目标清单。"
+      ],
+      "caution": "线上分类不等于实体店货架分类。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "daiso-two-period-test-sample",
+    "actor": "daiso-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/daiso-ranking-scraper",
+    "ko": {
+      "topic": "상품 발견",
+      "title": "다이소 급상승과 주간 상위 후보를 다른 용도로 쓰기",
+      "summary": "급상승 후보와 주간 상위 후보를 한 번의 매입 판단으로 합치지 않습니다.",
+      "steps": [
+        "bestsellers에서 동일 카테고리의 risingNow와 weekly 결과를 따로 수집합니다.",
+        "상품 ID를 연결하고 두 period의 순위와 수집 시각을 분리합니다.",
+        "급상승 전용 후보와 양쪽 관측 후보를 다른 검토함으로 보냅니다."
+      ],
+      "caution": "주간 상위권 미관측은 주간 판매량 0이라는 뜻이 아닙니다.",
+      "headers": [
+        "상품",
+        "급상승",
+        "주간 상위",
+        "다음 작업"
+      ],
+      "rows": [
+        [
+          "A",
+          "2위",
+          "관측 안 됨",
+          "추가 관찰"
+        ],
+        [
+          "B",
+          "9위",
+          "4위",
+          "주간 비교표에 포함"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Product discovery",
+      "title": "Use Daiso’s rising and weekly lists for different decisions",
+      "summary": "Keep discovery signals separate from evidence used in an assortment review.",
+      "steps": [
+        "Collect risingNow and weekly separately for one bestsellers category.",
+        "Join by product ID while retaining period, rank, and capture time.",
+        "Route rising-only observations and overlap candidates to different queues."
+      ],
+      "caution": "Not observed in the weekly window does not mean zero weekly sales.",
+      "headers": [
+        "Product",
+        "Rising rank",
+        "Weekly rank",
+        "Next action"
+      ],
+      "rows": [
+        [
+          "A",
+          "2",
+          "Not observed",
+          "Watch again"
+        ],
+        [
+          "B",
+          "9",
+          "4",
+          "Add to weekly benchmark"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商品发现",
+      "title": "把大创飙升榜和周榜用于不同决策",
+      "summary": "不要把新品发现线索和周榜比较依据合成一个采购结论。",
+      "steps": [
+        "对同一品类分别采集 bestsellers 的 risingNow 与 weekly。",
+        "按商品 ID 关联，分别保留 period、排名和时间。",
+        "把仅见于飙升榜和两榜共见的商品放入不同复核队列。"
+      ],
+      "caution": "没进所观测周榜不等于周销量为零。",
+      "headers": [
+        "商品",
+        "上升榜位次",
+        "周榜位次",
+        "下一步"
+      ],
+      "rows": [
+        [
+          "A",
+          "2",
+          "未见",
+          "继续观察"
+        ],
+        [
+          "B",
+          "9",
+          "4",
+          "加入周榜对照"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "daiso-run-recovery-coverage-gate",
+    "actor": "daiso-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/daiso-ranking-scraper",
+    "ko": {
+      "topic": "리포트 검수",
+      "title": "다이소 리포트에서 비교 가능한 목록만 갱신하기",
+      "summary": "같은 보고서 안에서도 불완전한 카테고리를 가려내 이전 기준을 보존합니다.",
+      "example": "가상 주방 목록은 정상 종료, 문구 목록은 한도 중단이라면 주방만 갱신합니다.",
+      "steps": [
+        "주간 카테고리와 maxItems를 운영 표에 기록합니다.",
+        "SUMMARY에서 목록별 상태와 중단 사유를 읽습니다.",
+        "정상 목록만 교체하고 미완 목록에는 직전 정상 관측일을 표시합니다."
+      ],
+      "caution": "부분 수집 행이 있어도 누락 상품을 판매 중단으로 분류하지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Report QA",
+      "title": "Refresh only comparable Daiso lists in a retail report",
+      "summary": "Keep the last good baseline when one category in a shared report is incomplete.",
+      "example": "If fictional kitchen completed and stationery hit a limit, refresh only kitchen.",
+      "steps": [
+        "Record the weekly categories and maxItems in the operations sheet.",
+        "Read per-list status and stop reason in SUMMARY.",
+        "Replace only successful lists and mark the last good observation date on incomplete lists."
+      ],
+      "caution": "A partial export containing rows does not establish that absent products stopped selling.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "报表质检",
+      "title": "只更新大创零售报告中可比较的列表",
+      "summary": "共用报表里某个品类不完整时，保留它上次可靠的基线。",
+      "example": "虚构的厨房用品正常完成，文具触及上限，则只更新厨房。",
+      "steps": [
+        "在运营表记录周榜品类和 maxItems。",
+        "在 SUMMARY 查看各列表状态和停止原因。",
+        "只替换成功列表，并给未完成列表注明上次有效观测日期。"
+      ],
+      "caution": "部分导出有数据也不能证明缺失商品已停售。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "ikea-country-search-local-terms",
+    "actor": "ikea-prices-all-countries",
+    "source": "https://apify.com/magenta_courser/ikea-prices-all-countries",
+    "ko": {
+      "topic": "상품 발견",
+      "title": "IKEA 여러 나라에서 일반 상품명을 현지어로 조사하기",
+      "summary": "국가별 일반 명칭 검색이 다르게 동작할 때 조달 후보 발굴을 분리합니다.",
+      "example": "가상 한국 ‘책장’과 일본 ‘本棚’에서 다른 품번이 발견되면 후보로 나누고 동일품으로 합치지 않습니다.",
+      "steps": [
+        "국가마다 적합한 현지어를 고르고 searchQueries를 별도 실행에 넣습니다.",
+        "관측 결과에서 국가와 품번을 함께 저장합니다.",
+        "동일품 검토 단계에서는 이름 대신 확인한 articleNumberGlobal을 비교합니다."
+      ],
+      "caution": "일반 검색 결과의 차이는 국가별 취급 상품 전수조사가 아닙니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Product discovery",
+      "title": "Research generic IKEA product names in local languages",
+      "summary": "Build country-level sourcing discovery lists using the local term for each market.",
+      "example": "If fictional Korean “책장” and Japanese “本棚” surface different item numbers, keep separate candidates rather than merging them.",
+      "steps": [
+        "Choose local terms and submit searchQueries separately by country.",
+        "Save the country and article number together.",
+        "When checking identity later, match a verified articleNumberGlobal, not a name."
+      ],
+      "caution": "Differences across search results are not a census of local assortment.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "商品发现",
+      "title": "用本地语言搜索各国 IKEA 通用商品名称",
+      "summary": "为每个市场用当地通用词搜索，分别建立采购候选名单。",
+      "example": "若虚构的韩国词“책장”和日本词“本棚”找到不同货号，先分别保留，不合并。",
+      "steps": [
+        "为各国选择当地词语，分别提交 searchQueries。",
+        "保存结果时同时保留国家和货号。",
+        "确认是不是同款时，核对 articleNumberGlobal，不用名称猜测。"
+      ],
+      "caution": "搜索结果的差异不等于当地市场的全量商品差异。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "ikea-exclude-unconverted-markets",
+    "actor": "ikea-prices-all-countries",
+    "source": "https://apify.com/magenta_courser/ikea-prices-all-countries",
+    "ko": {
+      "topic": "가격 QA",
+      "title": "IKEA 최저가 국가 표에서 환산 불가 국가 따로 보기",
+      "summary": "가격이 있어도 환율 변환이 되지 않으면 비교 대상에서 분리합니다.",
+      "example": "가상 표에 한국 €80·독일 €85·사우디 350 SAR가 있고 사우디 환산이 비면, 한국은 두 환산 국가 중 최저입니다.",
+      "steps": [
+        "하나의 품번과 확인할 countries를 설정합니다.",
+        "요약의 notComparedCountries와 통화 원본값을 함께 읽습니다.",
+        "환산된 국가 개수를 최저 표시가 옆에 적고 환산 불가 행을 분리합니다."
+      ],
+      "caution": "통화 비교에는 결제 환율, 현지 세금 차이, 배송, 조립이 반영되지 않을 수 있습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Price QA",
+      "title": "Keep unconverted IKEA markets out of converted price rankings",
+      "summary": "Separate a market with a local price but no currency conversion.",
+      "example": "With fictional Korea €80, Germany €85, and Saudi Arabia 350 SAR unconverted, Korea is lowest among the two converted markets only.",
+      "steps": [
+        "Specify one article number and the countries to check.",
+        "Read notComparedCountries alongside original currencies and prices.",
+        "Label the count of converted markets and list unconverted rows separately."
+      ],
+      "caution": "The currency comparison may omit payment exchange rates, tax differences, delivery, and assembly.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "价格质检",
+      "title": "跨国 IKEA 价格排序单列未换算市场",
+      "summary": "某市场有本币报价但没有换算值时，不纳入已换算排序。",
+      "example": "虚构韩国为 €80、德国为 €85、沙特为 350 SAR 且未换算；韩国只在已换算的两国中最低。",
+      "steps": [
+        "指定一个货号和需检查的 countries。",
+        "并排查看 notComparedCountries、原始货币和原价。",
+        "注明参与换算比较的市场数量，单列未换算报价。"
+      ],
+      "caution": "换算比较可能不含支付汇率、税制差异、配送及安装费。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "ikea-compare-tax-basis",
+    "actor": "ikea-prices-all-countries",
+    "source": "https://apify.com/magenta_courser/ikea-prices-all-countries",
+    "ko": {
+      "topic": "가격 검수",
+      "title": "IKEA 국가별 가격 비교 전에 세금 기준을 맞추기",
+      "summary": "세금이 포함된 표시가와 세전 표시가를 구매 예산의 같은 열에 놓지 않습니다.",
+      "example": "가상 미국 $90은 세전이고 독일 환산 $95는 세금 포함입니다. 미국에 가상 8%를 적용하면 $97.20으로 백분율과 출처를 별도 기록합니다.",
+      "steps": [
+        "같은 품번을 두 국가에서 수집하고 표시 통화를 남깁니다.",
+        "보고서에 국가별 표시가의 세금 포함 여부를 표기합니다.",
+        "별도 지역세 근거가 있을 때만 예산용 조정 열을 만들고 표시가를 덮어쓰지 않습니다."
+      ],
+      "caution": "가상 세율은 실제 세율이 아니며 Actor가 지역세나 수입 비용을 계산하지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Price QA",
+      "title": "Align tax basis before comparing IKEA country prices",
+      "summary": "Keep pre-tax and tax-inclusive display prices out of the same purchase-budget column.",
+      "example": "A fictional US $90 is pre-tax and a converted German $95 includes tax. An illustrative 8% US adjustment gives $97.20; log the rate separately.",
+      "steps": [
+        "Collect the same article for two countries and retain the original currency.",
+        "Label whether each market’s display price includes tax.",
+        "Use a separate budget estimate only when you have a sourced local tax basis."
+      ],
+      "caution": "The illustrative rate is not tax guidance; the Actor does not calculate local tax or import costs.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "价格审核",
+      "title": "比较 IKEA 各国价格前先注明含税口径",
+      "summary": "采购预算里不要把未税标价与含税标价混在同一列。",
+      "example": "虚构美国标价 $90 未税，德国换算 $95 含税；若仅示例采用美国 8%，调整后为 $97.20，税率要单列。",
+      "steps": [
+        "对两个国家采集同一货号，保留原币。",
+        "注明各市场页面标价是否含税。",
+        "只有掌握可靠本地税务依据时才加预算估算列，不覆盖页面标价。"
+      ],
+      "caution": "示例税率不是真实税率，Actor 不计算地方税或进口费用。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "ikea-category-cap-catalog-brief",
+    "actor": "ikea-prices-all-countries",
+    "source": "https://apify.com/magenta_courser/ikea-prices-all-countries",
+    "ko": {
+      "topic": "상품 발견",
+      "title": "IKEA 카테고리별 후보 수 비교에서 조회 한도 공개하기",
+      "summary": "국가별 카테고리 스캔의 상한을 명시해 후보 수를 상품 총량처럼 제시하지 않습니다.",
+      "example": "가상 국가 A가 상한 24개를 모두 채우고 B가 15개를 반환하면, ‘관측 24 대 15’라고만 표시합니다.",
+      "steps": [
+        "검증한 categoryIds와 countries를 선정합니다.",
+        "같은 maxResultsPerSearch를 두 국가에 적용합니다.",
+        "행 수, 상한, 국가 상태를 표에 넣고 상한 도달을 표시합니다."
+      ],
+      "caution": "같은 카테고리 ID도 국가별 구성과 분류가 완전히 일치하지 않을 수 있습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Assortment discovery",
+      "title": "Disclose caps in IKEA category candidate counts",
+      "summary": "Make clear that a bounded country scan is not a total assortment count.",
+      "example": "If fictional A reaches a cap of 24 and B returns 15, report “24 vs 15 observed” only.",
+      "steps": [
+        "Choose verified categoryIds and countries.",
+        "Use the same maxResultsPerSearch for both markets.",
+        "Show count, cap, and country status, and flag cap hits."
+      ],
+      "caution": "A shared category ID does not guarantee identical local categorization or coverage.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "商品发现",
+      "title": "比较 IKEA 品类候选数时注明查询上限",
+      "summary": "明确各国品类扫描设有上限，不能把候选数当成总货量。",
+      "example": "虚构市场 A 达到 24 条上限、B 返回 15 条，只写“观测到 24 对 15”。",
+      "steps": [
+        "选择经核对的 categoryIds 和 countries。",
+        "两个市场使用相同的 maxResultsPerSearch。",
+        "表中列出数量、上限、国家状态，并标注触顶结果。"
+      ],
+      "caution": "相同品类编号也不能保证各国分类和覆盖完全一致。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "ohouse-coupon-vs-listed-budget",
+    "actor": "ohouse-scraper",
+    "source": "https://apify.com/magenta_courser/ohouse-scraper",
+    "ko": {
+      "topic": "상품 예산",
+      "title": "오늘의집 쿠폰 표시가를 확정 지출과 분리하기",
+      "summary": "기본 표시가로 예산을 잡고 공개 쿠폰 가격은 별도 시나리오로 둡니다.",
+      "example": "가상 표시가 59,000원·쿠폰가 49,000원이라면 59,000원을 기본, 10,000원을 조건부 절감으로 적습니다.",
+      "steps": [
+        "상품 행에서 price와 couponPrice를 분리합니다.",
+        "쿠폰 적용 조건을 판매 페이지에서 확인합니다.",
+        "비용표에는 두 가격과 쿠폰 확인 여부를 따로 기입합니다."
+      ],
+      "caution": "couponPrice 표시는 보유 여부나 결제 적용을 보장하지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Purchase budgeting",
+      "title": "Keep Ohouse coupon prices separate from committed spend",
+      "summary": "Budget from the displayed selling price and treat coupons as a separate scenario.",
+      "example": "A fictional ₩59,000 displayed price and ₩49,000 coupon price mean a ₩59,000 base budget and a conditional ₩10,000 saving.",
+      "steps": [
+        "Read price and couponPrice separately.",
+        "Check coupon terms on the listing.",
+        "Record both values and coupon verification status in the cost sheet."
+      ],
+      "caution": "A displayed coupon price does not guarantee eligibility or checkout application.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "采购预算",
+      "title": "把 Ohouse 优惠券标价与确定支出分开",
+      "summary": "用页面售价编制预算，将券后价另列为条件情景。",
+      "example": "虚构页面售价 59,000 韩元、券后 49,000 韩元，基础预算为 59,000，条件节省为 10,000。",
+      "steps": [
+        "分别读取 price 和 couponPrice。",
+        "在销售页面核对用券条件。",
+        "费用表分别记录两种价格和用券核实状态。"
+      ],
+      "caution": "显示券后价不保证买家有资格或能在结算时使用。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "ohouse-save-vs-feedback-queue",
+    "actor": "ohouse-scraper",
+    "source": "https://apify.com/magenta_courser/ohouse-scraper",
+    "ko": {
+      "topic": "콘텐츠 기획",
+      "title": "오늘의집 저장 수와 리뷰 수로 조사 후보 고르기",
+      "summary": "저장이 많고 리뷰가 적은 후보를 실물 조사 대상으로 따로 검토합니다.",
+      "example": "가상 A는 저장 600·리뷰 12, B는 저장 180·리뷰 90입니다. A를 우선 사진·설명 조사 후보로 둡니다.",
+      "steps": [
+        "동일한 카테고리 내에서 scrapCount와 reviewCount를 가져옵니다.",
+        "한쪽 지표가 누락된 행은 미확인으로 분리합니다.",
+        "저장은 많은데 리뷰 근거가 적은 후보의 상세 정보를 추가 점검합니다."
+      ],
+      "caution": "저장은 매출이 아니고, 두 누적 지표의 비율은 구매 전환율이 아닙니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Content planning",
+      "title": "Choose Ohouse research candidates from saves and reviews",
+      "summary": "Review heavily saved products with relatively little review evidence.",
+      "example": "Fictional A has 600 saves and 12 reviews, B has 180 saves and 90 reviews. Choose A for manual imagery and description review.",
+      "steps": [
+        "Get scrapCount and reviewCount from the same category.",
+        "Isolate rows missing either metric.",
+        "Inspect listing details for saved products with little review evidence."
+      ],
+      "caution": "Saves are not sales, and dividing two cumulative counters does not yield conversion.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "内容策划",
+      "title": "按 Ohouse 收藏数和评价数选择调研对象",
+      "summary": "把收藏多但评价依据少的商品单独列作调研候选。",
+      "example": "虚构 A 有 600 收藏、12 条评价，B 有 180 收藏、90 条评价；优先人工检查 A 的图片和说明。",
+      "steps": [
+        "在同一品类导出 scrapCount 和 reviewCount。",
+        "缺少任一指标的单列为未知。",
+        "进一步检查高收藏但评价少的商品详情。"
+      ],
+      "caution": "收藏不是销量，两个累计数字相除也不是转化率。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "ohouse-delivery-badge-audit",
+    "actor": "ohouse-scraper",
+    "source": "https://apify.com/magenta_courser/ohouse-scraper",
+    "ko": {
+      "topic": "구매 운영",
+      "title": "오늘의집 무료배송 조건을 상품 상세로 다시 확인하기",
+      "summary": "검색 배송 배지를 실제 비교표의 조건과 분리하여 확인합니다.",
+      "example": "가상 A는 무료배송, B는 조건부 무료배송이고 50,000원 이상이 기준입니다. 40,000원 주문에서 B를 무료로 계산하지 않습니다.",
+      "steps": [
+        "목록 행의 deliveryBadge를 기록합니다.",
+        "제품 상세 모드에서 알려진 deliveryFee와 freeDeliveryThreshold를 확인합니다.",
+        "조건부 상품은 주문액과 지역 확인 전 ‘견적 보류’로 표시합니다."
+      ],
+      "caution": "지역 추가비와 실제 주문 조합은 판매처 확인이 필요합니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Purchase operations",
+      "title": "Verify Ohouse free-delivery badges against listing details",
+      "summary": "Separate a delivery badge from the conditions that apply to a proposed order.",
+      "example": "Fictional A has free delivery; B is conditionally free at ₩50,000. A ₩40,000 order does not qualify for B’s free delivery.",
+      "steps": [
+        "Record deliveryBadge from the list row.",
+        "Check deliveryFee and freeDeliveryThreshold in product details when available.",
+        "Mark conditional items pending until order value and region are verified."
+      ],
+      "caution": "Check regional surcharges and checkout terms with the seller.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "采购运营",
+      "title": "用详情页核对 Ohouse 包邮标签和起送条件",
+      "summary": "列表配送标签和实际订单适用条件需要分别验证。",
+      "example": "虚构 A 直接包邮，B 满 50,000 韩元包邮；40,000 韩元的订单不能把 B 算成免费配送。",
+      "steps": [
+        "记录列表中的 deliveryBadge。",
+        "在商品详情中核对已公开的 deliveryFee 和 freeDeliveryThreshold。",
+        "条件不明的商品先标为待定，直至确认订单金额和地区。"
+      ],
+      "caution": "实际配送范围、地区附加费和结算规则要向销售方核实。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "ohouse-direct-product-rank-policy",
+    "actor": "ohouse-scraper",
+    "source": "https://apify.com/magenta_courser/ohouse-scraper",
+    "ko": {
+      "topic": "데이터 품질",
+      "title": "오늘의집 직접 URL 수집을 랭킹 보고에서 구분하기",
+      "summary": "제품 입력 순번으로 실제 랭킹을 잘못 채우지 않도록 기준을 만듭니다.",
+      "example": "가상 상품 A는 URL 입력 순서 1, 순위 없음이고 B는 실시간 랭킹 7위입니다. A를 1위로 표시하지 않습니다.",
+      "steps": [
+        "직접 URL 수집 행과 랭킹 행의 mode 또는 listType을 비교합니다.",
+        "rank가 있는 랭킹 목록만 순위 표에 넣습니다.",
+        "직접 URL 행은 inputIndex를 수집 순서로 표기해 별도 유지합니다."
+      ],
+      "caution": "직접 URL 데이터는 검색 노출이나 판매 순위를 뜻하지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Data quality",
+      "title": "Separate direct Ohouse product URLs from rank reporting",
+      "summary": "Prevent product URL input order from being mistaken for a rank.",
+      "example": "Fictional A has input order 1 and no rank; B has real-time rank 7. Do not display A as 1st.",
+      "steps": [
+        "Check mode or listType to distinguish direct URLs and rank lists.",
+        "Only use rows from rank lists with a rank in the ranking chart.",
+        "Keep direct URL rows separately and label inputIndex as input order."
+      ],
+      "caution": "A directly supplied URL does not demonstrate search visibility or sales rank.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "数据质量",
+      "title": "把 Ohouse 直接输入的网址从排行榜中分开",
+      "summary": "商品网址的输入顺序不能代替真实排名。",
+      "example": "虚构 A 输入顺序为 1 但没有排名，B 实时榜排第 7；不能把 A 标作第 1。",
+      "steps": [
+        "用 mode 或 listType 区分直输网址与排行榜。",
+        "只将有 rank 的排行榜行纳入排名表。",
+        "直输网址结果另存，并注明 inputIndex 是输入顺序。"
+      ],
+      "caution": "直输商品网址不代表搜索曝光或销售排名。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "korea-furniture-casamia-rating-gap",
+    "actor": "korea-furniture-prices",
+    "source": "https://apify.com/magenta_courser/korea-furniture-prices",
+    "ko": {
+      "topic": "상품 리서치",
+      "title": "까사미아 평점 누락을 저평가로 잘못 처리하지 않기",
+      "summary": "평점을 게시하지 않는 판매처는 별도 열에서 확인할 수 있게 분리합니다.",
+      "example": "가상 리바트 A는 4.6점·리뷰 30, 까사미아 B는 평점 없음·리뷰 30입니다. 평점 비교에는 A만 넣습니다.",
+      "steps": [
+        "같은 categories에서 stores를 선택합니다.",
+        "store별 rating과 reviewCount의 값 존재 여부를 검사합니다.",
+        "평점 비교표와 평점 비공개 후보 목록을 별도로 저장합니다."
+      ],
+      "caution": "평점 null은 0점이 아니며, 판매처 목록이 제공하는 범위만 비교합니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Assortment research",
+      "title": "Do not mistake missing Casamia ratings for low ratings",
+      "summary": "Keep stores with unpublished list ratings visible through a separate review queue.",
+      "example": "Fictional Livart A has 4.6 stars and 30 reviews; Casamia B has no observed rating and 30 reviews. Only A enters the rating comparison.",
+      "steps": [
+        "Choose stores under the same categories.",
+        "Check rating and reviewCount coverage by store.",
+        "Save a rating comparison and a separate queue for unpublished ratings."
+      ],
+      "caution": "A null rating is not zero, and the comparison uses only what each list publishes.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "商品研究",
+      "title": "不要把 Casamia 缺失评分当作低评分",
+      "summary": "榜单未公开评分的零售商要单列，仍保留为待复核候选。",
+      "example": "虚构 Livart A 为 4.6 星、30 条评价；Casamia B 未观测到评分、也有 30 条评价。评分表只纳入 A。",
+      "steps": [
+        "在相同 categories 下选择 stores。",
+        "按店检查 rating 和 reviewCount 是否可用。",
+        "分别保存评分对比表和评分未公开的复核队列。"
+      ],
+      "caution": "null 不是 0 分；只能比较各榜单实际发布的内容。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "korea-furniture-back-in-assortment",
+    "actor": "korea-furniture-prices",
+    "source": "https://apify.com/magenta_courser/korea-furniture-prices",
+    "ko": {
+      "topic": "상품 재입고",
+      "title": "국내 가구 판매처의 품절 해제 후보만 검토하기",
+      "summary": "가격 변경 알림과 판매처 목록의 품절 해제 후보를 분리합니다.",
+      "example": "가상 A는 이전 품절·이번 미품절, B는 가격만 5% 하락입니다. A만 재입고 확인 목록에 둡니다.",
+      "steps": [
+        "같은 stores, categories, sort, historyStoreName으로 반복 관측합니다.",
+        "각 행의 previousIsSoldOut과 isSoldOut을 비교합니다.",
+        "참에서 거짓으로 바뀐 행을 원문에서 확인한 후 후보로 유지합니다."
+      ],
+      "caution": "온라인 목록의 품절 해제는 특정 옵션이나 점포의 실재고를 보장하지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Assortment availability",
+      "title": "Review Korean furniture listings that switch out of sold-out status",
+      "summary": "Separate potential returns to availability from price edits.",
+      "example": "Fictional A was sold out before and is no longer flagged; B only drops 5% in price. Check A for availability.",
+      "steps": [
+        "Repeat observations with the same stores, categories, sort, and historyStoreName.",
+        "Compare previousIsSoldOut with isSoldOut on each row.",
+        "Review true-to-false candidates on the original listing."
+      ],
+      "caution": "A public flag change does not prove a specific variant or store has inventory.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "商品可用性",
+      "title": "复核韩国家具零售商取消售罄标记的商品",
+      "summary": "把可能恢复供货的商品与单纯调价区别对待。",
+      "example": "虚构 A 从售罄变为不再标记售罄，B 只降价 5%；只复核 A 的可用性。",
+      "steps": [
+        "用相同的 stores、categories、sort 和 historyStoreName 重复观察。",
+        "逐行比较 previousIsSoldOut 与 isSoldOut。",
+        "将从真变假的候选与原商品页核对。"
+      ],
+      "caution": "公开售罄标记变化不能证明某规格或门店实际有库存。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "japan-furniture-jan-null-identity",
+    "actor": "japan-home-furniture-prices",
+    "source": "https://apify.com/magenta_courser/japan-home-furniture-prices",
+    "ko": {
+      "topic": "상품 식별",
+      "title": "니토리와 무인양품의 JAN 누락을 식별 실패로 오해하지 않기",
+      "summary": "매장 고유 코드와 확인된 JAN을 다르게 써서 상품 식별표를 만듭니다.",
+      "example": "가상 무인양품 상품은 JAN이 있고 니토리 상품은 매장 코드만 있으면, 각각 다른 키로 둡니다.",
+      "steps": [
+        "source store와 productId를 원본 행에서 가져옵니다.",
+        "janCode가 있으면 별도 확인 키로 쓰고 니토리의 빈 값은 그대로 둡니다.",
+        "교차 비교 전에 상세 페이지에서 규격과 상품 정체를 검증합니다."
+      ],
+      "caution": "빈 JAN끼리 자동 병합하거나 다른 매장의 상품 코드를 같은 코드로 보지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Product identity",
+      "title": "Keep missing JAN values from breaking Nitori and MUJI identity matching",
+      "summary": "Use store-level IDs and verified JAN identifiers for different purposes.",
+      "example": "If fictional MUJI has a JAN but Nitori only has a store code, keep separate identity keys.",
+      "steps": [
+        "Read store and productId from the row.",
+        "Keep janCode as an optional lookup key and leave Nitori blanks intact.",
+        "Use product details to verify specifications before any cross-store match."
+      ],
+      "caution": "Never join missing JAN values or assume store codes have a shared namespace.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "商品识别",
+      "title": "不要因 JAN 缺失误判宜得利和无印良品商品身份",
+      "summary": "把店铺商品号和已核验的 JAN 作为不同的匹配字段。",
+      "example": "虚构无印良品商品有 JAN、宜得利只有店内货号时，两者使用不同身份键。",
+      "steps": [
+        "读取原始行中的 store 和 productId。",
+        "janCode 有值时作为可选查找键，宜得利缺失则原样保留。",
+        "跨店匹配前，在详情页核对规格及商品身份。"
+      ],
+      "caution": "不要把两个缺失的 JAN 自动合并，也不能假设各店货号共用编码空间。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "japan-furniture-sale-label-expiry",
+    "actor": "japan-home-furniture-prices",
+    "source": "https://apify.com/magenta_courser/japan-home-furniture-prices",
+    "ko": {
+      "topic": "프로모션 운영",
+      "title": "일본 가구 타임세일 표기에서 재확인 날짜 잡기",
+      "summary": "기간 한정가격 문구를 원문 그대로 남기고 확인 시점을 정합니다.",
+      "example": "가상 A가 ‘11/24까지’, B가 종료일 없는 ‘sale’이라면 A는 마감 직전, B는 만료 미확인으로 둡니다.",
+      "steps": [
+        "목록에서 isOnSale과 saleLabel을 기록합니다.",
+        "종료 문구가 있으면 원문과 공지 관측일을 보관합니다.",
+        "종료일 유무로 나누고 만료 전에 원문을 다시 확인합니다."
+      ],
+      "caution": "연도나 시간이 없는 라벨은 정확한 종료 타임스탬프가 아닙니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Promotion operations",
+      "title": "Plan rechecks from Japanese furniture sale labels",
+      "summary": "Retain the original time-limited sale wording and decide when to verify it again.",
+      "example": "Fictional A says “through 11/24” and B says only “sale.” Check A before the stated date and mark B’s expiry unknown.",
+      "steps": [
+        "Capture isOnSale and saleLabel from the list.",
+        "When a date appears, keep the original wording and capture date.",
+        "Separate dated and undated offers and verify the listing before expiry."
+      ],
+      "caution": "A label without a year or time is not a precise closing timestamp.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "促销运营",
+      "title": "用日本家具限时促销标签安排复核",
+      "summary": "保留限时标签原文，再决定何时重新核实。",
+      "example": "虚构 A 写“至 11/24”，B 只写“sale”；在注明日期前复核 A，B 标为结束时间未知。",
+      "steps": [
+        "记录列表的 isOnSale 和 saleLabel。",
+        "有结束日期时保留原文及观测日期。",
+        "区分有无到期标记，期限前再次核对原商品页。"
+      ],
+      "caution": "没有年份或具体时间的标签不能作为精确到期时间。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "au-grocery-gtin-match-confidence",
+    "actor": "australia-supermarket-prices",
+    "source": "https://apify.com/magenta_courser/australia-supermarket-prices",
+    "ko": {
+      "topic": "상품 식별",
+      "title": "호주 마트 동일 상품 교차 연결을 신뢰도별로 나누기",
+      "summary": "바코드가 한쪽에서만 제공될 때 같은 상품 연결의 증거를 등급으로 나눕니다.",
+      "example": "가상 A와 B는 브랜드·상품명·250g 일치, C는 같은 이름의 500g입니다. A/B만 비교 후보로 보내고 A/C는 보류합니다.",
+      "steps": [
+        "같은 categories를 선택해 stores별 productId, brand, name, size, barcode를 받습니다.",
+        "한쪽 바코드만으로 확정하지 않고 이름·규격·원문을 대조합니다.",
+        "확정, 후보, 비교 불가를 구분한 연결표를 보관합니다."
+      ],
+      "caution": "체인별 productId는 공통 키가 아니며 문서상 바코드는 울워스에서만 제공됩니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Product identity",
+      "title": "Grade cross-chain Australian grocery matches by confidence",
+      "summary": "Separate exact and candidate matches when barcode coverage is uneven.",
+      "example": "Fictional A and B share brand, name, and 250 g size; C shares the name but is 500 g. Review A/B and hold A/C.",
+      "steps": [
+        "Export productId, brand, name, size, and barcode by store from matching categories.",
+        "Cross-check names, pack sizes, and listings instead of confirming a match from a one-sided barcode.",
+        "Keep a mapping sheet with verified, candidate, and non-match states."
+      ],
+      "caution": "Store product IDs are not shared keys, and the documentation lists barcode coverage for Woolworths only.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "商品识别",
+      "title": "按置信度给澳洲超市的同款匹配分级",
+      "summary": "各零售商条码覆盖不同时，区分已验证与候选匹配。",
+      "example": "虚构 A、B 的品牌、名称和 250 克规格一致，C 同名却是 500 克；只复核 A/B，暂不匹配 A/C。",
+      "steps": [
+        "按同类品分别导出各店的 productId、brand、name、size 与 barcode。",
+        "不要凭单边条码确认，需核对名称、规格和商品原页。",
+        "将已验证、候选、不匹配分组保存。"
+      ],
+      "caution": "各连锁的 productId 不是通用键；按文档，仅 Woolworths 提供条码。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "au-grocery-fixed-basket-completeness",
+    "actor": "australia-supermarket-prices",
+    "source": "https://apify.com/magenta_courser/australia-supermarket-prices",
+    "ko": {
+      "topic": "구매 예산",
+      "title": "호주 마트 고정 장바구니의 실제 비교 범위 표시하기",
+      "summary": "일부 품목이 누락된 장바구니 합계를 완전한 합계와 바로 비교하지 않습니다.",
+      "example": "가상 계획 품목 4개 중 A는 4개 합계 AUD 21, B는 3개 합계 AUD 16입니다. B를 더 싸다고 표시하지 않습니다.",
+      "steps": [
+        "필수 품목과 정확한 포장 크기를 먼저 고정합니다.",
+        "카테고리 결과에서 매장별 품목과 price를 원문 기준으로 연결합니다.",
+        "총액을 계산할 때 매칭 개수와 미확인 품목을 함께 표시합니다."
+      ],
+      "caution": "기본 온라인 위치의 표시 가격이며 지역과 결제 방식에 따라 달라질 수 있습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Purchase budgeting",
+      "title": "Show coverage before comparing fixed Australian grocery baskets",
+      "summary": "Prevent an incomplete basket from looking cheaper than a full one.",
+      "example": "Fictional A has all four items for AUD 21; B has three for AUD 16. Do not report B as the cheaper full basket.",
+      "steps": [
+        "Fix the required items and exact pack sizes first.",
+        "Match each store’s category rows and price to the target items using listing evidence.",
+        "Show the matched count and missing items next to every total."
+      ],
+      "caution": "The displayed figures use the source’s default online location and may differ by region or checkout.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "采购预算",
+      "title": "对比澳洲超市固定购物篮时同时显示覆盖数",
+      "summary": "不要让项目不全的购物篮看起来比完整篮子便宜。",
+      "example": "虚构 A 四项齐全合计 21 澳元，B 仅三项合计 16 澳元；不能说 B 的完整篮子更便宜。",
+      "steps": [
+        "先固定必买项目和准确包装规格。",
+        "依据商品页在各店品类行配对，并提取 price。",
+        "每个总价旁同时注明匹配数和缺失项。"
+      ],
+      "caution": "数据为网站默认位置的陈列价，地区与结算价格可能不同。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "au-grocery-promotion-type-count",
+    "actor": "australia-supermarket-prices",
+    "source": "https://apify.com/magenta_courser/australia-supermarket-prices",
+    "ko": {
+      "topic": "판촉 관측",
+      "title": "호주 마트 반값과 일반 특가 표기를 나눠 세기",
+      "summary": "할인 정책 보고서에서 판촉 종류 확인과 할인폭 계산을 분리합니다.",
+      "example": "가상 10행 중 HALF_PRICE 3건, MULTI_BUY 2건, SPECIAL 2건이면 세 종류를 따로 보고합니다.",
+      "steps": [
+        "고정 stores와 categories에서 onlyOnSpecial의 값을 기록합니다.",
+        "specialType별로 행을 나누고 특가 설명을 확인합니다.",
+        "분류별 관측 건수와 제외·미확인 판촉을 함께 기록합니다."
+      ],
+      "caution": "판촉 유형별 개수는 매출 비중이 아니며, 특가가 아닌 행을 제외한 표에서는 전체 품목 대비 비중을 계산할 수 없습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Promotion tracking",
+      "title": "Count half-price and generic specials separately in Australia",
+      "summary": "Keep promotion classification separate from discount-depth calculations.",
+      "example": "Of ten fictional rows, three are HALF_PRICE, two MULTI_BUY, and two SPECIAL. Report the three types separately.",
+      "steps": [
+        "Record the onlyOnSpecial setting for fixed stores and categories.",
+        "Group rows by specialType and check the retailer’s wording.",
+        "Report counts by type together with excluded or unverified promotions."
+      ],
+      "caution": "Counts are not sales share; a specials-only export cannot supply a full-assortment denominator.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "促销观测",
+      "title": "分列澳洲超市半价、多件优惠与普通特价",
+      "summary": "做促销报告时，促销类型和折扣力度分开统计。",
+      "example": "虚构 10 行中 HALF_PRICE 有 3 行、MULTI_BUY 2 行、SPECIAL 2 行，三种分别报告。",
+      "steps": [
+        "固定 stores 和 categories，并记录 onlyOnSpecial 设置。",
+        "按 specialType 分组，结合行内促销文案复核。",
+        "按类型列出观测数，同时标记排除和未确认的优惠。"
+      ],
+      "caution": "种类计数不是销售占比；仅导出特价时，没有全量商品作分母。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "au-grocery-same-sku-repeat-price",
+    "actor": "australia-supermarket-prices",
+    "source": "https://apify.com/magenta_courser/australia-supermarket-prices",
+    "ko": {
+      "topic": "가격 시계열",
+      "title": "호주 슈퍼마켓 같은 SKU의 주간 진열가 변화 기록하기",
+      "summary": "같은 체인의 고정 상품만 연결해 가격 이력을 만들고 판촉표에 적힌 이전 가격과 분리합니다.",
+      "example": "가상 A가 지난주 관측 AUD 5.50, 이번주 AUD 5.00, 매장 wasPrice AUD 6.00이라면 관측 하락은 AUD 0.50입니다.",
+      "steps": [
+        "같은 stores 및 categories 설정으로 시점별 결과를 저장합니다.",
+        "store와 productId로 연결하고 포장 규격이 그대로인지 확인합니다.",
+        "price 차이와 매장이 표기한 wasPrice를 다른 열에 기록합니다."
+      ],
+      "caution": "wasPrice는 지난주에 실제 관측한 값이 아니며 변경 없음이나 누락을 임의로 채우지 않습니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Price series",
+      "title": "Track week-to-week Australian shelf prices for the same SKU",
+      "summary": "Build a same-store price series without mistaking the retailer’s “was” price for your prior observation.",
+      "example": "Fictional A was observed at AUD 5.50 last week and AUD 5.00 this week, while wasPrice is AUD 6.00. The measured drop is AUD 0.50.",
+      "steps": [
+        "Save dated exports from stable stores and categories settings.",
+        "Join by store and productId, and verify that the pack still matches.",
+        "Record the price difference and the retailer’s wasPrice in different columns."
+      ],
+      "caution": "wasPrice is not your measured value last week; do not fill missing observations as unchanged.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "价格时序",
+      "title": "跟踪澳洲超市同一 SKU 的每周货架价格",
+      "summary": "同店同商品建立时间序列，不把店方标的原价当作自己的上周观测值。",
+      "example": "虚构 A 上周观测 5.50 澳元，本周 5.00，店方 wasPrice 为 6.00；实际观测下跌 0.50 澳元。",
+      "steps": [
+        "用稳定的 stores 和 categories 保存逐期结果。",
+        "按 store 和 productId 关联，并核实包装规格没有变化。",
+        "将自算 price 差额和店方 wasPrice 分列。"
+      ],
+      "caution": "wasPrice 不是你上周实测值；缺失不可填成无变化。",
+      "example_only": true
+    }
+  }
+]

@@ -1,0 +1,936 @@
+[
+  {
+    "slug": "blog-late-index-lookback",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "검색 모니터링",
+      "title": "늦게 검색된 글을 빠뜨리지 않는 관측 창",
+      "summary": "검색에 뒤늦게 들어온 글도 발표 당일 자료에 붙일 수 있다.",
+      "example": "가상 A: 게시 12일·검색 노출 14일, 포함; B: 게시 14일·당일 노출, 포함.",
+      "steps": [
+        "onlyNewSinceLastRun과 recent를 고정한다.",
+        "지연 관측 범위를 고려해 lookbackHours를 정한다.",
+        "게시 날짜와 최초 수집 날짜를 별도 열로 남긴다."
+      ],
+      "caution": "되돌아보는 범위보다 늦게 나온 결과까지 보장하지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Search monitoring",
+      "title": "Allow for late-indexed Naver posts",
+      "summary": "Capture late arrivals without changing when they were originally published.",
+      "example": "Fictional A: posted on day 12, surfaced on day 14, retain; B: posted and surfaced on day 14, retain.",
+      "steps": [
+        "Keep onlyNewSinceLastRun on and use recent order.",
+        "Choose lookbackHours to reflect your plausible indexing delay.",
+        "Export published and first-seen dates in separate columns."
+      ],
+      "caution": "A post that surfaces beyond the lookback can still be missed.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "搜索监测",
+      "title": "给迟到的 Naver 搜索结果留出回看窗口",
+      "summary": "接收延迟出现的帖子，同时保留原始发布日期。",
+      "example": "虚构 A：12 日发布、14 日出现，保留；B：14 日发布且当天出现，保留。",
+      "steps": [
+        "固定 onlyNewSinceLastRun 和 recent 排序。",
+        "按可接受的索引延迟设置 lookbackHours。",
+        "分别导出发布日期和首次发现日期。"
+      ],
+      "caution": "超出回看窗口才出现的帖子仍可能遗漏。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "blog-monitor-budget-gap-handoff",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "운영 인수인계",
+      "title": "블로그 모니터링 예산 제한 뒤 누락 가능성 넘겨주기",
+      "summary": "다음 담당자가 결과 행 수만 보고 수집을 완료했다고 오해하지 않게 한다.",
+      "steps": [
+        "키워드와 소스별 RUN_SUMMARY를 읽는다.",
+        "budgetLimited 구간을 완료 구간과 다른 색이나 상태로 표시한다.",
+        "같은 모니터의 다음 순차 회차에서 해당 구간을 다시 확인한다."
+      ],
+      "caution": "동시에 재시작하거나 제한 상태를 결과 없음으로 보고하지 않는다.",
+      "headers": [
+        "출처",
+        "저장 행",
+        "상태",
+        "인계"
+      ],
+      "rows": [
+        [
+          "블로그",
+          "18",
+          "completed",
+          "확인 완료"
+        ],
+        [
+          "카페",
+          "6",
+          "budgetLimited",
+          "다음 회차 재확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Operations handoff",
+      "title": "Hand off a budget-limited Blog and Cafe search",
+      "summary": "Make incomplete coverage visible even when the dataset already contains rows.",
+      "steps": [
+        "Read RUN_SUMMARY by keyword and source.",
+        "Mark budgetLimited segments separately from completed ones.",
+        "Recheck the affected segment in the next sequential run of the same monitor."
+      ],
+      "caution": "Do not launch concurrent retries or treat a limited result as no results.",
+      "headers": [
+        "Source",
+        "Saved rows",
+        "Status",
+        "Handoff"
+      ],
+      "rows": [
+        [
+          "Blog",
+          "18",
+          "completed",
+          "Accept"
+        ],
+        [
+          "Cafe",
+          "6",
+          "budgetLimited",
+          "Verify in next run"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "运营交接",
+      "title": "交接因预算受限的博客与社区搜索",
+      "summary": "即使已有结果行，也将不完整的覆盖范围清楚标注。",
+      "steps": [
+        "按关键词与来源查看 RUN_SUMMARY。",
+        "将 budgetLimited 区段与已完成区段分别标记。",
+        "在同一监控的下一次顺序运行中复核。"
+      ],
+      "caution": "不要并发重试，也不要把受限结果当作没有结果。",
+      "headers": [
+        "来源",
+        "已保存行数",
+        "状态",
+        "后续"
+      ],
+      "rows": [
+        [
+          "博客",
+          "18",
+          "completed",
+          "接受结果"
+        ],
+        [
+          "咖啡论坛",
+          "6",
+          "budgetLimited",
+          "下次重新核对"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "blog-selection-sort-bias-audit",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "편집 표본",
+      "title": "블로그 검색 정렬이 기사 후보에 주는 차이 확인하기",
+      "summary": "최신순 후보만 쓰면 놓칠 배경 자료를 관련도순의 대조 표본과 함께 검토한다.",
+      "example": "가상 최신순 상단에는 사용기 A, 관련도순 상단에는 비교 글 B가 보여 A는 업데이트에, B는 배경 자료에 배정한다.",
+      "steps": [
+        "기간·키워드·소스는 고정하고 두 정렬을 별도 실행한다.",
+        "각 정렬의 상단 후보와 검색 순위를 각각 기록한다.",
+        "공통 후보와 한 정렬에만 나온 후보를 편집 목적에 따라 분류한다."
+      ],
+      "caution": "순위는 선택한 검색 조건의 위치이며 조회수·품질 점수가 아니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Editorial sampling",
+      "title": "Audit how Blog sorting changes the reading list",
+      "summary": "Give editors both recent updates and potentially useful background reading.",
+      "example": "Fictional Recent puts review A near the top; Relevance surfaces comparison B. Assign A to the update and B to background reading.",
+      "steps": [
+        "Hold the date range, term and source steady across the two sorts.",
+        "Record the top candidates and ranks separately for each sort.",
+        "Classify overlap and sort-only candidates by editorial use."
+      ],
+      "caution": "Rank is positional for those settings, not traffic or a quality score.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "编辑抽样",
+      "title": "核验 Naver 博客排序如何改变阅读清单",
+      "summary": "同时给编辑提供近期更新和可用的背景材料。",
+      "example": "虚构最新排序靠前的是体验文 A，相关排序靠前的是对比文 B；A 用于更新，B 用作背景。",
+      "steps": [
+        "保持日期范围、关键词和来源不变，分别请求两种排序。",
+        "分别记录各排序的前列候选与位置。",
+        "按编辑用途整理共同候选和只在一种排序出现的候选。"
+      ],
+      "caution": "排名只是当前搜索条件下的位置，不等于流量或质量。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "blog-syndicated-copy-decision-log",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "자료 출처 확인",
+      "title": "검색 제목이 같은 글을 원출처와 재게시로 나눠 읽기",
+      "summary": "재게시가 많은 주제에서 비슷한 제목을 독립 근거로 중복 인용하지 않는다.",
+      "example": "가상 A: 기관 원문 링크가 있는 게시글, 원문 확인; B: 같은 제목이지만 원문 링크 없음, 재게시 여부 미확인.",
+      "steps": [
+        "같은 제목의 행에 URL과 channelName을 함께 붙인다.",
+        "공개 원문에서 재게시 표시나 출처 링크를 사람이 확인한다.",
+        "확인된 원자료 URL과 확인되지 않은 링크를 별도 묶음으로 남긴다."
+      ],
+      "caution": "제목 일치만으로 표절, 동일 작성자 또는 같은 원문이라고 단정하지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Source verification",
+      "title": "Separate original sources from reposts in Naver Blog research",
+      "summary": "Avoid counting the same underlying evidence twice when multiple titles match.",
+      "example": "Fictional A links to an institutional original, verify it; B has the same headline but no source link, keep origin unknown.",
+      "steps": [
+        "Group matching titles while retaining URL and channelName.",
+        "Manually check publicly accessible pages for source links or repost notices.",
+        "Keep verified original URLs separate from links with unknown origin."
+      ],
+      "caution": "Matching headlines do not prove copying, common authorship or a common source.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "来源核验",
+      "title": "将 Naver 博客同标题内容分成原始来源和可能转载",
+      "summary": "标题相似时，避免把同一个证据算成多条独立来源。",
+      "example": "虚构 A 提供机构原文链接，核验原文；B 同标题但无来源链接，保持未知。",
+      "steps": [
+        "按标题分组并保留网址和 channelName。",
+        "人工检查公开页面上的来源链接或转载提示。",
+        "已核实的原始网址与来源未明的链接分开。"
+      ],
+      "caution": "标题相同不能证明抄袭、作者相同或同源。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "news-direct-article-inbox",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "기사 승인 목록",
+      "title": "정해진 네이버 뉴스 URL만 기사 자료로 가져오기",
+      "summary": "키워드 결과가 아닌 편집자가 승인한 기사 목록을 정리한다.",
+      "example": "가상 A: 승인된 네이버 기사, 읽기 대기; B: 제목이 같지만 목록 밖 링크, 가져오지 않음.",
+      "steps": [
+        "승인된 네이버 뉴스 기사 URL만 입력 목록에 복사한다.",
+        "결과를 원래 URL 목록과 대조해 대상별 상태를 적는다.",
+        "성공한 링크를 문서에 넣고 승인 목록 밖 링크는 보류한다."
+      ],
+      "caution": "전문 수집 가능 여부와 인용·재배포 가능 여부는 별개다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Article intake",
+      "title": "Collect only approved Naver News article URLs",
+      "summary": "Build a reading packet from an approved URL list instead of broad keyword results.",
+      "example": "Fictional A is an approved Naver article, add it for reading; B has a matching headline but is outside the approved list, skip it.",
+      "steps": [
+        "Copy only approved Naver News article URLs into the input.",
+        "Reconcile the output against each approved URL and record the status.",
+        "Add successful links to the packet and hold anything outside the list."
+      ],
+      "caution": "An article body being obtainable does not grant reuse or redistribution rights.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "文章审批",
+      "title": "只获取已批准的 Naver 新闻文章网址",
+      "summary": "按编辑批准的网址制备阅读材料，而不是再搜一遍关键词。",
+      "example": "虚构 A 是已批准文章，放进待阅；B 标题相同但不在清单中，跳过。",
+      "steps": [
+        "仅把已批准的 Naver 新闻文章网址放进输入。",
+        "按原网址清单核对返回结果并记录状态。",
+        "将成功的链接放入材料包，清单外内容暂缓。"
+      ],
+      "caution": "能够获取正文不等于允许引用或再分发。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "news-metadata-dual-link-review",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "기사 출처 기록",
+      "title": "네이버 기사 링크와 언론사 원문 링크를 함께 보관하기",
+      "summary": "같은 기사라도 팀이 확인한 열람 경로와 출처 경로를 구분한다.",
+      "example": "가상 A: 네이버 링크와 원문 둘 다 보관; B: 원문만 반환, 네이버 링크 칸 비워둠.",
+      "steps": [
+        "naverNewsUrl과 originalUrl을 서로 다른 열로 내보낸다.",
+        "원문 링크가 없는 경우 출처 이름과 기존 열람 경로를 함께 기록한다.",
+        "정리 문서에는 독자가 재확인할 공개 경로와 확인 날짜를 남긴다."
+      ],
+      "caution": "빈 원문 URL을 언론사 홈페이지로 임의 보정하지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Article provenance",
+      "title": "Keep Naver and publisher URLs in separate fields",
+      "summary": "Record both the reading route and the publisher route when they are available.",
+      "example": "Fictional A has both URLs, save both; B returns the publisher URL only, leave Naver blank.",
+      "steps": [
+        "Export naverNewsUrl and originalUrl to separate columns.",
+        "When the original URL is missing, retain the publisher name and available reading route.",
+        "Record an accessible route and date for anyone verifying the source later."
+      ],
+      "caution": "Do not replace a missing article URL with the publisher homepage.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "文章来源",
+      "title": "分别保留 Naver 与媒体原文网址",
+      "summary": "两条路径都存在时，区分阅读入口与媒体原文。",
+      "example": "虚构 A 有两个网址，均保存；B 只返回原文网址，Naver 栏留空。",
+      "steps": [
+        "将 naverNewsUrl 和 originalUrl 导出到不同列。",
+        "原文网址缺失时保留媒体名与现有阅读入口。",
+        "在交接材料保留可复核的公开路径和核对日期。"
+      ],
+      "caution": "不要用媒体主页填补缺失的文章网址。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "news-sources-freshness-sla",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "뉴스 운영 점검",
+      "title": "뉴스 새 기사 알림이 늦는 구간을 확인하는 법",
+      "summary": "기사 게시부터 팀 관측까지 걸린 시간을 운영 지표로 만든다.",
+      "example": "가상 A: 09:10 게시·09:40 관측, 지연 30분; B: 날짜만 확인, 분 단위 지연 제외.",
+      "steps": [
+        "기사 게시 시각과 데이터 수집 시각을 각각 기록한다.",
+        "시각 정밀도가 충분하고 타임존을 맞춘 행만 차이를 계산한다.",
+        "불명확한 행 수와 함께 지연이 긴 사례를 확인한다."
+      ],
+      "caution": "지연은 해당 수집 경로의 관측값이며 언론사의 송고 지연을 뜻하지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "News operations",
+      "title": "Measure lag between publication and your news observation",
+      "summary": "Audit freshness without trying to infer an exact age for imprecise dates.",
+      "example": "Fictional A was published at 09:10 and seen at 09:40, 30 minutes; B has a date only, exclude it from minute metrics.",
+      "steps": [
+        "Record publication and collection time separately.",
+        "Calculate lag only where precision and time zones support it.",
+        "Review high-lag items alongside the number excluded for uncertainty."
+      ],
+      "caution": "Measured lag applies to your observation route, not the publisher's dispatch time.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "新闻运营",
+      "title": "衡量新闻发布与首次观测的时间差",
+      "summary": "检测时效性，不为精度不足的日期计算虚假的分钟数。",
+      "example": "虚构 A 09:10 发布、09:40 观测，时差 30 分钟；B 只有日期，不纳入分钟统计。",
+      "steps": [
+        "分别记录发布时间与采集时间。",
+        "只对时间精度足够且时区一致的行计算差值。",
+        "检查时差较大的案例，并报告因不确定而排除的数量。"
+      ],
+      "caution": "差值反映自身观测路径，不代表媒体发稿延迟。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "news-topic-evidence-review-matrix",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "취재 근거 정리",
+      "title": "기사 제목만 본 자료와 원문을 검토한 자료 나누기",
+      "summary": "자료를 넘길 때 어떤 주장이 실제로 기사 본문까지 확인됐는지 표시한다.",
+      "example": "가상 A: 제목에서 계획을 언급, 미검토; B: 본문에서 시행일 확인, 확인 날짜 기록.",
+      "steps": [
+        "기사마다 제목만, 본문 확인, 확인 불가 상태를 적는다.",
+        "본문 검토자는 날짜와 확인한 주장 하나를 링크 옆에 요약한다.",
+        "확정 문구가 필요한 자료에는 본문 검토 건만 후보로 넣는다."
+      ],
+      "caution": "본문을 읽었더라도 단일 기사가 독립적으로 검증된 사실을 보장하지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "News evidence",
+      "title": "Separate headlines from source-checked news claims",
+      "summary": "Show exactly which assertions have been checked against an article body.",
+      "example": "Fictional A mentions a plan in its headline, unreviewed; B states an effective date in the article, record verification date.",
+      "steps": [
+        "For each link record headline only, body checked or unavailable.",
+        "Have the reviewer summarize one checked claim with date next to the link.",
+        "Use body-checked items as candidates for statements requiring confirmation."
+      ],
+      "caution": "Reading one article does not make the underlying claim independently verified.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "新闻证据",
+      "title": "区分只看标题和已核读原文的材料",
+      "summary": "交接时明确哪些说法已在文章正文里核对。",
+      "example": "虚构 A 标题提到计划，未核读；B 正文给出生效日期，记录核对日期。",
+      "steps": [
+        "逐条标注仅标题、已读正文或正文不可得。",
+        "审阅者在链接旁写下一个已核实的说法与核对日期。",
+        "需确认的措辞只从已读正文材料中挑候选。"
+      ],
+      "caution": "读过一篇文章并不等于说法获得独立验证。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "datalab-month-boundary-exclusion",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper",
+    "ko": {
+      "topic": "기간 감사",
+      "title": "데이터랩 주간 보고서에서 요청 밖 날짜 구분하기",
+      "summary": "주·월 집계를 읽을 때 지정 구간과 실제 버킷 범위를 혼동하지 않는다.",
+      "example": "가상 요청 5월 12~20일에서 5월 4일 주는 제외, 5월 11일 주는 경계로 표시한다.",
+      "steps": [
+        "정확한 시작일·종료일을 보고서에 기록한다.",
+        "주 단위 결과의 기간이 월 단위로 확장될 수 있음을 확인한다.",
+        "경계 비교가 중요하면 일 단위 데이터를 요청해 날짜를 다시 자른다."
+      ],
+      "caution": "주간 인덱스를 일별 값으로 분할하지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Date-range audit",
+      "title": "Keep extra DataLab weeks out of a strict date report",
+      "summary": "Distinguish requested dates from the time buckets actually returned.",
+      "example": "For a fictional May 12–20 request, exclude the May 4 week and flag the May 11 week as crossing the boundary.",
+      "steps": [
+        "Record the exact requested start and end dates.",
+        "Check whether the weekly request expanded to whole months.",
+        "For a strict boundary comparison, request daily data and filter by date."
+      ],
+      "caution": "Do not split a weekly index into invented daily values.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "日期审核",
+      "title": "从严格日期报告排除 DataLab 扩展的周区间",
+      "summary": "区分请求日期与实际返回的汇总时间段。",
+      "example": "虚构请求 5 月 12–20 日，排除 5 月 4 日起始周，将 5 月 11 日起始周标为跨边界。",
+      "steps": [
+        "记下准确起止日。",
+        "核对周请求是否扩展到了完整月份。",
+        "如需严格日期边界，改取日数据再按日期筛选。"
+      ],
+      "caution": "不要把周指数拆成虚构的日数值。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "datalab-promotion-pulse-assessment",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper",
+    "ko": {
+      "topic": "프로모션 회고",
+      "title": "하루 급등 후 관심도가 얼마나 빨리 복귀했는지 보기",
+      "summary": "한 차례 상승과 며칠간 유지된 검색 관심을 구분한다.",
+      "example": "가상 캠페인 당일 80, 이틀 뒤 31로 평소 수준인 30 근처에 돌아와 단기 급등으로 기록한다.",
+      "steps": [
+        "캠페인 전후를 같은 일별 요청으로 가져온다.",
+        "시작 전 구간의 대표 수준을 정하고 복귀 시각을 표시한다.",
+        "특이 날짜와 동시 이벤트를 회고에 함께 기록한다."
+      ],
+      "caution": "검색 추세만으로 캠페인 효과나 매출 기여를 입증하지 못한다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Promotion review",
+      "title": "Measure how quickly search interest returned after a one-day spike",
+      "summary": "Distinguish a short-lived pulse from interest that stayed elevated.",
+      "example": "Fictional launch day scores 80; two days later it is 31, near the usual 30, so log a short pulse.",
+      "steps": [
+        "Fetch the before and after periods in one daily request.",
+        "Set a reference level from the pre-promotion period and flag the return date.",
+        "Record known concurrent events alongside the spike."
+      ],
+      "caution": "Search trends alone cannot establish promotion lift or revenue impact.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "活动复盘",
+      "title": "观察搜索热度在单日峰值后多久恢复",
+      "summary": "区分短时冲高与持续上升。",
+      "example": "虚构活动当天指数 80，两天后为 31，接近平时 30，记为短时峰值。",
+      "steps": [
+        "在同一次日级请求获取活动前后区间。",
+        "选取活动前的参考水平并标出回落日期。",
+        "在复盘同时记录已知同期事件。"
+      ],
+      "caution": "仅凭搜索趋势无法证明活动效果或收入贡献。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "datalab-within-age-topic-choice",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper",
+    "ko": {
+      "topic": "콘텐츠 대상 조사",
+      "title": "같은 연령대 안에서 두 교육 주제의 검색 관심 비교하기",
+      "summary": "서로 다른 연령대의 독립 지수를 합치지 않고 동일 집단의 주제 우선순위를 정한다.",
+      "example": "가상 30대 필터에서 비교 주제 A가 55, B가 39인 달에는 A부터 편집 검토한다.",
+      "steps": [
+        "지원되는 연령대 하나를 지정한다.",
+        "두 주제를 하나의 요청에 넣고 같은 관측 달을 비교한다.",
+        "결과와 연령 필터를 함께 저장하고 다음 달의 역전 여부를 확인한다."
+      ],
+      "caution": "연령 필터가 인구 전체 수요를 대표하지 않으며 다른 필터 실행 값과 직접 합치지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Audience research",
+      "title": "Compare two education topics within one DataLab age band",
+      "summary": "Choose a topic within one cohort without mixing normalized indices across cohorts.",
+      "example": "Fictional topic A scores 55 and B scores 39 in one month under the same age filter, so review A first.",
+      "steps": [
+        "Choose a single supported age band.",
+        "Request both topics together and compare the same month.",
+        "Store the age filter with the export and watch for a reversal next month."
+      ],
+      "caution": "Filtered activity is not population demand, and the ratios should not be pooled across independent filters.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "受众研究",
+      "title": "在同一 DataLab 年龄组比较两个教育主题",
+      "summary": "在单一人群内安排内容优先级，不混用多个独立归一化指数。",
+      "example": "假设在同一年龄筛选和月份内，主题 A 为 55，B 为 39，先评估 A。",
+      "steps": [
+        "选择一个受支持年龄组。",
+        "在同次请求加入两个主题，比较同一个月。",
+        "随导出文件保存年龄筛选条件，观察下月是否反转。"
+      ],
+      "caution": "筛选后数据不代表整个人口需求，不要混合独立筛选运行的指数。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "datalab-baseline-version-rebuild",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper",
+    "ko": {
+      "topic": "과거표 재현",
+      "title": "추세 보고 기간을 연장할 때 예전 점수를 덮어쓰지 않기",
+      "summary": "새 최고점이 기존 관측 점수를 재정규화해도 실제 하락과 혼동하지 않는다.",
+      "example": "가상 3월 점수가 옛 파일 100, 연장 파일 70이면 각각 버전을 붙이고 4월의 새 피크를 확인한다.",
+      "steps": [
+        "날짜 범위와 키워드 정의를 원본 표마다 저장한다.",
+        "범위를 변경한 뒤 동일 달 겹치는 행을 비교한다.",
+        "정규화가 달라졌다면 보고서 전체를 새 버전으로 교체하고 원본을 유지한다."
+      ],
+      "caution": "서로 다른 관측 창에서 나온 점수 차이는 실제 검색량 변화로 사용하지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Baseline reproducibility",
+      "title": "Keep prior DataLab values when extending a report window",
+      "summary": "Separate a renormalized score from an actual drop in search interest.",
+      "example": "Fictional March was 100 in the old file and 70 in the longer file; label both versions and inspect April's new peak.",
+      "steps": [
+        "Save date bounds and keyword definitions with every export.",
+        "After extending the window, compare overlapping months.",
+        "If normalization changed, version the full report and retain the prior file."
+      ],
+      "caution": "A difference between independently normalized windows is not an observed search-volume decline.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "基线可复现性",
+      "title": "延长 DataLab 报告时保留旧版指数",
+      "summary": "避免把重新归一化后的分数误当作搜索热度下滑。",
+      "example": "虚构 3 月旧版为 100，延长后为 70；保留两个版本并检查 4 月的新峰值。",
+      "steps": [
+        "随每份导出保存日期范围和关键词定义。",
+        "延长区间后比较重叠月份。",
+        "如果归一化发生变化，给整份报告创建新版本并保留旧文件。"
+      ],
+      "caution": "独立归一化区间的分数差异不是观测到的搜索量降幅。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "search-rowtype-import-contract",
+    "actor": "naver-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-search-scraper",
+    "ko": {
+      "topic": "데이터 적재",
+      "title": "통합검색 데이터에서 섹션과 검색 결과를 다른 테이블로 적재하기",
+      "summary": "결과 행과 페이지 구조 행을 분리해 링크 수가 뻥튀기되는 것을 방지한다.",
+      "example": "가상 검색 결과 2행은 링크 표, 이미지 섹션 1행은 페이지 구조 표에 적재한다.",
+      "steps": [
+        "rowType과 page를 데이터셋에 유지한다.",
+        "result 행은 링크 표에, section 행은 구조 표에 배정한다.",
+        "분류되지 않은 자동완성 등은 별도의 보관함으로 보낸다."
+      ],
+      "caution": "아이템이 없는 섹션 행을 링크 1개 또는 URL 누락 오류로 집계하지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Data ingestion",
+      "title": "Load SERP results and section markers into separate tables",
+      "summary": "Keep structural markers from inflating link counts.",
+      "example": "Fictional two result rows go into the links table and one image-section marker goes into page structure.",
+      "steps": [
+        "Retain rowType and page when exporting.",
+        "Route result rows to links and section rows to page structure.",
+        "Store autocomplete and other record types separately."
+      ],
+      "caution": "A section marker is not a link and its missing URL is not an import error.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "数据导入",
+      "title": "把搜索结果行和版块标记导入不同表",
+      "summary": "避免页面结构行抬高链接结果数。",
+      "example": "虚构 2 条结果进入链接表，1 条图片版块标记进入页面结构表。",
+      "steps": [
+        "导出时保留 rowType 和 page。",
+        "将 result 路由到链接表，将 section 路由到页面结构表。",
+        "单独存放自动补全等其余记录类型。"
+      ],
+      "caution": "版块标记不是链接，缺网址也未必是导入错误。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "search-page-depth-coverage-cost",
+    "actor": "naver-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-search-scraper",
+    "ko": {
+      "topic": "검색 검수 범위",
+      "title": "네이버 두 페이지 수집이 필요한 검색어만 분류하기",
+      "summary": "모든 검색어를 깊이 읽기 전에 두 번째 페이지가 실무 판단을 바꾸는지 확인한다.",
+      "example": "가상 질의 A는 첫 페이지에 대상 2개가 있어 1페이지만 유지, B는 2페이지에 대상이 처음 보여 확대 후 재검토한다.",
+      "steps": [
+        "작은 검색어 표본으로 각각 같은 페이지 범위를 요청한다.",
+        "rowType=result의 page를 기준으로 검토 대상을 페이지별로 센다.",
+        "두 번째 페이지가 결정을 바꾼 검색어에만 추가 관측을 검토한다."
+      ],
+      "caution": "페이지가 반환되지 않았다면 대상 없음이 아니라 범위 미확인이다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Search coverage",
+      "title": "Decide which Naver queries need a second page",
+      "summary": "Check whether extra result depth changes decisions before expanding every search.",
+      "example": "Fictional query A finds two eligible links on page one, so keep one page; B finds its first match on page two, so review deeper collection for B.",
+      "steps": [
+        "Start with a small query sample using consistent page depth.",
+        "Count eligible result rows by page.",
+        "Expand only queries whose second page changes the decision."
+      ],
+      "caution": "An unreturned page means unverified coverage, not absence of targets.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "搜索覆盖",
+      "title": "判断哪些 Naver 查询值得查第二页",
+      "summary": "先核对额外页面是否改变决策，再扩大搜索范围。",
+      "example": "虚构查询 A 第一页已找到 2 条候选，保留 1 页；B 的第一条候选出现在第 2 页，评估扩大范围。",
+      "steps": [
+        "用相同页面深度请求小规模查询样本。",
+        "按 page 统计符合条件的 result 行。",
+        "仅对第二页会改变决策的查询扩大观测。"
+      ],
+      "caution": "没有返回页面意味着该范围未验证，不是目标不存在。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "search-result-link-integrity-audit",
+    "actor": "naver-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-search-scraper",
+    "ko": {
+      "topic": "자료 이관",
+      "title": "통합검색 결과 URL의 중복 집계를 막는 법",
+      "summary": "보고서에서 같은 링크를 여러 검색어가 찾았을 때 발견 횟수와 고유 URL 수를 구분한다.",
+      "example": "가상 검색 A·B가 같은 URL을 반환해 발견은 2건, 검토 링크는 1개로 적는다.",
+      "steps": [
+        "결과 행의 원래 URL, query, rank를 유지한다.",
+        "동일 공개 URL을 한 링크로 묶되 검색어별 결과는 남긴다.",
+        "발견 행 수와 검토할 고유 링크 수를 서로 다른 지표로 적는다."
+      ],
+      "caution": "매개변수나 경로를 지울 때 다른 문서가 합쳐지지 않도록 원본을 대조한다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Link handoff",
+      "title": "Keep duplicate URLs out of a Naver search review queue",
+      "summary": "Separate result occurrences from distinct links requiring review.",
+      "example": "Fictional searches A and B return the same URL: report two occurrences and one review link.",
+      "steps": [
+        "Keep the original URL, query and rank on result rows.",
+        "Group exact public URL matches while retaining their query-level records.",
+        "Report result occurrences and unique review links separately."
+      ],
+      "caution": "Before removing parameters or paths, confirm they do not identify different documents.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "链接交接",
+      "title": "避免在 Naver 搜索审核清单重复计算网址",
+      "summary": "区分结果出现次数与需要审核的唯一链接数。",
+      "example": "虚构查询 A、B 返回同一网址，记录 2 次出现、1 条待审核链接。",
+      "steps": [
+        "在结果行保留原网址、query 和 rank。",
+        "合并网址完全相同的公开链接，同时保留各查询记录。",
+        "分别报告结果出现次数与唯一链接数。"
+      ],
+      "caution": "删除参数或路径前确认它们没有指向不同文档。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "search-shopping-price-field-screen",
+    "actor": "naver-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-search-scraper",
+    "ko": {
+      "topic": "검색 가격 관측",
+      "title": "통합검색에서 가격이 실제로 관측된 상품 카드만 비교하기",
+      "summary": "가격이 없는 카드와 구매 비용이 확인되지 않은 사례를 별도 검토한다.",
+      "example": "가상 카드 A 표시 ₩18,900은 비교 후보, 카드 B의 빈 가격은 미확인으로 둔다.",
+      "steps": [
+        "shopping 섹션의 결과 행을 따로 모은다.",
+        "price가 확인된 행만 원화 표시 가격 정렬에 넣는다.",
+        "구매 결정 전에 판매처에서 옵션 포함 총비용을 별도 확인한다."
+      ],
+      "caution": "검색 카드 표시 가격은 배송비나 결제 가격을 보장하지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Visible price screening",
+      "title": "Compare only Naver shopping cards with observed prices",
+      "summary": "Separate usable display-price observations from cards with missing prices.",
+      "example": "Fictional card A at ₩18,900 enters the shortlist; card B with a blank price remains unknown.",
+      "steps": [
+        "Collect result rows from the shopping section separately.",
+        "Sort only rows with an observed KRW price.",
+        "Confirm option-inclusive total cost on the merchant page before acting."
+      ],
+      "caution": "A display price does not guarantee shipping-inclusive or checkout cost.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "可见价格筛选",
+      "title": "仅比较已观测到价格的 Naver 商品卡",
+      "summary": "把可用展示价格与缺价格的商品卡分开。",
+      "example": "虚构 A 显示 ₩18,900，进入候选；B 价格为空，保持未知。",
+      "steps": [
+        "单独整理 shopping 版块的结果行。",
+        "只对有韩元观测价格的条目排序。",
+        "决定购买前，到商家页面确认包含所选规格的总价。"
+      ],
+      "caution": "展示价格不保证含运费或结账价格。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "briefing-claim-citation-position-check",
+    "actor": "naver-ai-briefing-scraper",
+    "source": "https://apify.com/magenta_courser/naver-ai-briefing-scraper",
+    "ko": {
+      "topic": "AI 인용 확인",
+      "title": "브리핑 문장의 인용 번호를 원문 링크와 대조하기",
+      "summary": "인용 번호가 있다고 모든 문장이 해당 출처에 의해 뒷받침되는 것은 아니다.",
+      "example": "가상 주장 A는 [2] 원문 확인 후 사용, 주장 B는 해당 번호가 없어 보류한다.",
+      "steps": [
+        "briefingText의 인용 번호를 sources의 position과 대조한다.",
+        "열린 원문에서 주장과 직접 대응하는 부분을 찾는다.",
+        "불일치 또는 열람 불가 주장을 따로 기록한다."
+      ],
+      "caution": "인용 번호는 근거를 검토할 출발점이지 검증 결과가 아니다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "AI citation review",
+      "title": "Match Naver AI Briefing claim numbers to source links",
+      "summary": "A citation marker does not mean every clause is supported by its source.",
+      "example": "Fictional claim A can be used after checking source [2]; claim B has no usable marker, hold it.",
+      "steps": [
+        "Match citation numbers in briefingText to sources position.",
+        "Read the accessible source for the part that directly addresses the claim.",
+        "Separate mismatches and inaccessible sources in the review log."
+      ],
+      "caution": "A citation number starts the verification process; it is not verification.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "AI 引用核验",
+      "title": "将 Naver AI 简报的引文编号对照原文",
+      "summary": "句子旁有引用标记，不代表所有细节都得到支持。",
+      "example": "虚构说法 A 对照 [2] 原文后采用；说法 B 无可用编号，暂缓。",
+      "steps": [
+        "将 briefingText 中的编号与 sources 的 position 对照。",
+        "阅读可访问原文，寻找直接支持说法的内容。",
+        "在审核表分别记录不匹配和无法访问的来源。"
+      ],
+      "caution": "编号只是核查起点，不是核查结果。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "briefing-official-source-triage",
+    "actor": "naver-ai-briefing-scraper",
+    "source": "https://apify.com/magenta_courser/naver-ai-briefing-scraper",
+    "ko": {
+      "topic": "공식 근거 점검",
+      "title": "AI 브리핑 공식 표시를 검토 순서로만 활용하기",
+      "summary": "검토자가 공식 표시 링크부터 확인하되 표시 자체는 사실 검증으로 처리하지 않는다.",
+      "example": "가상 A: 공식 표시가 있으나 날짜 미확인, 검토 대기; B: 공식 표시 없는 원자료 링크, 교차 확인 대상으로 유지한다.",
+      "steps": [
+        "sources의 isOfficial과 링크를 함께 저장한다.",
+        "공식 표시가 있는 곳의 발행 기관과 원문 날짜를 직접 확인한다.",
+        "언론·기타 출처에서 독립적으로 확인된 정보는 별도 표기한다."
+      ],
+      "caution": "네이버 표시는 사실의 정확성, 정책 적용 여부 또는 최신성을 보장하지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Official-source review",
+      "title": "Use Naver's official flag to order source checks",
+      "summary": "Prioritize flagged links without treating the flag as confirmation.",
+      "example": "Fictional A is marked official but undated and stays pending; B is unflagged but links to primary material and stays on the cross-check list.",
+      "steps": [
+        "Store isOfficial and the URL together.",
+        "For flagged sources, confirm the issuing organization and source date.",
+        "Mark independently corroborated information from other sources separately."
+      ],
+      "caution": "Naver's flag does not establish factual accuracy, applicability or freshness.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "官方来源审核",
+      "title": "只用 Naver 官方标记安排核验顺序",
+      "summary": "优先检查带标记的链接，但不把标记本身当作确认。",
+      "example": "虚构 A 有官方标记却无日期，待核；B 无标记但链接原始材料，保留作交叉核对。",
+      "steps": [
+        "同时保存 isOfficial 和网址。",
+        "对带标记的来源核实发布机构和原文日期。",
+        "另行标注其他来源独立证实的信息。"
+      ],
+      "caution": "Naver 的标记不保证准确性、适用性或时效。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "briefing-related-question-surface-routing",
+    "actor": "naver-ai-briefing-scraper",
+    "source": "https://apify.com/magenta_courser/naver-ai-briefing-scraper",
+    "ko": {
+      "topic": "AI 화면 분리",
+      "title": "브리핑과 관련 질문의 인용을 서로 다른 보고서 열에 넣기",
+      "summary": "관련 질문에만 회사가 인용된 경우를 대표 브리핑 노출과 구별한다.",
+      "example": "가상 A: 대표 브리핑 인용 0, 관련 질문 인용 1; B: 대표 1, 관련 질문 0으로 따로 저장한다.",
+      "steps": [
+        "대표 답변의 sources와 relatedQuestions의 sources를 혼합하지 않는다.",
+        "targetDomains를 정했다면 대표 결과와 targetDomainsInRelatedQuestions를 대조한다.",
+        "종합 표에 대표 답변 인용과 관련 질문 인용을 서로 다른 열로 적는다."
+      ],
+      "caution": "관련 질문이 나타났다고 대표 브리핑이 표시되었다고 보지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "AI surface reporting",
+      "title": "Separate main-briefing citations from related-question citations",
+      "summary": "Keep mentions in an auxiliary answer out of the main briefing count.",
+      "example": "Fictional A has zero main and one related citation; B has one main and zero related, record in separate columns.",
+      "steps": [
+        "Do not mix main sources and relatedQuestions source arrays.",
+        "If tracking a domain, compare the main result with targetDomainsInRelatedQuestions.",
+        "Give main and related answers separate columns in the report."
+      ],
+      "caution": "Related questions can appear without the main briefing.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "AI 展示面报告",
+      "title": "区分主简报引用与相关问题引用",
+      "summary": "不要把辅助答案的引用计入主简报。",
+      "example": "虚构 A 主简报 0 次、相关问题 1 次；B 主简报 1 次、相关问题 0 次，分别记录。",
+      "steps": [
+        "不要混合主 sources 与 relatedQuestions 下的来源数组。",
+        "追踪域名时，对照主结果与 targetDomainsInRelatedQuestions。",
+        "报告对主答案和相关问题分列记录。"
+      ],
+      "caution": "出现相关问题并不表示主简报也已显示。",
+      "example_only": true
+    }
+  },
+  {
+    "slug": "briefing-place-handoff-by-id",
+    "actor": "naver-ai-briefing-scraper",
+    "source": "https://apify.com/magenta_courser/naver-ai-briefing-scraper",
+    "ko": {
+      "topic": "장소 조사 인수인계",
+      "title": "AI 브리핑에 나온 장소를 플레이스 ID로 넘기기",
+      "summary": "지도 팀이 이름이 비슷한 장소를 다시 추측하지 않고 실제 식별자로 이어받는다.",
+      "example": "가상 A: placeId 101과 주소 확인, 인계; B: 이름만 관측, 식별자 검증 대기로 둔다.",
+      "steps": [
+        "장소형 답변에서 mentionedPlaces를 확인한다.",
+        "관측된 placeId, 주소, 링크를 함께 기록하고 이름과 대조한다.",
+        "식별자가 확인된 항목만 다음 장소 조사 단계로 보낸다."
+      ],
+      "caution": "브리핑에 나온 사실은 시설 품질이나 전체 검색 순위를 입증하지 않는다.",
+      "example_only": true
+    },
+    "en": {
+      "topic": "Place research handoff",
+      "title": "Pass Naver briefing places on by Place ID",
+      "summary": "Let the location team hand off exact entities rather than guessing from display names.",
+      "example": "Fictional A has verified Place ID 101 and address, hand off; B has only a name, hold for ID verification.",
+      "steps": [
+        "Check mentionedPlaces on place-type answers.",
+        "Record the observed Place ID, address and link together and cross-check the name.",
+        "Send only verified IDs to the next research stage."
+      ],
+      "caution": "Being mentioned does not establish venue quality or general search rank.",
+      "example_only": true
+    },
+    "zh": {
+      "topic": "地点调研交接",
+      "title": "用地点 ID 交接 Naver AI 简报中的场所",
+      "summary": "让地点团队使用明确标识，不靠相似名称猜测。",
+      "example": "虚构 A 的地点 101 和地址已核对，交接；B 仅有名称，暂待标识验证。",
+      "steps": [
+        "在地点型答案查看 mentionedPlaces。",
+        "同时记录已观测地点 ID、地址和链接，并核对名称。",
+        "仅将标识已确认的条目转交下一阶段。"
+      ],
+      "caution": "被提到不代表场所品质或总体搜索排名。",
+      "example_only": true
+    }
+  }
+]

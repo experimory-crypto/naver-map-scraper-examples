@@ -53,6 +53,15 @@ def main():
     titles = defaultdict(set)
     topical=defaultdict(lambda: defaultdict(list))
     site_urls=[]
+    batches = {
+        '2026-12-03': {
+            'members': [g for p in groups if p.name.startswith('2026-12-03-') for g in load(p)],
+            'ko': ('지금 바로 써먹는 데이터 가이드 100편', '가격·리뷰·매장·검색·콘텐츠. 내 업무와 닮은 상황을 골라 예시부터 열어 보세요.'),
+            'en': ('100 new field guides you can use today', 'From pricing and reviews to store research, search and content. Pick a decision you need to make and start with the sample.'),
+            'zh': ('100 篇拿来就能用的数据实务指南', '价格、评论、门店、搜索、内容：选一个和工作有关的问题，从示例开始。'),
+        },
+    }
+    batches = {edition: b for edition, b in batches.items() if b['members']}
     for g in guides:
         slug=g['slug']
         assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug),slug
@@ -81,15 +90,27 @@ def main():
                 sample=f'<blockquote>{e(v["example"])}</blockquote>'
             assert not any(str(x).lstrip().startswith(('=', '+', '-', '@','\t','\r')) for row in [cols,*data] for x in row),(slug,k,'CSV formula')
             (OUT/path).mkdir(parents=True,exist_ok=True)
-            with (OUT/path/'sample.csv').open('w',encoding='utf-8-sig',newline='') as f:
-                cw=csv.writer(f,lineterminator=chr(10)); cw.writerow(cols); cw.writerows(data)
+            download = ''
+            if not v.get('example_only'):
+                with (OUT/path/'sample.csv').open('w',encoding='utf-8-sig',newline='') as f:
+                    cw=csv.writer(f,lineterminator=chr(10)); cw.writerow(cols); cw.writerows(data)
+                download = f'<p><a href="sample.csv" download>{l["csv"]}</a></p>'
+            else:
+                (OUT/path/'sample.csv').unlink(missing_ok=True)
             lines=[]
-            for s in v['steps']:
+            for i, s in enumerate(v['steps'], 1):
+                link = v.get('step_links', {}).get(str(i))
+                action = ''
+                if link:
+                    target, label = link
+                    u = urlparse(target)
+                    assert u.scheme == 'https' and u.netloc == 'apify.com', (slug, target)
+                    action = f'<p><a href="{e(target)}">{e(label)}</a></p>'
                 if isinstance(s,list):
-                    lines.append(f'<li><h3>{e(s[0])}</h3><p>{e(s[1])}</p></li>')
-                else: lines.append(f'<li><p>{e(s)}</p></li>')
+                    lines.append(f'<li><h3>{e(s[0])}</h3><p>{e(s[1])}</p>{action}</li>')
+                else: lines.append(f'<li><p>{e(s)}</p>{action}</li>')
             body=f'''<article class="guide"><p class="tag">{e(v['topic'])}</p><h1>{e(v['title'])}</h1><p class="lede">{e(v['summary'])}</p>
-<section><h2>{l['scenario']}</h2><p>{l['fictional']}</p>{sample}<p><a href="sample.csv" download>{l['csv']}</a></p></section>
+<section><h2>{l['scenario']}</h2><p>{l['fictional']}</p>{sample}{download}</section>
 <section><h2>{l['steps']}</h2><ol>{''.join(lines)}</ol></section><aside><h2>{l['caveat']}</h2><p>{e(v['caution'])}</p></aside>
 <section><h2>{l['sources']}</h2><p><a href="{e(g['source'])}">{l['doc']}</a> · <a href="{ACTOR}{g['actor']}">{l['actor']}</a></p><p class="small">{l['run']}</p></section>
 <p><a href="{BASE}{route(k)}">← {l['all']}</a></p></article>'''
@@ -102,7 +123,22 @@ def main():
             cards=''.join(f'<article class="card"><h3><a href="{BASE}{p}">{e(v["title"])}</a></h3><p>{e(v["summary"])}</p></article>' for v,p in entries)
             groups_html.append(f'<section class="group" id="{anchor}"><h2>{e(topic)}</h2><div class="cards">{cards}</div></section>')
             jumps.append(f'<li><a href="#{anchor}">{e(topic)}</a></li>')
-        body=f'<div class="hero"><h1>{l["home"]}</h1><p class="lede">{l["desc"]}</p></div><section><h2>{l["jump"]}</h2><ul class="topic-links">{"".join(jumps)}</ul></section>{"".join(groups_html)}'
+        features = []
+        for edition, batch in batches.items():
+            title, desc = batch[k]
+            paths = {c: route(c) + f'collections/{edition}/' for c in LANG}
+            grouped = defaultdict(list)
+            for g in batch['members']:
+                grouped[g[k]['topic']].append(g)
+            chunks = []
+            for topic, entries in grouped.items():
+                cards = ''.join(f'<article class="card"><h3><a href="{BASE}{route(k,g["slug"])}">{e(g[k]["title"])}</a></h3><p>{e(g[k]["summary"])}</p></article>' for g in entries)
+                chunks.append(f'<section class="group"><h2>{e(topic)}</h2><div class="cards">{cards}</div></section>')
+            collection_body = f'<div class="hero"><h1>{e(title)}</h1><p class="lede">{e(desc)}</p><p><a href="{BASE}{route(k)}">← {l["all"]}</a></p></div>{"".join(chunks)}'
+            write(paths[k]+'index.html', frame(k,title,desc,paths,collection_body))
+            site_urls.append(paths[k])
+            features.append(f'<p><a href="{BASE}{paths[k]}">{e(title)}</a></p>')
+        body=f'<div class="hero"><h1>{l["home"]}</h1><p class="lede">{l["desc"]}</p>{"".join(features)}</div><section><h2>{l["jump"]}</h2><ul class="topic-links">{"".join(jumps)}</ul></section>{"".join(groups_html)}'
         write(path+'index.html',frame(k,l['home'],l['desc'],alternates,body));site_urls.insert(0,path)
     write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{BASE+p}</loc></url>' for p in site_urls) + '</urlset>\n')
     write('.nojekyll','')
