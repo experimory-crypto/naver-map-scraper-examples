@@ -419,8 +419,8 @@
       "summary": "상품 전체의 상태와 색상·규격별 옵션 상태를 분리해 조달 문의표를 만듭니다.",
       "example": "가상: 가상 수납함은 상품 행에서 구매 가능하지만 파란 옵션은 품절입니다. 발주 검토표에는 흰색만 남깁니다.",
       "steps": [
-        "정확한 productId로 필요한 상품을 좁힙니다.",
-        "includeDetails를 켜고 options의 이름, 옵션 ID, stockQty, isSoldOut을 확인합니다.",
+        "mode는 search, keywords에 구체적인 상품명 배열, maxItems는 20, includeDetails는 true로 둡니다. 검색 결과에서 검증한 productId와 일치하는 행만 남깁니다. productIds는 리뷰 모드용입니다.",
+        "options에서 이름과 optionProductId, stockQty, isSoldOut을 확인하고 옵션 ID별로 행을 분리합니다.",
         "옵션 키로 개별 행을 만들고 옵션이 제공되지 않으면 확인 불가로 둡니다."
       ],
       "caution": "온라인 옵션 수량은 지점 실재고나 확보된 주문 수량을 뜻하지 않습니다."
@@ -431,8 +431,8 @@
       "summary": "Separate overall product availability from size or color options before making a sourcing shortlist.",
       "example": "Fictional: a storage bin is available at product level but the blue variant is sold out; shortlist only the white variant.",
       "steps": [
-        "Narrow the lookup to the exact productId.",
-        "Enable includeDetails and inspect the option name, ID, stockQty, and isSoldOut.",
+        "Set mode to search, use a narrow array in keywords with maxItems 20, and set includeDetails to true. Keep rows whose productId exactly matches your reference product; productIds is for review mode.",
+        "In options, inspect the name, optionProductId, stockQty and isSoldOut. Keep one row per verified option ID.",
         "Make one line per option key; if variants are not provided, leave their stock unconfirmed."
       ],
       "caution": "Online variant quantities do not represent branch inventory or a reserved order."
@@ -443,8 +443,8 @@
       "summary": "在采购筛选前区分整件商品状态与颜色、尺寸等具体规格。",
       "example": "虚构示例：收纳箱整体有货，但蓝色规格售罄，因此采购候选仅保留白色。",
       "steps": [
-        "通过准确的 productId 缩小查询范围。",
-        "启用 includeDetails，查看 options 内的名称、规格 ID、stockQty 和 isSoldOut。",
+        "mode 设为 search；keywords 输入具体商品名数组，maxItems 设为 20，includeDetails 设为 true。搜索结果只保留 productId 完全匹配的行；productIds 用于评价模式。",
+        "查看 options 中的名称、optionProductId、stockQty 和 isSoldOut，按规格 ID 分行。",
         "按规格 ID 创建记录；未提供规格时将库存标为未确认。"
       ],
       "caution": "在线规格库存不代表实体门店库存，也不代表已为订单锁定的数量。"

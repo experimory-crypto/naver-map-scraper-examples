@@ -1,0 +1,4 @@
+﻿Question ID,Observed state,Elapsed,Next action
+Q-1,Answer timestamp present,12 hours,Answered sample
+Q-2,Unanswered at check,55 hours so far,Open source first
+Q-3,Answer timestamp missing,,Exclude from delay calculation

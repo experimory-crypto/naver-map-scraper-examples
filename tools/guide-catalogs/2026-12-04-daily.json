@@ -1,0 +1,1186 @@
+[
+  {
+    "slug": "naver-clip-place-campaign-check",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
+    "ko": {
+      "topic": "숏폼 기획",
+      "title": "체험단 클립은 올라갔는데, 우리 지점 플레이스에도 보일까?",
+      "summary": "영상 제출 완료와 고객 화면에서 실제로 확인한 노출을 분리해 캠페인을 마감합니다.",
+      "steps": [
+        "제출된 공개 클립 URL과 지점별 네이버 플레이스 ID를 한 표에 모읍니다. 같은 이름이라도 지점 ID가 다르면 다른 행입니다.",
+        "제출 링크가 빠진 경우에만 클립 액터의 키워드나 프로필 검색으로 찾습니다. 제목이 아니라 서비스 유형과 영상 ID를 대조합니다.",
+        "대상 지점의 공개 홈 또는 사진 탭을 직접 열어 확인 시각(KST)과 확인 범위를 남깁니다. 일치하면 근거 저장, 범위 내 미관측이면 재확인, 화면을 못 열었으면 다시 접속으로 구분합니다."
+      ],
+      "headers": [
+        "지점 ID",
+        "제출 영상",
+        "확인 범위",
+        "결과",
+        "다음 작업"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "CL-1",
+          "홈 처음 10개",
+          "동일 영상 확인",
+          "근거 저장"
+        ],
+        [
+          "DEMO-B",
+          "CL-2",
+          "사진 처음 10개",
+          "범위 내 미관측",
+          "나중에 다시 확인"
+        ],
+        [
+          "DEMO-B",
+          "CL-3",
+          "페이지 열기 실패",
+          "미확인",
+          "페이지 다시 열기"
+        ]
+      ],
+      "caution": "네이버 스마트플레이스 고객센터의 ‘플레이스 클립 수집/노출 안내’에 따르면 장소 태그는 노출을 보장하지 않습니다. 병원 업종은 제외됩니다. 이 표는 예약·조회수·노출률을 산출하지 않습니다."
+    },
+    "en": {
+      "topic": "Short-form planning",
+      "title": "Your campaign Clips are live. Can customers find them on the right Naver Place page?",
+      "summary": "Close a campaign by separating delivered videos from videos actually observed on the intended branch page.",
+      "steps": [
+        "Pair each public submission URL with the intended Naver Place ID. Use IDs to distinguish branches with the same name.",
+        "Use Clip keyword or profile search only when a submitted URL is missing. Match on video ID and service type, not title.",
+        "Manually open the public Home or Photos tab for the intended branch. Record the check time in KST and exact scope. Save evidence for a match, recheck an observed window without a match, and retry a page that did not open."
+      ],
+      "headers": [
+        "Place ID",
+        "Submission",
+        "Scope",
+        "Outcome",
+        "Action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "CL-1",
+          "First 10 on Home",
+          "Match observed",
+          "Save evidence"
+        ],
+        [
+          "DEMO-B",
+          "CL-2",
+          "First 10 in Photos",
+          "Not observed",
+          "Check later"
+        ],
+        [
+          "DEMO-B",
+          "CL-3",
+          "Page failed",
+          "Unknown",
+          "Retry page"
+        ]
+      ],
+      "caution": "Naver SmartPlace help explains that a location tag does not guarantee display and that hospitals are excluded. This check measures neither impressions nor bookings."
+    },
+    "zh": {
+      "topic": "短视频策划",
+      "title": "达人已发布 Naver Clip，顾客能在对应门店的 Place 页面看到吗？",
+      "summary": "交付报告应分开记录视频已发和已在指定门店页面看到。",
+      "steps": [
+        "将每个公开视频链接与目标门店的 Naver Place ID 配对，同名门店按 ID 区分。",
+        "只有提交链接缺失时，才用 Clip Actor 的关键词或达人主页搜索补查。用平台服务类型和视频 ID 核对，别只看标题。",
+        "手动打开该门店公开的首页或照片页，记录韩国时间和检查范围。找到则留证，范围内未见则稍后复查，打不开则重试。"
+      ],
+      "headers": [
+        "门店 ID",
+        "投稿视频",
+        "检查范围",
+        "结果",
+        "下一步"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "CL-1",
+          "首页前 10 条",
+          "已看到同一视频",
+          "保存证据"
+        ],
+        [
+          "DEMO-B",
+          "CL-2",
+          "照片页前 10 条",
+          "范围内未见",
+          "稍后复查"
+        ],
+        [
+          "DEMO-B",
+          "CL-3",
+          "页面无法打开",
+          "未知",
+          "重试页面"
+        ]
+      ],
+      "caution": "Naver SmartPlace 帮助说明地点标签不保证展示，医院不适用。不能用这张表估算曝光或预约。"
+    }
+  },
+  {
+    "slug": "naver-clip-exact-growth-approval",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper",
+    "ko": {
+      "topic": "숏폼 기획",
+      "title": "네이버 클립 주간 보고서에 조회수 증가 숫자를 써도 될까?",
+      "summary": "검색 화면에 보이는 반올림 값은 후보 발굴에만 쓰고, 증가 수치는 비교 가능한 관측값으로만 작성합니다.",
+      "steps": [
+        "후보를 고른 뒤 같은 공개 클립의 지원되는 clipUrl을 고정하고 영상 파일 저장은 끕니다. 두 시점의 service_type과 media_id를 기록합니다.",
+        "RUN_SUMMARY에서 조회 결과를 확인하고 두 view_count가 모두 정확한 숫자로 관측됐는지 확인합니다. 검색용 view_count_text 또는 정밀도 불명 값은 비교에서 분리합니다.",
+        "양쪽 관측이 확인됐을 때만 새 값에서 이전 값을 빼세요. 하나라도 누락되거나 범위가 다르면 증가 숫자 대신 재측정으로 표시합니다."
+      ],
+      "headers": [
+        "영상",
+        "이전 공개 값",
+        "현재 공개 값",
+        "보고"
+      ],
+      "rows": [
+        [
+          "CL-A",
+          "1120",
+          "1400",
+          "280 증가"
+        ],
+        [
+          "CL-B",
+          "3.2만 표시",
+          "3.3만 표시",
+          "정확한 증감 미확인"
+        ],
+        [
+          "CL-C",
+          "870",
+          "",
+          "재측정"
+        ]
+      ],
+      "caution": "공개 카운터 증가는 시청자 수·유료 광고 효과가 아닙니다. 반올림 수치 차이를 정확한 증가로 보거나 누락을 0으로 채우지 않습니다."
+    },
+    "en": {
+      "topic": "Short-form planning",
+      "title": "Can a Naver Clip view gain go into this week’s report?",
+      "summary": "Use rounded search values to discover leads, not to report exact gains.",
+      "steps": [
+        "Lock the supported public clipUrl for the same video and leave media archiving off. Record service_type and media_id for each observation.",
+        "Check RUN_SUMMARY and verify that both view_count observations are exact. Put rounded view_count_text or unknown precision in a separate bucket.",
+        "Subtract only for two comparable exact observations. If either is missing or has a different scope, mark it for another read rather than printing a gain."
+      ],
+      "headers": [
+        "Clip",
+        "Earlier public count",
+        "Later public count",
+        "Report"
+      ],
+      "rows": [
+        [
+          "CL-A",
+          "1120",
+          "1400",
+          "Gain of 280"
+        ],
+        [
+          "CL-B",
+          "Shown as 32K",
+          "Shown as 33K",
+          "Exact change unknown"
+        ],
+        [
+          "CL-C",
+          "870",
+          "",
+          "Read again"
+        ]
+      ],
+      "caution": "A public counter gain is not unique viewers or paid campaign lift. Do not subtract rounded labels as exact counts or fill missing values with zero."
+    },
+    "zh": {
+      "topic": "短视频策划",
+      "title": "这条 Naver Clip 的播放增量能写进周报吗？",
+      "summary": "搜索页的取整值只用于找线索，精确增量需要两次可比观测。",
+      "steps": [
+        "固定同一个支持的公开视频 clipUrl 并关闭存档。记录两次观测的 service_type 和 media_id。",
+        "核对 RUN_SUMMARY，确认两次 view_count 都是准确值。取整的 view_count_text 和精度不明的值另列。",
+        "只在两次精确值都可比时相减。有缺失或口径变化则标为重测，不填增量。"
+      ],
+      "headers": [
+        "视频",
+        "之前的公开值",
+        "最新的公开值",
+        "报告写法"
+      ],
+      "rows": [
+        [
+          "CL-A",
+          "1120",
+          "1400",
+          "增加 280"
+        ],
+        [
+          "CL-B",
+          "显示 3.2 万",
+          "显示 3.3 万",
+          "精确变化未知"
+        ],
+        [
+          "CL-C",
+          "870",
+          "",
+          "重新测量"
+        ]
+      ],
+      "caution": "公开计数增加不等于独立观众数或广告效果。不要用取整值推算精确增量，也不要把缺失填成零。"
+    }
+  },
+  {
+    "slug": "naver-clip-creator-format-roster",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper",
+    "ko": {
+      "topic": "숏폼 기획",
+      "title": "클립 크리에이터 섭외 전에 최근 영상의 포맷부터 확인하는 법",
+      "summary": "팔로워 수 대신 우리 브리프 형식을 최근에 실제로 만든 공개 포트폴리오를 찾습니다.",
+      "steps": [
+        "후보 공개 프로필을 각각 profileUrl에 넣어 같은 한도에서 최근 후보를 얻습니다. RUN_SUMMARY로 실제 확인 가능 범위를 먼저 확인합니다.",
+        "각 프로필에서 날짜를 확인할 수 있는 같은 기간 영상만 골라 제목·설명과 공개 영상으로 포맷을 사람이 분류합니다. 중복 영상은 ID를 기준으로 한 번만 셉니다.",
+        "예를 들어 실사용 시연이 2편 이상 확인되면 기획 후보로 남기고, 미확인 영상이 많으면 보류합니다. 연락처나 개인 정보는 수집하지 않습니다."
+      ],
+      "headers": [
+        "프로필",
+        "확인한 영상",
+        "실사용 시연",
+        "결정"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "6",
+          "3",
+          "기획 후보"
+        ],
+        [
+          "DEMO-2",
+          "6",
+          "0",
+          "이번 포맷 후보에서 제외"
+        ],
+        [
+          "DEMO-3",
+          "1",
+          "1",
+          "근거 부족"
+        ]
+      ],
+      "caution": "최근 공개 영상의 포맷만 확인합니다. 이전 협찬 여부, 전환, 연락가능 여부나 협업 의사를 추정하지 않습니다."
+    },
+    "en": {
+      "topic": "Short-form planning",
+      "title": "Screen Naver Clip creators by recent format, not follower count",
+      "summary": "Find visible portfolio evidence that a creator has actually made the format in your brief.",
+      "steps": [
+        "Enter each public profile as profileUrl with the same limit. Check the actual observation scope in RUN_SUMMARY.",
+        "Review videos with confirmed dates in the same time window. Use title, description and public video to label format by hand, deduplicating by video ID.",
+        "For example, shortlist a creator after two observed hands-on demonstrations. Hold profiles with too little evidence. Do not collect contact information or personal data."
+      ],
+      "headers": [
+        "Profile",
+        "Videos checked",
+        "Hands-on demos",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "6",
+          "3",
+          "Creative shortlist"
+        ],
+        [
+          "DEMO-2",
+          "6",
+          "0",
+          "Not this format"
+        ],
+        [
+          "DEMO-3",
+          "1",
+          "1",
+          "Insufficient evidence"
+        ]
+      ],
+      "caution": "An observable portfolio does not show sponsorship history, conversion, availability or willingness to collaborate."
+    },
+    "zh": {
+      "topic": "短视频策划",
+      "title": "筛选 Naver Clip 达人时，先看近期作品形式而非粉丝数",
+      "summary": "用真实发布过的公开视频判断是否符合创意简报。",
+      "steps": [
+        "将候选公开主页作为 profileUrl 逐个输入，使用同样上限，先在 RUN_SUMMARY 核对实际范围。",
+        "选择同一时段内日期可确认的作品，根据标题、描述和公开视频人工分类，按视频 ID 去重。",
+        "例如已看到两条实际演示就列为创意候选，证据太少则暂缓。不收集联系方式或个人信息。"
+      ],
+      "headers": [
+        "主页",
+        "检查视频数",
+        "演示数",
+        "决定"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "6",
+          "3",
+          "纳入创意候选"
+        ],
+        [
+          "DEMO-2",
+          "6",
+          "0",
+          "不适合本次形式"
+        ],
+        [
+          "DEMO-3",
+          "1",
+          "1",
+          "证据不足"
+        ]
+      ],
+      "caution": "只核查可见作品形式，不推断历史赞助、转化、档期或合作意愿。"
+    }
+  },
+  {
+    "slug": "naver-shopping-cross-keyword-lead-list",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "검색 진열",
+      "title": "검색어 여러 개에서 상위에 뜨는 상품으로 경쟁 분석 대상을 줄이기",
+      "summary": "비슷한 고객 질문을 한 묶음으로 정해, 한 키워드의 우연한 상위 노출에 분석 시간을 다 쓰지 않습니다.",
+      "steps": [
+        "서로 다른 구매 의도를 반영하는 검색어 3개를 keywords에 입력하고 같은 정렬로 각각 상위 20위를 봅니다. 추가 수집은 끈 상태로 시작합니다.",
+        "RUN_SUMMARY에서 각 검색어를 확인합니다. 완료된 검색의 product 행에 한해 nvMid가 같은 상품을 연결하고, 검색어별 순위를 별도 열에 둡니다.",
+        "2개 이상에서 확인된 목록을 팀의 상세 분석 후보로 올립니다. 검색 실패가 있는 항목은 미확인으로 표시하고 단일 키워드 전용이라고 단정하지 않습니다."
+      ],
+      "headers": [
+        "상품 ID",
+        "질문 A",
+        "질문 B",
+        "질문 C",
+        "결정"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "3",
+          "8",
+          "미확인",
+          "분석 후보"
+        ],
+        [
+          "DEMO-2",
+          "5",
+          "범위 밖",
+          "범위 밖",
+          "질문 A 참고"
+        ],
+        [
+          "DEMO-3",
+          "범위 밖",
+          "범위 밖",
+          "미확인",
+          "확인 뒤 판정"
+        ]
+      ],
+      "caution": "같은 nvMid는 이 표의 상품 연결에만 사용합니다. 여러 검색어에서 관측된 결과가 판매량이나 고객별 동일 노출을 뜻하지 않습니다."
+    },
+    "en": {
+      "topic": "Search shelf",
+      "title": "Shortlist products that rank across several Naver Shopping queries",
+      "summary": "Spread competitive research across buyer questions instead of chasing a single first-page winner.",
+      "steps": [
+        "Put three distinct buyer queries in keywords and use the same sort and top-20 depth. Start with optional extras off.",
+        "Inspect each query in RUN_SUMMARY. Join product rows from completed searches on exact nvMid and retain a separate rank for each query.",
+        "Prioritize listings observed for at least two queries. Keep failed scans unknown rather than calling those listings specific to one query."
+      ],
+      "headers": [
+        "Listing ID",
+        "Query A",
+        "Query B",
+        "Query C",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "3",
+          "8",
+          "Unknown",
+          "Research shortlist"
+        ],
+        [
+          "DEMO-2",
+          "5",
+          "Out of range",
+          "Out of range",
+          "Query A reference"
+        ],
+        [
+          "DEMO-3",
+          "Out of range",
+          "Out of range",
+          "Unknown",
+          "Check before deciding"
+        ]
+      ],
+      "caution": "An nvMid join is a listing match for the worksheet, not proof of total sales or the same screen for other shoppers."
+    },
+    "zh": {
+      "topic": "搜索货架",
+      "title": "用多个 Naver Shopping 搜索词筛出值得研究的商品",
+      "summary": "不要把竞品研究时间全花在一个词的首页第一名上。",
+      "steps": [
+        "将三种不同购买意图的词放入 keywords，统一排序并观察各自前 20 名。先关闭额外采集。",
+        "在 RUN_SUMMARY 逐个核查搜索词。只用已完成搜索的 product 行，按精确 nvMid 关联，每个词独立记排名。",
+        "优先研究在至少两个词下看到的商品。有搜索失败则记未知，不能认定它只匹配一个词。"
+      ],
+      "headers": [
+        "商品 ID",
+        "关键词 A",
+        "关键词 B",
+        "关键词 C",
+        "决定"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "3",
+          "8",
+          "未知",
+          "列入研究"
+        ],
+        [
+          "DEMO-2",
+          "5",
+          "范围外",
+          "范围外",
+          "仅供 A 参考"
+        ],
+        [
+          "DEMO-3",
+          "范围外",
+          "范围外",
+          "未知",
+          "先复查"
+        ]
+      ],
+      "caution": "nvMid 只用于此表的商品关联。跨词出现不代表销量或不同顾客会看到一样的结果。"
+    }
+  },
+  {
+    "slug": "naver-shopping-official-store-claims-audit",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "검색 진열",
+      "title": "상품명에 공식몰이라고 써 있어도 따로 확인해야 하는 이유",
+      "summary": "입점 후보 검토 전에 화면에 적힌 판매자 문구와 플랫폼의 공식 표시를 분리합니다.",
+      "steps": [
+        "같은 검색어에서 볼 순위 구간을 고정하고 product 행만 내려받습니다. 판매처 이름과 storeId, isOfficialStore·officialStoreType·isBrandStore를 따로 둡니다.",
+        "이름에 공식이라는 표현이 있는지와 플랫폼 표시가 확인되는지를 체크합니다. 값이 없으면 미확인으로 두고 링크를 사람이 열어 비교합니다.",
+        "표시가 다르거나 없는 곳은 입점 조건을 확인할 목록으로 올립니다. 중복 판매처는 확인된 같은 storeId에서만 함께 검토합니다."
+      ],
+      "headers": [
+        "판매처 ID",
+        "이름 표현",
+        "플랫폼 공식 필드",
+        "검토"
+      ],
+      "rows": [
+        [
+          "S-1",
+          "공식 표기",
+          "true",
+          "표시 근거 보관"
+        ],
+        [
+          "S-2",
+          "공식 표기",
+          "false",
+          "별도 확인"
+        ],
+        [
+          "S-3",
+          "별도 표현 없음",
+          "",
+          "확인 전 결론 보류"
+        ]
+      ],
+      "caution": "플랫폼 표시가 확인돼도 브랜드 소유권이나 계약상 판매 허가를 입증하지 않습니다. false·빈 값이 위조품이라는 뜻도 아닙니다."
+    },
+    "en": {
+      "topic": "Search shelf",
+      "title": "Verify “official store” claims before shortlisting Naver Shopping sellers",
+      "summary": "Keep marketing language and the platform-provided store flags in separate columns.",
+      "steps": [
+        "Fix a keyword and rank window and export only product rows. Keep seller label, storeId, isOfficialStore, officialStoreType and isBrandStore separate.",
+        "Compare wording in the seller label with available platform flags. For missing or conflicting values, inspect the linked public listing by hand.",
+        "Route inconsistent or missing flags to retailer verification. Consolidate seller records only when their storeId is confirmed identical."
+      ],
+      "headers": [
+        "Store ID",
+        "Name wording",
+        "Platform official flag",
+        "Action"
+      ],
+      "rows": [
+        [
+          "S-1",
+          "Says official",
+          "true",
+          "Keep badge evidence"
+        ],
+        [
+          "S-2",
+          "Says official",
+          "false",
+          "Verify separately"
+        ],
+        [
+          "S-3",
+          "No claim",
+          "",
+          "Hold decision"
+        ]
+      ],
+      "caution": "A platform flag does not establish ownership or contractual authorization. False or missing is not evidence of counterfeiting."
+    },
+    "zh": {
+      "topic": "搜索货架",
+      "title": "筛选 Naver Shopping 商家时，别把店名里的“官方”当认证",
+      "summary": "区分商家的命名文案和平台提供的店铺字段。",
+      "steps": [
+        "固定关键词和排名范围，只导出 product 行。店名、storeId、isOfficialStore、officialStoreType、isBrandStore 分开记录。",
+        "对照店名文案与平台字段。字段缺失或两者冲突时，保留为待查并人工打开公开商品页。",
+        "把待查店铺送入资质核实列表。只有确认 storeId 相同时才合并商家记录。"
+      ],
+      "headers": [
+        "店铺 ID",
+        "店名文案",
+        "平台官方字段",
+        "操作"
+      ],
+      "rows": [
+        [
+          "S-1",
+          "写了官方",
+          "true",
+          "保留标记依据"
+        ],
+        [
+          "S-2",
+          "写了官方",
+          "false",
+          "另行核查"
+        ],
+        [
+          "S-3",
+          "无此表述",
+          "",
+          "暂不下结论"
+        ]
+      ],
+      "caution": "平台标记不能证明品牌所有权或合同授权，false 或缺失也不代表假货。"
+    }
+  },
+  {
+    "slug": "naver-shopping-qna-response-time-audit",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "상품 운영",
+      "title": "네이버 쇼핑 Q&A 답변 지연을 표본에서 확인하는 법",
+      "summary": "상품 Q&A 중 답변 기록이 있는 건과 아직 확인하지 못한 건을 나눠, 담당자가 볼 대기열을 만듭니다.",
+      "steps": [
+        "같은 순위 표본에서 문서의 Q&A 추가 수집 설정으로 범위를 제한합니다. qna 행의 nvMid와 questionId만 키로 쓰고, 원문이나 사용자 정보는 이 표에 옮기지 않습니다.",
+        "questionDate와 answerDate가 모두 있고 시각이 일관된 행만 경과시간을 계산합니다. 미답변 표시는 관측 시점까지의 별도 대기열로, 시간이 없는 답변은 계산 제외로 둡니다.",
+        "예를 들어 48시간 넘게 답변 대기 중으로 관측된 건만 우선 확인합니다. 다운로드 범위와 확인 시각을 표 위에 붙입니다."
+      ],
+      "headers": [
+        "질문 ID",
+        "관측 상태",
+        "경과",
+        "다음 작업"
+      ],
+      "rows": [
+        [
+          "Q-1",
+          "답변 시각 확인",
+          "12시간",
+          "완료 표본"
+        ],
+        [
+          "Q-2",
+          "관측 시 미답변",
+          "55시간 경과",
+          "원본 먼저 확인"
+        ],
+        [
+          "Q-3",
+          "답변 시각 누락",
+          "",
+          "지연 집계 제외"
+        ]
+      ],
+      "caution": "수집된 Q&A 표본만 비교합니다. 답변 시각이 최초 응답을 뜻한다고 가정하거나 전체 상점 SLA로 평가하지 않습니다."
+    },
+    "en": {
+      "topic": "Catalog operations",
+      "title": "Audit visible response delays in Naver Shopping Q&A",
+      "summary": "Keep timestamped answers, open questions, and unknowns separate before assigning follow-up.",
+      "steps": [
+        "Use the documented Q&A enrichment on a bounded ranked product sample. Key qna rows by nvMid and questionId; omit question text and customer details from the report.",
+        "Compute elapsed time only for consistent questionDate and answerDate pairs. Route observed unanswered questions separately; leave answers without timestamps out of the calculation.",
+        "For example, recheck questions observed unanswered more than 48 hours after posting. Keep the export scope and observation timestamp on the sheet."
+      ],
+      "headers": [
+        "Question ID",
+        "Observed state",
+        "Elapsed",
+        "Next action"
+      ],
+      "rows": [
+        [
+          "Q-1",
+          "Answer timestamp present",
+          "12 hours",
+          "Answered sample"
+        ],
+        [
+          "Q-2",
+          "Unanswered at check",
+          "55 hours so far",
+          "Open source first"
+        ],
+        [
+          "Q-3",
+          "Answer timestamp missing",
+          "",
+          "Exclude from delay calculation"
+        ]
+      ],
+      "caution": "This is a Q&A sample, not a store-wide SLA. Do not treat the returned answer timestamp as proof of first response."
+    },
+    "zh": {
+      "topic": "商品运营",
+      "title": "如何用样本检查 Naver Shopping 问答的回复延迟",
+      "summary": "区分时间可确认的回答、观察到未回答的问题和未知记录。",
+      "steps": [
+        "按文档为有限的排名商品样本开启问答采集。用 nvMid 与 questionId 标识 qna 行，表中不复制问题原文或客户信息。",
+        "只有 questionDate 与 answerDate 都存在且顺序合理时才计算间隔。观察到未回答的另建待查队列；已回答但时间缺失的不计。",
+        "例如发出 48 小时后仍观察到未回答的优先复查，并保留下载范围和观察时间。"
+      ],
+      "headers": [
+        "问题 ID",
+        "观察状态",
+        "经过时间",
+        "下一步"
+      ],
+      "rows": [
+        [
+          "Q-1",
+          "回答时间已确认",
+          "12 小时",
+          "已回答样本"
+        ],
+        [
+          "Q-2",
+          "观察时未回答",
+          "已过 55 小时",
+          "先查原页面"
+        ],
+        [
+          "Q-3",
+          "缺少回答时间",
+          "",
+          "不纳入延迟统计"
+        ]
+      ],
+      "caution": "结果只代表问答样本，不是全店服务水平。返回的回答时间也不自动代表首次答复。"
+    }
+  },
+  {
+    "slug": "naver-shopping-export-price-conflict-audit",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "상품 운영",
+      "title": "같은 네이버 쇼핑 상품 가격이 두 엑셀에 다를 때 원본을 고르는 법",
+      "summary": "키워드 리포트를 병합하기 전에 관측가와 덮어쓰기 규칙을 정해 날짜 없는 숫자가 기준값이 되는 일을 막습니다.",
+      "steps": [
+        "product 행의 nvMid와 price, scrapedAt, keyword, sort를 보존합니다. 같은 상품이어도 관측 시각과 검색 조건이 다르면 원본 행을 합치지 않습니다.",
+        "한 회의 자료의 기준 시간을 정합니다. 조건이 같은 완료 목록의 가장 최근 확인 가격을 기준으로 택하고, 시각이 비었거나 같은 시각에 값이 충돌하면 확인 대기로 넘깁니다.",
+        "기준가 옆에 원본 시각과 출처 행을 표시합니다. catalog 판매가나 상품 상세 표시가는 다른 필드로 둡니다."
+      ],
+      "headers": [
+        "상품 ID",
+        "앞선 관측",
+        "최근 관측",
+        "표에 사용할 값"
+      ],
+      "rows": [
+        [
+          "NV-A",
+          "19900 · 09:00",
+          "18900 · 11:00",
+          "18900 · 11:00"
+        ],
+        [
+          "NV-B",
+          "22900 · 09:00",
+          "21900 · 시각 없음",
+          "확인 대기"
+        ],
+        [
+          "NV-C",
+          "25900 · 11:00",
+          "24900 · 11:00",
+          "동일 시각 충돌"
+        ]
+      ],
+      "caution": "관측가는 실제 결제 가격을 보장하지 않습니다. 가격이 다른 이유를 할인이나 오류로 단정하지 않습니다."
+    },
+    "en": {
+      "topic": "Catalog operations",
+      "title": "Resolve conflicting Naver Shopping prices before merging spreadsheets",
+      "summary": "Keep the original observation so a price with no timestamp cannot overwrite your baseline.",
+      "steps": [
+        "Retain nvMid, price, scrapedAt, keyword and sort on product rows. Do not erase distinct observations of the same listing when time or search scope differs.",
+        "Set a cutoff for the meeting. For the same search scope, take the latest verified price from a completed run; hold missing timestamps and conflicts at the same time.",
+        "Keep the source row and timestamp next to the selected price. Leave detailed storefront prices and seller offer prices in separate fields."
+      ],
+      "headers": [
+        "Listing ID",
+        "Earlier observation",
+        "Later observation",
+        "Report value"
+      ],
+      "rows": [
+        [
+          "NV-A",
+          "19900 at 09:00",
+          "18900 at 11:00",
+          "18900 at 11:00"
+        ],
+        [
+          "NV-B",
+          "22900 at 09:00",
+          "21900 with no time",
+          "Hold for review"
+        ],
+        [
+          "NV-C",
+          "25900 at 11:00",
+          "24900 at 11:00",
+          "Same-time conflict"
+        ]
+      ],
+      "caution": "An observed price is not a guaranteed checkout total. The worksheet does not establish why a price differs."
+    },
+    "zh": {
+      "topic": "商品运营",
+      "title": "两张 Naver Shopping 表里同一商品价格不同时，如何选用？",
+      "summary": "合并关键词报告前保留原始观测，别让缺少时间的价格覆盖基准。",
+      "steps": [
+        "保留 product 行的 nvMid、price、scrapedAt、keyword 和 sort。同一商品在不同时点或搜索口径下的原始行不要抹掉。",
+        "约定会议时间截点。同一搜索口径下，采用最近一轮完成采集的已确认价格；时间缺失或同时点冲突则暂缓。",
+        "选定价格旁保留原行和采集时间。详情页价格和卖家报价应另列。"
+      ],
+      "headers": [
+        "商品 ID",
+        "之前观测",
+        "新观测",
+        "报告采用"
+      ],
+      "rows": [
+        [
+          "NV-A",
+          "09:00 为 19900",
+          "11:00 为 18900",
+          "11:00 的 18900"
+        ],
+        [
+          "NV-B",
+          "09:00 为 22900",
+          "21900 无时间",
+          "待复核"
+        ],
+        [
+          "NV-C",
+          "11:00 为 25900",
+          "11:00 为 24900",
+          "同一时点冲突"
+        ]
+      ],
+      "caution": "观察价不是结账承诺，也不能证明不同价格来自折扣或错误。"
+    }
+  },
+  {
+    "slug": "oliveyoung-ranking-post-promotion-persistence",
+    "actor": "oliveyoung-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-ranking-scraper",
+    "ko": {
+      "topic": "올리브영 랭킹",
+      "title": "올영세일 끝나고도 상위에 남은 경쟁 상품 고르기",
+      "summary": "세일 중 한 번의 상위 노출이 아니라 종료 뒤에도 같은 랭킹 범위에 남은 상품을 비교 대상으로 고릅니다.",
+      "steps": [
+        "행사 종료일은 올리브영 공식 공지에서 확인합니다. 국내몰 한 카테고리에서 같은 현지 시간과 깊이로 행사 중 1회, 종료 뒤 서로 다른 날 2회 관측을 잡습니다.",
+        "동일 상품 ID로 묶되 각 관측이 완료됐는지 먼저 확인하세요. 완료된 상위 20위 범위에 없으면 미관측, 실패하거나 깊이가 짧으면 미확인입니다.",
+        "두 번의 종료 후 관측 모두 상위인 상품만 비교 대상에 남깁니다. 세일 중에만 보였거나 미확인인 상품은 별도 표시합니다."
+      ],
+      "headers": [
+        "상품",
+        "행사 중",
+        "종료 후 1",
+        "종료 후 2",
+        "판정"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "4위",
+          "10위",
+          "14위",
+          "비교 대상"
+        ],
+        [
+          "DEMO-B",
+          "7위",
+          "범위 내 미관측",
+          "범위 내 미관측",
+          "행사 중에만 확인"
+        ],
+        [
+          "DEMO-C",
+          "5위",
+          "12위",
+          "미확인",
+          "보류"
+        ]
+      ],
+      "caution": "공개 랭킹 관측은 판매량, 광고비, 행사에 의한 변화나 원인을 입증하지 않습니다. 샘플은 실제 2026년 행사 결과가 아닙니다."
+    },
+    "en": {
+      "topic": "Olive Young rankings",
+      "title": "Which Olive Young rivals are still in the top ranks after the sale?",
+      "summary": "Build the benchmark from products observed after the promotion, not a single in-sale snapshot.",
+      "steps": [
+        "Confirm the end date on Olive Young’s official event announcement. Use one Korean store category, a fixed local time and depth, one in-sale read and two reads on different post-sale days.",
+        "Join by exact product ID after checking each run’s coverage. A complete top-20 miss is not observed; a failed or shallow run is unknown.",
+        "Keep products observed in the top window on both post-sale days. Label in-sale-only observations and unresolved rows separately."
+      ],
+      "headers": [
+        "Product",
+        "During sale",
+        "After 1",
+        "After 2",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "4",
+          "10",
+          "14",
+          "Benchmark"
+        ],
+        [
+          "DEMO-B",
+          "7",
+          "Not observed",
+          "Not observed",
+          "In-sale only"
+        ],
+        [
+          "DEMO-C",
+          "5",
+          "12",
+          "Unknown",
+          "Hold"
+        ]
+      ],
+      "caution": "Public ranking observations do not establish sales, ad costs or causality. The sample is not an actual sale-event result."
+    },
+    "zh": {
+      "topic": "Olive Young 榜单",
+      "title": "大促结束后，哪些 Olive Young 竞品仍留在榜单前列？",
+      "summary": "别只凭一次促销期排名选对标商品，先确认促销后的表现。",
+      "steps": [
+        "以 Olive Young 官方公告确认结束日。固定韩国站一个分类、当地观察时间及深度，促销中查一次，结束后不同日期查两次。",
+        "核查每次采集是否完成，再按准确商品 ID 关联。完整前 20 名里没有是未见，任务失败或深度不够是未知。",
+        "只把促销后的两次都在观察区间的商品列入对标；促销期间才出现和未知分别标注。"
+      ],
+      "headers": [
+        "商品",
+        "促销中",
+        "结束后 1",
+        "结束后 2",
+        "决定"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "4",
+          "10",
+          "14",
+          "列入对标"
+        ],
+        [
+          "DEMO-B",
+          "7",
+          "未观察到",
+          "未观察到",
+          "只在促销中看到"
+        ],
+        [
+          "DEMO-C",
+          "5",
+          "12",
+          "未知",
+          "暂缓"
+        ]
+      ],
+      "caution": "公开榜单不能证明销量、广告投入或因果关系。表格不是真实促销结果。"
+    }
+  },
+  {
+    "slug": "oliveyoung-global-review-glossary-translation-qa",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "상세페이지 문구 검토",
+      "title": "글로벌몰 리뷰를 번역할 때 원문에서 지켜야 할 표현 고르기",
+      "summary": "별점이나 번역문만 보고 제품 설명에 넣지 말고, 원문에 남아 있는 구체적 표현을 검토용 용어표로 만듭니다.",
+      "steps": [
+        "정확한 글로벌 상품의 공개 리뷰를 작은 범위에서 최신순으로 받습니다. reviewedProductId와 reviewOrigin을 확인하고 같은 reviewId는 한 번만 봅니다.",
+        "텍스트에서 팀이 자주 오역하는 표현을 원문과 함께 뽑아 번역 후보를 만듭니다. language 값이 비어도 특정 언어나 국가로 분류하지 않습니다.",
+        "둘 이상 뜻이 가능한 표현은 모호로 표시하고 사람이 원문 문맥을 다시 봅니다. 검토 표에는 표현만 담고 리뷰 전문·리뷰어 정보는 옮기지 않습니다."
+      ],
+      "headers": [
+        "가상 원문 표현",
+        "문맥 누락 시 오류",
+        "다음 작업"
+      ],
+      "rows": [
+        [
+          "pills under makeup",
+          "알약으로 잘못 해석",
+          "밀림 표현 검토"
+        ],
+        [
+          "dewy finish",
+          "무조건 기름지다고 해석",
+          "마무리감 문맥 확인"
+        ],
+        [
+          "light",
+          "무게·색·사용감 구분 못함",
+          "원문 한 문장 재확인"
+        ]
+      ],
+      "caution": "액터의 리뷰 텍스트는 자동 번역 결과가 아닙니다. 이 예문은 인용이 아닌 가상 문구이며 국가나 안전·효능을 입증하지 않습니다."
+    },
+    "en": {
+      "topic": "Product-page claims",
+      "title": "Build a translation QA glossary from Olive Young Global review wording",
+      "summary": "Keep original phrasing in the localization review instead of rewriting product copy from an ambiguous translation.",
+      "steps": [
+        "Get a small newest-first sample for one exact Global product. Check reviewedProductId and reviewOrigin and inspect each reviewId once.",
+        "Collect recurring translation traps from the original text and propose wording. Do not infer a language or shopper country from a missing language value.",
+        "Flag phrases with multiple plausible meanings for human context review. Keep only brief terms in the glossary, not full reviews or reviewer information."
+      ],
+      "headers": [
+        "Fictional phrase",
+        "What can go wrong",
+        "Next check"
+      ],
+      "rows": [
+        [
+          "pills under makeup",
+          "Reads as pills rather than pilling",
+          "Check formulation context"
+        ],
+        [
+          "dewy finish",
+          "Translated as greasy without context",
+          "Review finish description"
+        ],
+        [
+          "light",
+          "Could mean color, weight or texture",
+          "Recheck sentence"
+        ]
+      ],
+      "caution": "Review text is not machine-translated by this Actor. These phrases are fictional, not quotations or proof of origin, safety or efficacy."
+    },
+    "zh": {
+      "topic": "商品页文案",
+      "title": "从 Olive Young 全球站评价里整理翻译核对词表",
+      "summary": "不要凭含义不明的译文改商品文案，保留原词供人工核对。",
+      "steps": [
+        "选定一个准确的全球站商品，按最新顺序抽取小样本。核对 reviewedProductId 与 reviewOrigin，相同 reviewId 只看一次。",
+        "从原文找容易误译的说法，提出译法。language 缺失不能推断语种或买家国家。",
+        "多种含义都可能时标为待核，由人工读原始上下文。词表只放短语，不复制全文或评价者资料。"
+      ],
+      "headers": [
+        "虚构原词",
+        "可能的误译",
+        "下一步"
+      ],
+      "rows": [
+        [
+          "pills under makeup",
+          "把搓泥理解为药片",
+          "核查使用语境"
+        ],
+        [
+          "dewy finish",
+          "直接译为油腻",
+          "核对妆效描述"
+        ],
+        [
+          "light",
+          "色号、重量、质地不明",
+          "回看原句"
+        ]
+      ],
+      "caution": "Actor 不负责翻译评价正文。上述短语为虚构示例，不能证明来源、安全或功效。"
+    }
+  },
+  {
+    "slug": "naver-place-rank-moving-branch-address-break",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker",
+    "ko": {
+      "topic": "매장 운영",
+      "title": "네이버 플레이스 지점이 이전한 주에 순위 보고서를 끊어 읽는 법",
+      "summary": "같은 지점 ID라도 주소가 바뀐 날은 옛 상권과 새 상권을 한 줄로 이어 성과를 계산하지 않습니다.",
+      "steps": [
+        "이전 전후 공개 주소와 placeId를 따로 보관합니다. 같은 이름만으로 이전 지점과 다른 지점을 연결하지 않습니다.",
+        "기존 검색과 새 상권 검색의 keyword·searchLocation·수집 범위를 각각 명시합니다. 각 조건에서 완료된 관측과 주소가 확인되는 행을 별도로 남깁니다.",
+        "이전 주에는 기존 기준 대비 상승·하락 대신 새 기준선으로 표기합니다. 같은 위치·조건에서 다음 완료 관측이 생겼을 때 새 상권 안에서만 비교합니다."
+      ],
+      "headers": [
+        "지점",
+        "검색 위치",
+        "순위",
+        "분류"
+      ],
+      "rows": [
+        [
+          "P-A",
+          "이전 상권",
+          "5위",
+          "종료한 기준선"
+        ],
+        [
+          "P-A",
+          "새 상권",
+          "11위",
+          "새 기준선"
+        ],
+        [
+          "P-A",
+          "새 상권",
+          "8위",
+          "새 조건 내 비교"
+        ]
+      ],
+      "caution": "주소 변경과 순위 변화가 함께 관측돼도 이전이 원인이라는 뜻은 아닙니다. 검색 위치·깊이가 다르면 직접 비교하지 않습니다."
+    },
+    "en": {
+      "topic": "Store operations",
+      "title": "Reset a Naver Place rank baseline when a branch moves",
+      "summary": "Keep the old and new catchments distinct even if the branch retains its listing ID.",
+      "steps": [
+        "Keep the public pre- and post-move addresses alongside placeId. Never join different stores on name alone.",
+        "Record keyword, searchLocation and scan scope separately for the old and new catchments. Keep only completed comparable observations when establishing baselines, and verify address on available rows.",
+        "Report the first valid new-area rank as a fresh baseline rather than an old-area gain or loss. Compare later results only within the same new-area scope."
+      ],
+      "headers": [
+        "Branch",
+        "Search location",
+        "Rank",
+        "Label"
+      ],
+      "rows": [
+        [
+          "P-A",
+          "Old area",
+          "5",
+          "Retired baseline"
+        ],
+        [
+          "P-A",
+          "New area",
+          "11",
+          "New baseline"
+        ],
+        [
+          "P-A",
+          "New area",
+          "8",
+          "Compare within new scope"
+        ]
+      ],
+      "caution": "Co-occurring address and rank changes do not establish causation. Do not compare across search location or scan depth."
+    },
+    "zh": {
+      "topic": "门店运营",
+      "title": "门店搬迁时，如何重建 Naver Place 排名基线？",
+      "summary": "即使门店 ID 不变，搬迁前后的商圈也应分别记录。",
+      "steps": [
+        "保存搬迁前后公开地址与 placeId，不要靠同名关联不同门店。",
+        "分别记录旧、新商圈的 keyword、searchLocation 和扫描范围。建立基线前核查任务完成情况和可见地址。",
+        "将新商圈第一次有效排名记为新基线，不与旧商圈计算升降。后续只在同一新商圈和同一口径下比较。"
+      ],
+      "headers": [
+        "门店",
+        "搜索位置",
+        "排名",
+        "标签"
+      ],
+      "rows": [
+        [
+          "P-A",
+          "旧商圈",
+          "5",
+          "旧基线归档"
+        ],
+        [
+          "P-A",
+          "新商圈",
+          "11",
+          "新基线"
+        ],
+        [
+          "P-A",
+          "新商圈",
+          "8",
+          "只在新口径比较"
+        ]
+      ],
+      "caution": "地址与排名同时变化并不能证明因果。搜索位置或扫描深度不同，不宜直接对照。"
+    }
+  }
+]

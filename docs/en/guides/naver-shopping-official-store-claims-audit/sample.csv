@@ -1,0 +1,4 @@
+﻿Store ID,Name wording,Platform official flag,Action
+S-1,Says official,true,Keep badge evidence
+S-2,Says official,false,Verify separately
+S-3,No claim,,Hold decision

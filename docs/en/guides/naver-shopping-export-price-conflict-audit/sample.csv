@@ -1,0 +1,4 @@
+﻿Listing ID,Earlier observation,Later observation,Report value
+NV-A,19900 at 09:00,18900 at 11:00,18900 at 11:00
+NV-B,22900 at 09:00,21900 with no time,Hold for review
+NV-C,25900 at 11:00,24900 at 11:00,Same-time conflict

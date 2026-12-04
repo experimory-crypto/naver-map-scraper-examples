@@ -96,9 +96,11 @@
       "title": "다이소 급상승과 주간 상위 후보를 다른 용도로 쓰기",
       "summary": "급상승 후보와 주간 상위 후보를 한 번의 매입 판단으로 합치지 않습니다.",
       "steps": [
-        "bestsellers에서 동일 카테고리의 risingNow와 weekly 결과를 따로 수집합니다.",
-        "상품 ID를 연결하고 두 period의 순위와 수집 시각을 분리합니다.",
-        "급상승 전용 후보와 양쪽 관측 후보를 다른 검토함으로 보냅니다."
+        "다이소 입력창에서 아래 JSON을 통째로 붙여 넣어 각각 따로 실행하세요. 같은 수납 카테고리에서 기간만 바꿉니다.",
+        "{\"mode\":\"bestsellers\",\"period\":\"risingNow\",\"categories\":[\"storage\"],\"maxItems\":10,\"outputMode\":\"all\",\"includeDetails\":false,\"includeReviewSummary\":false}",
+        "{\"mode\":\"bestsellers\",\"period\":\"weekly\",\"categories\":[\"storage\"],\"maxItems\":10,\"outputMode\":\"all\",\"includeDetails\":false,\"includeReviewSummary\":false}",
+        "키-값 저장소 SUMMARY에서 각 목록의 상태와 중단 이유를 따로 확인하세요. 주간 상위 10개 스캔이 정상 완료됐는데 없으면 미관측, 차단·중단이면 순위 미확인입니다.",
+        "productId와 rankingCategory로 연결하되 두 기간의 순위와 수집 시각은 따로 남기세요. 두 목록의 차이를 시간에 따른 순위 변화라고 해석하지 않습니다."
       ],
       "caution": "주간 상위권 미관측은 주간 판매량 0이라는 뜻이 아닙니다.",
       "headers": [
@@ -119,17 +121,31 @@
           "9위",
           "4위",
           "주간 비교표에 포함"
+        ],
+        [
+          "C",
+          "5위",
+          "미확인",
+          "주간 목록 재확인"
         ]
-      ]
+      ],
+      "step_links": {
+        "1": [
+          "https://apify.com/magenta_courser/daiso-ranking-scraper/input-schema",
+          "다이소 입력 열기"
+        ]
+      }
     },
     "en": {
       "topic": "Product discovery",
       "title": "Use Daiso’s rising and weekly lists for different decisions",
       "summary": "Keep discovery signals separate from evidence used in an assortment review.",
       "steps": [
-        "Collect risingNow and weekly separately for one bestsellers category.",
-        "Join by product ID while retaining period, rank, and capture time.",
-        "Route rising-only observations and overlap candidates to different queues."
+        "Paste each complete JSON object below into Actor Input as a separate run. Only the period changes within the storage category.",
+        "{\"mode\":\"bestsellers\",\"period\":\"risingNow\",\"categories\":[\"storage\"],\"maxItems\":10,\"outputMode\":\"all\",\"includeDetails\":false,\"includeReviewSummary\":false}",
+        "{\"mode\":\"bestsellers\",\"period\":\"weekly\",\"categories\":[\"storage\"],\"maxItems\":10,\"outputMode\":\"all\",\"includeDetails\":false,\"includeReviewSummary\":false}",
+        "Check each list’s status and stop reason in the key-value store SUMMARY. A completed top-10 miss is not observed; a blocked or incomplete list leaves weekly rank unknown.",
+        "Join using productId and rankingCategory, keeping periods, ranks and observation times separate. The difference is not a rank change over time."
       ],
       "caution": "Not observed in the weekly window does not mean zero weekly sales.",
       "headers": [
@@ -150,17 +166,31 @@
           "9",
           "4",
           "Add to weekly benchmark"
+        ],
+        [
+          "C",
+          "5",
+          "Unknown",
+          "Recheck weekly scan"
         ]
-      ]
+      ],
+      "step_links": {
+        "1": [
+          "https://apify.com/magenta_courser/daiso-ranking-scraper/input-schema",
+          "Open Daiso input"
+        ]
+      }
     },
     "zh": {
       "topic": "商品发现",
       "title": "把大创飙升榜和周榜用于不同决策",
       "summary": "不要把新品发现线索和周榜比较依据合成一个采购结论。",
       "steps": [
-        "对同一品类分别采集 bestsellers 的 risingNow 与 weekly。",
-        "按商品 ID 关联，分别保留 period、排名和时间。",
-        "把仅见于飙升榜和两榜共见的商品放入不同复核队列。"
+        "下方两段完整 JSON 分别粘贴到输入框，各运行一次。同一收纳品类只改榜单周期。",
+        "{\"mode\":\"bestsellers\",\"period\":\"risingNow\",\"categories\":[\"storage\"],\"maxItems\":10,\"outputMode\":\"all\",\"includeDetails\":false,\"includeReviewSummary\":false}",
+        "{\"mode\":\"bestsellers\",\"period\":\"weekly\",\"categories\":[\"storage\"],\"maxItems\":10,\"outputMode\":\"all\",\"includeDetails\":false,\"includeReviewSummary\":false}",
+        "在键值存储 SUMMARY 分别核对榜单状态与停止原因。完整周榜前十名中未见是未观察到；被拦截或未完成则为周榜名次未知。",
+        "用 productId 与 rankingCategory 关联，分别保留周期、名次和观察时间。两榜位次差不代表随时间升降。"
       ],
       "caution": "没进所观测周榜不等于周销量为零。",
       "headers": [
@@ -181,8 +211,20 @@
           "9",
           "4",
           "加入周榜对照"
+        ],
+        [
+          "C",
+          "5",
+          "未知",
+          "复查周榜"
         ]
-      ]
+      ],
+      "step_links": {
+        "1": [
+          "https://apify.com/magenta_courser/daiso-ranking-scraper/input-schema",
+          "打开大创采集输入"
+        ]
+      }
     }
   },
   {

@@ -8,9 +8,9 @@
       "title": "글로벌몰 속성 별점으로 검토할 문구를 고르는 법",
       "summary": "종합 별점 대신 실제 응답이 있는 동일 속성만 비교해 문구 검토 후보를 정합니다.",
       "steps": [
-        "같은 글로벌몰 상품의 attributeRatings를 내려받습니다.",
-        "속성별 응답 수와 1~2점 수를 셉니다.",
-        "응답 5건 미만은 판단 보류로 표시합니다."
+        "글로벌몰 상품 URL 하나를 products에 넣고 sort: newest와 시작일 reviewsNewerThan, 상품별 한도 maxReviewsPerProduct를 고정하세요. 전체 별점 필터 starRatings는 비워 둡니다.",
+        "대상 reviewedProductId와 reviewOrigin = global이 일치하는 행만 남기고 reviewId로 중복 제거합니다. 속성별 실제 1~5점 응답 수를 분모로 씁니다.",
+        "SUMMARY의 수집 범위와 중단 이유를 기록합니다. 5건 미만은 가상 예제의 판단 보류 기준입니다."
       ],
       "caution": "5건은 예시 기준이며 별점은 제품 성능의 독립 검증이 아닙니다.",
       "headers": [
@@ -29,7 +29,7 @@
         [
           "향",
           "1",
-          "",
+          "0",
           "판단 보류"
         ]
       ]
@@ -39,9 +39,9 @@
       "title": "Choose copy to review using Global Mall attribute ratings",
       "summary": "Compare the same rated attributes and prioritize claims with enough feedback to inspect.",
       "steps": [
-        "Export attributeRatings for one Global Mall product.",
-        "Count responses and 1–2-star scores by attribute.",
-        "Mark attributes with fewer than five responses as inconclusive."
+        "Use one exact Global product in products. Use sort: newest, a fixed reviewsNewerThan start date and maxReviewsPerProduct cap. Leave starRatings unset.",
+        "Keep the target reviewedProductId and reviewOrigin = global only. Deduplicate by reviewId and use actual numeric 1–5 answers as each attribute’s denominator.",
+        "Record the scope and stop reason from SUMMARY. Fewer than five answers is a hold threshold in this fictional example."
       ],
       "caution": "Five is an example cutoff, and ratings are not independent performance tests.",
       "headers": [
@@ -60,7 +60,7 @@
         [
           "Fragrance",
           "1",
-          "",
+          "0",
           "Hold judgment"
         ]
       ]
@@ -70,9 +70,9 @@
       "title": "用全球站属性评分确定文案核查顺序",
       "summary": "只比较有实际作答的同一属性，找出值得复核的文案。",
       "steps": [
-        "导出同一全球站商品的 attributeRatings。",
-        "按属性统计应答数与一至二星数。",
-        "少于 5 个应答的属性标为待定。"
+        "在 products 只填一个准确的全球站商品。固定 sort: newest、reviewsNewerThan 起始日期及 maxReviewsPerProduct 上限；不要设置总体星级 starRatings。",
+        "仅保留目标 reviewedProductId 和 reviewOrigin = global 的行，按 reviewId 去重，以每项属性实际填写的 1～5 分值数量为分母。",
+        "记录 SUMMARY 里的采集范围和停止原因。少于五条只是本虚构样例的暂缓界线。"
       ],
       "caution": "5 条只是示例门槛，评分不能当作独立功效测试。",
       "headers": [
@@ -91,7 +91,7 @@
         [
           "香味",
           "1",
-          "",
+          "0",
           "暂缓判断"
         ]
       ]

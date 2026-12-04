@@ -1,0 +1,4 @@
+﻿Product,During sale,After 1,After 2,Decision
+DEMO-A,4,10,14,Benchmark
+DEMO-B,7,Not observed,Not observed,In-sale only
+DEMO-C,5,12,Unknown,Hold

@@ -35,7 +35,9 @@
       ],
       "steps": [
         "브랜드명 대신 고객이 살 때 묻는 질문 하나부터 고르세요. 예를 들어 Naver Clip Scraper 입력창에 query는 ‘선크림 추천’, maxItems는 10, sort는 relevance로 넣고, 영상 다운로드 옵션은 끈 채 시작합니다.",
-        "한 검색어로 결과를 확인했다면, 다음에는 일괄 검색에 queries: [\"선크림 추천\", \"톤업 선크림\"], maxItems: 10을 넣어 보세요. 검색어는 최대 10개이고 maxItems는 검색어별 한도이며 요청 합계는 500개 이하입니다. 일괄 검색에서는 변경 이력 추적을 지원하지 않습니다.",
+        "클립 액터의 JSON 입력을 아래 내용으로 통째로 바꿔 붙여 넣으세요. 기존 query를 남기지 마세요. 키워드당 10개, 총 최대 20개를 요청합니다. CSV는 입력이 아니라 가상 결과 비교표입니다.",
+        "{\"queries\":[\"선크림 추천\",\"톤업 선크림\"],\"maxItems\":10,\"sort\":\"relevance\",\"archiveMedia\":false,\"trackChanges\":false}",
+        "실행 뒤 RUN_SUMMARY.keyword_results에서 각 키워드의 실제 결과 수와 누락 여부를 확인하세요. 일괄 검색에서는 변경 이력 추적을 지원하지 않습니다.",
         "결과에 검색어, 확인 시각, search_rank, 영상 링크를 남기세요. 다음으로 Naver Search Scraper에 같은 문구를 넣고 통합검색의 클립 행을 확인합니다. 통합검색은 클립 섹션 위치와 섹션 안 순위를 따로 적습니다.",
         "제목이 비슷하다고 합치지 마세요. 두 결과 링크에서 영상 ID와 서비스 유형이 모두 같은 경우에만 같은 영상으로 표시합니다. 확인된 영상 중 최대 3개만 열어 첫 장면·제품 시연·답변 방식 중 우리 영상에 빠진 요소를 고릅니다.",
         "다음 회의 때는 동일한 검색어·정렬·수집 범위로 다시 확인하세요. 빈 결과와 요청 제한·실패를 구분하고, 확인 범위 밖의 영상은 사라졌다고 적지 않습니다."
@@ -46,7 +48,7 @@
           "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
           "클립 액터에서 키워드 2개 넣어보기"
         ],
-        "3": [
+        "5": [
           "https://apify.com/magenta_courser/naver-search-scraper/input-schema",
           "통합검색 액터에서 같은 키워드 확인하기"
         ]
@@ -84,7 +86,9 @@
       ],
       "steps": [
         "Start with one buyer question, not just a competitor name. In Naver Clip Scraper, set query to 선크림 추천, maxItems to 10 and sort to relevance. Keep media downloads off for the first pass.",
-        "After checking the first query, try batch input with queries: [\"선크림 추천\", \"톤업 선크림\"] and maxItems: 10. Use up to 10 terms; maxItems is per term, with a requested total of at most 500. Batch mode does not support change history.",
+        "Replace the entire Clip Actor JSON input with the example below; do not keep an existing query field. It requests up to 10 per term and 20 total. The CSV is a fictional output worksheet, not Actor input.",
+        "{\"queries\":[\"선크림 추천\",\"톤업 선크림\"],\"maxItems\":10,\"sort\":\"relevance\",\"archiveMedia\":false,\"trackChanges\":false}",
+        "After the run, check RUN_SUMMARY.keyword_results for each keyword’s result count and outcome. Batch mode does not support change history.",
         "Save the query, observation time, search_rank and video link. Check the same Korean query in Naver Search Scraper and record the integrated Clip section position separately from the rank inside the section.",
         "Match results only when the service type and video ID agree, not by similar titles. Review up to three verified matches for the opening shot, product demonstration or specific question the video answers. Pick one missing angle for your next shoot.",
         "Repeat with the same query, sort and collection scope before your next planning meeting. Keep failures and limits separate from clean empty results; an absent result is not a deletion."
@@ -95,7 +99,7 @@
           "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
           "Try two keywords in the Clip Actor"
         ],
-        "3": [
+        "5": [
           "https://apify.com/magenta_courser/naver-search-scraper/input-schema",
           "Check the same keywords in the Naver Search Actor"
         ]
@@ -133,7 +137,9 @@
       ],
       "steps": [
         "先选择一个消费者购买前会问的问题，而不只是竞品名称。在 Naver Clip Scraper 中将 query 设为 선크림 추천、maxItems 设为 10、sort 设为 relevance。首次先不启用媒体下载。",
-        "确认第一个搜索词的结果后，可尝试批量输入 queries: [\"선크림 추천\", \"톤업 선크림\"]、maxItems: 10。最多 10 个词，maxItems 是每个词的上限，请求总量不得超过 500 条。批量模式不支持变化历史。",
+        "用下面的示例完整替换 Clip Actor 的 JSON 输入，不要保留原有 query 字段。每词最多请求 10 条，共 20 条。CSV 是虚构的结果对照表，不是输入。",
+        "{\"queries\":[\"선크림 추천\",\"톤업 선크림\"],\"maxItems\":10,\"sort\":\"relevance\",\"archiveMedia\":false,\"trackChanges\":false}",
+        "运行后在 RUN_SUMMARY.keyword_results 中确认每词的结果数与状态。批量模式不支持变化历史。",
         "保留搜索词、观察时间、search_rank 和视频链接。在 Naver Search Scraper 搜索同一韩文词，分开记录综合搜索的 Clip 区块位置与区块内排名。",
         "只有平台服务类型和视频 ID 都一致时才合并记录。不要按相似标题合并。打开最多三个已复查的视频，比较开场、产品演示和问题解答，再选一个可补充的下期选题。",
         "下次开选题会前按相同搜索词、排序和采集范围复查。区分正常空结果、请求受限和采集失败；没观察到不等于已删除。"
@@ -144,7 +150,7 @@
           "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
           "在 Clip Actor 中试搜两个关键词"
         ],
-        "3": [
+        "5": [
           "https://apify.com/magenta_courser/naver-search-scraper/input-schema",
           "在 Naver Search Actor 中核对相同的关键词"
         ]

@@ -1,0 +1,4 @@
+﻿Place ID,Submission,Scope,Outcome,Action
+DEMO-A,CL-1,First 10 on Home,Match observed,Save evidence
+DEMO-B,CL-2,First 10 in Photos,Not observed,Check later
+DEMO-B,CL-3,Page failed,Unknown,Retry page

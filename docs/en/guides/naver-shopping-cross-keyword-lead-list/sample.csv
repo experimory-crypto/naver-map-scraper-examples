@@ -1,0 +1,4 @@
+﻿Listing ID,Query A,Query B,Query C,Decision
+DEMO-1,3,8,Unknown,Research shortlist
+DEMO-2,5,Out of range,Out of range,Query A reference
+DEMO-3,Out of range,Out of range,Unknown,Check before deciding
