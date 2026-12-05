@@ -1,0 +1,4 @@
+﻿koreaId,globalId,pack,gtinEvidence,action
+DEMO-K1,DEMO-G1,1×50mL,same_valid_gtin,compare
+DEMO-K1,DEMO-G2,single_vs_duo,different,separate
+DEMO-K3,DEMO-G3,1×30mL,missing,hold

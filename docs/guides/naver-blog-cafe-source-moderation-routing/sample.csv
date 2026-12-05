@@ -1,0 +1,5 @@
+﻿incident,sourceType,verifiedCase,routing
+DEMO-A,cafe,usage_question,support_owner
+DEMO-B,news,fact_check,pr_owner
+DEMO-B,blog,reshare,reference_only
+DEMO-C,cafe,not_opened,hold

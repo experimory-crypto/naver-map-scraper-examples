@@ -1,0 +1,4 @@
+﻿videoId,publicLinkSaved,mediaLinkType,action
+DEMO-A,yes,expiring,reopen_public_page
+DEMO-B,yes,preview_only,do_not_treat_as_source
+DEMO-C,yes,missing,retain_reference_only

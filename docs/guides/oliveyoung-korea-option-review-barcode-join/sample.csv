@@ -1,0 +1,4 @@
+﻿reviewId,reviewedProductId,optionGtinEvidence,decision
+DEMO-R1,DEMO-P1,refill_exact,route_refill
+DEMO-R2,DEMO-P2,different_listing,exclude_from_refill
+DEMO-R3,DEMO-P1,,review_manually

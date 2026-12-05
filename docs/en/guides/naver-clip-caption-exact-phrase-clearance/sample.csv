@@ -1,0 +1,4 @@
+﻿videoId,searchTruncated,manualCopyResult,decision
+DEMO-A,true,found,record_excerpt
+DEMO-B,true,not_opened,pending
+DEMO-C,false,not_found_in_checked_copy,manual_review

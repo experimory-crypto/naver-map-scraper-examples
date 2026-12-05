@@ -1,0 +1,1216 @@
+[
+  {
+    "slug": "naver-shopping-catalog-distinct-shelf",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "상품 진열",
+      "title": "상위 20칸을 차지한 상품이 실제로 몇 종일까? 네이버 카탈로그 중복 점검",
+      "summary": "같은 카탈로그의 판매글을 묶어 신상품 조사 슬롯을 확보합니다.",
+      "steps": [
+        "상품 행만 남기고 각 행의 rank, nvMid, catalogId를 보존하세요. RUN_SUMMARY에서 20위까지 정상 확인됐는지 봅니다.",
+        "catalogId가 같은 행끼리 묶되 최초 순위와 판매글 수를 둘 다 남깁니다. catalogId가 비면 제목만으로 합치지 않습니다.",
+        "확인된 상품군 수와 매칭 안 된 행 수를 나눠 보고, 신규 조사 대상을 첫 관측 순위대로 배정합니다."
+      ],
+      "caution": "판매글 수는 시장 전체 입점 판매자 수가 아니며, 미매칭 행은 별개 상품으로 확정할 수 없습니다.",
+      "headers": [
+        "rank",
+        "nvMid",
+        "catalogId",
+        "decision"
+      ],
+      "rows": [
+        [
+          "2",
+          "DEMO-P1",
+          "DEMO-C1",
+          "first_catalog_listing"
+        ],
+        [
+          "5",
+          "DEMO-P2",
+          "DEMO-C1",
+          "same_catalog"
+        ],
+        [
+          "7",
+          "DEMO-P3",
+          "",
+          "unmatched"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Assortment review",
+      "title": "How many distinct catalog products occupy Naver Shopping’s top 20?",
+      "summary": "Group matching catalog offers before assigning research slots.",
+      "steps": [
+        "Keep product rows, preserve rank, nvMid and catalogId, and confirm complete top-20 coverage in RUN_SUMMARY.",
+        "Group matching catalog IDs but retain first rank and listing count. Do not merge null IDs by title alone.",
+        "Report confirmed catalog groups and unmatched listings separately; allocate research slots in first-seen rank order."
+      ],
+      "caution": "Observed listings are not the total number of sellers. Unmatched rows do not prove distinct products.",
+      "headers": [
+        "rank",
+        "nvMid",
+        "catalogId",
+        "decision"
+      ],
+      "rows": [
+        [
+          "2",
+          "DEMO-P1",
+          "DEMO-C1",
+          "first_catalog_listing"
+        ],
+        [
+          "5",
+          "DEMO-P2",
+          "DEMO-C1",
+          "same_catalog"
+        ],
+        [
+          "7",
+          "DEMO-P3",
+          "",
+          "unmatched"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商品布局",
+      "title": "Naver 购物前 20 位有多少种商品？按目录去重复核",
+      "summary": "合并同目录的商品刊登，再分配选品调研名额。",
+      "steps": [
+        "仅保留商品行及 rank、nvMid 和 catalogId；在 RUN_SUMMARY 检查前 20 位是否完整。",
+        "按相同 catalogId 分组，保留最早排名和刊登数；空目录 ID 不按标题合并。",
+        "分开报告已确认目录组和未匹配行，按首次看到的排名分配调研名额。"
+      ],
+      "caution": "样本刊登数不是全市场卖家数，未匹配也不证明是不同商品。",
+      "headers": [
+        "rank",
+        "nvMid",
+        "catalogId",
+        "decision"
+      ],
+      "rows": [
+        [
+          "2",
+          "DEMO-P1",
+          "DEMO-C1",
+          "first_catalog_listing"
+        ],
+        [
+          "5",
+          "DEMO-P2",
+          "DEMO-C1",
+          "same_catalog"
+        ],
+        [
+          "7",
+          "DEMO-P3",
+          "",
+          "unmatched"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-rating-recent-signal-procurement",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "리테일 소싱",
+      "title": "별점이 높은 네이버 상품, 최근 리뷰도 충분한지 확인하는 법",
+      "summary": "누적 평점과 최근 리뷰량을 따로 보고 소싱 검토 순서를 정합니다.",
+      "steps": [
+        "rating, reviewCount, reviewCount6Months를 같은 검색일의 상품 행에서 가져옵니다.",
+        "예시 기준은 별점 4.5 이상과 최근 6개월 리뷰 30개 이상입니다. 누적만 크면 최신 검토와 분리하고, 최근 값이 비면 보류하세요.",
+        "통과 품목을 직접 열어 후기 내용과 옵션을 확인하고 샘플 주문 후보에 올립니다."
+      ],
+      "caution": "이 기준값은 편집용 예시입니다. 6개월 리뷰량은 판매량도, 최근 리뷰의 평균 별점도 아닙니다.",
+      "headers": [
+        "nvMid",
+        "rating",
+        "reviewsTotal",
+        "reviews6mo",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "4.7",
+          "600",
+          "42",
+          "check_listing"
+        ],
+        [
+          "DEMO-B",
+          "4.9",
+          "1200",
+          "8",
+          "low_recent_volume"
+        ],
+        [
+          "DEMO-C",
+          "4.8",
+          "350",
+          "",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Retail sourcing",
+      "title": "A high Naver product rating is not enough: check recent review activity",
+      "summary": "Prioritize buying research using lifetime rating and recent review volume separately.",
+      "steps": [
+        "Export rating, reviewCount and reviewCount6Months from the same dated product snapshot.",
+        "For this example require a rating of 4.5 and at least 30 reviews in the last six months. Hold missing recent counts.",
+        "Open shortlisted listings and check the actual review content and option before ordering a sample."
+      ],
+      "caution": "Thresholds are illustrative. Recent reviews are neither units sold nor a recent average rating.",
+      "headers": [
+        "nvMid",
+        "rating",
+        "reviewsTotal",
+        "reviews6mo",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "4.7",
+          "600",
+          "42",
+          "check_listing"
+        ],
+        [
+          "DEMO-B",
+          "4.9",
+          "1200",
+          "8",
+          "low_recent_volume"
+        ],
+        [
+          "DEMO-C",
+          "4.8",
+          "350",
+          "",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "零售采购",
+      "title": "Naver 商品评分很高？先检查近期评论量",
+      "summary": "将累计评分和近期评论数量分开，用于安排采购复核。",
+      "steps": [
+        "从同一日期的商品结果导出 rating、reviewCount 和 reviewCount6Months。",
+        "示例门槛为 4.5 星及近六个月 30 条评论，近期数据缺失则暂缓。",
+        "打开入围商品，核对实际评论和选项，再决定是否打样。"
+      ],
+      "caution": "门槛仅为示例，近期评论量不是销量或近期平均评分。",
+      "headers": [
+        "nvMid",
+        "rating",
+        "reviewsTotal",
+        "reviews6mo",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "4.7",
+          "600",
+          "42",
+          "check_listing"
+        ],
+        [
+          "DEMO-B",
+          "4.9",
+          "1200",
+          "8",
+          "low_recent_volume"
+        ],
+        [
+          "DEMO-C",
+          "4.8",
+          "350",
+          "",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-category-assignment-drift",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "카탈로그 운영",
+      "title": "같은 네이버 상품이 다른 카테고리로 보일 때 먼저 확인할 것",
+      "summary": "순위 변동과 별도로 상품 분류의 변경 후보를 골라냅니다.",
+      "steps": [
+        "같은 검색과 정렬에서 받아 둔 두 날짜의 상품 행을 nvMid로 연결합니다.",
+        "표시 이름이 아니라 categoryPath의 ID 배열을 먼저 비교하세요. 같은 ID에서 이름만 다른 경우는 표기 검토로 보냅니다.",
+        "기존·신규 카테고리 경로와 관측일을 한 행에 넣고, 상세 페이지를 확인한 후보만 분류 담당자에게 전달합니다."
+      ],
+      "caution": "검색 결과에서 본 경로입니다. 누락이나 ID 교체를 분류 변경으로 처리하지 않습니다.",
+      "headers": [
+        "nvMid",
+        "previousPath",
+        "currentPath",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "D1/D31",
+          "D1/D32",
+          "verify_reclassification"
+        ],
+        [
+          "DEMO-B",
+          "D1/D31",
+          "D1/D31",
+          "no_id_change"
+        ],
+        [
+          "DEMO-C",
+          "D1/D31",
+          "",
+          "hold_missing"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Catalog operations",
+      "title": "Audit apparent Naver Shopping category changes by stable product ID",
+      "summary": "Separate taxonomy review from rank movement.",
+      "steps": [
+        "Join two dated, comparable product exports by nvMid.",
+        "Compare IDs in categoryPath before labels; route label-only differences to copy review.",
+        "Record both observed paths and dates, then manually confirm the product page before escalating."
+      ],
+      "caution": "These are observed search categories; missing values and changed product IDs do not prove reclassification.",
+      "headers": [
+        "nvMid",
+        "previousPath",
+        "currentPath",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "D1/D31",
+          "D1/D32",
+          "verify_reclassification"
+        ],
+        [
+          "DEMO-B",
+          "D1/D31",
+          "D1/D31",
+          "no_id_change"
+        ],
+        [
+          "DEMO-C",
+          "D1/D31",
+          "",
+          "hold_missing"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "目录运营",
+      "title": "同一 Naver 商品看起来换了类目？先核对 ID",
+      "summary": "把分类复核与排名变动分开。",
+      "steps": [
+        "用 nvMid 连接两次可比的商品导出。",
+        "优先比较 categoryPath 的 ID；只改名称则交给文案复核。",
+        "保存两期路径和观察日期，打开详情确认后再升级。"
+      ],
+      "caution": "这里是搜索结果中的类目，缺值或商品 ID 变化不能当作已重分类。",
+      "headers": [
+        "nvMid",
+        "previousPath",
+        "currentPath",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "D1/D31",
+          "D1/D32",
+          "verify_reclassification"
+        ],
+        [
+          "DEMO-B",
+          "D1/D31",
+          "D1/D31",
+          "no_id_change"
+        ],
+        [
+          "DEMO-C",
+          "D1/D31",
+          "",
+          "hold_missing"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-cross-store-gtin-export-assortment",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper",
+    "ko": {
+      "topic": "글로벌 상품기획",
+      "title": "올리브영 한국·글로벌 상품을 바코드로 맞춰 수출 검토표 만들기",
+      "summary": "이름이 비슷해도 동일 판매 단위인 경우만 연결합니다.",
+      "steps": [
+        "후보 상품의 한국몰·글로벌몰 ID나 URL을 products로 조회하고 각 시장의 옵션 단위를 기록합니다.",
+        "상품 레벨끼리 gtin을, 옵션 레벨끼리 options[].gtin을 비교합니다. 하나는 세트이고 하나는 단품이면 매칭을 보류하세요.",
+        "일치 확인표와 바코드 없는 검토 대기표를 분리하고, 유통 담당자는 포장 이미지까지 확인합니다."
+      ],
+      "caution": "같은 바코드는 매칭 근거이지 국내외 처방이나 표시 의무가 동일하다는 증거가 아닙니다.",
+      "headers": [
+        "koreaId",
+        "globalId",
+        "pack",
+        "gtinEvidence",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "DEMO-G1",
+          "1×50mL",
+          "same_valid_gtin",
+          "compare"
+        ],
+        [
+          "DEMO-K1",
+          "DEMO-G2",
+          "single_vs_duo",
+          "different",
+          "separate"
+        ],
+        [
+          "DEMO-K3",
+          "DEMO-G3",
+          "1×30mL",
+          "missing",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Export assortment",
+      "title": "Match Korea and Global Olive Young listings by barcode before export planning",
+      "summary": "Join like-for-like retail packs despite translated titles.",
+      "steps": [
+        "Fetch candidate Korea and Global IDs or URLs via products and record the pack size on each storefront.",
+        "Compare product GTIN with product GTIN and option GTIN with option GTIN. Hold single-versus-bundle candidates.",
+        "Split confirmed pairs from missing-barcode candidates and inspect packaging before final assortment approval."
+      ],
+      "caution": "An exact barcode is a matching signal, not proof of identical formulation or labeling requirements.",
+      "headers": [
+        "koreaId",
+        "globalId",
+        "pack",
+        "gtinEvidence",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "DEMO-G1",
+          "1×50mL",
+          "same_valid_gtin",
+          "compare"
+        ],
+        [
+          "DEMO-K1",
+          "DEMO-G2",
+          "single_vs_duo",
+          "different",
+          "separate"
+        ],
+        [
+          "DEMO-K3",
+          "DEMO-G3",
+          "1×30mL",
+          "missing",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "出口选品",
+      "title": "先用条码匹配 Olive Young 韩国站与全球站商品",
+      "summary": "翻译名称不同也可用相同销售包装对照。",
+      "steps": [
+        "用 products 查询两站商品 ID 或网址，记录销售包装。",
+        "商品 GTIN 对商品，选项 GTIN 对选项；单支与套装先不合并。",
+        "分开已匹配和缺条码的候选，审核包装后确认选品。"
+      ],
+      "caution": "同条码是匹配线索，不证明配方或各地标签要求相同。",
+      "headers": [
+        "koreaId",
+        "globalId",
+        "pack",
+        "gtinEvidence",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "DEMO-G1",
+          "1×50mL",
+          "same_valid_gtin",
+          "compare"
+        ],
+        [
+          "DEMO-K1",
+          "DEMO-G2",
+          "single_vs_duo",
+          "different",
+          "separate"
+        ],
+        [
+          "DEMO-K3",
+          "DEMO-G3",
+          "1×30mL",
+          "missing",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-korea-option-review-barcode-join",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "상품 품질",
+      "title": "올리브영 한국몰의 리필 옵션 불만을 본품과 분리하는 법",
+      "summary": "구매 옵션 바코드로 품질팀에 전달할 사례의 범위를 좁힙니다.",
+      "steps": [
+        "한국몰의 대상 페이지에서 리뷰를 수집해 productId, reviewedProductId, reviewId, optionGtin, optionName을 확인합니다.",
+        "검증한 제품 마스터의 옵션 바코드와 optionGtin을 연결합니다. reviewedProductId가 다른 상품 또는 옵션이 비어 있는 행은 따로 둡니다.",
+        "리필만 연결된 고유 리뷰의 문제를 원문과 대조한 뒤 리필용 안내문 또는 포장 개선 후보로 정리합니다."
+      ],
+      "caution": "한 판매 페이지에 본품과 다른 세트의 후기가 섞일 수 있습니다. 후기 수는 판매량이나 전체 하자율이 아닙니다.",
+      "headers": [
+        "reviewId",
+        "reviewedProductId",
+        "optionGtinEvidence",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "DEMO-P1",
+          "refill_exact",
+          "route_refill"
+        ],
+        [
+          "DEMO-R2",
+          "DEMO-P2",
+          "different_listing",
+          "exclude_from_refill"
+        ],
+        [
+          "DEMO-R3",
+          "DEMO-P1",
+          "",
+          "review_manually"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Quality operations",
+      "title": "Separate refill complaints from full-size reviews on Olive Young Korea",
+      "summary": "Route evidence to the correct packaging team with purchased-option identity.",
+      "steps": [
+        "Collect Korea reviews for the listing and retain productId, reviewedProductId, reviewId, optionGtin and optionName.",
+        "Join optionGtin to validated SKU barcodes; segregate a different reviewedProductId or missing option.",
+        "Review unique matched refill cases against source text before proposing package or instruction changes."
+      ],
+      "caution": "A listing can display sister-pack reviews. Counts are not unit sales or a population defect rate.",
+      "headers": [
+        "reviewId",
+        "reviewedProductId",
+        "optionGtinEvidence",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "DEMO-P1",
+          "refill_exact",
+          "route_refill"
+        ],
+        [
+          "DEMO-R2",
+          "DEMO-P2",
+          "different_listing",
+          "exclude_from_refill"
+        ],
+        [
+          "DEMO-R3",
+          "DEMO-P1",
+          "",
+          "review_manually"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "质量运营",
+      "title": "把 Olive Young 韩国站补充装投诉与正装评论分开",
+      "summary": "按购买选项条码把证据交给对应包装团队。",
+      "steps": [
+        "收集韩国站评论，保留 productId、reviewedProductId、reviewId、optionGtin、optionName。",
+        "用 optionGtin 匹配已核实的规格条码；评论实际商品不同或选项为空则另列。",
+        "去重后逐条核对补充装评论，再考虑修改包装或使用说明。"
+      ],
+      "caution": "同一销售页可能混有其他套装评论。评论数不是销量或整体缺陷率。",
+      "headers": [
+        "reviewId",
+        "reviewedProductId",
+        "optionGtinEvidence",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "DEMO-P1",
+          "refill_exact",
+          "route_refill"
+        ],
+        [
+          "DEMO-R2",
+          "DEMO-P2",
+          "different_listing",
+          "exclude_from_refill"
+        ],
+        [
+          "DEMO-R3",
+          "DEMO-P1",
+          "",
+          "review_manually"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-ingredient-original-text-vendor-confirmation",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper",
+    "ko": {
+      "topic": "상품 정보 검수",
+      "title": "올리브영 성분표에서 빠진 것처럼 보일 때: 공급사 확인표 만들기",
+      "summary": "분리된 성분 목록의 누락과 실제 표기 차이를 구분합니다.",
+      "steps": [
+        "products에 품목별 공개 URL을 넣고 시장, 상품 ID, ingredients 원문과 ingredientList를 나란히 보관합니다.",
+        "분리 목록에서만 안 나오는 표현은 원문 먼저 확인합니다. 원문이 비거나 묶음 옵션이 다르면 결론을 보류하세요.",
+        "원문 표기 차이가 남는 정확한 SKU만 공급사 문의 후보로 분리하고, 공식 라벨은 담당자가 확인합니다."
+      ],
+      "caution": "텍스트 분리는 최선 노력 값입니다. 안전성·무첨가·동일 배합의 근거로 쓰지 않습니다.",
+      "headers": [
+        "productId",
+        "parsedTerm",
+        "sourceTextEvidence",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "missing",
+          "term_in_raw",
+          "parser_review"
+        ],
+        [
+          "DEMO-P2",
+          "missing",
+          "raw_missing",
+          "hold"
+        ],
+        [
+          "DEMO-P3",
+          "different",
+          "raw_wording_differs",
+          "confirm_label"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Product information QA",
+      "title": "An ingredient seems missing on Olive Young: build a vendor confirmation sheet",
+      "summary": "Distinguish a parsing omission from an actual change in published wording.",
+      "steps": [
+        "Use products with listing URLs and save market, product ID, source ingredients and parsed ingredientList side by side.",
+        "Check the source text when a term is absent only from the parsed list. Hold missing source text and mismatched packs.",
+        "Escalate only exact SKUs with unresolved source wording differences and verify the official label separately."
+      ],
+      "caution": "Parsed terms are best effort. Do not infer safety, absence or equivalent formulas.",
+      "headers": [
+        "productId",
+        "parsedTerm",
+        "sourceTextEvidence",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "missing",
+          "term_in_raw",
+          "parser_review"
+        ],
+        [
+          "DEMO-P2",
+          "missing",
+          "raw_missing",
+          "hold"
+        ],
+        [
+          "DEMO-P3",
+          "different",
+          "raw_wording_differs",
+          "confirm_label"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商品资料核验",
+      "title": "Olive Young 成分似乎缺失？制作供应商复核表",
+      "summary": "区分切分遗漏与商品页原文差异。",
+      "steps": [
+        "在 products 输入商品网址，保存站点、商品 ID、ingredients 原文与 ingredientList。",
+        "仅解析表没出现时先翻原文。原文缺失或包装不一致时暂缓。",
+        "仅将原文差异未解决的 SKU 列入供应商核验，另查正式标签。"
+      ],
+      "caution": "切分结果只是辅助，不能据此推断安全性、无添加或配方相同。",
+      "headers": [
+        "productId",
+        "parsedTerm",
+        "sourceTextEvidence",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "missing",
+          "term_in_raw",
+          "parser_review"
+        ],
+        [
+          "DEMO-P2",
+          "missing",
+          "raw_missing",
+          "hold"
+        ],
+        [
+          "DEMO-P3",
+          "different",
+          "raw_wording_differs",
+          "confirm_label"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-expiring-media-editorial-audit",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper",
+    "ko": {
+      "topic": "콘텐츠 제작 운영",
+      "title": "네이버 클립 편집 레퍼런스: 만료 URL이 끊겨도 찾을 수 있게 저장하기",
+      "summary": "파일 주소보다 영상의 공개 원문과 확보 상태를 보존합니다.",
+      "steps": [
+        "직접 지원되는 clipUrl로 공개 레퍼런스를 확인하고 서비스 유형·영상 ID·원문 링크를 기록합니다.",
+        "video_url_status와 video_url_expires_at를 확인하고, 검색에서 나온 preview_video_url은 별도 미리보기 칸에 둡니다.",
+        "다음 편집 회의에는 공개 원문을 먼저 열어 다시 확인합니다. 별도 이용 권리 없이는 파일을 내려받거나 재게시하지 않습니다."
+      ],
+      "caution": "서명된 링크 재사용이나 영상 접근을 보장하지 않습니다. 미리보기는 원본 영상이 아닙니다.",
+      "headers": [
+        "videoId",
+        "publicLinkSaved",
+        "mediaLinkType",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "yes",
+          "expiring",
+          "reopen_public_page"
+        ],
+        [
+          "DEMO-B",
+          "yes",
+          "preview_only",
+          "do_not_treat_as_source"
+        ],
+        [
+          "DEMO-C",
+          "yes",
+          "missing",
+          "retain_reference_only"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Editorial operations",
+      "title": "Keep Naver Clip references usable after media URLs expire",
+      "summary": "Save source identity rather than treating a temporary video URL as an archive.",
+      "steps": [
+        "Use a supported public clipUrl and retain service type, video identity and the public source link.",
+        "Check video_url_status and video_url_expires_at; record any search preview_video_url separately.",
+        "Open the original page before the next edit review. Do not download or redistribute files without appropriate rights."
+      ],
+      "caution": "A signed URL may expire and a preview is not the source video.",
+      "headers": [
+        "videoId",
+        "publicLinkSaved",
+        "mediaLinkType",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "yes",
+          "expiring",
+          "reopen_public_page"
+        ],
+        [
+          "DEMO-B",
+          "yes",
+          "preview_only",
+          "do_not_treat_as_source"
+        ],
+        [
+          "DEMO-C",
+          "yes",
+          "missing",
+          "retain_reference_only"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "内容制作运营",
+      "title": "Naver Clip 素材链接过期后，怎样保留可复查的参考？",
+      "summary": "保存公开来源身份，不把临时媒体链接当归档。",
+      "steps": [
+        "用受支持的公开 clipUrl 核对服务类型、视频 ID 与原页面。",
+        "查看 video_url_status 和 video_url_expires_at；搜索预览字段另列。",
+        "下次制作会议先重开原页面，无权使用时不下载或转发文件。"
+      ],
+      "caution": "签名地址可能过期，预览不是源视频。",
+      "headers": [
+        "videoId",
+        "publicLinkSaved",
+        "mediaLinkType",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "yes",
+          "expiring",
+          "reopen_public_page"
+        ],
+        [
+          "DEMO-B",
+          "yes",
+          "preview_only",
+          "do_not_treat_as_source"
+        ],
+        [
+          "DEMO-C",
+          "yes",
+          "missing",
+          "retain_reference_only"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-caption-exact-phrase-clearance",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper",
+    "ko": {
+      "topic": "광고 문안 검수",
+      "title": "네이버 클립 요약에 광고 문구가 안 보인다고 통과시키면 안 되는 이유",
+      "summary": "검색 결과의 잘린 설명과 확인된 공개 본문을 구분합니다.",
+      "steps": [
+        "브랜드 키워드 검색에서 후보 URL과 search_text_is_truncated를 기록합니다. 정확 문구는 검색 요약만으로 판정하지 않습니다.",
+        "직접 링크나 작성자 피드의 text를 참고하되, 최종 검수 담당자가 공개 원문을 열어 목적 문구를 눈으로 확인합니다.",
+        "문구 확인, 확인한 본문에서 미발견, 원문 확인 실패를 구분해 검수표로 전달합니다."
+      ],
+      "caution": "본문에서 문구를 확인했다는 뜻이지 자막·음성이나 광고 규정 준수를 검증한 것은 아닙니다.",
+      "headers": [
+        "videoId",
+        "searchTruncated",
+        "manualCopyResult",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "true",
+          "found",
+          "record_excerpt"
+        ],
+        [
+          "DEMO-B",
+          "true",
+          "not_opened",
+          "pending"
+        ],
+        [
+          "DEMO-C",
+          "false",
+          "not_found_in_checked_copy",
+          "manual_review"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Copy review",
+      "title": "Why a missing phrase in a Naver Clip search snippet is not clearance",
+      "summary": "Separate truncated descriptions from manually verified public copy.",
+      "steps": [
+        "Record candidate URLs and search_text_is_truncated during keyword discovery; do not clear exact wording from snippets.",
+        "Use direct-link or profile text as a lead, then open the public original and verify the target wording manually.",
+        "Record present, not seen in checked copy, and source unavailable as separate review outcomes."
+      ],
+      "caution": "This validates observed public copy only, not speech, closed captions or legal compliance.",
+      "headers": [
+        "videoId",
+        "searchTruncated",
+        "manualCopyResult",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "true",
+          "found",
+          "record_excerpt"
+        ],
+        [
+          "DEMO-B",
+          "true",
+          "not_opened",
+          "pending"
+        ],
+        [
+          "DEMO-C",
+          "false",
+          "not_found_in_checked_copy",
+          "manual_review"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "文案审核",
+      "title": "Naver Clip 搜索摘要没看到某句，为什么不能直接通过？",
+      "summary": "区分截断摘要和已人工核对的公开文案。",
+      "steps": [
+        "通过关键词找候选网址并记录 search_text_is_truncated；不可只凭摘要审核措辞。",
+        "详情或作者页的 text 只作线索，由审核者打开公开原文查指定措辞。",
+        "分别记录已找到、已查正文未发现、原文无法核对三种状态。"
+      ],
+      "caution": "只说明已看到的公开文案，不证明音频、字幕或合规性。",
+      "headers": [
+        "videoId",
+        "searchTruncated",
+        "manualCopyResult",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "true",
+          "found",
+          "record_excerpt"
+        ],
+        [
+          "DEMO-B",
+          "true",
+          "not_opened",
+          "pending"
+        ],
+        [
+          "DEMO-C",
+          "false",
+          "not_found_in_checked_copy",
+          "manual_review"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-ranking-review-maturity-gap",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker",
+    "ko": {
+      "topic": "매장 마케팅",
+      "title": "네이버 플레이스 경쟁점 순위와 후기 수를 같이 보되 원인으로 착각하지 않기",
+      "summary": "상위 매장의 후기 표본 편차를 확인해 현장 점검 대상을 고릅니다.",
+      "steps": [
+        "같은 위치와 키워드, 완전한 확인 범위에서 includeTopList로 rankedPlace 행을 확보합니다.",
+        "rank, placeId, visitorReviewCount, blogReviewCount를 분리해 읽고 숨겨진 visitorRating은 빈칸으로 둡니다.",
+        "비슷한 순위에서 후기 유형이 다른 두 매장을 뽑아 예약·메뉴 정보와 소스 링크를 수동 점검합니다."
+      ],
+      "caution": "후기 수는 누적 표시값입니다. 순위 원인이나 후기 구매 주장을 뒷받침하지 않습니다.",
+      "headers": [
+        "placeId",
+        "rank",
+        "visitorReviews",
+        "blogReviews",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "3",
+          "520",
+          "30",
+          "inspect_booking"
+        ],
+        [
+          "DEMO-B",
+          "5",
+          "32",
+          "410",
+          "inspect_menu_and_links"
+        ],
+        [
+          "DEMO-C",
+          "6",
+          "",
+          "95",
+          "hold_missing_count"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Local marketing",
+      "title": "Screen Naver Place rivals by rank and review maturity without assuming causation",
+      "summary": "Choose a small manual audit sample from distinct review profiles.",
+      "steps": [
+        "Use includeTopList for rankedPlace rows with the same query, location and complete coverage.",
+        "Read rank, placeId, visitorReviewCount and blogReviewCount separately; preserve hidden visitor ratings as blank.",
+        "Choose nearby ranks with different review profiles and manually audit the public menus, booking info and source links."
+      ],
+      "caution": "Displayed counts are cumulative, not evidence of ranking causation or purchased reviews.",
+      "headers": [
+        "placeId",
+        "rank",
+        "visitorReviews",
+        "blogReviews",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "3",
+          "520",
+          "30",
+          "inspect_booking"
+        ],
+        [
+          "DEMO-B",
+          "5",
+          "32",
+          "410",
+          "inspect_menu_and_links"
+        ],
+        [
+          "DEMO-C",
+          "6",
+          "",
+          "95",
+          "hold_missing_count"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "门店营销",
+      "title": "把 Naver Place 排名和评论结构放在一起看，但不要推断因果",
+      "summary": "按不同评论结构选取少量门店手工检查。",
+      "steps": [
+        "固定关键词、位置和完整范围，通过 includeTopList 获取 rankedPlace 行。",
+        "分开看 rank、placeId、访客与博客评论数量；隐藏评分留空。",
+        "选排名接近却评论结构不同的门店，手工检查菜单、预约入口和来源。"
+      ],
+      "caution": "显示的累计数量不能证明排名成因或购买评论。",
+      "headers": [
+        "placeId",
+        "rank",
+        "visitorReviews",
+        "blogReviews",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "3",
+          "520",
+          "30",
+          "inspect_booking"
+        ],
+        [
+          "DEMO-B",
+          "5",
+          "32",
+          "410",
+          "inspect_menu_and_links"
+        ],
+        [
+          "DEMO-C",
+          "6",
+          "",
+          "95",
+          "hold_missing_count"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-source-moderation-routing",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "브랜드 운영",
+      "title": "네이버 카페·블로그 이슈를 CS와 PR에 나눠 보내는 기준",
+      "summary": "하나의 브랜드 이슈를 채널별로 읽고 업무 담당을 한 번만 지정합니다.",
+      "steps": [
+        "같은 이슈 키워드로 블로그·카페·뉴스 결과를 가져오고 결과 제목, 원문 URL, 출처 이름과 게시 시각을 보존합니다.",
+        "공개 원문을 수동 확인해 사실 확인 요청, 사용 문의, 단순 재공유를 분리합니다. 카페 보드나 언론 섹션은 맥락만 제공합니다.",
+        "같은 사건 키에 담당 1명만 적고, 재공유는 참고 링크로 추가합니다. 원문을 못 연 경우는 미확인으로 대기시킵니다."
+      ],
+      "caution": "검색 요약은 신고·소비자 피해·사용자 신원의 증거가 아닙니다. 이 표는 답변을 자동 발송하지 않습니다.",
+      "headers": [
+        "incident",
+        "sourceType",
+        "verifiedCase",
+        "routing"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "cafe",
+          "usage_question",
+          "support_owner"
+        ],
+        [
+          "DEMO-B",
+          "news",
+          "fact_check",
+          "pr_owner"
+        ],
+        [
+          "DEMO-B",
+          "blog",
+          "reshare",
+          "reference_only"
+        ],
+        [
+          "DEMO-C",
+          "cafe",
+          "not_opened",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Brand operations",
+      "title": "Route one Naver issue to the right CS or PR owner without duplicate escalation",
+      "summary": "Separate support questions, fact checks and reshares by reviewed source.",
+      "steps": [
+        "Fetch Blog, Cafe and News for one issue keyword; retain title, original URL, source and publication time.",
+        "Read publicly available originals and distinguish support questions, fact-check requests and reshares. Board or section labels provide context only.",
+        "Assign one owner per incident key; attach reshares as references. Hold any original that cannot be reviewed."
+      ],
+      "caution": "A snippet does not prove harm, complaint validity or identity. This workflow sends no replies.",
+      "headers": [
+        "incident",
+        "sourceType",
+        "verifiedCase",
+        "routing"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "cafe",
+          "usage_question",
+          "support_owner"
+        ],
+        [
+          "DEMO-B",
+          "news",
+          "fact_check",
+          "pr_owner"
+        ],
+        [
+          "DEMO-B",
+          "blog",
+          "reshare",
+          "reference_only"
+        ],
+        [
+          "DEMO-C",
+          "cafe",
+          "not_opened",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "品牌运营",
+      "title": "Naver 博客和咖啡馆出现同一事件时，如何分给客服或公关？",
+      "summary": "按已查看的来源分流，避免重复升级。",
+      "steps": [
+        "用同一问题关键词获取博客、咖啡馆与新闻，保留标题、原文链接、来源和发布时间。",
+        "人工查看公开原文，区分使用咨询、事实核实与转发；版块只作背景。",
+        "每个事件设一名负责人，转发保留参考，无法打开原文则暂缓。"
+      ],
+      "caution": "摘要不证明损害、投诉属实或用户身份。此表不会自动回复。",
+      "headers": [
+        "incident",
+        "sourceType",
+        "verifiedCase",
+        "routing"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "cafe",
+          "usage_question",
+          "support_owner"
+        ],
+        [
+          "DEMO-B",
+          "news",
+          "fact_check",
+          "pr_owner"
+        ],
+        [
+          "DEMO-B",
+          "blog",
+          "reshare",
+          "reference_only"
+        ],
+        [
+          "DEMO-C",
+          "cafe",
+          "not_opened",
+          "hold"
+        ]
+      ]
+    }
+  }
+]

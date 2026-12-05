@@ -1,0 +1,4 @@
+﻿rank,nvMid,catalogId,decision
+2,DEMO-P1,DEMO-C1,first_catalog_listing
+5,DEMO-P2,DEMO-C1,same_catalog
+7,DEMO-P3,,unmatched

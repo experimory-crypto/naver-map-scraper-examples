@@ -1,0 +1,4 @@
+﻿productId,parsedTerm,sourceTextEvidence,action
+DEMO-P1,missing,term_in_raw,parser_review
+DEMO-P2,missing,raw_missing,hold
+DEMO-P3,different,raw_wording_differs,confirm_label

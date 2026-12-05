@@ -1,0 +1,4 @@
+﻿placeId,rank,visitorReviews,blogReviews,action
+DEMO-A,3,520,30,inspect_booking
+DEMO-B,5,32,410,inspect_menu_and_links
+DEMO-C,6,,95,hold_missing_count
