@@ -1,0 +1,1198 @@
+[
+  {
+    "slug": "naver-shopping-price-ceiling-eligibility",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "쇼핑 운영",
+      "title": "예산 필터를 걸었더니 사라진 네이버 상품, 순위가 떨어진 걸까?",
+      "summary": "월간 바이어 표에서 예산 탈락과 실제 노출 변화를 나눕니다.",
+      "steps": [
+        "같은 검색어와 정렬로 예산 제한 없는 결과를 먼저 저장합니다. 이전 표도 같은 조건이고 비교할 순위까지 수집했는지 확인합니다.",
+        "`nvMid` 또는 확인한 상품 식별자로 연결하고 현재 노출가와 내부 예산을 비교합니다. 7위에서 6위가 되어도 32,900원이면 3만원 후보표에서는 제외합니다.",
+        "`maxPrice`를 쓰는 후보 수집은 별도로 저장합니다. 범위가 부족하거나 식별자가 일치하지 않는 행은 순위 하락 대신 확인 대기로 둡니다."
+      ],
+      "caution": "검색 노출가는 최종 결제가가 아닙니다. 예산 필터 결과의 순위는 필터 없는 순위와 직접 비교하지 않습니다.",
+      "headers": [
+        "case",
+        "baseline_rank",
+        "current_unfiltered_rank",
+        "observed_krw",
+        "ceiling_krw",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          7,
+          6,
+          32900,
+          30000,
+          "outside_budget"
+        ],
+        [
+          "DEMO-B",
+          9,
+          12,
+          28900,
+          30000,
+          "eligible"
+        ],
+        [
+          "DEMO-C",
+          11,
+          "",
+          "",
+          30000,
+          "verify_coverage"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Shopping operations",
+      "title": "Tell budget exclusions from rank losses in a Naver Shopping shortlist",
+      "summary": "Keep the buyer’s ceiling separate from the visibility measurement.",
+      "steps": [
+        "Save an unfiltered result set first, with the same keyword and sort as the old export. Check that both scans reached the comparison depth.",
+        "Join using a verified product ID. A product that moves from 7 to 6 but displays ₩32,900 is out of a ₩30,000 shortlist, not down in rank.",
+        "Save any `maxPrice` discovery export separately. Mark unmatched or under-scanned records for verification instead of calling them rank losses."
+      ],
+      "caution": "Displayed search price is not checkout price. Positions within a filtered list are not comparable with the unfiltered list.",
+      "headers": [
+        "case",
+        "baseline_rank",
+        "current_unfiltered_rank",
+        "observed_krw",
+        "ceiling_krw",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          7,
+          6,
+          32900,
+          30000,
+          "outside_budget"
+        ],
+        [
+          "DEMO-B",
+          9,
+          12,
+          28900,
+          30000,
+          "eligible"
+        ],
+        [
+          "DEMO-C",
+          11,
+          "",
+          "",
+          30000,
+          "verify_coverage"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "电商运营",
+      "title": "Naver 商品超过采购预算后消失，不能直接判为排名下降",
+      "summary": "把价格资格与搜索可见度拆开。",
+      "steps": [
+        "先保留不设价格限制的结果，与历史使用同一关键词和排序，并确认两次都达到比较深度。",
+        "按已核验商品 ID 关联。第 7 名升到第 6 名但标价 ₩32,900，仍应从 ₩30,000 的清单剔除，不算排名下跌。",
+        "另存使用 `maxPrice` 的筛选结果。身份不明或未扫到目标深度的商品标记待核验。"
+      ],
+      "caution": "搜索展示价不是付款价；筛选列表内的名次不能直接与未筛选名次比较。",
+      "headers": [
+        "case",
+        "baseline_rank",
+        "current_unfiltered_rank",
+        "observed_krw",
+        "ceiling_krw",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          7,
+          6,
+          32900,
+          30000,
+          "outside_budget"
+        ],
+        [
+          "DEMO-B",
+          9,
+          12,
+          28900,
+          30000,
+          "eligible"
+        ],
+        [
+          "DEMO-C",
+          11,
+          "",
+          "",
+          30000,
+          "verify_coverage"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-catalog-stock-quote-triage",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers/input-schema",
+    "ko": {
+      "topic": "쇼핑 운영",
+      "title": "네이버 카탈로그 최저가가 품절일 때 견적 후보를 남기는 법",
+      "summary": "가격표에 보이는 재고와 실제 주문 가능 여부를 분리합니다.",
+      "steps": [
+        "하나의 `catalogUrls`로 오퍼를 가져오고 `nvMid`와 가격에 `listingStockQuantity`, `listingIsSoldOut`을 붙입니다.",
+        "명시 품절은 견적에서 보류하고, 재고 표기가 없는 오퍼는 확인 대기로 분리합니다. 가격이 싸다는 이유로 미확인을 주문 가능으로 바꾸지 않습니다.",
+        "품절 표시가 없는 오퍼는 원하는 옵션과 수량을 판매 페이지에서 확인한 다음 견적 후보에 올립니다. 수집이 한도에서 끝났으면 확인한 오퍼 안에서만 비교합니다."
+      ],
+      "caution": "리스트 수량은 옵션별 재고나 결제 가능 여부가 아닙니다. 이 표는 주문하지 않습니다.",
+      "headers": [
+        "offer_key",
+        "observed_krw",
+        "listing_quantity",
+        "listing_sold_out",
+        "quote_action"
+      ],
+      "rows": [
+        [
+          "DEMO-O1",
+          26500,
+          0,
+          "true",
+          "hold_sold_out"
+        ],
+        [
+          "DEMO-O2",
+          27100,
+          "",
+          "",
+          "confirm_stock"
+        ],
+        [
+          "DEMO-O3",
+          27800,
+          12,
+          "false",
+          "request_variant_confirmation"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Shopping operations",
+      "title": "Keep a quote shortlist when the cheapest Naver catalog offer is sold out",
+      "summary": "Separate listing-level stock evidence from purchase eligibility.",
+      "steps": [
+        "Use one catalog in `catalogUrls`. Keep the offer’s `nvMid` and price alongside `listingStockQuantity` and `listingIsSoldOut`.",
+        "Hold explicitly sold-out offers and flag missing stock for confirmation. A lower price does not make unknown stock available.",
+        "Confirm the required variant and quantity on the seller listing before shortlisting it for a quote. If collection hit a cap, compare observed offers only."
+      ],
+      "caution": "The listing count is not variant inventory or checkout availability. This worksheet places no orders.",
+      "headers": [
+        "offer_key",
+        "observed_krw",
+        "listing_quantity",
+        "listing_sold_out",
+        "quote_action"
+      ],
+      "rows": [
+        [
+          "DEMO-O1",
+          26500,
+          0,
+          "true",
+          "hold_sold_out"
+        ],
+        [
+          "DEMO-O2",
+          27100,
+          "",
+          "",
+          "confirm_stock"
+        ],
+        [
+          "DEMO-O3",
+          27800,
+          12,
+          "false",
+          "request_variant_confirmation"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "电商运营",
+      "title": "Naver 目录最低价缺货时，怎样保留可询价候选",
+      "summary": "把列表库存信号与可下单资格分开。",
+      "steps": [
+        "在 `catalogUrls` 输入同一个目录，保留报价 `nvMid`、价格、`listingStockQuantity` 和 `listingIsSoldOut`。",
+        "明确缺货的报价暂不询价，库存缺失则待确认。不能因为价格低就认定有货。",
+        "到卖家页面确认所需规格和数量后再列入候选。若采集到达上限，只比较已看到的报价。"
+      ],
+      "caution": "列表库存不是规格库存，也不保证结账可买；表格不会下单。",
+      "headers": [
+        "offer_key",
+        "observed_krw",
+        "listing_quantity",
+        "listing_sold_out",
+        "quote_action"
+      ],
+      "rows": [
+        [
+          "DEMO-O1",
+          26500,
+          0,
+          "true",
+          "hold_sold_out"
+        ],
+        [
+          "DEMO-O2",
+          27100,
+          "",
+          "",
+          "confirm_stock"
+        ],
+        [
+          "DEMO-O3",
+          27800,
+          12,
+          "false",
+          "request_variant_confirmation"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-repurchase-evidence-matrix",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "리뷰 분석",
+      "title": "올리브영 후기의 재구매 배지와 ‘또 살게요’를 분리하는 법",
+      "summary": "이미 재구매했다는 표기와 앞으로의 의향을 같은 지표로 합치지 않습니다.",
+      "steps": [
+        "같은 상품과 스토어의 후기에서 `reviewId`, 본문, 가능한 경우 `isRepurchase`를 보존합니다. 중복 후기는 제거합니다.",
+        "배지가 확인된 경우와 본문에 재구매 의향이 명시된 경우를 별도 열로 표시합니다. 배지 누락은 ‘재구매 안 함’이 아닙니다.",
+        "기획 메모에는 ‘배지 있는 후기’, ‘의향만 밝힌 후기’, ‘근거 없음’을 나눠 적습니다. 표본 구성과 기간을 함께 남깁니다."
+      ],
+      "caution": "후기 작성자 표본에서 본 문구나 배지로 구매자 전체의 재구매율을 계산할 수 없습니다.",
+      "headers": [
+        "review_key",
+        "repurchase_flag",
+        "explicit_intent_read_manually",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "true",
+          "not_stated",
+          "source_flag_only"
+        ],
+        [
+          "DEMO-R2",
+          "",
+          "buy_again",
+          "stated_intent_only"
+        ],
+        [
+          "DEMO-R3",
+          "",
+          "gift_purchase",
+          "neither"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Review analysis",
+      "title": "Separate Olive Young repurchase badges from “I’d buy again”",
+      "summary": "Do not collapse an observed badge and a statement of future intent into one metric.",
+      "steps": [
+        "For one product and store, retain `reviewId`, review text and `isRepurchase` where available. Deduplicate reviews.",
+        "Use separate columns for documented badge presence and explicitly stated intent in text. Missing badges do not mean no repeat purchase.",
+        "In the product brief, separate badge evidence, intent-only evidence and unsupported cases. Retain the sample window and scope."
+      ],
+      "caution": "Neither badge presence nor stated intent in a review sample measures the customer repurchase rate.",
+      "headers": [
+        "review_key",
+        "repurchase_flag",
+        "explicit_intent_read_manually",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "true",
+          "not_stated",
+          "source_flag_only"
+        ],
+        [
+          "DEMO-R2",
+          "",
+          "buy_again",
+          "stated_intent_only"
+        ],
+        [
+          "DEMO-R3",
+          "",
+          "gift_purchase",
+          "neither"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "评论分析",
+      "title": "区分 Olive Young 复购标签与“我还会买”",
+      "summary": "不要把已见标签和未来购买意向混成一个指标。",
+      "steps": [
+        "限定同一商品和店铺端，保留 `reviewId`、正文及可用的 `isRepurchase`，再去重。",
+        "分别记录标签和正文明确表达的意向；字段缺失不代表没有复购。",
+        "在商品简报中分别列出标签证据、仅意向和证据不足，并注明样本范围与期间。"
+      ],
+      "caution": "评论样本的标签或表达不能用来计算所有买家的复购率。",
+      "headers": [
+        "review_key",
+        "repurchase_flag",
+        "explicit_intent_read_manually",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "true",
+          "not_stated",
+          "source_flag_only"
+        ],
+        [
+          "DEMO-R2",
+          "",
+          "buy_again",
+          "stated_intent_only"
+        ],
+        [
+          "DEMO-R3",
+          "",
+          "gift_purchase",
+          "neither"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-global-vote-disagreement-review",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "리뷰 분석",
+      "title": "본문 의견과 도움 안 돼요 투표가 엇갈리는 올리브영 후기를 검토하는 법",
+      "summary": "평가 의견의 강도와 후기 자체에 대한 반응을 분리합니다.",
+      "steps": [
+        "Global 상품의 후기에서 `reviewId`, 별점, 본문, `helpfulCount`, `notHelpfulCount`를 유지합니다. 두 투표 수가 실제로 있는 행만 표에 올립니다.",
+        "도움이 된다는 반응이 엇갈리는 글은 품질팀이 본문과 옵션을 직접 확인합니다. 제품 불만의 여부는 본문으로 판단합니다.",
+        "투표가 없는 글과 투표 필드가 없는 글을 구분해 저장합니다. 결과는 검토 우선순위에만 사용합니다."
+      ],
+      "caution": "투표 수는 구매자 수나 별점이 아니고, 본문의 진위·정확성을 입증하지 않습니다.",
+      "headers": [
+        "review_key",
+        "helpful_count",
+        "not_helpful_count",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          14,
+          12,
+          "review_text_and_option"
+        ],
+        [
+          "DEMO-V2",
+          0,
+          0,
+          "explicit_zero"
+        ],
+        [
+          "DEMO-V3",
+          "",
+          "",
+          "unavailable"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Review analysis",
+      "title": "Triage Olive Young reviews where readers disagree about usefulness",
+      "summary": "Read the review itself before turning vote activity into a product issue.",
+      "steps": [
+        "For one Global listing retain `reviewId`, rating, text, `helpfulCount` and `notHelpfulCount`. Put only explicit pairs of vote counts into this comparison.",
+        "Route mixed-reader reactions to manual text and option review. Classify product complaints from the text, not the usefulness votes.",
+        "Keep zero votes separate from unavailable counts. Use the comparison to prioritize review, not to measure complaint severity."
+      ],
+      "caution": "Votes are not buyers or star ratings and cannot verify whether a review is accurate.",
+      "headers": [
+        "review_key",
+        "helpful_count",
+        "not_helpful_count",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          14,
+          12,
+          "review_text_and_option"
+        ],
+        [
+          "DEMO-V2",
+          0,
+          0,
+          "explicit_zero"
+        ],
+        [
+          "DEMO-V3",
+          "",
+          "",
+          "unavailable"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "评论分析",
+      "title": "Olive Young 评论的有用和无用票都多时，如何复核",
+      "summary": "先看评论内容，不把投票直接判为产品问题。",
+      "steps": [
+        "针对一件 Global 商品保存 `reviewId`、星级、正文、`helpfulCount` 和 `notHelpfulCount`，仅比较两个票数均明确的记录。",
+        "对读者反应分歧的记录人工核对正文和规格。产品投诉依据正文，而不是有用票。",
+        "零票和字段缺失分别处理。结果只用于排序复核队列，不衡量投诉严重程度。"
+      ],
+      "caution": "投票不是购买者或星级，也不能验证评论真伪。",
+      "headers": [
+        "review_key",
+        "helpful_count",
+        "not_helpful_count",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          14,
+          12,
+          "review_text_and_option"
+        ],
+        [
+          "DEMO-V2",
+          0,
+          0,
+          "explicit_zero"
+        ],
+        [
+          "DEMO-V3",
+          "",
+          "",
+          "unavailable"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-duration-slot-reuse-screen",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
+    "ko": {
+      "topic": "숏폼 운영",
+      "title": "30초 편집 슬롯에 맞는 네이버 클립 후보만 먼저 추리는 법",
+      "summary": "영상 다운로드 없이 길이 기준으로 1차 검수 대상을 줄입니다.",
+      "steps": [
+        "공개 프로필이나 알려진 클립으로 메타데이터를 수집하고 `duration`을 확인합니다. 길이 값이 없는 행은 원문 확인 대상으로 보냅니다.",
+        "확인한 길이를 초로 통일하고 사내 슬롯 한도와 비교합니다. 24초는 길이 기준 통과, 34초는 별도 편집 검토로 분류합니다.",
+        "길이 판정과 사용 허가를 따로 기록합니다. 검토표에는 클립 ID와 원문 링크만 남겨도 충분합니다."
+      ],
+      "caution": "길이 통과는 사용 허가가 아닙니다. 화면비, 편집 가능 여부, 저작권과 광고 사용 권한은 별개입니다.",
+      "headers": [
+        "clip_key",
+        "duration_seconds_normalized",
+        "slot_limit_seconds",
+        "duration_screen",
+        "rights_status"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          24,
+          30,
+          "fits",
+          "unreviewed"
+        ],
+        [
+          "DEMO-C2",
+          34,
+          30,
+          "over",
+          "unreviewed"
+        ],
+        [
+          "DEMO-C3",
+          "",
+          30,
+          "verify_duration",
+          "unreviewed"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Short-form operations",
+      "title": "Filter Naver Clips for a 30-second editorial slot before downloading anything",
+      "summary": "Use duration for a first-pass shortlist, not a rights decision.",
+      "steps": [
+        "Collect metadata for a public profile or known clip and read documented `duration`. Send missing values to manual source review.",
+        "Normalize verified duration to seconds and compare with your slot. A 24-second clip fits; a 34-second clip requires a separate edit decision.",
+        "Keep duration eligibility independent of reuse clearance; retain the clip ID and original link for the reviewer."
+      ],
+      "caution": "A duration match is not permission. Aspect ratio, editability and advertising rights require separate review.",
+      "headers": [
+        "clip_key",
+        "duration_seconds_normalized",
+        "slot_limit_seconds",
+        "duration_screen",
+        "rights_status"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          24,
+          30,
+          "fits",
+          "unreviewed"
+        ],
+        [
+          "DEMO-C2",
+          34,
+          30,
+          "over",
+          "unreviewed"
+        ],
+        [
+          "DEMO-C3",
+          "",
+          30,
+          "verify_duration",
+          "unreviewed"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "短视频运营",
+      "title": "先按 30 秒档位筛选 Naver Clip，不必先下载",
+      "summary": "用时长初筛，不用时长判断授权。",
+      "steps": [
+        "从公开主页或已知 Clip 收集元数据，检查 `duration`；缺值转人工核实。",
+        "把核实过的时长统一为秒。24 秒符合档位，34 秒需另外决定是否剪辑。",
+        "分别记录档位和授权状态，并保存 Clip ID 与来源链接。"
+      ],
+      "caution": "时长合格不是使用许可。画幅、可剪辑性和广告授权需独立核实。",
+      "headers": [
+        "clip_key",
+        "duration_seconds_normalized",
+        "slot_limit_seconds",
+        "duration_screen",
+        "rights_status"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          24,
+          30,
+          "fits",
+          "unreviewed"
+        ],
+        [
+          "DEMO-C2",
+          34,
+          30,
+          "over",
+          "unreviewed"
+        ],
+        [
+          "DEMO-C3",
+          "",
+          30,
+          "verify_duration",
+          "unreviewed"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-bounded-media-delivery-budget",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
+    "ko": {
+      "topic": "숏폼 운영",
+      "title": "네이버 클립 검수에서 꼭 필요한 영상만 저장 예산에 넣는 법",
+      "summary": "전체 조사 목록과 승인받은 보관 대상의 범위를 따로 관리합니다.",
+      "steps": [
+        "첫 수집은 메타데이터만 남기고 사람이 보관할 필요와 권한이 있는 클립을 추립니다.",
+        "승인된 건만 별도 실행에 넣고 `maxMediaFiles`, `maxFileSizeMb`, `maxTotalMediaMb`를 정합니다. 필요하면 클립 하나씩 `clipUrl`로 제한합니다. 파일 저장을 사용할 경우 `archiveMedia`를 켭니다.",
+        "실행 후 `RUN_SUMMARY`와 목적 파일을 확인합니다. 한도에 걸리면 성공으로 표시하지 말고, 별도 승인 경로로 원본을 확보할지 결정합니다."
+      ],
+      "caution": "저장 한도는 비용 보장이 아니고, 파일 성공 여부와 열람·재사용 허가는 별개입니다. 불필요한 재시도는 하지 않습니다.",
+      "headers": [
+        "clip_key",
+        "media_outcome_reviewed",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "DEMO-C4",
+          "archived_and_checked",
+          "deliver_with_permission"
+        ],
+        [
+          "DEMO-C5",
+          "file_limit",
+          "request_authorized_copy"
+        ],
+        [
+          "DEMO-C6",
+          "not_needed",
+          "metadata_only"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Short-form operations",
+      "title": "Budget a Naver Clip archive around approved files, not every search result",
+      "summary": "Keep discovery separate from the authorized archive list.",
+      "steps": [
+        "Collect metadata first and have a human identify which clips actually need preservation and may be stored.",
+        "Use a separate run for approved clips only. Set `maxMediaFiles`, `maxFileSizeMb` and `maxTotalMediaMb`; use one `clipUrl` when appropriate. Turn on `archiveMedia` to archive files.",
+        "Check `RUN_SUMMARY` and the intended file before marking it delivered. If a limit was hit, leave it incomplete and decide whether to request a permitted copy."
+      ],
+      "caution": "File limits do not guarantee cost or rights. Do not treat a requested or skipped download as delivered.",
+      "headers": [
+        "clip_key",
+        "media_outcome_reviewed",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "DEMO-C4",
+          "archived_and_checked",
+          "deliver_with_permission"
+        ],
+        [
+          "DEMO-C5",
+          "file_limit",
+          "request_authorized_copy"
+        ],
+        [
+          "DEMO-C6",
+          "not_needed",
+          "metadata_only"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "短视频运营",
+      "title": "Naver Clip 存档预算只留给获准保留的视频",
+      "summary": "发现列表和获准保存的列表分开。",
+      "steps": [
+        "先只收元数据，由人工确认哪些视频确实需要保留且有权保存。",
+        "仅为获准项目另建运行，设置 `maxMediaFiles`、`maxFileSizeMb` 和 `maxTotalMediaMb`；需要时用单条 `clipUrl`。 需要保存文件时，开启 `archiveMedia`。",
+        "核对 `RUN_SUMMARY` 与目标文件。触及上限时标记未完成，再判断是否走获准渠道索取副本。"
+      ],
+      "caution": "大小上限不等于费用保证，也不等于授权。请求过或被跳过的下载不能算交付。",
+      "headers": [
+        "clip_key",
+        "media_outcome_reviewed",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "DEMO-C4",
+          "archived_and_checked",
+          "deliver_with_permission"
+        ],
+        [
+          "DEMO-C5",
+          "file_limit",
+          "request_authorized_copy"
+        ],
+        [
+          "DEMO-C6",
+          "not_needed",
+          "metadata_only"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "jobs-title-salary-selective-change-alert",
+    "actor": "workday-greenhouse-lever-ashby-jobs-scraper",
+    "source": "https://apify.com/magenta_courser/workday-greenhouse-lever-ashby-jobs-scraper/input-schema",
+    "ko": {
+      "topic": "채용 데이터",
+      "title": "채용 공고 변경 알림이 왔을 때 수정 시각만 바뀐 건을 걸러내는 법",
+      "summary": "같은 공고에서 고객이 읽는 핵심 변경만 편집 큐에 올립니다.",
+      "steps": [
+        "같은 보드와 수집 설정을 유지하고 두 번의 결과에서 `recordKey`가 같은 행을 연결합니다. 첫 표를 보존하고, 이후 `onlyChanges`를 사용했다면 생략된 행을 삭제로 해석하지 않습니다.",
+        "`isChanged`는 검토 후보입니다. 선택한 필드(예: 제목과 급여 원문)를 전후로 직접 비교합니다. 이전 값이 없으면 신규 변경을 단정하지 않습니다.",
+        "핵심 필드가 변하면 검토 큐에, 수정 시각만 바뀌고 선택한 필드가 같으면 참고 큐에 둡니다."
+      ],
+      "caution": "변경 여부는 수집 결과의 비교입니다. 비교하지 않은 필드가 같거나 공고가 종료됐다는 뜻은 아닙니다.",
+      "headers": [
+        "job_key",
+        "is_changed",
+        "selected_field_diff",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-J4",
+          "true",
+          "salary_text",
+          "review"
+        ],
+        [
+          "DEMO-J5",
+          "true",
+          "none_observed",
+          "reference_only"
+        ],
+        [
+          "DEMO-J6",
+          "true",
+          "baseline_missing",
+          "verify"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Jobs data",
+      "title": "Keep timestamp-only ATS updates out of a salary-and-title editorial queue",
+      "summary": "Inspect the fields readers rely on before sending a change alert.",
+      "steps": [
+        "Keep the same boards and options and join snapshots by `recordKey`. Retain the first export; rows omitted by `onlyChanges` are not deletions.",
+        "Treat `isChanged` as a review trigger. Compare the selected fields, such as title and salary text, against the saved prior values.",
+        "Route changed selected fields to the editor; retain timestamp-only cases as reference. If the prior value is missing, do not assert a field change."
+      ],
+      "caution": "A change flag is about collected records; it does not establish that unreviewed fields are unchanged or the job closed.",
+      "headers": [
+        "job_key",
+        "is_changed",
+        "selected_field_diff",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-J4",
+          "true",
+          "salary_text",
+          "review"
+        ],
+        [
+          "DEMO-J5",
+          "true",
+          "none_observed",
+          "reference_only"
+        ],
+        [
+          "DEMO-J6",
+          "true",
+          "baseline_missing",
+          "verify"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "招聘数据",
+      "title": "招聘职位只改更新时间时，不必推送到薪资与标题审核队列",
+      "summary": "发出变更通知前，先核对读者真正关心的字段。",
+      "steps": [
+        "固定招聘板和配置，用 `recordKey` 关联前后快照并保留首次导出；`onlyChanges` 省略的记录不代表删除。",
+        "把 `isChanged` 用作复核线索，再比较选定字段，例如标题与薪资原文。",
+        "选定字段有变化才交编辑；仅时间戳变化留作参考。缺历史值不宣称发生变化。"
+      ],
+      "caution": "变更标记来自采集记录，不能证明未查字段没改，也不代表职位关闭。",
+      "headers": [
+        "job_key",
+        "is_changed",
+        "selected_field_diff",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-J4",
+          "true",
+          "salary_text",
+          "review"
+        ],
+        [
+          "DEMO-J5",
+          "true",
+          "none_observed",
+          "reference_only"
+        ],
+        [
+          "DEMO-J6",
+          "true",
+          "baseline_missing",
+          "verify"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-photo-denominator",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "리뷰 분석",
+      "title": "네이버 매장 후기의 사진 비중을 보고할 때 사진 전용 실행을 빼는 이유",
+      "summary": "사진 사례 찾기와 사진이 있는 후기 비중을 다른 표로 냅니다.",
+      "steps": [
+        "같은 지점의 방문자 후기에서 `onlyPhotoReviews`를 끈 실행을 분모 후보로 잡습니다. 기간과 수집 상한, 실제 저장 건수를 남깁니다.",
+        "`photoUrls`가 확인된 후기의 비중을 수집된 방문자 후기 안에서만 계산합니다. 블로그 후기와 필드 미확인 행은 별도 표시합니다.",
+        "사진 전용 실행은 사진 예시를 찾을 때만 사용합니다. 예시 8개가 모두 사진 후기로 나와도 전체 후기의 100%로 적지 않습니다."
+      ],
+      "caution": "이 비중은 읽어온 범위의 관측치입니다. 사진 URL이 누락된 경우 실제 사진이 없다고 단정하지 않습니다.",
+      "headers": [
+        "sample",
+        "visitor_rows",
+        "photos_confirmed_in_export",
+        "analyst_output"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "10",
+          "3",
+          "3_of_10_observed"
+        ],
+        [
+          "DEMO-B",
+          "8",
+          "8",
+          "photo_examples_only"
+        ],
+        [
+          "DEMO-C",
+          "6",
+          "",
+          "hold_missing_evidence"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Review analysis",
+      "title": "Avoid a photo-only denominator in a Naver Place review deck",
+      "summary": "Make one view for examples and another for observed photo coverage.",
+      "steps": [
+        "For the same branch, use a visitor-review export with `onlyPhotoReviews` off as the denominator candidate. Record window, cap and saved count.",
+        "Report confirmed `photoUrls` only against the observed visitor sample. Keep blog rows and unverified photo fields separate.",
+        "Use a photo-only export solely to find examples. Eight photos in eight selected reviews do not mean 100% of all reviews have photos."
+      ],
+      "caution": "This is in-sample coverage only. Missing photo URLs do not prove the original review has no photos.",
+      "headers": [
+        "sample",
+        "visitor_rows",
+        "photos_confirmed_in_export",
+        "analyst_output"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "10",
+          "3",
+          "3_of_10_observed"
+        ],
+        [
+          "DEMO-B",
+          "8",
+          "8",
+          "photo_examples_only"
+        ],
+        [
+          "DEMO-C",
+          "6",
+          "",
+          "hold_missing_evidence"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "评论分析",
+      "title": "Naver 门店照片评论比例，为什么不能用只含照片的样本",
+      "summary": "示例库与覆盖率报表分开。",
+      "steps": [
+        "对同一门店关闭 `onlyPhotoReviews`，取得访客评论分母候选，并保存日期范围、上限及结果数。",
+        "只在观察到的访客评论中计算已核实的 `photoUrls`。博客评论与图片字段不明记录另标。",
+        "仅含照片的导出用于找示例。筛出的 8 条全有照片，不等于所有评论 100% 有照片。"
+      ],
+      "caution": "此比率只描述当前样本。图片链接缺失不证明原评论无图。",
+      "headers": [
+        "sample",
+        "visitor_rows",
+        "photos_confirmed_in_export",
+        "analyst_output"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "10",
+          "3",
+          "3_of_10_observed"
+        ],
+        [
+          "DEMO-B",
+          "8",
+          "8",
+          "photo_examples_only"
+        ],
+        [
+          "DEMO-C",
+          "6",
+          "",
+          "hold_missing_evidence"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-embargo-date-precision",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "브랜드 운영",
+      "title": "네이버 게시글이 신제품 엠바고를 어겼는지 날짜만으로 판정하지 않는 법",
+      "summary": "분 단위 검토표에서 날짜만 확인되는 글은 별도 대기시킵니다.",
+      "steps": [
+        "동일한 이슈로 블로그·카페·뉴스를 검색하고 원문 URL, `publishedAt`, `publishedAtPrecision`을 저장합니다. 기준 시각은 KST로 적습니다.",
+        "날짜만 있는 결과를 자정 게시로 계산하지 않습니다. 경계 주변은 공개 원문에서 실제 시각과 수정 여부를 확인합니다.",
+        "확인된 원문이 기준보다 이르면 사람이 열어 담당 범위와 예외를 검토합니다. 시각이 확인되지 않은 글은 보류합니다."
+      ],
+      "caution": "검색 시각이나 수집 시각은 게시 시각이 아닙니다. 엠바고 위반과 책임 소재를 이 표가 판정하지 않습니다.",
+      "headers": [
+        "post_key",
+        "published_time_precision",
+        "embargo_kst",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-PRE",
+          "confirmed_09:55",
+          "10:00",
+          "read_source_before_flag"
+        ],
+        [
+          "DEMO-DAY",
+          "date_only",
+          "10:00",
+          "time_unverified"
+        ],
+        [
+          "DEMO-POST",
+          "confirmed_10:20",
+          "10:00",
+          "no_early_signal"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Brand operations",
+      "title": "Check a Naver launch embargo without treating date-only posts as midnight",
+      "summary": "Hold uncertain timestamps out of a minute-level editorial report.",
+      "steps": [
+        "Search Blog, Cafe and News for the same issue and retain original URL, `publishedAt` and `publishedAtPrecision`; record the cutoff in KST.",
+        "Never convert date-only evidence into a midnight publication. For boundary cases, inspect the public original for the time and any edit indication.",
+        "Route confirmed early timestamps to a human to verify scope and exceptions. Hold unresolved timestamps separately."
+      ],
+      "caution": "Search and collection time are not publication time. The worksheet does not determine breach or responsibility.",
+      "headers": [
+        "post_key",
+        "published_time_precision",
+        "embargo_kst",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-PRE",
+          "confirmed_09:55",
+          "10:00",
+          "read_source_before_flag"
+        ],
+        [
+          "DEMO-DAY",
+          "date_only",
+          "10:00",
+          "time_unverified"
+        ],
+        [
+          "DEMO-POST",
+          "confirmed_10:20",
+          "10:00",
+          "no_early_signal"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "品牌运营",
+      "title": "检查 Naver 新品禁发时间，不把仅有日期当作零点发布",
+      "summary": "分钟级报告先隔离时间不明的记录。",
+      "steps": [
+        "用同一事项检索博客、咖啡馆和新闻，保留原链接、`publishedAt` 与 `publishedAtPrecision`，并按韩国时间记录截止点。",
+        "仅有日期时不要填零点。临界记录应到公开原文核实发布时间及是否修改。",
+        "时间确认早于截止点后，再由人工核查适用范围和例外；时间未核实则暂缓。"
+      ],
+      "caution": "搜索时间和抓取时间不等于发布时间。此表不裁定违规或责任。",
+      "headers": [
+        "post_key",
+        "published_time_precision",
+        "embargo_kst",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-PRE",
+          "confirmed_09:55",
+          "10:00",
+          "read_source_before_flag"
+        ],
+        [
+          "DEMO-DAY",
+          "date_only",
+          "10:00",
+          "time_unverified"
+        ],
+        [
+          "DEMO-POST",
+          "confirmed_10:20",
+          "10:00",
+          "no_early_signal"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "jobs-workplace-eligibility-editor-screen",
+    "actor": "workday-greenhouse-lever-ashby-jobs-scraper",
+    "source": "https://apify.com/magenta_courser/workday-greenhouse-lever-ashby-jobs-scraper/input-schema",
+    "ko": {
+      "topic": "채용 데이터",
+      "title": "‘Remote’ 채용이 한국 지원 가능하다는 뜻은 아닐 때",
+      "summary": "원격근무 방식과 지원 가능한 지역을 따로 검수합니다.",
+      "steps": [
+        "선정한 채용 보드에서 `recordKey`, `workplaceType`, 공개 위치 표기와 공고 링크를 보존합니다.",
+        "Remote 공고라도 지역 표기나 원문 조건을 확인합니다. 예시의 ‘EU only’ 공고는 한국 원격 목록에서 빼고, 서울 Hybrid는 원격 전용 목록과 분리합니다.",
+        "지원 지역이 비어 있으면 미확인 목록으로 보냅니다. 공고 원문에서 명시적으로 한국을 포함한 경우에만 검수표를 통과시킵니다."
+      ],
+      "caution": "직무의 원격 표시만으로 고용 가능 지역, 비자 지원, 채용 진행 상태를 보장하지 않습니다.",
+      "headers": [
+        "job_key",
+        "workplace_observed",
+        "location_scope",
+        "publish_action"
+      ],
+      "rows": [
+        [
+          "DEMO-J1",
+          "Remote",
+          "EU only",
+          "exclude_from_KR_remote"
+        ],
+        [
+          "DEMO-J2",
+          "Hybrid",
+          "Seoul",
+          "separate_hybrid"
+        ],
+        [
+          "DEMO-J3",
+          "Remote",
+          "",
+          "verify_geo_before_publish"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Jobs data",
+      "title": "Screen remote ATS jobs for Korea eligibility before publishing a shortlist",
+      "summary": "Treat workplace type and eligible geography as separate facts.",
+      "steps": [
+        "From supplied job boards, retain `recordKey`, `workplaceType`, the published location and posting link.",
+        "Check the location text and original posting even for Remote. Exclude EU-only entries from a Korea remote list and route Seoul Hybrid separately.",
+        "Hold missing geography for review. Publish a Korea-eligible entry only when the original clearly includes Korea."
+      ],
+      "caution": "A remote flag does not guarantee hiring geography, visa support or current hiring status.",
+      "headers": [
+        "job_key",
+        "workplace_observed",
+        "location_scope",
+        "publish_action"
+      ],
+      "rows": [
+        [
+          "DEMO-J1",
+          "Remote",
+          "EU only",
+          "exclude_from_KR_remote"
+        ],
+        [
+          "DEMO-J2",
+          "Hybrid",
+          "Seoul",
+          "separate_hybrid"
+        ],
+        [
+          "DEMO-J3",
+          "Remote",
+          "",
+          "verify_geo_before_publish"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "招聘数据",
+      "title": "ATS 标为 Remote，不等于可以从韩国应聘",
+      "summary": "分开核实工作方式与招聘地区。",
+      "steps": [
+        "在选定招聘板保留 `recordKey`、`workplaceType`、公开地点和职位原链接。",
+        "即使是 Remote，也要核实地点和原文条件。仅限欧盟不进韩国远程清单；首尔混合办公单独列出。",
+        "地区缺失先待查。仅当原文明确覆盖韩国时才纳入韩国可申请清单。"
+      ],
+      "caution": "远程标签不保证雇用地区、签证支持或职位仍开放。",
+      "headers": [
+        "job_key",
+        "workplace_observed",
+        "location_scope",
+        "publish_action"
+      ],
+      "rows": [
+        [
+          "DEMO-J1",
+          "Remote",
+          "EU only",
+          "exclude_from_KR_remote"
+        ],
+        [
+          "DEMO-J2",
+          "Hybrid",
+          "Seoul",
+          "separate_hybrid"
+        ],
+        [
+          "DEMO-J3",
+          "Remote",
+          "",
+          "verify_geo_before_publish"
+        ]
+      ]
+    }
+  }
+]

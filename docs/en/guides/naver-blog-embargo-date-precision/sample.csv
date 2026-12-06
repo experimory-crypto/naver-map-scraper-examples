@@ -1,0 +1,4 @@
+﻿post_key,published_time_precision,embargo_kst,editorial_action
+DEMO-PRE,confirmed_09:55,10:00,read_source_before_flag
+DEMO-DAY,date_only,10:00,time_unverified
+DEMO-POST,confirmed_10:20,10:00,no_early_signal

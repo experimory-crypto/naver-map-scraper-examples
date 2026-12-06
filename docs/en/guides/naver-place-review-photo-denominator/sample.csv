@@ -1,0 +1,4 @@
+﻿sample,visitor_rows,photos_confirmed_in_export,analyst_output
+DEMO-A,10,3,3_of_10_observed
+DEMO-B,8,8,photo_examples_only
+DEMO-C,6,,hold_missing_evidence

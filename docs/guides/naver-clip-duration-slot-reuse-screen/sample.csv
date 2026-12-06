@@ -1,0 +1,4 @@
+﻿clip_key,duration_seconds_normalized,slot_limit_seconds,duration_screen,rights_status
+DEMO-C1,24,30,fits,unreviewed
+DEMO-C2,34,30,over,unreviewed
+DEMO-C3,,30,verify_duration,unreviewed

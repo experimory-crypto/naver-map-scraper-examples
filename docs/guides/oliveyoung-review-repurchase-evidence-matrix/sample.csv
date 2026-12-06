@@ -1,0 +1,4 @@
+﻿review_key,repurchase_flag,explicit_intent_read_manually,decision
+DEMO-R1,true,not_stated,source_flag_only
+DEMO-R2,,buy_again,stated_intent_only
+DEMO-R3,,gift_purchase,neither

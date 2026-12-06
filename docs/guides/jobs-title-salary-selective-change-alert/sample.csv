@@ -1,0 +1,4 @@
+﻿job_key,is_changed,selected_field_diff,editorial_action
+DEMO-J4,true,salary_text,review
+DEMO-J5,true,none_observed,reference_only
+DEMO-J6,true,baseline_missing,verify

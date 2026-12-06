@@ -1,0 +1,4 @@
+﻿job_key,workplace_observed,location_scope,publish_action
+DEMO-J1,Remote,EU only,exclude_from_KR_remote
+DEMO-J2,Hybrid,Seoul,separate_hybrid
+DEMO-J3,Remote,,verify_geo_before_publish

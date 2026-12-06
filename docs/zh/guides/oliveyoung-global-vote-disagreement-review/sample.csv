@@ -1,0 +1,4 @@
+﻿review_key,helpful_count,not_helpful_count,action
+DEMO-V1,14,12,review_text_and_option
+DEMO-V2,0,0,explicit_zero
+DEMO-V3,,,unavailable

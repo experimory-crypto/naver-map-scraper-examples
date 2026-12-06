@@ -1,0 +1,4 @@
+﻿case,baseline_rank,current_unfiltered_rank,observed_krw,ceiling_krw,decision
+DEMO-A,7,6,32900,30000,outside_budget
+DEMO-B,9,12,28900,30000,eligible
+DEMO-C,11,,,30000,verify_coverage

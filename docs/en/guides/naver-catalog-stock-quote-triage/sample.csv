@@ -1,0 +1,4 @@
+﻿offer_key,observed_krw,listing_quantity,listing_sold_out,quote_action
+DEMO-O1,26500,0,true,hold_sold_out
+DEMO-O2,27100,,,confirm_stock
+DEMO-O3,27800,12,false,request_variant_confirmation
