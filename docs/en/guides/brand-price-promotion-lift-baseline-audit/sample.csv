@@ -1,0 +1,4 @@
+﻿case,observed_prior_price,current_displayed_price,advertised_reference,decision
+DEMO-P1,32000,29000,39000,observed_drop_3000
+DEMO-P2,,29000,39000,no_observed_savings
+DEMO-P3,32000,29000,39000,hold_variant_mismatch

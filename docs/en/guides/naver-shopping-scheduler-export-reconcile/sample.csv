@@ -1,0 +1,4 @@
+﻿snapshot,original_rows,copy_rows,evidence,decision
+DEMO-MON-AM,20,20,same_digest,import_once
+DEMO-MON-PM,20,20,different_capture_time,keep_both
+DEMO-TUE-AM,20,12,missing_provenance,hold_import

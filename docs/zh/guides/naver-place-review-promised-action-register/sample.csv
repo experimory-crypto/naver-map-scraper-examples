@@ -1,0 +1,4 @@
+﻿review_key,reply_observation,promise,verification,decision
+DEMO-R1,reply_present,replace_menu_sign,photo_proof,close_task
+DEMO-R2,reply_present,repair_door,none,keep_open
+DEMO-R3,reply_present,none,none,no_work_order

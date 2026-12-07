@@ -1,0 +1,1234 @@
+[
+  {
+    "slug": "naver-clip-weekly-reshoot-decision",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
+    "ko": {
+      "topic": "클립 운영",
+      "title": "네이버 클립 순위가 밀렸다고 바로 다시 찍지 마세요",
+      "summary": "같은 검색어에서 두 번 연속 밀린 영상만 재촬영 검토에 올립니다.",
+      "steps": [
+        "세 주 동안 동일한 검색어·정렬·키워드당 한도로 수집합니다. 일괄 검색이면 변경 추적을 끄고 날짜별 표를 저장한 뒤 RUN_SUMMARY에서 키워드별 결과와 중단을 확인합니다.",
+        "검색어·서비스 유형·영상 ID가 모두 같은 행만 연결합니다. 예시의 2→4→6은 같은 영상의 두 번 연속 하락이고, 다른 키워드에서 한 주가 부분 수집이면 추세 판단을 보류합니다.",
+        "두 번 연속 밀린 영상부터 원본을 열어 첫 장면의 질문·제품 시연을 검토합니다. 중간 주차에 처음 관측된 CL-B는 신규 게시물로 표시하지 말고 별도로 확인합니다."
+      ],
+      "caution": "재촬영은 편집 판단입니다. 이 표는 노출 총량, 하락 원인, 매출 효과를 증명하지 않습니다.",
+      "headers": [
+        "keyword",
+        "media_id",
+        "week_1",
+        "week_2",
+        "week_3",
+        "decision"
+      ],
+      "rows": [
+        [
+          "선크림 추천",
+          "CL-A",
+          2,
+          4,
+          6,
+          "review_opening"
+        ],
+        [
+          "선크림 추천",
+          "CL-B",
+          "",
+          1,
+          2,
+          "first_observed_week_2"
+        ],
+        [
+          "톤업 선크림",
+          "CL-A",
+          6,
+          "partial",
+          4,
+          "hold_trend"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Clip operations",
+      "title": "Before reshooting a Naver Clip, check two consecutive rank losses",
+      "summary": "Use three comparable weekly snapshots to decide which opening deserves review.",
+      "steps": [
+        "Keep each keyword, sort and per-keyword limit fixed for three weeks. For batch searches turn change tracking off, save dated exports, and check each keyword in RUN_SUMMARY.",
+        "Join on keyword, service type and media ID. A sequence of 2, 4 and 6 is two declines; a partially collected middle week is a hold.",
+        "For the declining Clip, look at how the original opens and demonstrates the product. Record CL-B as first observed in week 2, not newly published."
+      ],
+      "caution": "This editorial rule does not establish total exposure, why rank moved, or any sales effect.",
+      "headers": [
+        "keyword",
+        "media_id",
+        "week_1",
+        "week_2",
+        "week_3",
+        "decision"
+      ],
+      "rows": [
+        [
+          "선크림 추천",
+          "CL-A",
+          2,
+          4,
+          6,
+          "review_opening"
+        ],
+        [
+          "선크림 추천",
+          "CL-B",
+          "",
+          1,
+          2,
+          "first_observed_week_2"
+        ],
+        [
+          "톤업 선크림",
+          "CL-A",
+          6,
+          "partial",
+          4,
+          "hold_trend"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "短视频运营",
+      "title": "别因一次排名下滑就重拍 Naver Clip",
+      "summary": "用三周可比结果，挑出值得检查开头的短视频。",
+      "steps": [
+        "连续三周固定关键词、排序和每词上限。批量搜索关闭变更追踪，按日期保存结果，再用 RUN_SUMMARY 核对每个词的采集情况。",
+        "只匹配关键词、服务类型和视频 ID 都相同的记录。第 2、4、6 名是连续两次下滑，中间一周采集不全则暂不判断。",
+        "先复查连续下滑的视频开头和产品演示。CL-B 在第二周首次看到，不代表第二周发布。"
+      ],
+      "caution": "这只是剪辑复核规则，不能证明总曝光、排名变化原因或销量效果。",
+      "headers": [
+        "keyword",
+        "media_id",
+        "week_1",
+        "week_2",
+        "week_3",
+        "decision"
+      ],
+      "rows": [
+        [
+          "선크림 추천",
+          "CL-A",
+          2,
+          4,
+          6,
+          "review_opening"
+        ],
+        [
+          "선크림 추천",
+          "CL-B",
+          "",
+          1,
+          2,
+          "first_observed_week_2"
+        ],
+        [
+          "톤업 선크림",
+          "CL-A",
+          6,
+          "partial",
+          4,
+          "hold_trend"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-scheduler-export-reconcile",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "쇼핑 운영",
+      "title": "월요일 네이버 쇼핑 보고서가 두 번 들어왔을 때 순위표를 살리는 법",
+      "summary": "팀의 재전송 파일과 실제 후속 관측을 구분해 주간 표를 복구합니다.",
+      "steps": [
+        "원본 CSV에 검색어·정렬·수집 시각과 RUN_SUMMARY를 붙여 보관합니다. 파일을 받은 시각과 실제로 수집한 시각은 별도 열에 적습니다.",
+        "같은 관측이라고 표시된 재전송본은 원본과 파일 해시를 비교합니다. 동일하면 한 번만 반영하고, 수집 시각이 다른 표는 순위와 행 수가 같아도 둘 다 보존합니다.",
+        "내용이 다른데 출처나 수집 시각을 확인할 수 없는 12행짜리 파일은 배제합니다. 기존 20행 표를 그대로 두고 누락 주차를 따로 표시합니다."
+      ],
+      "caution": "파일 대조는 내보낸 표에서 하는 작업입니다. 동일한 순위는 동일 실행의 증거가 아니고, 다른 파일이 곧 오류라는 뜻도 아닙니다.",
+      "headers": [
+        "snapshot",
+        "original_rows",
+        "copy_rows",
+        "evidence",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-MON-AM",
+          20,
+          20,
+          "same_digest",
+          "import_once"
+        ],
+        [
+          "DEMO-MON-PM",
+          20,
+          20,
+          "different_capture_time",
+          "keep_both"
+        ],
+        [
+          "DEMO-TUE-AM",
+          20,
+          12,
+          "missing_provenance",
+          "hold_import"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Shopping operations",
+      "title": "Recover a Naver Shopping report after duplicate delivery",
+      "summary": "Distinguish a resent CSV from a new ranking observation before changing the weekly workbook.",
+      "steps": [
+        "Save keyword, sort, collection timestamp and RUN_SUMMARY alongside the raw export. Keep delivery time separate from collection time.",
+        "For a resend claimed to be the same observation, compare the file digest. Import identical copies once. Keep separately timed observations even if their row counts and ranks match.",
+        "Quarantine a conflicting 12-row export when its capture context is missing. Preserve the existing 20-row report and flag the data gap."
+      ],
+      "caution": "This is a spreadsheet control, not Actor-side deduplication. Matching ranks alone do not identify a run.",
+      "headers": [
+        "snapshot",
+        "original_rows",
+        "copy_rows",
+        "evidence",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-MON-AM",
+          20,
+          20,
+          "same_digest",
+          "import_once"
+        ],
+        [
+          "DEMO-MON-PM",
+          20,
+          20,
+          "different_capture_time",
+          "keep_both"
+        ],
+        [
+          "DEMO-TUE-AM",
+          20,
+          12,
+          "missing_provenance",
+          "hold_import"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "电商运营",
+      "title": "Naver Shopping 报表重复送达后怎么修复",
+      "summary": "先区分文件重发与新的排名观测，再更新周报。",
+      "steps": [
+        "给原 CSV 保存关键词、排序方式、采集时刻与 RUN_SUMMARY。收件时间不要覆盖采集时间。",
+        "标记为同一次观测的重发文件先比较摘要；一致只导入一次。采集时点不同，即使行数和排名相同也保留两份。",
+        "无法确定来源的冲突 12 行文件放入待核验区，保留原来的 20 行报表并标记缺口。"
+      ],
+      "caution": "这是导出表的校验方法，不是 Actor 自动去重。名次相同不能证明是同一轮采集。",
+      "headers": [
+        "snapshot",
+        "original_rows",
+        "copy_rows",
+        "evidence",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-MON-AM",
+          20,
+          20,
+          "same_digest",
+          "import_once"
+        ],
+        [
+          "DEMO-MON-PM",
+          20,
+          20,
+          "different_capture_time",
+          "keep_both"
+        ],
+        [
+          "DEMO-TUE-AM",
+          20,
+          12,
+          "missing_provenance",
+          "hold_import"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-five-star-complaint-audit",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "리뷰 분석",
+      "title": "올리브영 별점 5개의 리뷰에서도 똑같은 불만이 나올까?",
+      "summary": "저별점만 보면 놓치는 포장 이슈를 같은 상품의 고별점 후기에서 대조합니다.",
+      "steps": [
+        "같은 글로벌 상품의 후기에서 전체 별점을 포함하고 날짜와 최신순 조건을 고정합니다. 대상 reviewedProductId와 reviewOrigin을 맞춘 뒤 reviewId 중복을 제거합니다.",
+        "본문을 읽고 포장 누수 같은 동일한 판단 기준을 1~2점과 4~5점 표에 적용합니다. 별점 미확인 행과 보지 않은 행은 분모에서 뺍니다.",
+        "예시처럼 고별점에서도 같은 문제 7건이 나오면 개선 후보로 올립니다. 빈도는 각 표의 7/48, 4/12처럼 분모와 함께 적습니다."
+      ],
+      "caution": "가상 수치는 검토한 표본 안의 비교입니다. 순위 정렬·행 제한이 있는 표본을 전체 구매자 불만율로 쓰지 않습니다.",
+      "headers": [
+        "rating_band",
+        "review_rows",
+        "same_packaging_issue",
+        "decision"
+      ],
+      "rows": [
+        [
+          "1_to_2",
+          12,
+          4,
+          "urgent_check"
+        ],
+        [
+          "4_to_5",
+          48,
+          7,
+          "inspect_packaging_too"
+        ],
+        [
+          "unknown",
+          3,
+          "",
+          "no_rating_comparison"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Review analysis",
+      "title": "Find the packaging complaint hidden in five-star Olive Young reviews",
+      "summary": "Compare the exact same issue across rating bands instead of reading low stars alone.",
+      "steps": [
+        "Collect all stars under the same Global listing, date window and newest sort. Match reviewedProductId and reviewOrigin; deduplicate reviewId.",
+        "Read the review text and apply one issue rule, such as a leaking package, to both the 1–2 and 4–5 star cohorts. Exclude unread and unknown-rating rows from those denominators.",
+        "Escalate a packaging check when the same issue recurs in high stars too. Report 7 of 48 and 4 of 12 with the denominators intact."
+      ],
+      "caution": "The fictional counts refer only to read samples, not all reviews or buyers.",
+      "headers": [
+        "rating_band",
+        "review_rows",
+        "same_packaging_issue",
+        "decision"
+      ],
+      "rows": [
+        [
+          "1_to_2",
+          12,
+          4,
+          "urgent_check"
+        ],
+        [
+          "4_to_5",
+          48,
+          7,
+          "inspect_packaging_too"
+        ],
+        [
+          "unknown",
+          3,
+          "",
+          "no_rating_comparison"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "评论分析",
+      "title": "Olive Young 的五星好评里也有包装投诉吗",
+      "summary": "用同一判断标准对比不同星级，不只看低分。",
+      "steps": [
+        "在同一 Global 商品页按相同日期和最新排序采集所有星级。确认 reviewedProductId 和 reviewOrigin，按 reviewId 去重。",
+        "阅读正文，把漏液等明确定义的问题分别标在一至二星与四至五星表中。未阅读和星级未知记录不计入分母。",
+        "高分组也反复提到时，把包装列为核查项，同时保留 7/48 与 4/12 的样本分母。"
+      ],
+      "caution": "虚构数字只表示读过的样本，不代表所有评论或买家。",
+      "headers": [
+        "rating_band",
+        "review_rows",
+        "same_packaging_issue",
+        "decision"
+      ],
+      "rows": [
+        [
+          "1_to_2",
+          12,
+          4,
+          "urgent_check"
+        ],
+        [
+          "4_to_5",
+          48,
+          7,
+          "inspect_packaging_too"
+        ],
+        [
+          "unknown",
+          3,
+          "",
+          "no_rating_comparison"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-promised-action-register",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "매장 운영",
+      "title": "네이버 플레이스 후기 답변의 “고치겠습니다”를 놓치지 않는 법",
+      "summary": "답변 여부가 아니라 점포가 고객에게 약속한 조치의 완료를 확인합니다.",
+      "steps": [
+        "지점과 기간을 고정한 방문 후기를 받고, 점주 답변이 확인되는 행의 지점 ID와 후기 ID를 보관합니다. 사진·본문의 개인정보는 업무표에 옮기지 않습니다.",
+        "답변을 읽어 간판 교체 같은 구체적 약속만 옮깁니다. 감사 인사는 작업으로 만들지 않고, 담당자와 확인 날짜는 내부 표에서 따로 정합니다.",
+        "직원이 변경 후 사진이나 완료 기록을 확인한 때만 종료합니다. 답변은 있지만 조치 증거가 없는 문 수리는 열린 상태로 유지합니다."
+      ],
+      "caution": "점주 답변과 실제 이행은 별개입니다. 예시의 이행 열은 액터 출력이 아닌 내부 기록입니다.",
+      "headers": [
+        "review_key",
+        "reply_observation",
+        "promise",
+        "verification",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "reply_present",
+          "replace_menu_sign",
+          "photo_proof",
+          "close_task"
+        ],
+        [
+          "DEMO-R2",
+          "reply_present",
+          "repair_door",
+          "none",
+          "keep_open"
+        ],
+        [
+          "DEMO-R3",
+          "reply_present",
+          "none",
+          "none",
+          "no_work_order"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Store operations",
+      "title": "Track what a Naver Place owner promised to fix",
+      "summary": "A reply closes a response queue, not necessarily the promised work.",
+      "steps": [
+        "Export a fixed branch and period. Keep the place and review IDs for visitor reviews with an observed owner reply, without copying personal details to the work register.",
+        "Read replies for concrete commitments, such as replacing a sign. Skip thank-you notes and assign an owner and check date internally.",
+        "Close the work item only when staff log proof of completion. A promised door repair with no proof stays open even if the reply exists."
+      ],
+      "caution": "Fulfillment is internal evidence, not data returned by the Actor.",
+      "headers": [
+        "review_key",
+        "reply_observation",
+        "promise",
+        "verification",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "reply_present",
+          "replace_menu_sign",
+          "photo_proof",
+          "close_task"
+        ],
+        [
+          "DEMO-R2",
+          "reply_present",
+          "repair_door",
+          "none",
+          "keep_open"
+        ],
+        [
+          "DEMO-R3",
+          "reply_present",
+          "none",
+          "none",
+          "no_work_order"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "门店运营",
+      "title": "怎么跟进 Naver Place 回复里说过要修的事",
+      "summary": "区分已回复与已完成整改，别让承诺消失在评论区。",
+      "steps": [
+        "固定门店和时间范围，保存含店主回复的到访评论 ID 和门店 ID。不复制评论中的个人信息。",
+        "从回复中提取明确承诺，如更换招牌。致谢不立工单；负责人和检查日期在内部登记。",
+        "只有员工确认照片或完工记录才关闭工单。已承诺修门但没有证据的条目继续待办。"
+      ],
+      "caution": "整改证据来自内部，不是 Actor 输出。",
+      "headers": [
+        "review_key",
+        "reply_observation",
+        "promise",
+        "verification",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "reply_present",
+          "replace_menu_sign",
+          "photo_proof",
+          "close_task"
+        ],
+        [
+          "DEMO-R2",
+          "reply_present",
+          "repair_door",
+          "none",
+          "keep_open"
+        ],
+        [
+          "DEMO-R3",
+          "reply_present",
+          "none",
+          "none",
+          "no_work_order"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "jobs-cross-ats-canonical-application-review",
+    "actor": "workday-greenhouse-lever-ashby-jobs-scraper",
+    "source": "https://apify.com/magenta_courser/workday-greenhouse-lever-ashby-jobs-scraper/input-schema",
+    "ko": {
+      "topic": "채용 데이터",
+      "title": "두 채용 보드에 뜬 같은 제목, 지원 링크까지 같을까?",
+      "summary": "ATS마다 다른 키를 보존하면서 뉴스레터에서 실제 중복만 한 번 소개합니다.",
+      "steps": [
+        "공식 채용 보드별 결과에서 recordKey, 회사·직무 제목·공개 공고 링크를 내보냅니다. 원본 행은 보드별로 따로 보관합니다.",
+        "회사와 제목이 같은 후보의 공식 지원 페이지를 사람이 열어, 같은 채용 건을 가리키는지 확인합니다. 같은 회사라도 다른 지역·별도 지원 페이지면 별개로 둡니다.",
+        "같은 공식 지원 건만 소개 카드 하나로 묶되 출처 두 개를 보관합니다. 링크를 확인 못 하면 병합하지 않고 검토 대기로 돌립니다."
+      ],
+      "caution": "제목, 경력 수준, 회사명이 같다는 것만으로 하나의 공고라는 뜻은 아닙니다. 스크래퍼의 원본 키는 변경하지 않습니다.",
+      "headers": [
+        "case",
+        "boards",
+        "same_official_application",
+        "edition_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-J1",
+          "two",
+          "yes",
+          "one_editorial_card"
+        ],
+        [
+          "DEMO-J2",
+          "two",
+          "no",
+          "separate_roles"
+        ],
+        [
+          "DEMO-J3",
+          "two",
+          "unknown",
+          "hold_merge"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Hiring data",
+      "title": "Check the application destination before merging jobs across ATS boards",
+      "summary": "Publish one editorial card only when two source postings point to the same official opening.",
+      "steps": [
+        "Export recordKey and the visible company, title and public posting link from each official board. Preserve each source row.",
+        "For candidates with matching employers and titles, review the public application destination. Separate postings for distinct locations or different requisitions.",
+        "Merge into one editorial card only with the same official application evidence. Preserve both sources and queue unverifiable matches for review."
+      ],
+      "caution": "A similar title is not a canonical key. Leave the original Actor keys unchanged.",
+      "headers": [
+        "case",
+        "boards",
+        "same_official_application",
+        "edition_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-J1",
+          "two",
+          "yes",
+          "one_editorial_card"
+        ],
+        [
+          "DEMO-J2",
+          "two",
+          "no",
+          "separate_roles"
+        ],
+        [
+          "DEMO-J3",
+          "two",
+          "unknown",
+          "hold_merge"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "招聘数据",
+      "title": "合并跨招聘系统职位前，先查官方申请页面",
+      "summary": "同一岗位可以只发一张卡片，但两个来源都要保留。",
+      "steps": [
+        "按官方招聘板分别导出 recordKey、公司、职位和公开链接，保留两边原始行。",
+        "公司和标题相同时，人工核实公开申请页面是否属于同一个岗位。地点或招聘编号不同时分别处理。",
+        "证据确认是同一申请入口后才合并编辑卡片。无法确认的条目暂不合并。"
+      ],
+      "caution": "标题相同不能作为唯一标识，原始 Actor 键不要改。",
+      "headers": [
+        "case",
+        "boards",
+        "same_official_application",
+        "edition_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-J1",
+          "two",
+          "yes",
+          "one_editorial_card"
+        ],
+        [
+          "DEMO-J2",
+          "two",
+          "no",
+          "separate_roles"
+        ],
+        [
+          "DEMO-J3",
+          "two",
+          "unknown",
+          "hold_merge"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kakao-overnight-open-hours-routing",
+    "actor": "kakaomap-place-search-scraper",
+    "source": "https://apify.com/magenta_courser/kakaomap-place-search-scraper/input-schema",
+    "ko": {
+      "topic": "지역 데이터",
+      "title": "토요일 0시 30분, 카카오맵의 금요일 영업시간도 봐야 해요",
+      "summary": "자정을 넘기는 장소에서 날짜를 잘못 읽어 야간 동선이 틀어지는 걸 막습니다.",
+      "steps": [
+        "후보 장소 상세에서 openingHoursDetailed와 원문 표기를 보존합니다. 예시의 요청 시각은 토요일 0시 30분 한국시간입니다.",
+        "금요일 22시에서 토요일 02시까지라고 명시된 구간만 두 날짜에 걸친 것으로 처리합니다. 요일이 불명확한 22~02시는 확인 대기로 남깁니다.",
+        "해당 시간을 포함하는 장소 중 실제 입장 마감과 휴무를 별도로 확인합니다. 같은 토요일의 낮 영업시간만으로 야간 방문 가능을 단정하지 않습니다."
+      ],
+      "caution": "표시 영업시간은 현장 운영이나 입장 가능을 보장하지 않습니다. 명시된 행만 자정을 지나는 일정으로 계산합니다.",
+      "headers": [
+        "venue",
+        "displayed_interval",
+        "requested_local_time",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "Fri 22:00 to Sat 02:00",
+          "Sat 00:30",
+          "confirm_last_entry"
+        ],
+        [
+          "DEMO-K2",
+          "Fri 22:00 to 23:00",
+          "Sat 00:30",
+          "outside_interval"
+        ],
+        [
+          "DEMO-K3",
+          "22:00 to 02:00",
+          "Sat 00:30",
+          "confirm_day_assignment"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Local data",
+      "title": "Check Friday hours for a Saturday 12:30 a.m. Kakao Map visit",
+      "summary": "Prevent midnight rollover errors when building an after-hours route.",
+      "steps": [
+        "Save the place detail, openingHoursDetailed and visible source wording. Use the venue’s local date and time for the visit.",
+        "Treat Friday 22:00 to Saturday 02:00 as a cross-date interval only when the source makes that clear. Hold intervals whose day assignment is unclear.",
+        "Confirm last admission and closure exceptions for eligible venues. Saturday daytime hours do not answer a Saturday 00:30 visit."
+      ],
+      "caution": "Displayed hours do not guarantee entry. Do not force ambiguous strings into an overnight interval.",
+      "headers": [
+        "venue",
+        "displayed_interval",
+        "requested_local_time",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "Fri 22:00 to Sat 02:00",
+          "Sat 00:30",
+          "confirm_last_entry"
+        ],
+        [
+          "DEMO-K2",
+          "Fri 22:00 to 23:00",
+          "Sat 00:30",
+          "outside_interval"
+        ],
+        [
+          "DEMO-K3",
+          "22:00 to 02:00",
+          "Sat 00:30",
+          "confirm_day_assignment"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "本地数据",
+      "title": "周六凌晨去店，别漏看 Kakao Map 的周五营业时间",
+      "summary": "安排夜间路线时，先把跨午夜时段算对。",
+      "steps": [
+        "保存门店详情、openingHoursDetailed 和原页面表述。访问时刻使用门店当地日期与时间。",
+        "只有来源明确写了周五 22 点至周六 02 点，才按跨日区间处理。无法确认归属日期的时段先待核实。",
+        "对落在区间内的门店另查最晚入场和休息日。周六白天的营业表不能回答凌晨零点半能否入场。"
+      ],
+      "caution": "公开营业时间不能保证现场可进入。不要自动解释模糊时段。",
+      "headers": [
+        "venue",
+        "displayed_interval",
+        "requested_local_time",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "Fri 22:00 to Sat 02:00",
+          "Sat 00:30",
+          "confirm_last_entry"
+        ],
+        [
+          "DEMO-K2",
+          "Fri 22:00 to 23:00",
+          "Sat 00:30",
+          "outside_interval"
+        ],
+        [
+          "DEMO-K3",
+          "22:00 to 02:00",
+          "Sat 00:30",
+          "confirm_day_assignment"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "datalab-staggered-keyword-peak-planning",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper/input-schema",
+    "ko": {
+      "topic": "검색 트렌드",
+      "title": "설명형 글과 구매 가이드, 검색이 몰리는 주가 다를까?",
+      "summary": "같은 행사 전후에 정보 탐색과 가격 확인의 관측 최고점을 따로 찾습니다.",
+      "steps": [
+        "정보 탐색용 검색어와 구매 준비용 검색어를 각각 정의합니다. 두 묶음의 기간, 기기 조건, 주간 간격을 맞추고 같은 시작일에서 주차를 연결합니다.",
+        "묶음마다 주간 관측 최고점을 따로 찾습니다. 한쪽의 100과 다른 쪽의 100은 관심도 크기가 같다는 뜻이 아닙니다. 가장자리 불완전 주나 동률은 따로 표시합니다.",
+        "가상 예시에서는 첫 주에 설명형 글, 셋째 주에 구매 체크리스트를 배치합니다. 이 간격이 다음 행사에도 나오는지 확인 전에는 상시 발행 규칙으로 고정하지 않습니다."
+      ],
+      "caution": "검색 지수는 절대 검색량이나 구매 건수가 아닙니다. 피크 시차만으로 구매 여정이나 캠페인 효과를 입증할 수 없습니다.",
+      "headers": [
+        "event_week",
+        "DEMO_research_index",
+        "DEMO_purchase_index",
+        "content_slot"
+      ],
+      "rows": [
+        [
+          "week_1",
+          100,
+          48,
+          "publish_explainer"
+        ],
+        [
+          "week_2",
+          82,
+          63,
+          "keep_both_ready"
+        ],
+        [
+          "week_3",
+          61,
+          100,
+          "publish_buying_checklist"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Search trends",
+      "title": "Plan explainers and buying guides around different DataLab peak weeks",
+      "summary": "Use the timing of each observed peak, not the size of its normalized index.",
+      "steps": [
+        "Define research and purchase-preparation keyword groups separately. Match date range, device and weekly bucket boundaries across the two series.",
+        "Find each group’s peak week independently. Two scores of 100 are not evidence of equal demand. Flag ties and partial edge weeks.",
+        "In the fictional schedule, publish an explainer in week 1 and a buying checklist in week 3. Test the time gap at the next event before adopting it as a rule."
+      ],
+      "caution": "Search interest is not search volume or purchases. Peak timing does not establish a purchase funnel or campaign effect.",
+      "headers": [
+        "event_week",
+        "DEMO_research_index",
+        "DEMO_purchase_index",
+        "content_slot"
+      ],
+      "rows": [
+        [
+          "week_1",
+          100,
+          48,
+          "publish_explainer"
+        ],
+        [
+          "week_2",
+          82,
+          63,
+          "keep_both_ready"
+        ],
+        [
+          "week_3",
+          61,
+          100,
+          "publish_buying_checklist"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "搜索趋势",
+      "title": "科普内容与购买指南的搜索高峰会错开吗",
+      "summary": "按各自的周峰值安排发布，不比较归一化数值大小。",
+      "steps": [
+        "分别定义了解型和购买准备型词组，对齐日期范围、设备条件和每周区间。",
+        "各自在本序列内寻找最高的一周。两个 100 不代表需求相等；并列峰值和不完整的首尾周单列。",
+        "示例在第 1 周上线科普，第 3 周上线选购清单。下一场活动复核时间差后再决定是否固化。"
+      ],
+      "caution": "搜索指数不是搜索次数或购买量；峰值错开不能证明购买路径或活动效果。",
+      "headers": [
+        "event_week",
+        "DEMO_research_index",
+        "DEMO_purchase_index",
+        "content_slot"
+      ],
+      "rows": [
+        [
+          "week_1",
+          100,
+          48,
+          "publish_explainer"
+        ],
+        [
+          "week_2",
+          82,
+          63,
+          "keep_both_ready"
+        ],
+        [
+          "week_3",
+          61,
+          100,
+          "publish_buying_checklist"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "instagram-reels-campaign-views-not-unique-reach",
+    "actor": "instagram-reel-tracker",
+    "source": "https://apify.com/magenta_courser/instagram-reel-tracker/input-schema",
+    "ko": {
+      "topic": "릴스 운영",
+      "title": "릴스 조회수 3천을 “3천 명에게 도달”로 적으면 안 돼요",
+      "summary": "협찬 성과 보고서에서 공개 조회 합계를 중복 제거된 도달로 부풀리지 않습니다.",
+      "steps": [
+        "캠페인 공개 릴스 링크를 확정하고 같은 마감 시각에 반환된 조회 수와 관측 시각을 보관합니다. 미반환 조회는 빈칸으로 둡니다.",
+        "확인된 1,200과 1,800만 합산해 ‘조회 3,000, 3개 중 2개 확인’이라고 표시합니다. 같은 시청자가 각각의 릴스를 봤는지 또는 반복 시청했는지는 알 수 없습니다.",
+        "계약이 고유 도달을 요구하면 권한 있는 캠페인 수준의 인사이트를 별도로 요청합니다. 릴스별 고유 도달을 더하는 것도 캠페인 중복 제거가 아닙니다."
+      ],
+      "caution": "공개 조회는 고유 시청자 수·청구 가능 노출·지급 조건 충족을 입증하지 않습니다.",
+      "headers": [
+        "reel",
+        "snapshot",
+        "displayed_views",
+        "unique_reach",
+        "invoice_usage"
+      ],
+      "rows": [
+        [
+          "DEMO-I1",
+          "same_cutoff",
+          1200,
+          "",
+          "views_only"
+        ],
+        [
+          "DEMO-I2",
+          "same_cutoff",
+          1800,
+          "",
+          "views_only"
+        ],
+        [
+          "DEMO-I3",
+          "same_cutoff",
+          "",
+          "",
+          "leave_blank"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Reels operations",
+      "title": "Keep public Reel views out of the unique-reach invoice column",
+      "summary": "Report what was counted without turning plays into people.",
+      "steps": [
+        "Fix the public campaign Reel URLs and snapshot cutoff. Preserve returned views and observation times; leave unavailable metrics blank.",
+        "Sum the observed 1,200 and 1,800 as 3,000 views on two of three Reels. Public counts cannot identify repeated viewers or overlap across Reels.",
+        "If the contract requires unique reach, obtain authorized campaign-level insights separately. Adding per-Reel unique reach is not campaign deduplication."
+      ],
+      "caution": "Public views alone do not certify unique viewers, billable impressions or an invoice threshold.",
+      "headers": [
+        "reel",
+        "snapshot",
+        "displayed_views",
+        "unique_reach",
+        "invoice_usage"
+      ],
+      "rows": [
+        [
+          "DEMO-I1",
+          "same_cutoff",
+          1200,
+          "",
+          "views_only"
+        ],
+        [
+          "DEMO-I2",
+          "same_cutoff",
+          1800,
+          "",
+          "views_only"
+        ],
+        [
+          "DEMO-I3",
+          "same_cutoff",
+          "",
+          "",
+          "leave_blank"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "短视频运营",
+      "title": "3,000 次 Reel 播放不是触达 3,000 人",
+      "summary": "在合作结案表中把公开播放量与去重触达分开。",
+      "steps": [
+        "固定活动的公开 Reel 链接和截止时刻，保留返回的播放量及观测时间。未返回指标留空。",
+        "把 1,200 和 1,800 写为「三条有两条可测，共 3,000 次播放」。无法判断观众是否重复观看或同时看了两条。",
+        "若合同要求独立触达，需要另取有权限的活动级数据。逐条相加的独立触达也不是活动去重值。"
+      ],
+      "caution": "公开播放量不能证明独立观众、可计费展示或合同达标。",
+      "headers": [
+        "reel",
+        "snapshot",
+        "displayed_views",
+        "unique_reach",
+        "invoice_usage"
+      ],
+      "rows": [
+        [
+          "DEMO-I1",
+          "same_cutoff",
+          1200,
+          "",
+          "views_only"
+        ],
+        [
+          "DEMO-I2",
+          "same_cutoff",
+          1800,
+          "",
+          "views_only"
+        ],
+        [
+          "DEMO-I3",
+          "same_cutoff",
+          "",
+          "",
+          "leave_blank"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "brand-price-promotion-lift-baseline-audit",
+    "actor": "brand-price-stock-monitor",
+    "source": "https://apify.com/magenta_courser/brand-price-stock-monitor/input-schema",
+    "ko": {
+      "topic": "가격 모니터링",
+      "title": "공식몰 “1만원 할인”, 지난주보다도 1만원 싸졌을까?",
+      "summary": "화면의 비교가와 직접 관측한 동일 옵션의 이전 가격을 구분합니다.",
+      "steps": [
+        "같은 공개 상품 URL과 상품 코드·옵션·통화가 맞는 관측을 먼저 연결합니다. 현재 표시 가격과 관측 시각을 보관합니다.",
+        "화면의 취소선·정가·할인 문구는 필요할 때 원문을 직접 확인해 참고 열에 적습니다. 지난주 관측값이 없으면 그 문구로 빈칸을 채우지 않습니다.",
+        "지난주 32,000원에서 현재 29,000원이면 비교가 39,000원과 별개로 관측 하락폭은 3,000원입니다. 옵션이 다르면 수치 비교를 보류합니다."
+      ],
+      "caution": "옵션·배송·회원 조건이 다르면 비교하지 않습니다. 현재 표시가나 홍보 문구는 결제가 또는 법적 할인 근거가 아닙니다.",
+      "headers": [
+        "case",
+        "observed_prior_price",
+        "current_displayed_price",
+        "advertised_reference",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          32000,
+          29000,
+          39000,
+          "observed_drop_3000"
+        ],
+        [
+          "DEMO-P2",
+          "",
+          29000,
+          39000,
+          "no_observed_savings"
+        ],
+        [
+          "DEMO-P3",
+          32000,
+          29000,
+          39000,
+          "hold_variant_mismatch"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Price monitoring",
+      "title": "Was a store’s advertised discount also a real week-over-week price drop?",
+      "summary": "Keep the storefront’s struck-through reference separate from your own earlier observation.",
+      "steps": [
+        "Match the public product URL, product code, variant and currency. Save the currently displayed price and observation time.",
+        "If needed, verify a crossed-out price or promotion claim on the source page and put it in a reference column. Never use it to fill a missing prior observation.",
+        "A move from an observed 32,000 to 29,000 won is a 3,000 won drop, regardless of a displayed 39,000 won reference. Hold variant mismatches."
+      ],
+      "caution": "Display prices and promotion claims do not prove checkout prices or statutory savings. Compare the same shipping and eligibility terms.",
+      "headers": [
+        "case",
+        "observed_prior_price",
+        "current_displayed_price",
+        "advertised_reference",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          32000,
+          29000,
+          39000,
+          "observed_drop_3000"
+        ],
+        [
+          "DEMO-P2",
+          "",
+          29000,
+          39000,
+          "no_observed_savings"
+        ],
+        [
+          "DEMO-P3",
+          32000,
+          29000,
+          39000,
+          "hold_variant_mismatch"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "价格监控",
+      "title": "官网写降价一万韩元，比上周也便宜一万吗",
+      "summary": "把页面宣传参考价与自己观察到的上期价格分开。",
+      "steps": [
+        "匹配公开商品链接、商品编码、规格和币种，保存当前展示价及观测时间。",
+        "需要时人工核对划线参考价或宣传文案，单列记录。上周没有观测时，不要拿参考价补空。",
+        "若上次实见 32,000 韩元、这次 29,000，实测降幅就是 3,000，即使页面标了 39,000 的参考价。规格不一致则暂缓。"
+      ],
+      "caution": "展示价不是结算价，也不证明法定优惠额。配送和资格条件不一致时不直接比较。",
+      "headers": [
+        "case",
+        "observed_prior_price",
+        "current_displayed_price",
+        "advertised_reference",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          32000,
+          29000,
+          39000,
+          "observed_drop_3000"
+        ],
+        [
+          "DEMO-P2",
+          "",
+          29000,
+          39000,
+          "no_observed_savings"
+        ],
+        [
+          "DEMO-P3",
+          32000,
+          29000,
+          39000,
+          "hold_variant_mismatch"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-old-formula-cutover-evidence",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "상품 품질",
+      "title": "리뉴얼 뒤에 올라온 올리브영 후기, 새 제형 후기라고 볼 수 있을까?",
+      "summary": "제품 변경 직후 과거 재고의 후기를 섞어서 개선 효과를 판단하지 않습니다.",
+      "steps": [
+        "공개 제품 변경 공지와 적용일을 별도로 확인합니다. 같은 판매처의 대상 상품·reviewedProductId로 후기를 모으고 확인된 게시 날짜는 따로 보존합니다.",
+        "변경일 이후 후기라도 구매·제조 시점은 자동으로 알 수 없습니다. 후기에서 예전 재고를 샀다고 명시하거나 새 버전을 특정할 단서가 있을 때만 후보로 분류합니다.",
+        "표시나 문구를 공개 제품 자료와 대조한 뒤에만 해당 후기의 버전 판단을 보강합니다. 날짜만 있는 후기는 미확인으로 남기고 개선 전후 집계에서 빼세요."
+      ],
+      "caution": "게시일은 구매일이나 생산일이 아닙니다. 후보 판단을 버전 확정이나 리뉴얼 효과로 보고하지 않습니다.",
+      "headers": [
+        "review_case",
+        "review_date_relative_to_change",
+        "reviewer_formula_evidence",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "after",
+          "none",
+          "unknown_formula"
+        ],
+        [
+          "DEMO-F2",
+          "after",
+          "old_stock_mentioned",
+          "old_formula_candidate"
+        ],
+        [
+          "DEMO-F3",
+          "after",
+          "confirmed_new_pack_mark",
+          "new_formula_candidate"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Product quality",
+      "title": "A review after the Olive Young relaunch might still describe old stock",
+      "summary": "Protect a formula-change review from mixing leftover and new inventory.",
+      "steps": [
+        "Verify the public change notice and its effective date separately. Match reviewedProductId on the same market listing and retain confirmed review publication dates.",
+        "A later posting date does not tell you when the item was made or bought. Flag candidates only when the author identifies older stock or gives a specific version clue.",
+        "Cross-check that clue against public product documentation. Leave date-only reviews unclassified and omit them from the before-and-after version comparison."
+      ],
+      "caution": "Publication date is not a purchase or production date. Neither an inferred version nor an effect should be reported as confirmed.",
+      "headers": [
+        "review_case",
+        "review_date_relative_to_change",
+        "reviewer_formula_evidence",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "after",
+          "none",
+          "unknown_formula"
+        ],
+        [
+          "DEMO-F2",
+          "after",
+          "old_stock_mentioned",
+          "old_formula_candidate"
+        ],
+        [
+          "DEMO-F3",
+          "after",
+          "confirmed_new_pack_mark",
+          "new_formula_candidate"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商品质量",
+      "title": "改版后发的 Olive Young 评论，可能说的还是旧库存",
+      "summary": "按版本复核评论，避免把旧配方的问题算给新品。",
+      "steps": [
+        "单独核对公开改版通知及生效日。同站点按 reviewedProductId 匹配，保存已确认的评论发布日期。",
+        "发布日期晚不等于购买或生产晚。只有评论明确提及旧货，或给出了可核对的版本线索时，才列为候选。",
+        "用公开商品资料核对线索。只有日期、没有版本证据的评论标记未知，不进入改版前后版本对比。"
+      ],
+      "caution": "不要用评论发布日期替代下单或生产日期，也不要把候选版本当成确认结果。",
+      "headers": [
+        "review_case",
+        "review_date_relative_to_change",
+        "reviewer_formula_evidence",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "after",
+          "none",
+          "unknown_formula"
+        ],
+        [
+          "DEMO-F2",
+          "after",
+          "old_stock_mentioned",
+          "old_formula_candidate"
+        ],
+        [
+          "DEMO-F3",
+          "after",
+          "confirmed_new_pack_mark",
+          "new_formula_candidate"
+        ]
+      ]
+    }
+  }
+]

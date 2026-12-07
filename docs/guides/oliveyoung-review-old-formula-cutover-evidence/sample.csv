@@ -1,0 +1,4 @@
+﻿review_case,review_date_relative_to_change,reviewer_formula_evidence,decision
+DEMO-F1,after,none,unknown_formula
+DEMO-F2,after,old_stock_mentioned,old_formula_candidate
+DEMO-F3,after,confirmed_new_pack_mark,new_formula_candidate

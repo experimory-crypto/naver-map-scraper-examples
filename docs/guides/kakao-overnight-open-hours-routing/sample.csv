@@ -1,0 +1,4 @@
+﻿venue,displayed_interval,requested_local_time,decision
+DEMO-K1,Fri 22:00 to Sat 02:00,Sat 00:30,confirm_last_entry
+DEMO-K2,Fri 22:00 to 23:00,Sat 00:30,outside_interval
+DEMO-K3,22:00 to 02:00,Sat 00:30,confirm_day_assignment
