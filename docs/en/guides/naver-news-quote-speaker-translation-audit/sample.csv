@@ -1,0 +1,4 @@
+﻿item,candidate,evidence,speaker_verified,decision
+N-61,company_pricing,direct_quote,yes,translate_with_context
+N-62,same_pricing,headline_paraphrase,no,describe_as_reporting
+N-63,timing,metadata_only,no,hold

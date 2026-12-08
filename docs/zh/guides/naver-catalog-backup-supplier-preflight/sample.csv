@@ -1,0 +1,4 @@
+﻿catalog,primary,backup,variant_check,next_step
+C-41,S-01,S-02,match,request_backup_quote
+C-42,S-03,S-04,pack_differs,exclude_backup
+C-43,S-05,,scan_partial,confirm_coverage

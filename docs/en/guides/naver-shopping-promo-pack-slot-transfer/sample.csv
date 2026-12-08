@@ -1,0 +1,4 @@
+﻿family,pack,prior_rank,current_rank,decision
+F-01,single,4,13,keep_family_watch
+F-01,twin,18,3,inspect_pack_shift
+F-02,single,7,partial,hold

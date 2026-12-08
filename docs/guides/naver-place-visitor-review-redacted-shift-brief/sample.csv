@@ -1,0 +1,4 @@
+﻿case,issue,branch_label,include,handoff
+R-01,missing_item,DEMO-B01,issue_only,check_order_station
+R-02,refund,DEMO-B01,restricted,use_private_case
+R-03,compliment,DEMO-B02,aggregate_only,weekly_tally

@@ -1,0 +1,4 @@
+﻿event,source,claim,checked,decision
+E-31,organizer,date_moved,source_opened,replace_calendar_note
+E-31,cafe,old_date,source_opened,keep_as_history
+E-32,blog,cancelled,unconfirmed,hold

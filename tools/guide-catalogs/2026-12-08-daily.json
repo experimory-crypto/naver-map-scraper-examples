@@ -1,0 +1,1282 @@
+[
+  {
+    "slug": "naver-shopping-promo-pack-slot-transfer",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "쇼핑 판촉",
+      "title": "네이버 쇼핑에서 단품이 밀려도 묶음이 자리를 가져갔는지 확인하는 법",
+      "summary": "판촉 주간에 제품군과 포장 SKU를 따로 보고 단품 캠페인을 성급히 끄지 않습니다.",
+      "steps": [
+        "같은 keywords·sorts·maxRank로 행사 전후를 저장합니다. 제품 ID와 링크를 기준으로 단품과 묶음을 구분하고 내부 제품군 키를 붙입니다.",
+        "가상 F-01에서 단품은 4→13위, 두 개 묶음은 18→3위입니다. 제품군의 최상위 노출과 개별 포장 순위를 별도로 기록합니다.",
+        "단품 광고를 끄기 전에 상품 페이지와 판촉 구성을 확인합니다. 한쪽 주차가 부분 수집인 F-02는 판단하지 않습니다."
+      ],
+      "caution": "순위가 이동한 것만으로 광고 효과, 매출 이동 또는 단품 잠식을 증명할 수 없습니다.",
+      "headers": [
+        "family",
+        "pack",
+        "prior_rank",
+        "current_rank",
+        "decision"
+      ],
+      "rows": [
+        [
+          "F-01",
+          "single",
+          4,
+          13,
+          "keep_family_watch"
+        ],
+        [
+          "F-01",
+          "twin",
+          18,
+          3,
+          "inspect_pack_shift"
+        ],
+        [
+          "F-02",
+          "single",
+          7,
+          "partial",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Shopping promotions",
+      "title": "Check whether a bundle took the shelf slot your single pack lost",
+      "summary": "Separate pack-level rank from product-family visibility before pausing a campaign.",
+      "steps": [
+        "Save before and during exports with the same keywords, sorts and maxRank. Identify single packs and bundles from their listing IDs and links, then assign an internal family key.",
+        "Fictional F-01 moves from 4 to 13 for the single and 18 to 3 for the twin. Record the family’s best rank separately from each pack’s rank.",
+        "Inspect the live offer and promotion setup before pausing the single-pack campaign. Hold F-02 because one observation is partial."
+      ],
+      "caution": "Rank movements do not prove ad effects, sales transfer or cannibalization.",
+      "headers": [
+        "family",
+        "pack",
+        "prior_rank",
+        "current_rank",
+        "decision"
+      ],
+      "rows": [
+        [
+          "F-01",
+          "single",
+          4,
+          13,
+          "keep_family_watch"
+        ],
+        [
+          "F-01",
+          "twin",
+          18,
+          3,
+          "inspect_pack_shift"
+        ],
+        [
+          "F-02",
+          "single",
+          7,
+          "partial",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "购物促销",
+      "title": "单件排名下降时，核对套装是否接过了展示位",
+      "summary": "调整单件投放前，分开观察包装规格排名和同系列曝光。",
+      "steps": [
+        "促销前后用相同的 keywords、sorts 和 maxRank 保存结果。按商品 ID 和链接区分单件与套装，再加内部系列编号。",
+        "虚构 F-01 单件从第 4 到第 13，双件装从第 18 到第 3。系列最佳排名和各包装排名分列。",
+        "暂停单件投放前核对商品页与活动配置；F-02 有一次采集不全，暂不判断。"
+      ],
+      "caution": "排名变化不能证明广告效果、销量转移或内部蚕食。",
+      "headers": [
+        "family",
+        "pack",
+        "prior_rank",
+        "current_rank",
+        "decision"
+      ],
+      "rows": [
+        [
+          "F-01",
+          "single",
+          4,
+          13,
+          "keep_family_watch"
+        ],
+        [
+          "F-01",
+          "twin",
+          18,
+          3,
+          "inspect_pack_shift"
+        ],
+        [
+          "F-02",
+          "single",
+          7,
+          "partial",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-product-rating-display-tie-screen",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper/input-schema",
+    "ko": {
+      "topic": "상품 심사",
+      "title": "올리브영 평점 동점일 때 먼저 리뷰를 읽을 상품 고르는 법",
+      "summary": "표시 평점이 같아도 표본 크기와 판매 시장이 다르면 같은 평가표에 올리지 않습니다.",
+      "steps": [
+        "동일 시장의 검토 SKU를 products에 넣고 market, 상품 ID, 표시 평점, 리뷰 수를 보관합니다. 보이는 자릿수 이상의 정밀도를 만들지 않습니다.",
+        "예시 내부 기준은 리뷰 30개입니다. 둘 다 4.8이어도 12개인 P-01은 표본 확보부터, 980개인 P-02는 리뷰 확인 단계로 보냅니다.",
+        "P-03처럼 시장이 다르면 별도 표에 둡니다. 최종 채택은 동일 시장의 최근 리뷰와 상품 조건을 읽고 결정합니다."
+      ],
+      "caution": "표시 평점과 리뷰 수만으로 별점 분포나 신뢰구간을 계산하지 않습니다. 마켓 표시 리뷰 수의 집계 범위도 별도 확인이 필요합니다.",
+      "headers": [
+        "product",
+        "market",
+        "displayed_rating",
+        "review_count",
+        "decision"
+      ],
+      "rows": [
+        [
+          "P-01",
+          "global",
+          4.8,
+          12,
+          "sample_first"
+        ],
+        [
+          "P-02",
+          "global",
+          4.8,
+          980,
+          "eligible_for_review"
+        ],
+        [
+          "P-03",
+          "korea",
+          4.8,
+          178,
+          "separate_market"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Assortment screening",
+      "title": "Break Olive Young rating ties without inventing precision",
+      "summary": "Screen equal displayed ratings by sample size and keep storefronts separate.",
+      "steps": [
+        "Use products for the fixed shortlist in one market. Save market, item ID, displayed rating and review count without adding decimal precision.",
+        "Apply a stated internal minimum, 30 reviews in this example. P-01 at 4.8 from 12 needs more evidence; P-02 at 4.8 from 980 moves to review reading.",
+        "Keep P-03 in its own market sheet. Decide only after reading recent reviews and checking current offer conditions in the same storefront."
+      ],
+      "caution": "Displayed scores and counts do not give the rating distribution or a confidence interval. Confirm what each storefront’s count covers.",
+      "headers": [
+        "product",
+        "market",
+        "displayed_rating",
+        "review_count",
+        "decision"
+      ],
+      "rows": [
+        [
+          "P-01",
+          "global",
+          4.8,
+          12,
+          "sample_first"
+        ],
+        [
+          "P-02",
+          "global",
+          4.8,
+          980,
+          "eligible_for_review"
+        ],
+        [
+          "P-03",
+          "korea",
+          4.8,
+          178,
+          "separate_market"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "选品筛查",
+      "title": "Olive Young 商品评分并列时，先读哪一款的评论",
+      "summary": "用评论量筛查同分商品，并按销售站点分开。",
+      "steps": [
+        "把固定清单填入 products，在同一市场保存 market、商品 ID、显示评分和评论数，不自行增加小数位。",
+        "示例内部门槛为 30 条。P-01 和 P-02 都显示 4.8，但前者只有 12 条，先补证据；后者 980 条，可进入复核。",
+        "P-03 属于另一市场，另做一张表。最后仍要看同一站点近期评论与当前商品条件。"
+      ],
+      "caution": "展示分和评论量不能推出星级分布或置信区间，站点评论量采用什么口径也要另行核实。",
+      "headers": [
+        "product",
+        "market",
+        "displayed_rating",
+        "review_count",
+        "decision"
+      ],
+      "rows": [
+        [
+          "P-01",
+          "global",
+          4.8,
+          12,
+          "sample_first"
+        ],
+        [
+          "P-02",
+          "global",
+          4.8,
+          980,
+          "eligible_for_review"
+        ],
+        [
+          "P-03",
+          "korea",
+          4.8,
+          178,
+          "separate_market"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-sku-balanced-localization",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "글로벌 상품 설명",
+      "title": "글로벌 올리브영 사용법 문구를 고칠 때 SKU마다 같은 표본 읽기",
+      "summary": "리뷰가 많은 상품 하나가 여러 상품의 공통 사용법 개정을 좌우하지 않도록 합니다.",
+      "steps": [
+        "같은 스토어의 SKU를 products에 넣고 sort와 날짜 하한을 고정합니다. 같은 조건에서 상품별 최근 최대 20개를 모아 요청 ID와 실제 리뷰 상품 ID가 맞는 행만 씁니다.",
+        "‘얼마나 발라야 하나’처럼 문구 한 가지를 먼저 정해 표시합니다. 예시에서는 두 SKU가 같은 한도에 도달했고, 6개만 확보한 P-13은 사유 확인 전 비교에서 뺍니다.",
+        "두 비교 가능한 SKU에서 모두 같은 질문이 보이면 공통 사용법을 검토합니다. 한 SKU만 해당하면 상품 페이지 자체를 먼저 확인합니다."
+      ],
+      "caution": "질문 빈도는 선별한 최근 표본의 관찰값입니다. 전체 고객 비율, 번역 품질 또는 안전성 효과를 뜻하지 않습니다.",
+      "headers": [
+        "sku",
+        "reviewed",
+        "usage_question",
+        "coverage",
+        "decision"
+      ],
+      "rows": [
+        [
+          "P-11",
+          20,
+          8,
+          "comparable",
+          "include"
+        ],
+        [
+          "P-12",
+          20,
+          5,
+          "comparable",
+          "include"
+        ],
+        [
+          "P-13",
+          6,
+          2,
+          "partial",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Global listing copy",
+      "title": "Budget Olive Young usage-copy fixes from balanced SKU samples",
+      "summary": "Prevent the highest-volume product from dictating a shared usage instruction.",
+      "steps": [
+        "Choose SKUs from one storefront, fix sort and the date cutoff, and collect up to 20 recent rows per SKU. Match the actual reviewed product ID to the intended item.",
+        "Label one question at a time, such as how much to apply. P-11 and P-12 reach the same cap; hold P-13 with six until the coverage gap is explained.",
+        "If the same question appears in two comparable SKUs, review shared instructions. If it appears in one, inspect that listing’s copy first."
+      ],
+      "caution": "The tagged count describes the sampled recent rows, not customer prevalence, translation quality or product safety.",
+      "headers": [
+        "sku",
+        "reviewed",
+        "usage_question",
+        "coverage",
+        "decision"
+      ],
+      "rows": [
+        [
+          "P-11",
+          20,
+          8,
+          "comparable",
+          "include"
+        ],
+        [
+          "P-12",
+          20,
+          5,
+          "comparable",
+          "include"
+        ],
+        [
+          "P-13",
+          6,
+          2,
+          "partial",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "全球站商品文案",
+      "title": "给每个 SKU 同样的评论样本，再决定是否统一改用法",
+      "summary": "避免只因一款商品评论多，就把它的问题当作整个系列的问题。",
+      "steps": [
+        "选同一站点的 SKU，固定排序和起始日期，每款最多保留近期 20 条，并核对实际被评商品 ID。",
+        "一次只标记一个问题，例如用量。P-11 和 P-12 达到相同上限；P-13 只有 6 条，先查覆盖缺口。",
+        "若多个可比 SKU 都出现相同问题，再复核共用用法；若只出现在一个，先检查该商品页。"
+      ],
+      "caution": "计数仅代表选定的近期样本，不代表全部顾客、翻译质量或产品安全。",
+      "headers": [
+        "sku",
+        "reviewed",
+        "usage_question",
+        "coverage",
+        "decision"
+      ],
+      "rows": [
+        [
+          "P-11",
+          20,
+          8,
+          "comparable",
+          "include"
+        ],
+        [
+          "P-12",
+          20,
+          5,
+          "comparable",
+          "include"
+        ],
+        [
+          "P-13",
+          6,
+          2,
+          "partial",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-visitor-review-redacted-shift-brief",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "매장 교대 운영",
+      "title": "네이버 플레이스 리뷰를 매장 교대 메모로 바꿀 때 남길 정보",
+      "summary": "다음 근무자가 확인할 행동만 남기고 이름·주문번호·원문을 단체 채팅에 옮기지 않습니다.",
+      "steps": [
+        "places에 지정 지점만 넣고 방문자 리뷰만 선택합니다. 원본은 필요한 권한을 가진 담당자만 보고 배포용 표를 따로 만듭니다.",
+        "가상 R-01에는 지점, 누락 품목 문제, 확인할 작업대만 담습니다. 환불처럼 주문 식별이 필요한 R-02는 권한 있는 처리 채널에서만 확인합니다.",
+        "칭찬처럼 처리할 일이 없는 기록은 합계만 공유합니다. 아직 확인하지 않은 사실은 단정하지 말고 교대 담당자의 할 일을 한 줄로 남깁니다."
+      ],
+      "caution": "공개 리뷰라도 작성자 이름, 전화번호, 주문번호, 원문 스크린샷을 단체에 재공유할 필요는 없습니다.",
+      "headers": [
+        "case",
+        "issue",
+        "branch_label",
+        "include",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "R-01",
+          "missing_item",
+          "DEMO-B01",
+          "issue_only",
+          "check_order_station"
+        ],
+        [
+          "R-02",
+          "refund",
+          "DEMO-B01",
+          "restricted",
+          "use_private_case"
+        ],
+        [
+          "R-03",
+          "compliment",
+          "DEMO-B02",
+          "aggregate_only",
+          "weekly_tally"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Store handoff",
+      "title": "Turn Naver Place visitor reviews into a redacted shift brief",
+      "summary": "Give the next shift the action without copying personal or order details into a group chat.",
+      "steps": [
+        "Collect visitor reviews for a fixed places list. Keep the raw data access-limited and make a separate handoff sheet.",
+        "For fictional R-01, share the branch, issue category and station to check. Keep R-02 refund investigation in its restricted support channel.",
+        "Share praise only as an aggregate when it needs no action. Mark unverified facts as unverified and assign one clear check for the next shift."
+      ],
+      "caution": "A public review does not make names, phone numbers, order IDs or screenshots necessary in a group message.",
+      "headers": [
+        "case",
+        "issue",
+        "branch_label",
+        "include",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "R-01",
+          "missing_item",
+          "DEMO-B01",
+          "issue_only",
+          "check_order_station"
+        ],
+        [
+          "R-02",
+          "refund",
+          "DEMO-B01",
+          "restricted",
+          "use_private_case"
+        ],
+        [
+          "R-03",
+          "compliment",
+          "DEMO-B02",
+          "aggregate_only",
+          "weekly_tally"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "门店交接",
+      "title": "把 Naver Place 到访评论整理成不含个人信息的交接单",
+      "summary": "下一班知道该查什么，不必在群里看到姓名、订单号或原文。",
+      "steps": [
+        "按固定 places 清单只取到访评论，原始数据限权，交接另建一张表。",
+        "虚构 R-01 只保留分店、缺漏类别和检查工位；R-02 退款转入有权限的客服渠道。",
+        "无需处理的表扬只汇总条数。未核实的事实标记待查，交接只写一项明确行动。"
+      ],
+      "caution": "评论公开也无需在群里转发姓名、电话、订单号或原文截图。",
+      "headers": [
+        "case",
+        "issue",
+        "branch_label",
+        "include",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "R-01",
+          "missing_item",
+          "DEMO-B01",
+          "issue_only",
+          "check_order_station"
+        ],
+        [
+          "R-02",
+          "refund",
+          "DEMO-B01",
+          "restricted",
+          "use_private_case"
+        ],
+        [
+          "R-03",
+          "compliment",
+          "DEMO-B02",
+          "aggregate_only",
+          "weekly_tally"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-sampling-day-selection",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker/input-schema",
+    "ko": {
+      "topic": "로컬 보고 운영",
+      "title": "네이버 플레이스 보고를 평일만 할지 주말도 넣을지 정하는 법",
+      "summary": "요일이 다른 순위를 섞어 평균 내기 전에 같은 조건으로 두 차례씩 비교합니다.",
+      "steps": [
+        "2주간 같은 keywords, myPlaces, searchLocation, maxRank로 평일과 주말의 같은 현지 시각에 관측합니다. 날짜와 실행 완결 여부를 따로 저장합니다.",
+        "가상 B-10은 두 주 모두 주말 순위가 더 낮아 보고에 두 요일을 남깁니다. 차이가 작았던 B-11은 평일을 기본으로 하고 주말 표본을 간헐적으로 재확인합니다.",
+        "B-12처럼 주말 한 번이 부분 수집이면 일정 결정을 보류합니다. 매장 행사나 휴무는 순위 표와 별도 주석으로 남깁니다."
+      ],
+      "caution": "작은 표본으로 요일 효과, 검색량 또는 방문객 수를 추정하지 않습니다. 이 방법은 보고 시점 선택용입니다.",
+      "headers": [
+        "place",
+        "weekday_observed",
+        "weekend_observed",
+        "comparison",
+        "decision"
+      ],
+      "rows": [
+        [
+          "B-10",
+          "3;4",
+          "8;9",
+          "same_scope",
+          "include_both_days"
+        ],
+        [
+          "B-11",
+          "5;5",
+          "6;5",
+          "same_scope",
+          "weekday_default"
+        ],
+        [
+          "B-12",
+          "2;4",
+          "partial;7",
+          "not_comparable",
+          "resample"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Local reporting",
+      "title": "Choose whether Naver Place reports need a weekend snapshot",
+      "summary": "Compare the same local conditions twice before collapsing weekdays and weekends into one cadence.",
+      "steps": [
+        "For two weeks use identical keywords, myPlaces, searchLocation and maxRank at the same local clock time on a weekday and on a weekend. Save the date and completion status.",
+        "Fictional B-10 ranks lower on both weekends, so retain both days. B-11 looks similar; use a weekday default and periodically recheck weekends.",
+        "Hold a reporting decision for B-12 until the partial weekend capture is replaced. Annotate events and closures separately."
+      ],
+      "caution": "This is a reporting-frequency decision, not a claim about day-of-week causality, search volume or footfall.",
+      "headers": [
+        "place",
+        "weekday_observed",
+        "weekend_observed",
+        "comparison",
+        "decision"
+      ],
+      "rows": [
+        [
+          "B-10",
+          "3;4",
+          "8;9",
+          "same_scope",
+          "include_both_days"
+        ],
+        [
+          "B-11",
+          "5;5",
+          "6;5",
+          "same_scope",
+          "weekday_default"
+        ],
+        [
+          "B-12",
+          "2;4",
+          "partial;7",
+          "not_comparable",
+          "resample"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "本地监测",
+      "title": "决定 Naver Place 周报要不要保留周末快照",
+      "summary": "在确定监测频率前，用相同条件分别观察两个工作日与两个周末。",
+      "steps": [
+        "连续两周固定 keywords、myPlaces、searchLocation 和 maxRank，并选相同的当地时刻。记录日期及采集是否完整。",
+        "虚构 B-10 两周的周末排名都更低，报告保留两类日期；B-11 差距小，默认工作日并偶尔抽查周末。",
+        "B-12 的一个周末快照不完整，补测后才决定。促销和停业单列备注。"
+      ],
+      "caution": "小样本不用于推断星期几导致变化、搜索量或到店人数。",
+      "headers": [
+        "place",
+        "weekday_observed",
+        "weekend_observed",
+        "comparison",
+        "decision"
+      ],
+      "rows": [
+        [
+          "B-10",
+          "3;4",
+          "8;9",
+          "same_scope",
+          "include_both_days"
+        ],
+        [
+          "B-11",
+          "5;5",
+          "6;5",
+          "same_scope",
+          "weekday_default"
+        ],
+        [
+          "B-12",
+          "2;4",
+          "partial;7",
+          "not_comparable",
+          "resample"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-deliverable-rights-territory",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
+    "ko": {
+      "topic": "클립 납품",
+      "title": "네이버 클립 소재를 유료 광고에 넘기기 전 지역·매체 권한 확인하기",
+      "summary": "같은 영상도 일반 게시와 광고 집행이 다르므로 공개 링크를 권리 증빙과 분리합니다.",
+      "steps": [
+        "clipUrl로 편집팀이 지정한 영상만 찾고 원본 링크를 저장합니다. 영상 파일을 가져오거나 저장하지 않고 내부 소재 번호를 연결합니다.",
+        "계약이나 권리 확인 기록에서 매체, 유료 여부, 지역과 만료일을 읽어 작업 표에 옮깁니다. 예시 CL-21은 한국 일반 게시만 기록되어 광고용은 보류합니다.",
+        "지역이나 유료 사용이 빠진 행은 확인 대상으로 보내고, 모든 항목이 계획과 맞는 행만 내부 납품 후보에 넣습니다."
+      ],
+      "caution": "공개 영상, 다운로드 가능 여부, 광고 표시는 사용 허락이나 권리 소유의 증거가 아닙니다.",
+      "headers": [
+        "clip",
+        "planned_channel",
+        "territory",
+        "rights_note",
+        "decision"
+      ],
+      "rows": [
+        [
+          "CL-21",
+          "organic_social",
+          "KR",
+          "organic_KR_only",
+          "approve_internal"
+        ],
+        [
+          "CL-21",
+          "paid_ad",
+          "KR",
+          "paid_not_documented",
+          "hold_paid"
+        ],
+        [
+          "CL-22",
+          "organic_social",
+          "JP",
+          "territory_unknown",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Creative delivery",
+      "title": "Clear Naver Clip assets by channel and territory before paid use",
+      "summary": "Keep the public source link separate from the permission for each planned placement.",
+      "steps": [
+        "Look up only the approved editorial shortlist with clipUrl and save the source link. Match it to the internal asset ID without fetching media files.",
+        "Read channel, paid versus organic use, territory and expiry from the team’s rights record. Fictional CL-21 covers Korean organic posting only, so hold paid use.",
+        "Route missing scopes for review and put only matching rows in the internal delivery shortlist."
+      ],
+      "caution": "Public availability, downloadable media and an ad label do not establish permission or ownership.",
+      "headers": [
+        "clip",
+        "planned_channel",
+        "territory",
+        "rights_note",
+        "decision"
+      ],
+      "rows": [
+        [
+          "CL-21",
+          "organic_social",
+          "KR",
+          "organic_KR_only",
+          "approve_internal"
+        ],
+        [
+          "CL-21",
+          "paid_ad",
+          "KR",
+          "paid_not_documented",
+          "hold_paid"
+        ],
+        [
+          "CL-22",
+          "organic_social",
+          "JP",
+          "territory_unknown",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "素材交付",
+      "title": "Naver Clip 交付付费广告前，先核对渠道和地域授权",
+      "summary": "把公开链接和每一种投放用途的授权凭据分开。",
+      "steps": [
+        "用 clipUrl 只查编辑指定的候选，保存原始链接及内部素材编号，不下载媒体文件。",
+        "从团队的权利记录核对渠道、付费或自然发布、地区和有效期。虚构 CL-21 仅记录韩国自然发布，付费使用暂缓。",
+        "缺地域或付费用途的先复核，只有全部符合计划的才进入内部交付清单。"
+      ],
+      "caution": "公开可见、可以下载或带广告标识，都不能证明拥有使用权或所有权。",
+      "headers": [
+        "clip",
+        "planned_channel",
+        "territory",
+        "rights_note",
+        "decision"
+      ],
+      "rows": [
+        [
+          "CL-21",
+          "organic_social",
+          "KR",
+          "organic_KR_only",
+          "approve_internal"
+        ],
+        [
+          "CL-21",
+          "paid_ad",
+          "KR",
+          "paid_not_documented",
+          "hold_paid"
+        ],
+        [
+          "CL-22",
+          "organic_social",
+          "JP",
+          "territory_unknown",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-event-superseded-notice",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "행사 정보 운영",
+      "title": "네이버 블로그·카페 일정 글이 엇갈릴 때 달력에 어떤 날짜를 남길까",
+      "summary": "후기와 재공유를 살펴보되 확인된 주최자 정정만 행사 일정에 적용합니다.",
+      "steps": [
+        "keywords에 행사명과 ‘연기’, ‘취소’, ‘변경’을 따로 넣고 sources에서 블로그와 카페를 선택합니다. 날짜 범위는 공지일부터 확인일까지로 맞춥니다.",
+        "행사명, 회차, 장소로 같은 이벤트인지 확인합니다. 예시 E-31의 카페 재공유가 더 최근이어도 수정된 주최자 링크가 확인되면 그쪽을 기준으로 둡니다.",
+        "검증된 정정만 운영 캘린더에 반영합니다. E-32처럼 개인 글에 취소가 쓰여 있어도 주최자 확인이 없으면 ‘확인 대기’로 표시합니다."
+      ],
+      "caution": "검색 요약이나 게시 시각만으로 일정이 취소·확정되었다고 판단하지 않습니다.",
+      "headers": [
+        "event",
+        "source",
+        "claim",
+        "checked",
+        "decision"
+      ],
+      "rows": [
+        [
+          "E-31",
+          "organizer",
+          "date_moved",
+          "source_opened",
+          "replace_calendar_note"
+        ],
+        [
+          "E-31",
+          "cafe",
+          "old_date",
+          "source_opened",
+          "keep_as_history"
+        ],
+        [
+          "E-32",
+          "blog",
+          "cancelled",
+          "unconfirmed",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Event operations",
+      "title": "Resolve conflicting Naver Blog and Cafe event dates before updating a calendar",
+      "summary": "Use organizer corrections, not the newest repost, to decide what to change.",
+      "steps": [
+        "Search the event name separately with postponement, cancellation and change terms. Choose Blog and Cafe and set a window from announcement through review.",
+        "Match edition, event name and venue. Even if the Cafe repost for E-31 is newer, an opened organizer correction carries the schedule change.",
+        "Update the calendar only for verified corrections. Hold E-32 if cancellation appears only on a personal blog."
+      ],
+      "caution": "A search excerpt or a publication time alone cannot establish the official schedule.",
+      "headers": [
+        "event",
+        "source",
+        "claim",
+        "checked",
+        "decision"
+      ],
+      "rows": [
+        [
+          "E-31",
+          "organizer",
+          "date_moved",
+          "source_opened",
+          "replace_calendar_note"
+        ],
+        [
+          "E-31",
+          "cafe",
+          "old_date",
+          "source_opened",
+          "keep_as_history"
+        ],
+        [
+          "E-32",
+          "blog",
+          "cancelled",
+          "unconfirmed",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "活动运营",
+      "title": "Naver 博客和 Cafe 的活动日期冲突时，日历该写哪一天",
+      "summary": "用已核实的主办方更正更新日历，不按转载时间定新旧。",
+      "steps": [
+        "分别用活动名加延期、取消、变更搜索，选择博客与 Cafe，并设定从首次公告到核查日的范围。",
+        "核对名称、届次与场地是否一致。即使 E-31 的 Cafe 转发较新，核查过的主办方更正才作为依据。",
+        "只把已确认的更正写入运营日历。E-32 若只有个人博客声称取消，标记待确认。"
+      ],
+      "caution": "搜索摘要或发帖时间本身不能证明活动已取消或确认。",
+      "headers": [
+        "event",
+        "source",
+        "claim",
+        "checked",
+        "decision"
+      ],
+      "rows": [
+        [
+          "E-31",
+          "organizer",
+          "date_moved",
+          "source_opened",
+          "replace_calendar_note"
+        ],
+        [
+          "E-31",
+          "cafe",
+          "old_date",
+          "source_opened",
+          "keep_as_history"
+        ],
+        [
+          "E-32",
+          "blog",
+          "cancelled",
+          "unconfirmed",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-catalog-backup-supplier-preflight",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers/input-schema",
+    "ko": {
+      "topic": "공급 대체 검토",
+      "title": "네이버 카탈로그로 대체 공급 후보를 미리 추려두는 법",
+      "summary": "최저가 리스트 대신 기존 공급이 끊겼을 때 바로 확인할 대상 한 곳을 정합니다.",
+      "steps": [
+        "catalogUrls에 기존 취급 상품을 지정하고 같은 maxOffersPerCatalog로 판매처 결과를 저장합니다. 계획한 판매처 범위까지 수집됐는지 확인합니다.",
+        "현재 공급처와 다른 판매처 중 규격·구성·배송 조건을 각 제안에서 직접 맞춰봅니다. C-42처럼 포장 구성이 다르면 값이 싸도 대체 후보에서 뺍니다.",
+        "가상 C-41처럼 조건이 맞으면 내부 대체 견적 요청 대상으로 올립니다. 부분 수집인 C-43은 ‘대체 없음’으로 결론 내리지 않습니다."
+      ],
+      "caution": "소매 목록은 B2B 공급 계약, 실제 재고, 물량, 배송일, 판매자 독립성을 보장하지 않습니다.",
+      "headers": [
+        "catalog",
+        "primary",
+        "backup",
+        "variant_check",
+        "next_step"
+      ],
+      "rows": [
+        [
+          "C-41",
+          "S-01",
+          "S-02",
+          "match",
+          "request_backup_quote"
+        ],
+        [
+          "C-42",
+          "S-03",
+          "S-04",
+          "pack_differs",
+          "exclude_backup"
+        ],
+        [
+          "C-43",
+          "S-05",
+          "",
+          "scan_partial",
+          "confirm_coverage"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Procurement continuity",
+      "title": "Preflight a backup supplier from Naver catalog offers",
+      "summary": "Choose one offer to qualify before supply breaks, rather than another lowest-price report.",
+      "steps": [
+        "Run catalogUrls for the items you already stock with a fixed maxOffersPerCatalog. Check whether the intended offer set was covered.",
+        "Check the pack, variant and delivery terms on a different merchant’s offer. Reject C-42 even if it is cheaper because its pack differs.",
+        "Add a matching offer such as C-41 to the internal backup quote queue. For partial C-43, confirm coverage instead of declaring no backup."
+      ],
+      "caution": "A retail offer does not guarantee wholesale terms, actual stock, volumes, delivery dates or separate ownership.",
+      "headers": [
+        "catalog",
+        "primary",
+        "backup",
+        "variant_check",
+        "next_step"
+      ],
+      "rows": [
+        [
+          "C-41",
+          "S-01",
+          "S-02",
+          "match",
+          "request_backup_quote"
+        ],
+        [
+          "C-42",
+          "S-03",
+          "S-04",
+          "pack_differs",
+          "exclude_backup"
+        ],
+        [
+          "C-43",
+          "S-05",
+          "",
+          "scan_partial",
+          "confirm_coverage"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "采购备援",
+      "title": "用 Naver 商品报价预选替补供应商",
+      "summary": "事先选出一个可以核价的备援，而不是再做一张最低价表。",
+      "steps": [
+        "在 catalogUrls 固定已有商品，并用相同的 maxOffersPerCatalog 保存报价，检查覆盖是否满足任务要求。",
+        "从另一卖家的报价手工确认规格、包数和配送条件。C-42 包装不同，即使便宜也不列入。",
+        "C-41 条件匹配，进入内部候补询价；C-43 采集不完整，先补核查，不写无备选。"
+      ],
+      "caution": "零售报价不保证批发条件、真实库存、采购量、交货日期或卖家独立性。",
+      "headers": [
+        "catalog",
+        "primary",
+        "backup",
+        "variant_check",
+        "next_step"
+      ],
+      "rows": [
+        [
+          "C-41",
+          "S-01",
+          "S-02",
+          "match",
+          "request_backup_quote"
+        ],
+        [
+          "C-42",
+          "S-03",
+          "S-04",
+          "pack_differs",
+          "exclude_backup"
+        ],
+        [
+          "C-43",
+          "S-05",
+          "",
+          "scan_partial",
+          "confirm_coverage"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "tiktok-audio-creator-distinct-pilot-signal",
+    "actor": "tiktok-video-tracker",
+    "source": "https://apify.com/magenta_courser/tiktok-video-tracker/input-schema",
+    "ko": {
+      "topic": "틱톡 크리에이티브",
+      "title": "틱톡 영상 수가 아니라 서로 다른 제작자 수로 테스트 음원 고르기",
+      "summary": "한 계정의 반복 영상과 여러 계정에 나타난 음원을 구분합니다.",
+      "steps": [
+        "고정 profiles와 결과 한도를 정해 같은 관측 기간의 공개 영상을 모읍니다. 음원·작성자 정보와 영상 ID만 보관하고 미디어 다운로드는 끕니다.",
+        "같은 영상 ID를 한 번만 세고 내보내기에 안정적인 음원 식별자가 있는 경우에만 묶습니다. 예시 AU-51의 7개는 한 제작자, AU-52의 5개는 네 제작자입니다.",
+        "예시 규칙은 완료 표본에서 서로 다른 3계정 이상을 후보로 검토하는 것입니다. 부분 수집인 AU-53은 보류하고 실제 사용 권한은 따로 확인합니다."
+      ],
+      "caution": "고정 표본의 제작자 수이며 국가 전체 차트, 독립 확산, 조회수 또는 사용 허가를 의미하지 않습니다.",
+      "headers": [
+        "audio",
+        "clips_in_sample",
+        "distinct_creators",
+        "coverage",
+        "decision"
+      ],
+      "rows": [
+        [
+          "AU-51",
+          7,
+          1,
+          "complete",
+          "single_creator"
+        ],
+        [
+          "AU-52",
+          5,
+          4,
+          "complete",
+          "review_for_pilot"
+        ],
+        [
+          "AU-53",
+          4,
+          3,
+          "partial",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "TikTok creative",
+      "title": "Pick a TikTok audio pilot by distinct creators, not clip count",
+      "summary": "Distinguish one prolific account from audio appearing across a fixed creator panel.",
+      "steps": [
+        "Use a stable profiles list and result cap for one observation period. Retain audio and creator metadata plus video IDs without downloading media.",
+        "Count each video ID once and group only when the export contains a stable audio identifier. Fictional AU-51 has seven clips from one creator; AU-52 has five from four.",
+        "Review audio with three or more distinct creators in a complete sample. Hold partial AU-53 and check usage permission separately."
+      ],
+      "caution": "This is a panel count, not a country chart, proof of independent adoption, views or a license.",
+      "headers": [
+        "audio",
+        "clips_in_sample",
+        "distinct_creators",
+        "coverage",
+        "decision"
+      ],
+      "rows": [
+        [
+          "AU-51",
+          7,
+          1,
+          "complete",
+          "single_creator"
+        ],
+        [
+          "AU-52",
+          5,
+          4,
+          "complete",
+          "review_for_pilot"
+        ],
+        [
+          "AU-53",
+          4,
+          3,
+          "partial",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "TikTok 创意",
+      "title": "用不同创作者数量而不是视频数挑选试验音频",
+      "summary": "区分一个高产账号和多个账号都采用的音频。",
+      "steps": [
+        "固定 profiles 清单和结果上限，在同一时段记录视频 ID、创作者与音频信息，不下载媒体。",
+        "每个视频 ID 只算一次；只有导出有稳定音频标识才分组。AU-51 的 7 条来自一人，AU-52 的 5 条来自四人。",
+        "示例规则是完整样本中至少 3 个不同账号才进入复核。AU-53 采集不完整先搁置，授权另行核对。"
+      ],
+      "caution": "样本内作者数量不代表全国榜单、独立传播、播放量或许可。",
+      "headers": [
+        "audio",
+        "clips_in_sample",
+        "distinct_creators",
+        "coverage",
+        "decision"
+      ],
+      "rows": [
+        [
+          "AU-51",
+          7,
+          1,
+          "complete",
+          "single_creator"
+        ],
+        [
+          "AU-52",
+          5,
+          4,
+          "complete",
+          "review_for_pilot"
+        ],
+        [
+          "AU-53",
+          4,
+          3,
+          "partial",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-quote-speaker-translation-audit",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper/input-schema",
+    "ko": {
+      "topic": "해외 리서치 번역",
+      "title": "네이버 뉴스 문장을 번역하기 전에 누가 말했는지 확인하는 법",
+      "summary": "제목이나 기자 요약을 기업 관계자의 직접 인용으로 바꾸지 않습니다.",
+      "steps": [
+        "articleUrls에 검토할 기사만 넣고 원문 링크와 게시·수정 시각을 보존합니다. 본문이 필요한 건 includeArticleContent를 선택하되 비면 메타데이터만 표시합니다.",
+        "본문과 원문에서 발화자, 인용 표시, 앞뒤 문맥을 확인합니다. 예시 N-61은 직접 인용, N-62는 기자 설명, N-63은 확인할 본문이 없습니다.",
+        "번역 메모에서 직접 인용·보도 요약·확인 대기를 나눕니다. 고객용 보고서는 필요한 부분만 요약하고 원문에 연결합니다."
+      ],
+      "caution": "기사 확보가 인용 진위, 발화 확인, 전문 재배포 권리를 자동으로 보장하지 않습니다.",
+      "headers": [
+        "item",
+        "candidate",
+        "evidence",
+        "speaker_verified",
+        "decision"
+      ],
+      "rows": [
+        [
+          "N-61",
+          "company_pricing",
+          "direct_quote",
+          "yes",
+          "translate_with_context"
+        ],
+        [
+          "N-62",
+          "same_pricing",
+          "headline_paraphrase",
+          "no",
+          "describe_as_reporting"
+        ],
+        [
+          "N-63",
+          "timing",
+          "metadata_only",
+          "no",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Research translation",
+      "title": "Verify the speaker before translating a Naver News quote",
+      "summary": "Keep the headline writer’s summary separate from what a company representative actually said.",
+      "steps": [
+        "Use articleUrls for the review shortlist and retain the original link and publication or update time. Enable includeArticleContent where needed; label missing bodies metadata-only.",
+        "Read the speaker, quotation cues and surrounding context at the original. N-61 is a direct quote, N-62 a reporter paraphrase, and N-63 has no body to review.",
+        "Maintain separate labels for direct quote, reported summary and hold. In a customer brief, summarize the needed point and link to the original."
+      ],
+      "caution": "Article retrieval does not verify the quote, the speaker or rights to redistribute the full text.",
+      "headers": [
+        "item",
+        "candidate",
+        "evidence",
+        "speaker_verified",
+        "decision"
+      ],
+      "rows": [
+        [
+          "N-61",
+          "company_pricing",
+          "direct_quote",
+          "yes",
+          "translate_with_context"
+        ],
+        [
+          "N-62",
+          "same_pricing",
+          "headline_paraphrase",
+          "no",
+          "describe_as_reporting"
+        ],
+        [
+          "N-63",
+          "timing",
+          "metadata_only",
+          "no",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "海外研究翻译",
+      "title": "翻译 Naver 新闻引语前，先确认是谁说的",
+      "summary": "不要把标题作者的概括翻成公司代表的直接原话。",
+      "steps": [
+        "用 articleUrls 固定待核文章，保存原文链接及发布、更新时间。必要时开启 includeArticleContent，没拿到正文就标为仅元数据。",
+        "在原文检查发言人、引号和上下文。虚构 N-61 是直接引用，N-62 是记者转述，N-63 没有正文可核。",
+        "把直接引语、报道概述和待核分开标记。客户简报仅概述要点并链接原文。"
+      ],
+      "caution": "取得文章不等于核实引语、身份或取得全文再分发权。",
+      "headers": [
+        "item",
+        "candidate",
+        "evidence",
+        "speaker_verified",
+        "decision"
+      ],
+      "rows": [
+        [
+          "N-61",
+          "company_pricing",
+          "direct_quote",
+          "yes",
+          "translate_with_context"
+        ],
+        [
+          "N-62",
+          "same_pricing",
+          "headline_paraphrase",
+          "no",
+          "describe_as_reporting"
+        ],
+        [
+          "N-63",
+          "timing",
+          "metadata_only",
+          "no",
+          "hold"
+        ]
+      ]
+    }
+  }
+]

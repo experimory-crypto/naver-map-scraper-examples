@@ -1,0 +1,4 @@
+﻿sku,reviewed,usage_question,coverage,decision
+P-11,20,8,comparable,include
+P-12,20,5,comparable,include
+P-13,6,2,partial,hold

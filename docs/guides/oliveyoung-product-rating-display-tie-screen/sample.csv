@@ -1,0 +1,4 @@
+﻿product,market,displayed_rating,review_count,decision
+P-01,global,4.8,12,sample_first
+P-02,global,4.8,980,eligible_for_review
+P-03,korea,4.8,178,separate_market
