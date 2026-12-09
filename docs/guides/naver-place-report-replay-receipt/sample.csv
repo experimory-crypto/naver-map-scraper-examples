@@ -1,0 +1,4 @@
+﻿snapshot_key,attempt,scan_state,report_action
+OBS-A,1,completed,upsert
+OBS-A,2,completed,do_not_duplicate
+OBS-B,1,partial,keep_separate

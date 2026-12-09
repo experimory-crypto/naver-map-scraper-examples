@@ -1,0 +1,1084 @@
+[
+  {
+    "slug": "naver-place-report-replay-receipt",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker",
+    "ko": {
+      "topic": "고객 업무 가이드",
+      "title": "고객 리포트 재시도 때 같은 관측값을 두 번 싣지 않는 법",
+      "summary": "같은 결과를 재처리하는 경우와 같은 날 새로 측정한 경우를 구분합니다.",
+      "steps": [
+        "고정 키워드·검색 위치의 결과와 RUN_SUMMARY를 함께 보관합니다.",
+        "리포트 쪽에서 관측본에 내부 ID를 붙입니다. 같은 원본을 두 번 처리하면 한 건만 반영합니다.",
+        "같은 날 새로 관측한 결과는 별도로 보관합니다. 부분 수집본으로 이미 발행한 완료본을 덮어쓰지 않습니다."
+      ],
+      "caution": "내부 관측본 ID와 재시도 제어는 액터가 자동으로 만드는 필드가 아닙니다.",
+      "headers": [
+        "snapshot_key",
+        "attempt",
+        "scan_state",
+        "report_action"
+      ],
+      "rows": [
+        [
+          "OBS-A",
+          1,
+          "completed",
+          "upsert"
+        ],
+        [
+          "OBS-A",
+          2,
+          "completed",
+          "do_not_duplicate"
+        ],
+        [
+          "OBS-B",
+          1,
+          "partial",
+          "keep_separate"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Agency reporting",
+      "title": "Avoid duplicate client reports when an export is retried",
+      "summary": "Distinguish a replay of one capture from a genuine second observation on the same day.",
+      "steps": [
+        "Keep the fixed keyword and location results with their RUN_SUMMARY.",
+        "Assign a snapshot key in your reporting layer. Reprocessing the same raw export updates one record, not two.",
+        "Keep a fresh same-day observation separate. Do not overwrite a delivered complete snapshot with a partial one."
+      ],
+      "caution": "The Actor does not supply the report’s snapshot key or retry logic.",
+      "headers": [
+        "snapshot_key",
+        "attempt",
+        "scan_state",
+        "report_action"
+      ],
+      "rows": [
+        [
+          "OBS-A",
+          1,
+          "completed",
+          "upsert"
+        ],
+        [
+          "OBS-A",
+          2,
+          "completed",
+          "do_not_duplicate"
+        ],
+        [
+          "OBS-B",
+          1,
+          "partial",
+          "keep_separate"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "客户工作指南",
+      "title": "报告重试时避免重复交付同一份排名",
+      "summary": "区分重新处理同一份快照与当天重新观测。",
+      "steps": [
+        "固定关键词和地点，把结果与 RUN_SUMMARY 一同保存。",
+        "在报表端生成快照键，同一原始导出重放只更新一条记录。",
+        "当天重新观测另存，不用不完整的新结果覆盖已交付的完整快照。"
+      ],
+      "caution": "报表的快照键和重试逻辑不是 Actor 原生字段。",
+      "headers": [
+        "snapshot_key",
+        "attempt",
+        "scan_state",
+        "report_action"
+      ],
+      "rows": [
+        [
+          "OBS-A",
+          1,
+          "completed",
+          "upsert"
+        ],
+        [
+          "OBS-A",
+          2,
+          "completed",
+          "do_not_duplicate"
+        ],
+        [
+          "OBS-B",
+          1,
+          "partial",
+          "keep_separate"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shop-campaign-sort-manifest",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "고객 업무 가이드",
+      "title": "광고 대행사에 넘기기 전 검색 정렬별 파일 누락 확인하기",
+      "summary": "매출용 순위표를 만들기 전에 요청한 키워드·정렬 조합이 모두 전달됐는지 확인합니다.",
+      "steps": [
+        "keywords와 sorts로 요청 조합 목록을 먼저 만듭니다.",
+        "내보낸 파일을 키워드·정렬별로 맞춥니다. 가상 예시에서 구매순 파일이 없으면 순위가 밀렸다고 쓰지 않습니다.",
+        "재수집 또는 보류 상태를 먼저 전달하고, 확인된 조합만 요약합니다."
+      ],
+      "caution": "CSV에 아무 행이 없는 이유는 원본 실행 결과를 확인하기 전까지 알 수 없습니다.",
+      "headers": [
+        "keyword_key",
+        "sort",
+        "export_state",
+        "action"
+      ],
+      "rows": [
+        [
+          "K-A",
+          "REL",
+          "present",
+          "include"
+        ],
+        [
+          "K-A",
+          "PURCHASE",
+          "missing",
+          "recheck"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Export quality",
+      "title": "Audit the sort manifest before handing off a shopping report",
+      "summary": "Find missing export slices before an agency builds a report from them.",
+      "steps": [
+        "Make a checklist from the requested keywords and sorts before collecting.",
+        "Match each export to a keyword and sort. A missing PURCHASE file in the demo is not a rank loss.",
+        "Flag missing slices for recheck and summarize only slices you can substantiate."
+      ],
+      "caution": "An empty export does not tell you why no rows arrived.",
+      "headers": [
+        "keyword_key",
+        "sort",
+        "export_state",
+        "action"
+      ],
+      "rows": [
+        [
+          "K-A",
+          "REL",
+          "present",
+          "include"
+        ],
+        [
+          "K-A",
+          "PURCHASE",
+          "missing",
+          "recheck"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "客户工作指南",
+      "title": "交付购物报告前核对排序文件清单",
+      "summary": "先检查关键词和排序组合是否都已交付。",
+      "steps": [
+        "按请求的 keywords 和 sorts 建立清单。",
+        "按关键词和排序核对导出；虚构例中缺少购买排序文件，并不代表名次下降。",
+        "对缺失组合标注待复查，只汇总有证据的部分。"
+      ],
+      "caution": "空文件不能说明没有行的具体原因。",
+      "headers": [
+        "keyword_key",
+        "sort",
+        "export_state",
+        "action"
+      ],
+      "rows": [
+        [
+          "K-A",
+          "REL",
+          "present",
+          "include"
+        ],
+        [
+          "K-A",
+          "PURCHASE",
+          "missing",
+          "recheck"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "youtube-sponsor-handover-baseline",
+    "actor": "youtube-video-tracker",
+    "source": "https://apify.com/magenta_courser/youtube-video-tracker",
+    "ko": {
+      "topic": "고객 업무 가이드",
+      "title": "유튜브 협찬 인수인계 때 기존 조회수를 신규 성과에서 빼는 법",
+      "summary": "집행을 넘겨받은 시점의 공개 누적 조회수를 별도 기준으로 남깁니다.",
+      "steps": [
+        "승인된 영상 URL만 startUrls에 넣고 인수 시점의 공개 조회수를 저장합니다.",
+        "종료 시 같은 영상의 조회수를 저장해 두 관측값의 차이를 계산합니다. 가상 예시에서 12,000→15,400은 3,400입니다.",
+        "이전 기준값이 없거나 집계값이 내려간 경우에는 예상치를 만들지 말고 검토로 넘깁니다."
+      ],
+      "caution": "조회수 차이는 광고의 증분 효과나 유료 조회수를 증명하지 않습니다.",
+      "headers": [
+        "video_key",
+        "handover_views",
+        "close_views",
+        "net_views",
+        "status"
+      ],
+      "rows": [
+        [
+          "Y-A",
+          12000,
+          15400,
+          3400,
+          "observed_change"
+        ],
+        [
+          "Y-B",
+          "",
+          2400,
+          "",
+          "missing_baseline"
+        ],
+        [
+          "Y-C",
+          1200,
+          1000,
+          "",
+          "counter_review"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Campaign handover",
+      "title": "Exclude legacy YouTube views at a sponsorship handover",
+      "summary": "Freeze a separate public-counter baseline when an agency takes over.",
+      "steps": [
+        "Put only approved URLs in startUrls and capture the visible views at handover.",
+        "Observe the same video again at close. In the fictional example, 12,000 to 15,400 is a net change of 3,400.",
+        "Route counter decreases and missing handover baselines to review instead of estimating them."
+      ],
+      "caution": "Public-counter change does not identify paid views or causal ad lift.",
+      "headers": [
+        "video_key",
+        "handover_views",
+        "close_views",
+        "net_views",
+        "status"
+      ],
+      "rows": [
+        [
+          "Y-A",
+          12000,
+          15400,
+          3400,
+          "observed_change"
+        ],
+        [
+          "Y-B",
+          "",
+          2400,
+          "",
+          "missing_baseline"
+        ],
+        [
+          "Y-C",
+          1200,
+          1000,
+          "",
+          "counter_review"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "客户工作指南",
+      "title": "接手 YouTube 合作项目时剔除历史播放量",
+      "summary": "在交接时单独保存公开视频计数基线。",
+      "steps": [
+        "仅在 startUrls 放入已批准的视频，并记录交接时的公开播放量。",
+        "结案时观察同一视频。虚构例中 12,000 到 15,400 的净变化是 3,400。",
+        "没有交接基线或计数反向变化时转复核，不补造估算。"
+      ],
+      "caution": "公开计数差不能识别付费播放，也不能证明广告增量。",
+      "headers": [
+        "video_key",
+        "handover_views",
+        "close_views",
+        "net_views",
+        "status"
+      ],
+      "rows": [
+        [
+          "Y-A",
+          12000,
+          15400,
+          3400,
+          "observed_change"
+        ],
+        [
+          "Y-B",
+          "",
+          2400,
+          "",
+          "missing_baseline"
+        ],
+        [
+          "Y-C",
+          1200,
+          1000,
+          "",
+          "counter_review"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-launch-cohort-watermark",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "고객 업무 가이드",
+      "title": "출시 주간 올리브영 리뷰 보고서를 늦게 발견된 글까지 안전하게 정정하기",
+      "summary": "작성일과 최초 확인일을 분리해 늦게 보인 리뷰를 출시 이후 급증으로 오인하지 않습니다.",
+      "steps": [
+        "동일한 products와 reviewsNewerThan 하한으로 최근 구간을 다시 읽고 기존 저장본과 비교합니다.",
+        "작성일은 리뷰에 표시된 날짜를, 최초 확인일은 보고서 쪽에서 기록합니다. 날짜가 없는 글은 별도 보관합니다.",
+        "이미 보고한 주에 해당하는 새 행은 그 주의 정정으로 남깁니다. 발견 당일의 신규 작성량에 더하지 않습니다."
+      ],
+      "caution": "처음 확인한 시점은 플랫폼 게시 시점이나 작성자 행동을 뜻하지 않습니다.",
+      "headers": [
+        "case_key",
+        "written_kst",
+        "first_seen_kst",
+        "bucket"
+      ],
+      "rows": [
+        [
+          "REV-A",
+          "2026-12-01",
+          "2026-12-08",
+          "prior_week_amendment"
+        ],
+        [
+          "REV-B",
+          "",
+          "2026-12-08",
+          "date_unknown"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Launch operations",
+      "title": "Revise a launch-week review report when older reviews surface late",
+      "summary": "Separate written date from first-seen date so delayed discovery is not a launch-day spike.",
+      "steps": [
+        "Use the same products and a fixed reviewsNewerThan floor, then compare it with the prior saved export.",
+        "Keep the displayed written date and record first-seen time in your reporting process. Hold undated rows separately.",
+        "Log newly found rows belonging to a closed weekly report as an amendment, not new writing on discovery day."
+      ],
+      "caution": "First seen is your observation time, not necessarily when the platform first published the review.",
+      "headers": [
+        "case_key",
+        "written_kst",
+        "first_seen_kst",
+        "bucket"
+      ],
+      "rows": [
+        [
+          "REV-A",
+          "2026-12-01",
+          "2026-12-08",
+          "prior_week_amendment"
+        ],
+        [
+          "REV-B",
+          "",
+          "2026-12-08",
+          "date_unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "客户工作指南",
+      "title": "晚发现的评论如何回补到上市周报告",
+      "summary": "分开评论日期和首次看到的日期，避免制造虚假峰值。",
+      "steps": [
+        "固定 products 和 reviewsNewerThan 的起算日，与保存的导出比较。",
+        "保留显示的评论日期，自行记录首次发现日；没有日期的行单列。",
+        "把属于已结算周的新发现记录列为补记，不计入发现当天的新增评论量。"
+      ],
+      "caution": "首次发现日期不是平台的首发日期。",
+      "headers": [
+        "case_key",
+        "written_kst",
+        "first_seen_kst",
+        "bucket"
+      ],
+      "rows": [
+        [
+          "REV-A",
+          "2026-12-01",
+          "2026-12-08",
+          "prior_week_amendment"
+        ],
+        [
+          "REV-B",
+          "",
+          "2026-12-08",
+          "date_unknown"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-reply-redraft-handoff",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper",
+    "ko": {
+      "topic": "고객 업무 가이드",
+      "title": "네이버 플레이스 리뷰 답글에 본사 검토가 필요한 건만 구분하기",
+      "summary": "지점 답변으로 끝낼 문제와 본사 승인이 필요한 확인 요청을 나눕니다.",
+      "steps": [
+        "고정 placeIds로 방문자 리뷰와 현재 사장님 답글을 확인합니다.",
+        "현재 답글에 구체적 조치가 이미 적혔는지 보고, 약속이나 환불 문의는 담당자가 확인하도록 분리합니다.",
+        "공개 답글을 덮어쓰거나 자동 발송하지 말고 내부 목록에 담당과 확인 사유만 넣습니다."
+      ],
+      "caution": "공개 댓글만으로 고객 본인, 결제 내역 또는 합의 여부를 확인할 수 없습니다.",
+      "headers": [
+        "case_key",
+        "reply_status",
+        "issue",
+        "review_queue"
+      ],
+      "rows": [
+        [
+          "P-01",
+          "exists",
+          "refund_unconfirmed",
+          "hq_approval"
+        ],
+        [
+          "P-02",
+          "exists",
+          "opening_information",
+          "branch_check"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Store governance",
+      "title": "Choose which public review replies need headquarters review",
+      "summary": "Route approval-sensitive cases without treating every complaint as an unanswered review.",
+      "steps": [
+        "Use fixed placeIds and inspect the visitor review alongside any current owner reply.",
+        "Check what the public reply already says. Route unconfirmed refunds and commitments for the appropriate human owner.",
+        "Record the owner and review reason internally; do not overwrite or auto-publish any reply."
+      ],
+      "caution": "Public comments do not verify customer identity, payments, or settlement.",
+      "headers": [
+        "case_key",
+        "reply_status",
+        "issue",
+        "review_queue"
+      ],
+      "rows": [
+        [
+          "P-01",
+          "exists",
+          "refund_unconfirmed",
+          "hq_approval"
+        ],
+        [
+          "P-02",
+          "exists",
+          "opening_information",
+          "branch_check"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "客户工作指南",
+      "title": "哪些门店回复需要总部审核",
+      "summary": "将普通门店反馈与需要审批的承诺分开。",
+      "steps": [
+        "固定 placeIds，同时查看访客评论和当前商家回复。",
+        "先核对公开答复已有的动作，将未确认的退款或承诺交给对应负责人。",
+        "仅在内部记录负责人和原因，不覆盖或自动发送公开回复。"
+      ],
+      "caution": "公开评论不能验证身份、付款或是否已达成和解。",
+      "headers": [
+        "case_key",
+        "reply_status",
+        "issue",
+        "review_queue"
+      ],
+      "rows": [
+        [
+          "P-01",
+          "exists",
+          "refund_unconfirmed",
+          "hq_approval"
+        ],
+        [
+          "P-02",
+          "exists",
+          "opening_information",
+          "branch_check"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-catalog-offer-invoice-basis",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers",
+    "ko": {
+      "topic": "고객 업무 가이드",
+      "title": "네이버 쇼핑 카탈로그 가격을 구매 승인표에 넣기 전 계산 기준 맞추기",
+      "summary": "화면 표시가를 세금과 배송비가 확정된 내부 구매 금액으로 잘못 쓰지 않습니다.",
+      "steps": [
+        "catalogUrls로 같은 제품의 관측 오퍼를 추리고 정확한 구성과 판매처를 적습니다.",
+        "실제 승인 수량에서 배송 및 세금 조건을 별도로 확인합니다. 수량 또는 청구 기준이 빠진 오퍼는 참고용으로 남깁니다.",
+        "조건이 확인된 거래만 승인표에 넣고 원본 링크와 확인 시각을 붙입니다."
+      ],
+      "caution": "실제 청구·세금계산서 발행이나 구매 조건은 액터가 보장하지 않습니다.",
+      "headers": [
+        "offer_key",
+        "planned_quantity",
+        "invoice_basis",
+        "action"
+      ],
+      "rows": [
+        [
+          "Q-01",
+          12,
+          "confirmed_externally",
+          "send_to_review"
+        ],
+        [
+          "Q-02",
+          12,
+          "unknown",
+          "reference_only"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Procurement",
+      "title": "Check invoice assumptions before using catalog prices for purchase approval",
+      "summary": "Keep observed offers separate from verified landed costs for the order quantity.",
+      "steps": [
+        "Use catalogUrls to shortlist observed offers and record exact package and seller identity.",
+        "Confirm shipping and invoice treatment for the intended quantity separately; keep unclear offers as leads only.",
+        "Move verified offers to approval and record source and confirmation time."
+      ],
+      "caution": "An Actor result does not guarantee an invoice, availability, or checkout terms.",
+      "headers": [
+        "offer_key",
+        "planned_quantity",
+        "invoice_basis",
+        "action"
+      ],
+      "rows": [
+        [
+          "Q-01",
+          12,
+          "confirmed_externally",
+          "send_to_review"
+        ],
+        [
+          "Q-02",
+          12,
+          "unknown",
+          "reference_only"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "客户工作指南",
+      "title": "采购审批前核对目录报价的开票口径",
+      "summary": "区分观察到的卖家报价与已核实的采购总价。",
+      "steps": [
+        "通过 catalogUrls 筛出同商品报价，记录准确包装和卖家。",
+        "按拟采购数量另行核实运费和开票口径；条件不明的只留作线索。",
+        "只将已核实报价提交审批，并附来源与确认时间。"
+      ],
+      "caution": "Actor 不保证开票、库存或结算条件。",
+      "headers": [
+        "offer_key",
+        "planned_quantity",
+        "invoice_basis",
+        "action"
+      ],
+      "rows": [
+        [
+          "Q-01",
+          12,
+          "confirmed_externally",
+          "send_to_review"
+        ],
+        [
+          "Q-02",
+          12,
+          "unknown",
+          "reference_only"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-pinned-link-creator-handoff",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper",
+    "ko": {
+      "topic": "고객 업무 가이드",
+      "title": "크리에이터가 보낸 클립 링크를 캠페인 승인표에 연결하기",
+      "summary": "제출자가 링크를 다시 보냈을 때 새 납품인지 기존 영상 재제출인지 가립니다.",
+      "steps": [
+        "제출된 클립 고유 링크를 메타데이터로 확인하고 운영표에 원본 제출 링크와 확인된 영상 식별자를 남깁니다.",
+        "같은 영상으로 확인된 링크들은 하나의 납품 기록에 연결합니다. 동일한 제목만으로 병합하지 않습니다.",
+        "영상 확인이 실패하면 미제출로 처리하지 말고 원본 링크를 사람에게 재확인하도록 넘깁니다."
+      ],
+      "caution": "링크 존재는 출연 동의, 계약 이행 또는 캠페인 성과의 증거가 아닙니다.",
+      "headers": [
+        "submission_key",
+        "observed_clip_key",
+        "state",
+        "action"
+      ],
+      "rows": [
+        [
+          "SUB-A",
+          "CLIP-X",
+          "verified",
+          "one_deliverable"
+        ],
+        [
+          "SUB-B",
+          "CLIP-X",
+          "verified",
+          "attach_to_existing"
+        ],
+        [
+          "SUB-C",
+          "",
+          "lookup_failed",
+          "review_link"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Creator handoff",
+      "title": "Match resubmitted Clip links to the right campaign deliverable",
+      "summary": "Distinguish a second submission from a second piece of content.",
+      "steps": [
+        "Start from the submitted canonical Clip link in metadata mode and retain both the submitted link and observed Clip identity.",
+        "Link verified aliases to one deliverable. Never merge two items merely because the titles match.",
+        "Route a failed lookup for link review instead of marking the creator as a no-show."
+      ],
+      "caution": "A resolvable link does not establish consent, contractual acceptance, or campaign performance.",
+      "headers": [
+        "submission_key",
+        "observed_clip_key",
+        "state",
+        "action"
+      ],
+      "rows": [
+        [
+          "SUB-A",
+          "CLIP-X",
+          "verified",
+          "one_deliverable"
+        ],
+        [
+          "SUB-B",
+          "CLIP-X",
+          "verified",
+          "attach_to_existing"
+        ],
+        [
+          "SUB-C",
+          "",
+          "lookup_failed",
+          "review_link"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "客户工作指南",
+      "title": "达人重复提交 Clip 链接时核对对应交付",
+      "summary": "区分重新提交同一视频和新增作品。",
+      "steps": [
+        "用提交的 Clip 正式链接读取元数据，同时保存提交链接和核实到的视频身份。",
+        "已确认指向同一视频的链接并入同一交付；不要只按标题去重。",
+        "无法读取时转人工核对，不直接判定未提交。"
+      ],
+      "caution": "链接可访问不代表已获得同意、通过验收或达到效果指标。",
+      "headers": [
+        "submission_key",
+        "observed_clip_key",
+        "state",
+        "action"
+      ],
+      "rows": [
+        [
+          "SUB-A",
+          "CLIP-X",
+          "verified",
+          "one_deliverable"
+        ],
+        [
+          "SUB-B",
+          "CLIP-X",
+          "verified",
+          "attach_to_existing"
+        ],
+        [
+          "SUB-C",
+          "",
+          "lookup_failed",
+          "review_link"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-shift-cutoff-audit",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "고객 업무 가이드",
+      "title": "자정 전후 네이버 뉴스가 두 교대 보고서에 중복되지 않게 하기",
+      "summary": "기사 작성 시각의 표준 시간대를 고정해 브리핑 마감 경계를 통일합니다.",
+      "steps": [
+        "keywords로 수집한 기사에서 최초 게시 시각과 원문 주소를 기록합니다.",
+        "시각을 한국시간으로 통일하고 끝 시각을 제외하는 구간으로 나눕니다. 자정 정각이면 새 날짜에 넣습니다.",
+        "기존 기사가 수정되면 내부 정정 메모로 기록하고 게시일 보고서에서 새 기사로 다시 세지 않습니다."
+      ],
+      "caution": "게시·수정 시각이 없는 행은 별도 확인합니다. 보고서 날짜가 실제 사건 발생 날짜를 뜻하지는 않습니다.",
+      "headers": [
+        "article_key",
+        "published_kst",
+        "updated_kst",
+        "route"
+      ],
+      "rows": [
+        [
+          "N-A",
+          "12-08 23:59",
+          "12-09 08:00",
+          "dec_08_plus_correction"
+        ],
+        [
+          "N-B",
+          "12-09 00:00",
+          "",
+          "dec_09"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Media monitoring",
+      "title": "Keep midnight news articles out of two shift reports",
+      "summary": "Use one timezone and one cutoff rule to remove boundary duplicates.",
+      "steps": [
+        "Collect with keywords and preserve each article’s first publish time and source URL.",
+        "Normalize timestamps to KST and use end-exclusive windows. Midnight belongs to the new day.",
+        "Log revisions to earlier articles as corrections instead of counting them as new releases."
+      ],
+      "caution": "Unparseable dates need review; publication date is not the time the reported event happened.",
+      "headers": [
+        "article_key",
+        "published_kst",
+        "updated_kst",
+        "route"
+      ],
+      "rows": [
+        [
+          "N-A",
+          "12-08 23:59",
+          "12-09 08:00",
+          "dec_08_plus_correction"
+        ],
+        [
+          "N-B",
+          "12-09 00:00",
+          "",
+          "dec_09"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "客户工作指南",
+      "title": "值班简报如何避免重复计入跨午夜新闻",
+      "summary": "统一时区和截点，避免边界文章重复出现。",
+      "steps": [
+        "使用 keywords 收集文章，保留首次发表时间和来源地址。",
+        "统一换算为韩国时间，采用不含结束时点的区间；午夜整点归次日。",
+        "旧文章的更新进入更正记录，不再次计为首发。"
+      ],
+      "caution": "时间无法解析则待复核；发表时间不等于事件发生时间。",
+      "headers": [
+        "article_key",
+        "published_kst",
+        "updated_kst",
+        "route"
+      ],
+      "rows": [
+        [
+          "N-A",
+          "12-08 23:59",
+          "12-09 08:00",
+          "dec_08_plus_correction"
+        ],
+        [
+          "N-B",
+          "12-09 00:00",
+          "",
+          "dec_09"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "daiso-reorder-label-barcode-reissue",
+    "actor": "daiso-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/daiso-ranking-scraper",
+    "ko": {
+      "topic": "고객 업무 가이드",
+      "title": "다이소 상품명이 그대로인데 바코드가 바뀐 경우 발주표 정리하기",
+      "summary": "상품명으로 기존 선반 라벨을 자동 갱신하지 않고 바코드 변경을 검토합니다.",
+      "steps": [
+        "같은 카테고리 또는 알려진 상품 목록의 관측을 비교해 상품 식별자와 바코드를 원문 그대로 보존합니다.",
+        "바코드가 다른 두 행은 이름이 같아도 병합하지 않습니다. 바코드가 비어 있으면 검토할 증거가 부족하다고 적습니다.",
+        "다음 발주나 라벨 배포 전에 포장 표기와 공급 경로에서 확인한 값을 승인표에 적습니다."
+      ],
+      "caution": "같은 이름·다른 바코드는 개편이나 라벨 오류의 단서이지 교체가 확정된 증거는 아닙니다.",
+      "headers": [
+        "listing_key",
+        "display_name_key",
+        "observed_barcode",
+        "decision"
+      ],
+      "rows": [
+        [
+          "D-A",
+          "item_blue",
+          "DEMO-001",
+          "keep_baseline"
+        ],
+        [
+          "D-B",
+          "item_blue",
+          "DEMO-002",
+          "verify_before_relabel"
+        ],
+        [
+          "D-C",
+          "item_green",
+          "",
+          "insufficient_evidence"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Shelf label QA",
+      "title": "Review a Daiso reorder label when the barcode changes but the name does not",
+      "summary": "Do not automatically replace a shelf label based on a product-name match.",
+      "steps": [
+        "Compare observations for the same category or known product list, preserving product identity and barcode text.",
+        "Do not merge different barcodes even when names match. Flag a missing code as insufficient evidence.",
+        "Before the next reorder or label update, record the code verified from packaging or the supply channel."
+      ],
+      "caution": "A barcode difference is a clue, not proof of a replacement or packaging revision.",
+      "headers": [
+        "listing_key",
+        "display_name_key",
+        "observed_barcode",
+        "decision"
+      ],
+      "rows": [
+        [
+          "D-A",
+          "item_blue",
+          "DEMO-001",
+          "keep_baseline"
+        ],
+        [
+          "D-B",
+          "item_blue",
+          "DEMO-002",
+          "verify_before_relabel"
+        ],
+        [
+          "D-C",
+          "item_green",
+          "",
+          "insufficient_evidence"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "客户工作指南",
+      "title": "商品名称未变、条码变化时复核大创补货标签",
+      "summary": "不要因为商品同名而自动改写货架标签。",
+      "steps": [
+        "比较同品类或已知商品清单的观测，保留商品身份和原始条码。",
+        "即使名称一致，不同条码也不合并；空条码视为证据不足。",
+        "下次补货或发放标签前，用包装或供货渠道核对并记录条码。"
+      ],
+      "caution": "条码不同只是线索，不能证明换款或换包装。",
+      "headers": [
+        "listing_key",
+        "display_name_key",
+        "observed_barcode",
+        "decision"
+      ],
+      "rows": [
+        [
+          "D-A",
+          "item_blue",
+          "DEMO-001",
+          "keep_baseline"
+        ],
+        [
+          "D-B",
+          "item_blue",
+          "DEMO-002",
+          "verify_before_relabel"
+        ],
+        [
+          "D-C",
+          "item_green",
+          "",
+          "insufficient_evidence"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-observation-delivery-sla",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker",
+    "ko": {
+      "topic": "고객 업무 가이드",
+      "title": "오전 네이버 플레이스 일간 보고 마감 전에 전일값을 섞지 않는 법",
+      "summary": "오늘 관측이 아직 없을 때 어제 순위를 오늘 실적처럼 보이지 않게 합니다.",
+      "steps": [
+        "고정 검색 조건으로 수집하고 보고 날짜와 실제 관측 시각을 함께 기록합니다.",
+        "보고 마감까지 오늘 완료 관측이 없으면 최근 완료본을 별도 참고로 표시하고 오늘 칸은 비웁니다.",
+        "오늘 완료본이 늦게 들어오면 해당 날짜의 보고를 갱신하되 배포 시간도 분리해서 남깁니다."
+      ],
+      "caution": "미도착·부분 수집은 순위 하락이나 검색에서 사라졌다는 뜻이 아닙니다.",
+      "headers": [
+        "report_day",
+        "observation_day",
+        "completion",
+        "rank_in_today"
+      ],
+      "rows": [
+        [
+          "2026-12-09",
+          "2026-12-08",
+          "completed_reference_only",
+          ""
+        ],
+        [
+          "2026-12-09",
+          "2026-12-09",
+          "partial",
+          ""
+        ],
+        [
+          "2026-12-09",
+          "2026-12-09",
+          "completed",
+          7
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Agency deadlines",
+      "title": "Keep yesterday’s Place rank out of today’s deadline report",
+      "summary": "Show stale ranks as context rather than pretending a delayed snapshot was current.",
+      "steps": [
+        "Use a fixed search and record both report date and actual observation time.",
+        "If no complete snapshot arrives by deadline, leave today’s rank blank; show the last complete one only as a dated reference.",
+        "When today’s valid snapshot arrives, update today’s report and retain a separate delivery timestamp."
+      ],
+      "caution": "A late or partial result does not establish a rank drop or disappearance.",
+      "headers": [
+        "report_day",
+        "observation_day",
+        "completion",
+        "rank_in_today"
+      ],
+      "rows": [
+        [
+          "2026-12-09",
+          "2026-12-08",
+          "completed_reference_only",
+          ""
+        ],
+        [
+          "2026-12-09",
+          "2026-12-09",
+          "partial",
+          ""
+        ],
+        [
+          "2026-12-09",
+          "2026-12-09",
+          "completed",
+          7
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "客户工作指南",
+      "title": "日报截止时不要把昨日排名填进今日数据",
+      "summary": "将过期排名作为参考，而不是当日观测。",
+      "steps": [
+        "固定查询条件，分别记录报告日期和实际观测时间。",
+        "截止前没有今日完整快照，就留空今日名次；最近一次完整结果注明日期供参考。",
+        "今日有效快照迟到后更新当日报告，交付时间另记。"
+      ],
+      "caution": "迟到或部分结果不能证明排名下降或消失。",
+      "headers": [
+        "report_day",
+        "observation_day",
+        "completion",
+        "rank_in_today"
+      ],
+      "rows": [
+        [
+          "2026-12-09",
+          "2026-12-08",
+          "completed_reference_only",
+          ""
+        ],
+        [
+          "2026-12-09",
+          "2026-12-09",
+          "partial",
+          ""
+        ],
+        [
+          "2026-12-09",
+          "2026-12-09",
+          "completed",
+          7
+        ]
+      ]
+    }
+  }
+]

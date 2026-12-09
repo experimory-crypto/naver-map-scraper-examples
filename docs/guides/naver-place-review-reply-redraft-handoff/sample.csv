@@ -1,0 +1,3 @@
+﻿case_key,reply_status,issue,review_queue
+P-01,exists,refund_unconfirmed,hq_approval
+P-02,exists,opening_information,branch_check

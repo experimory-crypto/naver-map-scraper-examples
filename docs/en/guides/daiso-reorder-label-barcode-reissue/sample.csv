@@ -1,0 +1,4 @@
+﻿listing_key,display_name_key,observed_barcode,decision
+D-A,item_blue,DEMO-001,keep_baseline
+D-B,item_blue,DEMO-002,verify_before_relabel
+D-C,item_green,,insufficient_evidence

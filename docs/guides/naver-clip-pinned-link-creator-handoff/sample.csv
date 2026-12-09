@@ -1,0 +1,4 @@
+﻿submission_key,observed_clip_key,state,action
+SUB-A,CLIP-X,verified,one_deliverable
+SUB-B,CLIP-X,verified,attach_to_existing
+SUB-C,,lookup_failed,review_link
