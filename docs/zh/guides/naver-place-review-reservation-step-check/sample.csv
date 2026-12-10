@@ -1,0 +1,4 @@
+﻿example,customer_step,evidence_class,action
+R-A,confirmation_message,explicit,reproduce_message
+R-B,front_desk_check_in,explicit,inspect_signage
+R-C,unspecified,ambiguous,do_not_assign

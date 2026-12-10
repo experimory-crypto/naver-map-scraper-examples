@@ -1,0 +1,4 @@
+﻿reference,display_basis,scope,procurement_action
+S-A,per_person,weekday_lunch,keep_comparable
+S-B,per_table,dinner,separate_basis
+S-C,unspecified,unknown,no_price_quote

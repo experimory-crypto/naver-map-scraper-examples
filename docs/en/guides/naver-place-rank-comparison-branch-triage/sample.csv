@@ -1,0 +1,4 @@
+﻿branch_key,change,comparison_role,action
+B-A,6_to_13,focus,review_local_listing
+B-B,5_to_12,comparison,check_shared_change_first
+B-C,unknown,incomplete,hold

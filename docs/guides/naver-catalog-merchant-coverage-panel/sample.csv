@@ -1,0 +1,4 @@
+﻿offer_key,observed_label,manual_entity,panel_action
+O-A,branch_web,M-1,keep_primary
+O-B,brand_shop,M-1,same_operator
+O-C,new_alias,,confirm_entity

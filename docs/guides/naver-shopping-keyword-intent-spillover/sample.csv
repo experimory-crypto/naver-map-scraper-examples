@@ -1,0 +1,4 @@
+﻿result,observed_rank,manual_intent,decision
+P-A,2,whole_product,keep
+P-B,3,replacement_part,exclude_from_brief
+P-C,5,ambiguous,check_listing

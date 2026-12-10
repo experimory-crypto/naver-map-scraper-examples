@@ -1,0 +1,4 @@
+﻿venue,published_menu,published_hours,next_question
+V-A,visible,visible,private_room_capacity
+V-B,unknown,visible,minimum_spend_and_menu
+V-C,visible,unknown,date_specific_hours

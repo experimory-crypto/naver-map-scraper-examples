@@ -1,0 +1,4 @@
+﻿listing_id,confirmed_option,reported_issue,next_check
+SKU-A,pump,hard_to_prime,request_pump_sample
+SKU-A,travel_cap,leaks,check_cap_separately
+SKU-A,,leaks,hold_option_claim

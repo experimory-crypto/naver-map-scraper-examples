@@ -1,0 +1,4 @@
+﻿example,thumbnail_observation,test_result,production_action
+C-A,clear_product_shape,two_of_two,prepare_clean_open
+C-B,venue_only,zero_of_two,add_product_cue
+C-C,thumbnail_missing,not_tested,exclude
