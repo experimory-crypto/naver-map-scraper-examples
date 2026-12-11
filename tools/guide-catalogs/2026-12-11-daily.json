@@ -1,0 +1,1162 @@
+[
+  {
+    "slug": "naver-shopping-ranked-option-image-handoff",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "검색 상위 옵션과 제품 이미지가 일치하는지 확인하기",
+      "summary": "대표 이미지 오류만 골라 촬영·교체 검토로 넘기는 검색 결과 검수표를 만듭니다.",
+      "steps": [
+        "상품명·표준 상품명·상품 링크로 상위 행의 판매 옵션을 기록합니다.",
+        "대표 이미지가 보여 주는 구성과 실제 판매 옵션을 사람이 대조합니다.",
+        "이미지가 다른 구성을 암시하면 이미지 교체 후보로 넘기고, 옵션이 불명확하면 상세 확인으로 분리합니다."
+      ],
+      "caution": "대표 이미지·검색 옵션이 없으면 불명으로 남깁니다. 클릭률이나 구매 결과는 알 수 없습니다.",
+      "headers": [
+        "item",
+        "listed_pack",
+        "image_pack_manual",
+        "action"
+      ],
+      "rows": [
+        [
+          "S-A",
+          "single",
+          "single",
+          "keep"
+        ],
+        [
+          "S-B",
+          "single",
+          "three",
+          "review_image"
+        ],
+        [
+          "S-C",
+          "unknown",
+          "two",
+          "check_listing"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Check that a ranked shopping option matches the main image",
+      "summary": "Build a handoff that flags only misleading product photos for a reshoot or replacement.",
+      "steps": [
+        "Record the offered option from the ranked title, standard name and product link.",
+        "Compare what the main image depicts with what the listing actually sells.",
+        "Queue an image review when the pack differs; keep ambiguous options for a listing check."
+      ],
+      "caution": "Missing image or option evidence stays unknown; this is not a click-through or purchase measure.",
+      "headers": [
+        "item",
+        "listed_pack",
+        "image_pack_manual",
+        "action"
+      ],
+      "rows": [
+        [
+          "S-A",
+          "single",
+          "single",
+          "keep"
+        ],
+        [
+          "S-B",
+          "single",
+          "three",
+          "review_image"
+        ],
+        [
+          "S-C",
+          "unknown",
+          "two",
+          "check_listing"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "核对上榜商品规格与主图是否一致",
+      "summary": "建立主图检核表，只移交需要重拍或替换的案例。",
+      "steps": [
+        "用榜单标题、标准商品名和链接记录实际销售规格。",
+        "人工核对主图呈现的组合与商品页面的销售内容。",
+        "主图组合不符时列入换图候选；无法判明规格时先核对详情。"
+      ],
+      "caution": "缺少主图或规格证据时标记为未知；不据此推断点击率或成交。",
+      "headers": [
+        "item",
+        "listed_pack",
+        "image_pack_manual",
+        "action"
+      ],
+      "rows": [
+        [
+          "S-A",
+          "single",
+          "single",
+          "keep"
+        ],
+        [
+          "S-B",
+          "single",
+          "three",
+          "review_image"
+        ],
+        [
+          "S-C",
+          "unknown",
+          "two",
+          "check_listing"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-gift-recipient-use-proof",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "선물 리뷰에서 포장 칭찬과 실제 사용 경험 나누기",
+      "summary": "선물 페이지에 쓸 근거와 일반 상품 사용 설명에 쓸 근거를 분리합니다.",
+      "steps": [
+        "같은 판매처·상품·기간의 리뷰 원문과 ID를 모읍니다.",
+        "선물 포장, 수령인의 명시적 사용, 사용 확인 없음으로 구분합니다. 한 리뷰에 두 근거가 있으면 각각 표시합니다.",
+        "선물 상세엔 배송·포장 근거만, 사용 설명엔 명시적 사용자 경험만 넘깁니다."
+      ],
+      "caution": "선물했다는 문구만으로 수령인의 사용, 만족, 구매를 추정하지 않습니다.",
+      "headers": [
+        "review",
+        "presentation_manual",
+        "recipient_use_manual",
+        "route"
+      ],
+      "rows": [
+        [
+          "G1",
+          "clear",
+          "unknown",
+          "gift_page"
+        ],
+        [
+          "G2",
+          "not_stated",
+          "explicit",
+          "usage_review"
+        ],
+        [
+          "G3",
+          "clear",
+          "explicit",
+          "both_with_distinct_quotes"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Separate gift presentation praise from actual use",
+      "summary": "Keep gift-page evidence separate from evidence for general product instructions.",
+      "steps": [
+        "Collect review text and IDs for one storefront, product and date window.",
+        "Label packaging praise, explicit recipient use, and use not established; one review can support more than one tag.",
+        "Route packaging evidence to the gifting page and only explicit use evidence to the usage brief."
+      ],
+      "caution": "A gift mention does not establish recipient use, satisfaction or purchase.",
+      "headers": [
+        "review",
+        "presentation_manual",
+        "recipient_use_manual",
+        "route"
+      ],
+      "rows": [
+        [
+          "G1",
+          "clear",
+          "unknown",
+          "gift_page"
+        ],
+        [
+          "G2",
+          "not_stated",
+          "explicit",
+          "usage_review"
+        ],
+        [
+          "G3",
+          "clear",
+          "explicit",
+          "both_with_distinct_quotes"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "区分礼品包装评价和实际使用反馈",
+      "summary": "分开管理礼品页面与一般商品用法所需的证据。",
+      "steps": [
+        "采集同一店面、商品和时段的评论正文及 ID。",
+        "分别标记包装评价、明确的收礼人使用和未确认使用；一条评论可有多个证据标签。",
+        "包装证据用于送礼页面，只有明确使用证据才进入用法简报。"
+      ],
+      "caution": "提及送礼不等于收礼人使用、满意或购买。",
+      "headers": [
+        "review",
+        "presentation_manual",
+        "recipient_use_manual",
+        "route"
+      ],
+      "rows": [
+        [
+          "G1",
+          "clear",
+          "unknown",
+          "gift_page"
+        ],
+        [
+          "G2",
+          "not_stated",
+          "explicit",
+          "usage_review"
+        ],
+        [
+          "G3",
+          "clear",
+          "explicit",
+          "both_with_distinct_quotes"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-routine-order-instructions",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "올리브영 리뷰로 사용 순서를 설명할 FAQ 고르기",
+      "summary": "리뷰에서 순서 때문에 생긴 질문을 찾아 공식 사용법과 대조합니다.",
+      "steps": [
+        "같은 상품과 출처의 리뷰 원문에서 사용 단계와 순서 표현을 찾습니다.",
+        "‘선크림 전’, ‘메이크업 후’처럼 직접 적힌 순서와 단순 제품 언급을 구분합니다.",
+        "반복 질문은 공식 사용법과 비교해 FAQ 초안으로 넘기고, 서로 다른 순서의 보고는 검토용으로 남깁니다."
+      ],
+      "caution": "리뷰는 개인 사용 기록입니다. 적합성·효능이나 안전한 병용을 보장하지 않습니다.",
+      "headers": [
+        "review",
+        "order_evidence",
+        "status",
+        "faq_action"
+      ],
+      "rows": [
+        [
+          "U1",
+          "before_sunscreen",
+          "explicit",
+          "check_published_directions"
+        ],
+        [
+          "U2",
+          "sunscreen_only_mentioned",
+          "unknown",
+          "hold"
+        ],
+        [
+          "U3",
+          "two_orders_in_sample",
+          "conflict",
+          "editor_review"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Choose a routine-order FAQ from Olive Young reviews",
+      "summary": "Turn explicit sequencing confusion into a short list to check against the official directions.",
+      "steps": [
+        "Locate wording about steps and product order in reviews for one item and source.",
+        "Separate explicit phrases such as before sunscreen from mentions with no order stated.",
+        "Compare recurring questions against published directions; flag conflicting descriptions for review."
+      ],
+      "caution": "Reviews are personal accounts, not effectiveness, compatibility or safety advice.",
+      "headers": [
+        "review",
+        "order_evidence",
+        "status",
+        "faq_action"
+      ],
+      "rows": [
+        [
+          "U1",
+          "before_sunscreen",
+          "explicit",
+          "check_published_directions"
+        ],
+        [
+          "U2",
+          "sunscreen_only_mentioned",
+          "unknown",
+          "hold"
+        ],
+        [
+          "U3",
+          "two_orders_in_sample",
+          "conflict",
+          "editor_review"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "根据评论筛选护肤使用顺序的常见问题",
+      "summary": "从明确的步骤困惑中提取问题，再对照官方用法。",
+      "steps": [
+        "从同一商品和来源的评论中寻找步骤和顺序表述。",
+        "区分“防晒前”等明确顺序与仅提到另一个产品的评论。",
+        "将反复出现的问题对照官方用法，描述冲突的案例保留待审。"
+      ],
+      "caution": "评论是个人经验，不证明功效、兼容性或安全性。",
+      "headers": [
+        "review",
+        "order_evidence",
+        "status",
+        "faq_action"
+      ],
+      "rows": [
+        [
+          "U1",
+          "before_sunscreen",
+          "explicit",
+          "check_published_directions"
+        ],
+        [
+          "U2",
+          "sunscreen_only_mentioned",
+          "unknown",
+          "hold"
+        ],
+        [
+          "U3",
+          "two_orders_in_sample",
+          "conflict",
+          "editor_review"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-search-surface-client-dispute",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "고객이 본 순위와 리포트 순위가 다를 때 검색 화면부터 확인하기",
+      "summary": "숫자를 고치기 전에 고객과 리포트가 같은 순위를 비교하는지 가립니다.",
+      "steps": [
+        "고객 화면에서 검색어·표면·시각·보이는 위치 조건을 적고 리포트의 동일 항목과 대조합니다.",
+        "네이버 지도·통합검색 플레이스 영역과 광고 위치를 섞지 않습니다. 같은 매장인지 place ID로 확인합니다.",
+        "비교 조건이 다르면 정정 대신 조건 차이를 안내하고, 같으면 원본과 관측 범위를 보관해 재검토합니다."
+      ],
+      "caution": "고객 로그인·개인화·정확한 위치 상태를 확인하지 못하면 결과가 틀렸다고 단정하지 않습니다.",
+      "headers": [
+        "ticket",
+        "report_surface",
+        "customer_surface",
+        "disposition"
+      ],
+      "rows": [
+        [
+          "D1",
+          "map_organic",
+          "integrated_place",
+          "not_comparable"
+        ],
+        [
+          "D2",
+          "map_organic",
+          "sponsored_slot",
+          "not_comparable"
+        ],
+        [
+          "D3",
+          "map_organic",
+          "map_organic",
+          "check_remaining_context"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Reconcile client rank disputes by checking the search surface",
+      "summary": "Determine whether the two rankings are comparable before editing a number.",
+      "steps": [
+        "Log query, surface, time and visible location context from the client's view and report.",
+        "Keep Naver Map, integrated Place and ad placement separate; match the business by place ID.",
+        "Explain unmatched conditions instead of changing the report; retain the original and coverage when conditions do match."
+      ],
+      "caution": "Unknown login, personalization or location settings prevent a definitive mismatch claim.",
+      "headers": [
+        "ticket",
+        "report_surface",
+        "customer_surface",
+        "disposition"
+      ],
+      "rows": [
+        [
+          "D1",
+          "map_organic",
+          "integrated_place",
+          "not_comparable"
+        ],
+        [
+          "D2",
+          "map_organic",
+          "sponsored_slot",
+          "not_comparable"
+        ],
+        [
+          "D3",
+          "map_organic",
+          "map_organic",
+          "check_remaining_context"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "处理客户排名异议时先核对搜索界面",
+      "summary": "修改数字前先确认两种排名是否可比。",
+      "steps": [
+        "记录客户截图和报告的关键词、界面、时间及可见位置条件。",
+        "区分地图、综合搜索的地点区和广告位，并以地点 ID 核验同一家门店。",
+        "条件不同则解释差异，不直接改报告；条件一致时保留原报告及采集范围供复核。"
+      ],
+      "caution": "无法确认登录、个性化或位置状态时，不断言结果错误。",
+      "headers": [
+        "ticket",
+        "report_surface",
+        "customer_surface",
+        "disposition"
+      ],
+      "rows": [
+        [
+          "D1",
+          "map_organic",
+          "integrated_place",
+          "not_comparable"
+        ],
+        [
+          "D2",
+          "map_organic",
+          "sponsored_slot",
+          "not_comparable"
+        ],
+        [
+          "D3",
+          "map_organic",
+          "map_organic",
+          "check_remaining_context"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-allergen-question-routing",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "방문 리뷰에 반복되는 알레르기 문의를 매장 확인표로 옮기기",
+      "summary": "리뷰에 나온 질문을 매장에 확인할 순서표로 바꿉니다.",
+      "steps": [
+        "고정된 매장 ID에서 방문자 리뷰 원문을 읽고 질문 유형만 익명으로 분류합니다.",
+        "재료 자체, 교차접촉, 직원 확인 절차를 별개로 적고, 정보가 없으면 불명으로 둡니다.",
+        "매장 담당자가 답할 항목만 확인표에 넘깁니다. 답을 확인하기 전에는 고객 문구를 확정하지 않습니다."
+      ],
+      "caution": "리뷰로 알레르기 안전을 판단하지 않습니다. 공개 댓글에 민감한 내용을 옮기지 않습니다.",
+      "headers": [
+        "case",
+        "question_type",
+        "venue_verified",
+        "route"
+      ],
+      "rows": [
+        [
+          "A1",
+          "ingredient",
+          "no",
+          "kitchen_check"
+        ],
+        [
+          "A2",
+          "cross_contact",
+          "no",
+          "process_check"
+        ],
+        [
+          "A3",
+          "staff_escalation",
+          "no",
+          "training_review"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Turn recurring allergen questions into a venue verification queue",
+      "summary": "Convert review questions into a checklist a venue can verify.",
+      "steps": [
+        "Read visitor review text for a fixed place ID and classify the question without identifying the reviewer.",
+        "Separate ingredients, cross-contact and staff verification procedure; keep missing facts unknown.",
+        "Send the questions to the venue owner for verification before writing customer-facing copy."
+      ],
+      "caution": "Reviews cannot establish allergen safety. Do not copy sensitive details into public replies.",
+      "headers": [
+        "case",
+        "question_type",
+        "venue_verified",
+        "route"
+      ],
+      "rows": [
+        [
+          "A1",
+          "ingredient",
+          "no",
+          "kitchen_check"
+        ],
+        [
+          "A2",
+          "cross_contact",
+          "no",
+          "process_check"
+        ],
+        [
+          "A3",
+          "staff_escalation",
+          "no",
+          "training_review"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "将到店评论中的过敏原问题纳入门店核实清单",
+      "summary": "将评论问题转换为门店可核实的清单。",
+      "steps": [
+        "阅读固定地点 ID 的到店评论，仅匿名分类问题。",
+        "分别标记配料、交叉接触和员工核实流程，缺失信息标为未知。",
+        "先由门店负责人确认，再确定对客文案。"
+      ],
+      "caution": "评论不能证明过敏原安全，不要在公开回复中转述敏感细节。",
+      "headers": [
+        "case",
+        "question_type",
+        "venue_verified",
+        "route"
+      ],
+      "rows": [
+        [
+          "A1",
+          "ingredient",
+          "no",
+          "kitchen_check"
+        ],
+        [
+          "A2",
+          "cross_contact",
+          "no",
+          "process_check"
+        ],
+        [
+          "A3",
+          "staff_escalation",
+          "no",
+          "training_review"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-dual-brand-credit-proof",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "공동 캠페인 클립에서 두 브랜드 크레딧이 보이는지 확인하기",
+      "summary": "납품 검수에서 두 크레딧을 따로 확인해 수정 요청을 줄입니다.",
+      "steps": [
+        "승인된 공개 클립 링크로 영상 식별자와 제목을 기록합니다.",
+        "영상 안, 설명, 원문 게시 화면을 사람이 확인하고 각 브랜드의 표기 위치와 시점을 기록합니다.",
+        "요구 위치에 표기가 없거나 영상이 열리지 않으면 확인 요청으로 남기고 완료로 넘기지 않습니다."
+      ],
+      "caution": "크레딧 확인은 협찬 표기, 이용권, 계약 이행 전체 또는 캠페인 성과를 증명하지 않습니다.",
+      "headers": [
+        "clip",
+        "credit_a",
+        "credit_b",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "C1",
+          "in_video",
+          "in_video",
+          "credit_check_passed"
+        ],
+        [
+          "C2",
+          "in_video",
+          "description_only",
+          "confirm_contract_position"
+        ],
+        [
+          "C3",
+          "unknown",
+          "unknown",
+          "cannot_verify"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Verify both credits on a co-branded Naver Clip",
+      "summary": "Check each partner's credit separately before signing off a clip.",
+      "steps": [
+        "Record the clip ID and title from an approved public Clip link.",
+        "Manually check the video, description and public post; log the position and timestamp of each credit.",
+        "Request clarification for a missing required placement or inaccessible video instead of marking the deliverable complete."
+      ],
+      "caution": "A visible credit does not prove disclosure compliance, licensing, full contract performance or campaign results.",
+      "headers": [
+        "clip",
+        "credit_a",
+        "credit_b",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "C1",
+          "in_video",
+          "in_video",
+          "credit_check_passed"
+        ],
+        [
+          "C2",
+          "in_video",
+          "description_only",
+          "confirm_contract_position"
+        ],
+        [
+          "C3",
+          "unknown",
+          "unknown",
+          "cannot_verify"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "核对联合推广短片是否展示双方品牌署名",
+      "summary": "在验收短片前分别核对合作双方署名。",
+      "steps": [
+        "从获准使用的公开链接记录短片 ID 和标题。",
+        "人工核对视频、说明及公开发布页，记录双方署名位置与时间。",
+        "缺少规定位置的署名或视频无法打开时发起核实，不标为完成。"
+      ],
+      "caution": "署名可见不证明披露合规、授权、合同全部履行或推广效果。",
+      "headers": [
+        "clip",
+        "credit_a",
+        "credit_b",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "C1",
+          "in_video",
+          "in_video",
+          "credit_check_passed"
+        ],
+        [
+          "C2",
+          "in_video",
+          "description_only",
+          "confirm_contract_position"
+        ],
+        [
+          "C3",
+          "unknown",
+          "unknown",
+          "cannot_verify"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-trial-renewal-terms-brief",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "체험권 홍보 글과 실제 자동결제 조건 대조하기",
+      "summary": "고객 상담용으로 ‘지금 무료’와 ‘나중에 청구’를 구분합니다.",
+      "steps": [
+        "블로그·카페에서 체험 조건을 언급한 제목·요약·링크를 모읍니다.",
+        "공식 판매처의 현재 조건에서 체험 종료 후 유료 여부, 해지 시점, 갱신 금액을 따로 확인합니다.",
+        "할인만 적힌 글이나 로그인 뒤에만 보이는 조건은 미확인으로 표시해 상담팀에 전달합니다."
+      ],
+      "caution": "검색 요약은 계약 조건이 아닙니다. 로그인·제한을 우회하거나 자격을 추정하지 않습니다.",
+      "headers": [
+        "mention",
+        "renewal_checked",
+        "cancel_window",
+        "support_status"
+      ],
+      "rows": [
+        [
+          "T1",
+          "paid",
+          "before_end",
+          "cite_official_terms"
+        ],
+        [
+          "T2",
+          "unknown",
+          "unknown",
+          "no_price_promise"
+        ],
+        [
+          "T3",
+          "no_auto_renew",
+          "not_applicable",
+          "verify_offer_scope"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Check trial renewal claims before briefing customer support",
+      "summary": "Give support a clean distinction between free access now and possible charges later.",
+      "steps": [
+        "Capture titles, snippets and links that mention a trial.",
+        "Verify paid conversion, cancellation deadline and renewal price separately in current official merchant terms.",
+        "Flag discount-only posts or inaccessible terms as unverified in the support brief."
+      ],
+      "caution": "Search snippets are not contractual terms. Do not bypass access restrictions or infer eligibility.",
+      "headers": [
+        "mention",
+        "renewal_checked",
+        "cancel_window",
+        "support_status"
+      ],
+      "rows": [
+        [
+          "T1",
+          "paid",
+          "before_end",
+          "cite_official_terms"
+        ],
+        [
+          "T2",
+          "unknown",
+          "unknown",
+          "no_price_promise"
+        ],
+        [
+          "T3",
+          "no_auto_renew",
+          "not_applicable",
+          "verify_offer_scope"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "核对体验活动宣传与自动续费条件",
+      "summary": "让客服区分当前免费和后续可能扣费。",
+      "steps": [
+        "记录涉及体验活动的标题、摘要和链接。",
+        "从商家的当前正式条款分别核实是否转为付费、取消时限和续费金额。",
+        "只提折扣或无法访问条款时，向客服团队标记为未核实。"
+      ],
+      "caution": "搜索摘要不是合同条款，不绕过访问限制，也不推断用户资格。",
+      "headers": [
+        "mention",
+        "renewal_checked",
+        "cancel_window",
+        "support_status"
+      ],
+      "rows": [
+        [
+          "T1",
+          "paid",
+          "before_end",
+          "cite_official_terms"
+        ],
+        [
+          "T2",
+          "unknown",
+          "unknown",
+          "no_price_promise"
+        ],
+        [
+          "T3",
+          "no_auto_renew",
+          "not_applicable",
+          "verify_offer_scope"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-product-opened-vs-unopened-date",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "상세 페이지의 개봉 전·개봉 후 사용기한 구분하기",
+      "summary": "상세 원문에서 기간 숫자뿐 아니라 무엇을 기준으로 재는지도 기록합니다.",
+      "steps": [
+        "정확한 판매처·상품 ID로 상세 정보의 사용기한 원문을 확보합니다.",
+        "제조 후 개봉 전 기간, 개봉 후 기간, 두 가지가 함께 쓰인 경우를 나눠 적습니다.",
+        "원문에 ‘개봉’ 기준이 없거나 실물 표시와 충돌하면, 판매 문구를 쓰기 전에 공급사에 확인합니다."
+      ],
+      "caution": "상세 페이지 예시는 재고 제품의 실제 만료일, 보관 조건 또는 안전 판정이 아닙니다.",
+      "headers": [
+        "sku",
+        "unopened_months",
+        "after_opening_months",
+        "decision"
+      ],
+      "rows": [
+        [
+          "E1",
+          "36",
+          "12",
+          "retain_both"
+        ],
+        [
+          "E2",
+          "",
+          "6",
+          "unopened_unknown"
+        ],
+        [
+          "E3",
+          "",
+          "",
+          "supplier_check"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Separate unopened shelf life from period after opening",
+      "summary": "Keep each listed duration together with the event that starts its clock.",
+      "steps": [
+        "Capture listing shelf-life wording from the exact storefront and product ID.",
+        "Separate unopened-from-manufacture guidance and period-after-opening guidance, recording both where present.",
+        "Check with the supplier before writing copy if the starting point is unclear or conflicts with the physical label."
+      ],
+      "caution": "Listing examples are not the expiration date, storage condition or safety determination for inventory on hand.",
+      "headers": [
+        "sku",
+        "unopened_months",
+        "after_opening_months",
+        "decision"
+      ],
+      "rows": [
+        [
+          "E1",
+          "36",
+          "12",
+          "retain_both"
+        ],
+        [
+          "E2",
+          "",
+          "6",
+          "unopened_unknown"
+        ],
+        [
+          "E3",
+          "",
+          "",
+          "supplier_check"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "区分未开封保质期与开封后使用期限",
+      "summary": "记录每个期限数字以及起算条件。",
+      "steps": [
+        "用准确的店面和商品 ID 取得详情中的使用期限原文。",
+        "分别记录自生产日起的未开封期限与开封后期限，两者都有时分别保留。",
+        "起算条件不清或与实物标签冲突时，撰写销售文案前先向供应商确认。"
+      ],
+      "caution": "页面示例不是手头库存的实际到期日、保存条件或安全判断。",
+      "headers": [
+        "sku",
+        "unopened_months",
+        "after_opening_months",
+        "decision"
+      ],
+      "rows": [
+        [
+          "E1",
+          "36",
+          "12",
+          "retain_both"
+        ],
+        [
+          "E2",
+          "",
+          "6",
+          "unopened_unknown"
+        ],
+        [
+          "E3",
+          "",
+          "",
+          "supplier_check"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-correction-deck-citation",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "정정된 기사 숫자가 기존 리포트에 남지 않게 관리하기",
+      "summary": "기사 정정이 확인되면 이미 공유한 자료와 새 버전을 추적합니다.",
+      "steps": [
+        "수치가 들어간 기사 제목과 출처 링크를 프로젝트 기록에 남깁니다.",
+        "원문에서 정정 표시와 수정 전후 수치·단위를 확인하고, 원문을 열 수 없으면 불명으로 둡니다.",
+        "발송된 버전은 덮어쓰지 않고 정정본에 출처와 수정한 슬라이드를 표시합니다."
+      ],
+      "caution": "기사 날짜 변경이나 검색 요약의 숫자 차이만으로 정정을 단정하지 않습니다.",
+      "headers": [
+        "reference",
+        "old_figure",
+        "new_figure",
+        "deck_action"
+      ],
+      "rows": [
+        [
+          "N1",
+          "120 people",
+          "102 people",
+          "label_revision"
+        ],
+        [
+          "N2",
+          "14%",
+          "",
+          "verify_source"
+        ],
+        [
+          "N3",
+          "3 stores",
+          "3 stores",
+          "no_numeric_change"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Reconcile corrected news figures with a published deck",
+      "summary": "Keep the shared original and a traceable revised copy after a confirmed correction.",
+      "steps": [
+        "Keep titles and source links for any reported figure in the project record.",
+        "Check the source for an explicit correction and the old and new figures and units; mark unavailable sources unknown.",
+        "Preserve the sent deck and label the changed slide and citation in a revised copy."
+      ],
+      "caution": "A changed date or number in a search snippet alone is not a confirmed correction.",
+      "headers": [
+        "reference",
+        "old_figure",
+        "new_figure",
+        "deck_action"
+      ],
+      "rows": [
+        [
+          "N1",
+          "120 people",
+          "102 people",
+          "label_revision"
+        ],
+        [
+          "N2",
+          "14%",
+          "",
+          "verify_source"
+        ],
+        [
+          "N3",
+          "3 stores",
+          "3 stores",
+          "no_numeric_change"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "核对已发布简报中的新闻更正数据",
+      "summary": "确认新闻更正后保留原简报，并留下可追溯的修订版。",
+      "steps": [
+        "为简报中的数字保存新闻标题与来源链接。",
+        "核实原文更正说明，记录修订前后的数值和单位；无法访问时标为未知。",
+        "保留已发送版本，在修订版标记更改页和来源。"
+      ],
+      "caution": "仅凭搜索摘要日期或数值变化，不能确认新闻已更正。",
+      "headers": [
+        "reference",
+        "old_figure",
+        "new_figure",
+        "deck_action"
+      ],
+      "rows": [
+        [
+          "N1",
+          "120 people",
+          "102 people",
+          "label_revision"
+        ],
+        [
+          "N2",
+          "14%",
+          "",
+          "verify_source"
+        ],
+        [
+          "N3",
+          "3 stores",
+          "3 stores",
+          "no_numeric_change"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-search-same-address-pickup-desk",
+    "actor": "naver-place-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-search-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "같은 주소에 있는 쇼핑·픽업 창구를 다른 안내로 분리하기",
+      "summary": "지도 핀이 아니라 확인된 방문 목적지와 층을 고객 안내에 남깁니다.",
+      "steps": [
+        "매장명이나 주소로 장소를 찾고 후보의 지도 링크와 place ID를 기록합니다.",
+        "공식 픽업 안내에서 층·출입구·운영 주체를 확인해 본매장과 픽업 창구를 분리합니다.",
+        "공식 안내에 위치가 없거나 두 후보가 충돌하면 배송·방문 문구에 넣지 않고 운영자 확인을 남깁니다."
+      ],
+      "caution": "주소가 같아도 픽업 가능 여부는 별도 확인이 필요합니다. 장소 검색 결과만으로 당일 수령을 약속하지 않습니다.",
+      "headers": [
+        "place",
+        "address_group",
+        "official_designation",
+        "customer_guide"
+      ],
+      "rows": [
+        [
+          "P1",
+          "building_alpha",
+          "main_shop",
+          "shopping_only"
+        ],
+        [
+          "P2",
+          "building_alpha",
+          "pickup_b2",
+          "use_confirmed_pickup"
+        ],
+        [
+          "P3",
+          "building_alpha",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Separate shopping and pickup desks at a shared address",
+      "summary": "Give customers the verified destination and floor rather than a shared building pin.",
+      "steps": [
+        "Find places by name or address and record each candidate's map link and place ID.",
+        "Use official pickup instructions to verify floor, access point and operator; distinguish the main shop from the desk.",
+        "Hold customer instructions if the location lacks official confirmation or candidates disagree."
+      ],
+      "caution": "A shared address does not establish pickup availability; results alone cannot promise same-day collection.",
+      "headers": [
+        "place",
+        "address_group",
+        "official_designation",
+        "customer_guide"
+      ],
+      "rows": [
+        [
+          "P1",
+          "building_alpha",
+          "main_shop",
+          "shopping_only"
+        ],
+        [
+          "P2",
+          "building_alpha",
+          "pickup_b2",
+          "use_confirmed_pickup"
+        ],
+        [
+          "P3",
+          "building_alpha",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "区分同一地址的门店与提货柜台",
+      "summary": "向客户提供已核实的目的地和楼层，而非共用的地图定位。",
+      "steps": [
+        "按门店名或地址查找地点并记录各候选的地图链接及地点 ID。",
+        "在正式提货指引中核对楼层、入口和运营方，区分主店与取货柜台。",
+        "没有正式确认或候选冲突时，暂不发送到访指引，交由运营方核实。"
+      ],
+      "caution": "地址相同不代表可以提货，不能仅凭地点搜索结果承诺当日领取。",
+      "headers": [
+        "place",
+        "address_group",
+        "official_designation",
+        "customer_guide"
+      ],
+      "rows": [
+        [
+          "P1",
+          "building_alpha",
+          "main_shop",
+          "shopping_only"
+        ],
+        [
+          "P2",
+          "building_alpha",
+          "pickup_b2",
+          "use_confirmed_pickup"
+        ],
+        [
+          "P3",
+          "building_alpha",
+          "unknown",
+          "hold"
+        ]
+      ]
+    }
+  }
+]

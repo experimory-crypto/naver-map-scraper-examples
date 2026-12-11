@@ -1,0 +1,4 @@
+﻿sku,unopened_months,after_opening_months,decision
+E1,36,12,retain_both
+E2,,6,unopened_unknown
+E3,,,supplier_check

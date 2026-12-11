@@ -1,0 +1,4 @@
+﻿case,question_type,venue_verified,route
+A1,ingredient,no,kitchen_check
+A2,cross_contact,no,process_check
+A3,staff_escalation,no,training_review

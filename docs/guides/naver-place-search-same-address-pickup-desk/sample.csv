@@ -1,0 +1,4 @@
+﻿place,address_group,official_designation,customer_guide
+P1,building_alpha,main_shop,shopping_only
+P2,building_alpha,pickup_b2,use_confirmed_pickup
+P3,building_alpha,unknown,hold

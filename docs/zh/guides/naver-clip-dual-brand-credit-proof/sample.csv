@@ -1,0 +1,4 @@
+﻿clip,credit_a,credit_b,handoff
+C1,in_video,in_video,credit_check_passed
+C2,in_video,description_only,confirm_contract_position
+C3,unknown,unknown,cannot_verify

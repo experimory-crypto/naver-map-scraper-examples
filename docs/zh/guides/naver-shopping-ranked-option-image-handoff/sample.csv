@@ -1,0 +1,4 @@
+﻿item,listed_pack,image_pack_manual,action
+S-A,single,single,keep
+S-B,single,three,review_image
+S-C,unknown,two,check_listing

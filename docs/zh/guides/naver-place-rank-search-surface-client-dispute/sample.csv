@@ -1,0 +1,4 @@
+﻿ticket,report_surface,customer_surface,disposition
+D1,map_organic,integrated_place,not_comparable
+D2,map_organic,sponsored_slot,not_comparable
+D3,map_organic,map_organic,check_remaining_context
