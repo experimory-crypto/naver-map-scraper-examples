@@ -1,0 +1,4 @@
+﻿scenario,reviewed_segment,setup_manual,shot_brief
+DEMO-C1,0–4s,one fixed angle,single_camera
+DEMO-C2,0–4s,second angle required,budget_second_setup
+DEMO-C3,unavailable,unknown,hold

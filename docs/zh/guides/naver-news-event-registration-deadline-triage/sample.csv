@@ -1,0 +1,4 @@
+﻿scenario,news_publish_day,manual_registration_deadline,calendar_action
+DEMO-N1,Dec 2,Dec 10 18:00 KST,use_official_deadline
+DEMO-N2,Dec 4,unknown,no_calendar_entry
+DEMO-N3,Dec 6,moved by organizer,refresh_before_sharing

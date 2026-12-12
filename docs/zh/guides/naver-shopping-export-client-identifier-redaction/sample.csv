@@ -1,0 +1,4 @@
+﻿scenario,requested_detail,release_scope,action
+DEMO-X1,public product link,client appendix,include_public_only
+DEMO-X2,internal launch alias,agency internal,omit_from_external
+DEMO-X3,campaign memo,unreviewed,hold

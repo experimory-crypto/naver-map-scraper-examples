@@ -1,0 +1,4 @@
+﻿scenario,ranked_pack,required_sample_units,manual_action
+DEMO-S1,1,1,inspect_sample
+DEMO-S2,24,1,seek_single_unit
+DEMO-S3,unknown,1,verify_option

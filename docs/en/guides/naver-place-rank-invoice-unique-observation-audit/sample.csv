@@ -1,0 +1,4 @@
+﻿scenario,service_key,successful_attempts,billable_unit_manual
+DEMO-P1,2026-12-01/place-a/map/term-a,2,1
+DEMO-P2,2026-12-01/place-a/map/term-b,0,0
+DEMO-P3,2026-12-01/place-a/map/term-c,1,1

@@ -1,0 +1,4 @@
+﻿scenario,purchased_option,signal,editorial_action
+DEMO-O1,shade_02,lighting unclear,test_second_lighting
+DEMO-O2,shade_02,package dented,exclude_from_photo_brief
+DEMO-O3,unknown,color differs,confirm_option

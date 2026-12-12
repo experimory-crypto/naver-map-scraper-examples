@@ -1,0 +1,4 @@
+﻿scenario,review_signal,manual_check,route_to
+DEMO-W1,wrong floor,map sign wrong,update_floor_text
+DEMO-W2,side entrance locked,sign matches,verify_building_access
+DEMO-W3,unclear directions,unknown location,collect_more_evidence

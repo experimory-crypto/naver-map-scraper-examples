@@ -1,0 +1,4 @@
+﻿scenario,public_listing,manual_check,field_route
+DEMO-V1,phone_present,appointment confirmed,visit_slot
+DEMO-V2,phone_present,walk_in_only,queue_separately
+DEMO-V3,phone_missing,confirmation unavailable,do_not_schedule

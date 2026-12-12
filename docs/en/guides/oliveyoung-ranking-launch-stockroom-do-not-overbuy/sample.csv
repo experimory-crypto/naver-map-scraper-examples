@@ -1,0 +1,4 @@
+﻿scenario,ranking_signal,manual_internal_stock,merchandising_action
+DEMO-K1,top10_two_checks,enough,no_order
+DEMO-K2,top10_two_checks,below_reorder_point,review_purchase
+DEMO-K3,rank_not_observed,below_reorder_point,separate_stock_decision

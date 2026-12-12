@@ -1,0 +1,1162 @@
+[
+  {
+    "slug": "naver-shopping-wholesale-sample-pack-triage",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "검색 상위 상품으로 검수용 샘플 구매 목록 만들기",
+      "summary": "잘 팔리는 순위가 아니라 실제로 평가할 수 있는 판매 단위를 기준으로 샘플 후보를 고릅니다.",
+      "steps": [
+        "검색어와 정렬을 고정하고 상품명·판매처·상품 링크를 저장합니다.",
+        "상품 페이지에서 최소 주문 수량과 실제 묶음 수량을 확인해 필요한 샘플 수와 맞춥니다.",
+        "낱개 후보, 대량만 판매, 단위 불명으로 나누고 낱개 후보만 구매 검토표에 올립니다."
+      ],
+      "caution": "검색 순위는 판매량이 아닙니다. 결제 금액·최소 주문량은 상품 페이지에서 다시 확인합니다.",
+      "headers": [
+        "scenario",
+        "ranked_pack",
+        "required_sample_units",
+        "manual_action"
+      ],
+      "rows": [
+        [
+          "DEMO-S1",
+          "1",
+          "1",
+          "inspect_sample"
+        ],
+        [
+          "DEMO-S2",
+          "24",
+          "1",
+          "seek_single_unit"
+        ],
+        [
+          "DEMO-S3",
+          "unknown",
+          "1",
+          "verify_option"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Build a product-sample shortlist from Naver Shopping",
+      "summary": "Select offers you can actually evaluate without ordering a wholesale carton.",
+      "steps": [
+        "Keep the keyword and sort fixed; export titles, sellers and product links.",
+        "Open each listing and check its minimum order and pack size against the sample requirement.",
+        "Keep single-unit offers for purchase review; route bulk-only and unclear offers to separate queues."
+      ],
+      "caution": "Rank does not indicate units sold. Recheck order minimum and final cost on the listing.",
+      "headers": [
+        "scenario",
+        "ranked_pack",
+        "required_sample_units",
+        "manual_action"
+      ],
+      "rows": [
+        [
+          "DEMO-S1",
+          "1",
+          "1",
+          "inspect_sample"
+        ],
+        [
+          "DEMO-S2",
+          "24",
+          "1",
+          "seek_single_unit"
+        ],
+        [
+          "DEMO-S3",
+          "unknown",
+          "1",
+          "verify_option"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "用 Naver 购物榜整理样品采购清单",
+      "summary": "优先筛出可以少量采购、足以完成评估的商品。",
+      "steps": [
+        "固定关键词和排序，导出商品名、店铺与链接。",
+        "打开商品页面，核对起订量和包装件数是否符合样品需求。",
+        "分开记录可单买、仅批量和数量不明，仅将可单买的选项交付采购审核。"
+      ],
+      "caution": "排名不代表销量；起订量和最终结算价以商品页面核实为准。",
+      "headers": [
+        "scenario",
+        "ranked_pack",
+        "required_sample_units",
+        "manual_action"
+      ],
+      "rows": [
+        [
+          "DEMO-S1",
+          "1",
+          "1",
+          "inspect_sample"
+        ],
+        [
+          "DEMO-S2",
+          "24",
+          "1",
+          "seek_single_unit"
+        ],
+        [
+          "DEMO-S3",
+          "unknown",
+          "1",
+          "verify_option"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-invoice-unique-observation-audit",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "플레이스 순위 월 청구에서 재시도를 중복 집계하지 않기",
+      "summary": "실행 건수가 아닌 계약상 고유 확인 건수로 대행사 청구 검수표를 만듭니다.",
+      "steps": [
+        "결과의 검색어와 대상 Place ID를 읽고, 관측일과 검색 화면을 포함해 고객과 정한 단위 키를 만듭니다.",
+        "같은 단위 키에 성공 재시도가 둘이어도 고객에게 전달한 유효한 확인 건은 하나만 집계합니다.",
+        "월말에 유효 전달 내역과 청구 초안을 대조하고 미완료나 계약 외 건은 별도 줄에 둡니다."
+      ],
+      "caution": "한 날짜·대상·검색 화면·키워드가 1단위라는 가상 계약 예시입니다. Apify 자체의 과금 기준은 아닙니다.",
+      "headers": [
+        "scenario",
+        "service_key",
+        "successful_attempts",
+        "billable_unit_manual"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "2026-12-01/place-a/map/term-a",
+          "2",
+          "1"
+        ],
+        [
+          "DEMO-P2",
+          "2026-12-01/place-a/map/term-b",
+          "0",
+          "0"
+        ],
+        [
+          "DEMO-P3",
+          "2026-12-01/place-a/map/term-c",
+          "1",
+          "1"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Deduplicate Naver Place rank retries in client invoices",
+      "summary": "Audit agency billing against agreed observation units, not the number of attempts.",
+      "steps": [
+        "Use the returned keyword and target Place ID with the observation day and search surface to form the contract key.",
+        "If two successful retries share a key, count the one valid observation delivered for that unit.",
+        "Reconcile delivered units against the draft invoice and list incomplete or out-of-scope observations separately."
+      ],
+      "caution": "The fictional contract bills one unit per day, target, surface and term. This is not Apify's billing model.",
+      "headers": [
+        "scenario",
+        "service_key",
+        "successful_attempts",
+        "billable_unit_manual"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "2026-12-01/place-a/map/term-a",
+          "2",
+          "1"
+        ],
+        [
+          "DEMO-P2",
+          "2026-12-01/place-a/map/term-b",
+          "0",
+          "0"
+        ],
+        [
+          "DEMO-P3",
+          "2026-12-01/place-a/map/term-c",
+          "1",
+          "1"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "核对 Naver Place 排名账单，避免重试重复计费",
+      "summary": "使用合同约定的观测单位，而不是执行次数，审核代理商账单。",
+      "steps": [
+        "用结果中的关键词和店铺 ID，加上观测日与搜索界面组成合同键。",
+        "同一键即使成功重试两次，也只算一份已交付的有效观测。",
+        "月末用有效交付清单核对账单草稿，未完成或范围外的观测单独列出。"
+      ],
+      "caution": "虚构合同以日期、目标、界面和词组成一个计费单位；这不是 Apify 的计价规则。",
+      "headers": [
+        "scenario",
+        "service_key",
+        "successful_attempts",
+        "billable_unit_manual"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "2026-12-01/place-a/map/term-a",
+          "2",
+          "1"
+        ],
+        [
+          "DEMO-P2",
+          "2026-12-01/place-a/map/term-b",
+          "0",
+          "0"
+        ],
+        [
+          "DEMO-P3",
+          "2026-12-01/place-a/map/term-c",
+          "1",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-wayfinding-dispatch-audit",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "플레이스 후기에서 길 안내 수정 건만 운영팀에 넘기기",
+      "summary": "층수, 입구, 건물 출입 문제를 나눠 담당 팀이 바로 확인할 수 있게 합니다.",
+      "steps": [
+        "같은 지점 ID의 방문자 후기 텍스트에서 길을 찾는 데 어려웠다는 표현만 골라냅니다.",
+        "현재 지도 안내와 현장 표지판을 대조해 잘못된 정보인지 실제 출입 장애인지 확인합니다.",
+        "정보 오류는 지도 문구 담당에, 출입 문제는 시설 담당에, 위치가 불명한 제보는 증거 대기에 보냅니다."
+      ],
+      "caution": "예시 문구는 가상입니다. 후기에서 개인 이동 경로나 방문자를 식별하지 않습니다.",
+      "headers": [
+        "scenario",
+        "review_signal",
+        "manual_check",
+        "route_to"
+      ],
+      "rows": [
+        [
+          "DEMO-W1",
+          "wrong floor",
+          "map sign wrong",
+          "update_floor_text"
+        ],
+        [
+          "DEMO-W2",
+          "side entrance locked",
+          "sign matches",
+          "verify_building_access"
+        ],
+        [
+          "DEMO-W3",
+          "unclear directions",
+          "unknown location",
+          "collect_more_evidence"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Route Naver Place wayfinding complaints to the right owner",
+      "summary": "Distinguish incorrect directions from a real building-access issue.",
+      "steps": [
+        "For one Place ID, flag visitor-review text that describes trouble finding the entrance or floor.",
+        "Compare current directions with the site signage and check for a real access problem.",
+        "Route bad instructions to listing editors, access issues to facilities, and vague reports to follow-up evidence."
+      ],
+      "caution": "The examples are fictional. Do not reconstruct an individual's route or identify reviewers.",
+      "headers": [
+        "scenario",
+        "review_signal",
+        "manual_check",
+        "route_to"
+      ],
+      "rows": [
+        [
+          "DEMO-W1",
+          "wrong floor",
+          "map sign wrong",
+          "update_floor_text"
+        ],
+        [
+          "DEMO-W2",
+          "side entrance locked",
+          "sign matches",
+          "verify_building_access"
+        ],
+        [
+          "DEMO-W3",
+          "unclear directions",
+          "unknown location",
+          "collect_more_evidence"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "把 Naver Place 找路投诉分派给正确团队",
+      "summary": "区分地图指引错误和实际出入口障碍。",
+      "steps": [
+        "固定店铺 ID，从到访评价中筛出找不到楼层或入口的描述。",
+        "核对当前地图说明和现场标识，再排查通行障碍。",
+        "指引错误交页面负责人，通行障碍交物业，地点不明先补证据。"
+      ],
+      "caution": "示例为虚构；不识别评价人，也不重建个人路线。",
+      "headers": [
+        "scenario",
+        "review_signal",
+        "manual_check",
+        "route_to"
+      ],
+      "rows": [
+        [
+          "DEMO-W1",
+          "wrong floor",
+          "map sign wrong",
+          "update_floor_text"
+        ],
+        [
+          "DEMO-W2",
+          "side entrance locked",
+          "sign matches",
+          "verify_building_access"
+        ],
+        [
+          "DEMO-W3",
+          "unclear directions",
+          "unknown location",
+          "collect_more_evidence"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-shade-reference-photography",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "올리브영 색조 리뷰로 추가 조명 촬영 후보 고르기",
+      "summary": "색상 표현 문제와 배송 불만을 섞지 않고 촬영팀에 넘깁니다.",
+      "steps": [
+        "해당 상품의 후기에서 구매 옵션과 원문을 함께 확인해 같은 색상만 묶습니다.",
+        "조명이나 발색 묘사에 대한 불만을 포장·배송 문제와 분리하고 옵션 누락은 보류합니다.",
+        "근거를 검토한 색상에만 같은 조명과 다른 조명의 촬영 요청을 만듭니다."
+      ],
+      "caution": "후기만으로 실제 발색 편차의 크기나 원인을 확정하지 않습니다. 사진은 그대로 재사용하지 않습니다.",
+      "headers": [
+        "scenario",
+        "purchased_option",
+        "signal",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-O1",
+          "shade_02",
+          "lighting unclear",
+          "test_second_lighting"
+        ],
+        [
+          "DEMO-O2",
+          "shade_02",
+          "package dented",
+          "exclude_from_photo_brief"
+        ],
+        [
+          "DEMO-O3",
+          "unknown",
+          "color differs",
+          "confirm_option"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Use Olive Young shade reviews to brief a second lighting setup",
+      "summary": "Separate color-representation complaints from shipping before planning a reshoot.",
+      "steps": [
+        "Read purchased option and review text together for the exact listing; group only the same shade.",
+        "Separate comments about lighting or appearance from shipping and packaging; hold unknown options.",
+        "For a shade with relevant evidence, request a reference shot under the original and alternative lighting."
+      ],
+      "caution": "Reviews cannot quantify a true color shift or establish its cause; do not republish review photos.",
+      "headers": [
+        "scenario",
+        "purchased_option",
+        "signal",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-O1",
+          "shade_02",
+          "lighting unclear",
+          "test_second_lighting"
+        ],
+        [
+          "DEMO-O2",
+          "shade_02",
+          "package dented",
+          "exclude_from_photo_brief"
+        ],
+        [
+          "DEMO-O3",
+          "unknown",
+          "color differs",
+          "confirm_option"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "用 Olive Young 色号评价决定是否补拍另一种光线",
+      "summary": "把色彩呈现问题与配送问题分开，再交给拍摄团队。",
+      "steps": [
+        "同时查看购买选项和评价原文，只合并同一商品的同一色号。",
+        "区分灯光或显色描述与包装配送，缺失色号先保留待核。",
+        "仅对有相关证据的色号提出原光线和备选光线的补拍任务。"
+      ],
+      "caution": "评价不能量化真实色差或证明原因，也不要直接转载评价照片。",
+      "headers": [
+        "scenario",
+        "purchased_option",
+        "signal",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-O1",
+          "shade_02",
+          "lighting unclear",
+          "test_second_lighting"
+        ],
+        [
+          "DEMO-O2",
+          "shade_02",
+          "package dented",
+          "exclude_from_photo_brief"
+        ],
+        [
+          "DEMO-O3",
+          "unknown",
+          "color differs",
+          "confirm_option"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-repair-part-compatibility-brief",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "블로그·카페 후기에서 교체 부품 호환 확인표 만들기",
+      "summary": "후기 문구를 바로 추천으로 쓰지 않고 모델 세대별 확인 요청을 만듭니다.",
+      "steps": [
+        "제품명에 부품명과 세대명을 넣어 검색하고 제목, 요약, 원문 링크를 모읍니다.",
+        "명시된 세대와 어댑터 필요 여부를 열로 나눈 뒤 제조사 호환표에서 대조합니다.",
+        "제조사 자료와 일치하는 조합만 안내 후보로 두고, 세대가 없거나 충돌하면 보류합니다."
+      ],
+      "caution": "검색 요약은 제조사 보증이 아닙니다. 안전에 중요한 부품은 공식 안내를 따릅니다.",
+      "headers": [
+        "scenario",
+        "public_snippet_signal",
+        "manual_evidence",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "fits v2",
+          "manufacturer chart lists v2",
+          "verify_for_v2_only"
+        ],
+        [
+          "DEMO-R2",
+          "fits",
+          "revision absent",
+          "hold"
+        ],
+        [
+          "DEMO-R3",
+          "needs adapter",
+          "unsupported in manual",
+          "do_not_recommend"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Turn Naver Blog and Cafe repair posts into a compatibility checklist",
+      "summary": "Use public posts to locate compatibility questions, not to certify replacement parts.",
+      "steps": [
+        "Search product, part and revision terms; keep the title, snippet and source link.",
+        "Record the named hardware revision and any adapter separately, then compare with the manufacturer's chart.",
+        "Retain confirmed combinations for editorial review and hold unclear or contradictory ones."
+      ],
+      "caution": "Search snippets are not manufacturer assurances; follow official guidance for safety-critical parts.",
+      "headers": [
+        "scenario",
+        "public_snippet_signal",
+        "manual_evidence",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "fits v2",
+          "manufacturer chart lists v2",
+          "verify_for_v2_only"
+        ],
+        [
+          "DEMO-R2",
+          "fits",
+          "revision absent",
+          "hold"
+        ],
+        [
+          "DEMO-R3",
+          "needs adapter",
+          "unsupported in manual",
+          "do_not_recommend"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "用 Naver 博客与咖啡馆帖子整理配件兼容核对表",
+      "summary": "用帖子发现兼容疑问，而不是直接替读者保证兼容。",
+      "steps": [
+        "用产品名、配件名和版本词搜索，保存标题、摘要及原文链接。",
+        "分列设备版本和是否需要适配器，并与厂商资料核对。",
+        "仅把厂商资料支持的组合交编辑审核，版本不明或互相冲突时暂缓。"
+      ],
+      "caution": "搜索摘要不是厂商承诺；涉及安全的零件以官方指引为准。",
+      "headers": [
+        "scenario",
+        "public_snippet_signal",
+        "manual_evidence",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "fits v2",
+          "manufacturer chart lists v2",
+          "verify_for_v2_only"
+        ],
+        [
+          "DEMO-R2",
+          "fits",
+          "revision absent",
+          "hold"
+        ],
+        [
+          "DEMO-R3",
+          "needs adapter",
+          "unsupported in manual",
+          "do_not_recommend"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-two-camera-reset-reference",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 클립 레퍼런스에서 카메라 세팅을 한 번 줄이는 법",
+      "summary": "촬영 예산표에 바로 쓰도록 첫 장면의 카메라 세팅을 구분합니다.",
+      "steps": [
+        "목표 포맷을 나타내는 키워드로 클립 링크를 모으고 참고할 소수만 플레이어에서 확인합니다.",
+        "첫 4초를 기준으로 고정 앵글 하나인지, 별도 각도가 꼭 필요한지 사람이 체크합니다.",
+        "고정 앵글만으로 메시지가 전달되는 레퍼런스는 한 세팅 촬영안으로 넘기고, 재생 불가 건은 보류합니다."
+      ],
+      "caution": "카메라 세팅은 사람의 판단이며 Actor가 자동 감지하지 않습니다. 원본 영상을 재게시하지 않습니다.",
+      "headers": [
+        "scenario",
+        "reviewed_segment",
+        "setup_manual",
+        "shot_brief"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "0–4s",
+          "one fixed angle",
+          "single_camera"
+        ],
+        [
+          "DEMO-C2",
+          "0–4s",
+          "second angle required",
+          "budget_second_setup"
+        ],
+        [
+          "DEMO-C3",
+          "unavailable",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Use Naver Clip references to remove one camera setup",
+      "summary": "Turn short reference clips into a practical shot-budget decision.",
+      "steps": [
+        "Search for the target format, collect links and watch a small shortlist in the source player.",
+        "For the first four seconds, note manually whether a fixed angle works or a distinct angle is necessary.",
+        "Brief one setup where the message is clear; hold links that cannot be played or assessed."
+      ],
+      "caution": "The Actor does not detect camera setups. Do not republish original clips.",
+      "headers": [
+        "scenario",
+        "reviewed_segment",
+        "setup_manual",
+        "shot_brief"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "0–4s",
+          "one fixed angle",
+          "single_camera"
+        ],
+        [
+          "DEMO-C2",
+          "0–4s",
+          "second angle required",
+          "budget_second_setup"
+        ],
+        [
+          "DEMO-C3",
+          "unavailable",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "用 Naver Clip 参考片减少一个机位",
+      "summary": "把短片参考转成可执行的拍摄预算决定。",
+      "steps": [
+        "搜索目标形式并收集链接，只在原播放器里查看少量候选。",
+        "人工检查前四秒，判断固定机位是否足够，还是必须增加一个角度。",
+        "能用一个机位说明的就按单机位写提案，不能播放或判断的先保留。"
+      ],
+      "caution": "机位判断由人工完成，Actor 不会自动识别；不要转载原视频。",
+      "headers": [
+        "scenario",
+        "reviewed_segment",
+        "setup_manual",
+        "shot_brief"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "0–4s",
+          "one fixed angle",
+          "single_camera"
+        ],
+        [
+          "DEMO-C2",
+          "0–4s",
+          "second angle required",
+          "budget_second_setup"
+        ],
+        [
+          "DEMO-C3",
+          "unavailable",
+          "unknown",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-search-field-visit-call-route",
+    "actor": "naver-place-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-search-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 지도 후보를 현장 방문 예약표로 바꾸기",
+      "summary": "주소가 있다는 이유만으로 현장 조사 일정을 확정하지 않습니다.",
+      "steps": [
+        "목적 지역과 업종을 입력해 상호·주소·공개 전화가 있는 후보를 모읍니다.",
+        "방문 시간 보장이 필요한 경우 직접 예약 여부를 확인하고 예약 불가·전화 누락과 구분합니다.",
+        "확정 슬롯만 이동 일정에 배치하고 도보 접수형과 미확인 후보는 별도 목록에 둡니다."
+      ],
+      "caution": "지도 전화번호가 예약 수락·영업 중이라는 뜻은 아닙니다. Actor는 전화를 걸지 않습니다.",
+      "headers": [
+        "scenario",
+        "public_listing",
+        "manual_check",
+        "field_route"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          "phone_present",
+          "appointment confirmed",
+          "visit_slot"
+        ],
+        [
+          "DEMO-V2",
+          "phone_present",
+          "walk_in_only",
+          "queue_separately"
+        ],
+        [
+          "DEMO-V3",
+          "phone_missing",
+          "confirmation unavailable",
+          "do_not_schedule"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Turn Naver Map leads into an appointment-ready field route",
+      "summary": "A valid address alone is not an appointment or a reliable visit slot.",
+      "steps": [
+        "Search the relevant district and category; keep business names, addresses and public numbers.",
+        "If a fixed slot matters, confirm whether appointments are accepted and separate walk-ins from unknowns.",
+        "Put confirmed visits on the timed route; keep walk-in and unverified candidates on separate lists."
+      ],
+      "caution": "A listed phone number does not establish booking acceptance or opening hours; the Actor makes no calls.",
+      "headers": [
+        "scenario",
+        "public_listing",
+        "manual_check",
+        "field_route"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          "phone_present",
+          "appointment confirmed",
+          "visit_slot"
+        ],
+        [
+          "DEMO-V2",
+          "phone_present",
+          "walk_in_only",
+          "queue_separately"
+        ],
+        [
+          "DEMO-V3",
+          "phone_missing",
+          "confirmation unavailable",
+          "do_not_schedule"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "把 Naver 地图候选整理成已确认的走访路线",
+      "summary": "有地址不代表已预约，也不代表可按时到访。",
+      "steps": [
+        "搜索目标区域和类别，记录商家名、地址与公开电话。",
+        "如需固定时段，人工确认是否可预约，区分现场排队和仍然未知。",
+        "只有已确认时段才排入定时路线，其他候选另列。"
+      ],
+      "caution": "公开电话不证明能预约或正在营业；Actor 不会打电话。",
+      "headers": [
+        "scenario",
+        "public_listing",
+        "manual_check",
+        "field_route"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          "phone_present",
+          "appointment confirmed",
+          "visit_slot"
+        ],
+        [
+          "DEMO-V2",
+          "phone_present",
+          "walk_in_only",
+          "queue_separately"
+        ],
+        [
+          "DEMO-V3",
+          "phone_missing",
+          "confirmation unavailable",
+          "do_not_schedule"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-event-registration-deadline-triage",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 뉴스에서 행사의 접수 마감만 일정으로 옮기기",
+      "summary": "기사 게시일과 행사일, 실제 접수 마감을 명확히 구분합니다.",
+      "steps": [
+        "관심 행사명과 접수 키워드로 기사 제목, 게시일, 원문 링크를 모읍니다.",
+        "주최 측 공식 안내에서 접수 종료 시간과 시간대를 확인하고 기사 날짜와 별도로 저장합니다.",
+        "공식 마감만 일정 후보로 남기며 변경 공지가 있다면 공유 전 최신 안내를 확인합니다."
+      ],
+      "caution": "기사 날짜나 옛 접수 공지는 현재 신청 가능 여부를 보장하지 않습니다.",
+      "headers": [
+        "scenario",
+        "news_publish_day",
+        "manual_registration_deadline",
+        "calendar_action"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "Dec 2",
+          "Dec 10 18:00 KST",
+          "use_official_deadline"
+        ],
+        [
+          "DEMO-N2",
+          "Dec 4",
+          "unknown",
+          "no_calendar_entry"
+        ],
+        [
+          "DEMO-N3",
+          "Dec 6",
+          "moved by organizer",
+          "refresh_before_sharing"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Extract event registration deadlines from Naver News leads",
+      "summary": "Keep article date, event date and confirmed registration cutoff separate.",
+      "steps": [
+        "Search the event name with registration terms; save headline, publish date and original link.",
+        "Use the organizer's official page to check the actual closing time and time zone.",
+        "Put only confirmed cutoffs on the planning sheet and recheck updates before sharing."
+      ],
+      "caution": "An article date or old announcement does not establish that registration is open.",
+      "headers": [
+        "scenario",
+        "news_publish_day",
+        "manual_registration_deadline",
+        "calendar_action"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "Dec 2",
+          "Dec 10 18:00 KST",
+          "use_official_deadline"
+        ],
+        [
+          "DEMO-N2",
+          "Dec 4",
+          "unknown",
+          "no_calendar_entry"
+        ],
+        [
+          "DEMO-N3",
+          "Dec 6",
+          "moved by organizer",
+          "refresh_before_sharing"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "从 Naver 新闻线索中提取活动报名截止时间",
+      "summary": "分开记录文章发布时间、活动日和实际报名截止时间。",
+      "steps": [
+        "用活动名加报名相关词搜索，保存标题、发布日期及原文链接。",
+        "在主办方官方页面核实截止时间和时区，不要沿用新闻日期。",
+        "仅将核实的截止时间加入计划，分享前检查主办方是否更新。"
+      ],
+      "caution": "文章日期或旧公告不能证明当前仍可报名。",
+      "headers": [
+        "scenario",
+        "news_publish_day",
+        "manual_registration_deadline",
+        "calendar_action"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "Dec 2",
+          "Dec 10 18:00 KST",
+          "use_official_deadline"
+        ],
+        [
+          "DEMO-N2",
+          "Dec 4",
+          "unknown",
+          "no_calendar_entry"
+        ],
+        [
+          "DEMO-N3",
+          "Dec 6",
+          "moved by organizer",
+          "refresh_before_sharing"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-ranking-launch-stockroom-do-not-overbuy",
+    "actor": "oliveyoung-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-ranking-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "올리브영 순위가 올라도 바로 발주하지 않는 재고 회의표",
+      "summary": "인기 신호와 내부 재고를 나눠 발주 검토 대상을 고릅니다.",
+      "steps": [
+        "같은 스토어와 카테고리의 랭킹에서 두 관측일의 상품 ID와 순위를 적습니다.",
+        "내부 재고표에서 실제 판매 SKU와 매칭하고 발주점 대비 현재 수량을 별도로 붙입니다.",
+        "순위와 재고 부족이 함께 관측된 경우만 공동 검토로, 순위 없이 재고가 부족한 건은 재고 기준 확인으로 보냅니다."
+      ],
+      "caution": "순위는 판매량이나 미래 수요가 아닙니다. 예시는 내부 재고를 포함해 모두 가상입니다.",
+      "headers": [
+        "scenario",
+        "ranking_signal",
+        "manual_internal_stock",
+        "merchandising_action"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "top10_two_checks",
+          "enough",
+          "no_order"
+        ],
+        [
+          "DEMO-K2",
+          "top10_two_checks",
+          "below_reorder_point",
+          "review_purchase"
+        ],
+        [
+          "DEMO-K3",
+          "rank_not_observed",
+          "below_reorder_point",
+          "separate_stock_decision"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Use Olive Young rank as a purchasing review signal, not an order",
+      "summary": "Combine an external signal with a separately checked internal stock position.",
+      "steps": [
+        "Use the same storefront and category; record product IDs and ranks for two observation dates.",
+        "Match to your own sellable SKU and attach usable stock against its reorder point.",
+        "Send high-ranked low-stock matches to joint review; handle low stock without rank evidence as a separate decision."
+      ],
+      "caution": "Rank is neither sales volume nor a forecast. Every example, including internal stock, is fictional.",
+      "headers": [
+        "scenario",
+        "ranking_signal",
+        "manual_internal_stock",
+        "merchandising_action"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "top10_two_checks",
+          "enough",
+          "no_order"
+        ],
+        [
+          "DEMO-K2",
+          "top10_two_checks",
+          "below_reorder_point",
+          "review_purchase"
+        ],
+        [
+          "DEMO-K3",
+          "rank_not_observed",
+          "below_reorder_point",
+          "separate_stock_decision"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "Olive Young 排名上涨时，先核对库存再决定采购",
+      "summary": "把外部热度信号和内部可售库存分开。",
+      "steps": [
+        "固定同一站点和品类，记录两次观测的商品 ID 与排名。",
+        "匹配内部可销售 SKU，另列有效库存与其补货线。",
+        "排名靠前且库存不足的才一并评估；无排名证据的缺货问题单独处理。"
+      ],
+      "caution": "排名不等于销量或未来需求；示例中的库存也均为虚构。",
+      "headers": [
+        "scenario",
+        "ranking_signal",
+        "manual_internal_stock",
+        "merchandising_action"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "top10_two_checks",
+          "enough",
+          "no_order"
+        ],
+        [
+          "DEMO-K2",
+          "top10_two_checks",
+          "below_reorder_point",
+          "review_purchase"
+        ],
+        [
+          "DEMO-K3",
+          "rank_not_observed",
+          "below_reorder_point",
+          "separate_stock_decision"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-export-client-identifier-redaction",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 쇼핑 경쟁표를 외부 공유용과 내부 검토용으로 나누기",
+      "summary": "고객에게 보낼 경쟁 스크린샷 대신 공개 필드만 담은 별도 표를 만듭니다.",
+      "steps": [
+        "검색 결과의 상품명·공개 상품 링크·관측 순위를 공개 기준 열로 둡니다.",
+        "아직 공개하지 않은 캠페인명과 내부 메모는 별도 작업표에서만 해당 행에 연결합니다.",
+        "공유용 새 사본에서 내부 열과 메모를 제외한 뒤 수신자가 이 사본만 볼 수 있는지 확인합니다."
+      ],
+      "caution": "공용 링크를 만들기 전에 사용 범위를 확인합니다. CSV 공개 필드라고 해서 무조건 재배포가 허용되지는 않습니다.",
+      "headers": [
+        "scenario",
+        "requested_detail",
+        "release_scope",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-X1",
+          "public product link",
+          "client appendix",
+          "include_public_only"
+        ],
+        [
+          "DEMO-X2",
+          "internal launch alias",
+          "agency internal",
+          "omit_from_external"
+        ],
+        [
+          "DEMO-X3",
+          "campaign memo",
+          "unreviewed",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Split a Naver Shopping research sheet before client sharing",
+      "summary": "Create a clean client export rather than forwarding your working spreadsheet.",
+      "steps": [
+        "Use public product names, listing links and observed ranks as the candidate shareable columns.",
+        "Join internal campaign aliases and launch notes only in a separate working sheet.",
+        "Create a fresh external copy, remove internal columns and notes, and verify the recipient can access only that copy."
+      ],
+      "caution": "Check permission before sharing. Public visibility of a field does not grant automatic redistribution rights.",
+      "headers": [
+        "scenario",
+        "requested_detail",
+        "release_scope",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-X1",
+          "public product link",
+          "client appendix",
+          "include_public_only"
+        ],
+        [
+          "DEMO-X2",
+          "internal launch alias",
+          "agency internal",
+          "omit_from_external"
+        ],
+        [
+          "DEMO-X3",
+          "campaign memo",
+          "unreviewed",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "分享 Naver 购物对比表前，拆分客户版与内部版",
+      "summary": "交付干净的客户表，而不是转发正在编辑的原工作簿。",
+      "steps": [
+        "把公开商品名、商品链接和观测排名列为对外候选字段。",
+        "未发布的活动名和内部备注只在单独工作表里关联。",
+        "另建外部副本，排除内部列和批注，确认接收者只能访问副本。"
+      ],
+      "caution": "分享前检查用途是否被允许；字段公开并不意味着可任意再分发。",
+      "headers": [
+        "scenario",
+        "requested_detail",
+        "release_scope",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-X1",
+          "public product link",
+          "client appendix",
+          "include_public_only"
+        ],
+        [
+          "DEMO-X2",
+          "internal launch alias",
+          "agency internal",
+          "omit_from_external"
+        ],
+        [
+          "DEMO-X3",
+          "campaign memo",
+          "unreviewed",
+          "hold"
+        ]
+      ]
+    }
+  }
+]

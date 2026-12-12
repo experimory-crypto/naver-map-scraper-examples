@@ -1,0 +1,4 @@
+﻿scenario,public_snippet_signal,manual_evidence,action
+DEMO-R1,fits v2,manufacturer chart lists v2,verify_for_v2_only
+DEMO-R2,fits,revision absent,hold
+DEMO-R3,needs adapter,unsupported in manual,do_not_recommend
