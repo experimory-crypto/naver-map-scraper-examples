@@ -1,0 +1,4 @@
+﻿sample,naver_free_return_flag,seller_reason_scope_checked,opened_sample_eligible,trial_decision
+DEMO-R1,true,defect_only,no,budget_return
+DEMO-R2,true,change_of_mind,unknown,ask_before_purchase
+DEMO-R3,unknown,change_of_mind,yes,confirm_fee

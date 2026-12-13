@@ -1,0 +1,4 @@
+﻿sample,reviewedProductId,instruction_location,explicit_language_gap,owner
+DEMO-L1,DEMO-ITEM,in_box_leaflet,yes,packaging_translation
+DEMO-L2,DEMO-ITEM,website,yes,localization_team
+DEMO-L3,DEMO-SET,unspecified,unknown,hold_for_scope

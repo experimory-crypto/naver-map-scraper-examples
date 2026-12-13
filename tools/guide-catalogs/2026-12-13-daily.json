@@ -1,0 +1,1294 @@
+[
+  {
+    "slug": "naver-shopping-free-return-demo-kit",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "검수용 샘플 개봉 전에 네이버 무료반품 표시 검증하기",
+      "summary": "샘플을 열어 본 뒤 반품할 수 있는지 확인해 검수 예산을 잡습니다.",
+      "steps": [
+        "같은 검색어에서 후보 상품의 url, name, storeName, isFreeReturn을 뽑고 실제 결제할 옵션을 따로 기록합니다.",
+        "상품 페이지에서 변심과 하자 반품을 나누고 개봉한 샘플에 적용되는 조건과 왕복 비용을 확인합니다.",
+        "하자만 무료인 후보는 반품비를 예산에 넣고, 개봉 조건이 비어 있는 후보는 구매 판단에서 보류합니다."
+      ],
+      "caution": "isFreeReturn은 표시 신호입니다. 변심·개봉 반품이나 특정 구매자의 혜택을 보장하지 않습니다.",
+      "headers": [
+        "sample",
+        "naver_free_return_flag",
+        "seller_reason_scope_checked",
+        "opened_sample_eligible",
+        "trial_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "true",
+          "defect_only",
+          "no",
+          "budget_return"
+        ],
+        [
+          "DEMO-R2",
+          "true",
+          "change_of_mind",
+          "unknown",
+          "ask_before_purchase"
+        ],
+        [
+          "DEMO-R3",
+          "unknown",
+          "change_of_mind",
+          "yes",
+          "confirm_fee"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Check free returns before opening a Naver trial sample",
+      "summary": "Decide whether to budget for sending an opened evaluation sample back.",
+      "steps": [
+        "Export url, name, storeName and isFreeReturn for the shortlist, then write down the exact option you intend to order.",
+        "On the listing, separate faults from change-of-mind returns and check opened-item exclusions and round-trip fees.",
+        "Budget a return for defect-only offers and hold any item whose open-box terms are unclear before ordering."
+      ],
+      "caution": "isFreeReturn is a listing signal, not proof of change-of-mind, opened-item or account-specific eligibility.",
+      "headers": [
+        "sample",
+        "naver_free_return_flag",
+        "seller_reason_scope_checked",
+        "opened_sample_eligible",
+        "trial_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "true",
+          "defect_only",
+          "no",
+          "budget_return"
+        ],
+        [
+          "DEMO-R2",
+          "true",
+          "change_of_mind",
+          "unknown",
+          "ask_before_purchase"
+        ],
+        [
+          "DEMO-R3",
+          "unknown",
+          "change_of_mind",
+          "yes",
+          "confirm_fee"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "开封验货前核对 Naver 样品的免费退货条件",
+      "summary": "先弄清样品开封后能否退货，再编制验货预算。",
+      "steps": [
+        "导出候选的 url、name、storeName 和 isFreeReturn，另记准备下单的具体选项。",
+        "在商品页区分质量问题和无理由退货，核对开封限制与往返运费。",
+        "只有质量问题免费退货的样品应预留运费；开封规则不明的先不下单。"
+      ],
+      "caution": "isFreeReturn 只是页面信号，不保证开封、无理由或特定账号可免费退货。",
+      "headers": [
+        "sample",
+        "naver_free_return_flag",
+        "seller_reason_scope_checked",
+        "opened_sample_eligible",
+        "trial_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "true",
+          "defect_only",
+          "no",
+          "budget_return"
+        ],
+        [
+          "DEMO-R2",
+          "true",
+          "change_of_mind",
+          "unknown",
+          "ask_before_purchase"
+        ],
+        [
+          "DEMO-R3",
+          "unknown",
+          "change_of_mind",
+          "yes",
+          "confirm_fee"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-label-correction-log",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "플레이스 상호 변경 요청을 순위 정정과 분리하기",
+      "summary": "이미 보낸 보고서를 고칠 때 이름과 순위의 수정 사유를 구분합니다.",
+      "steps": [
+        "같은 키워드와 위치·검색 화면에서 보고서 원본의 placeId, placeName, rank, scrapedAt을 보존합니다.",
+        "새 관측의 placeId를 먼저 대조하고 지도 원문에서 상호를 확인합니다. 같은 이름의 다른 ID는 따로 둡니다.",
+        "ID가 같고 순위가 그대로라면 상호만 정정 주석으로 추가합니다. 발송본은 덮어쓰지 말고 수정 버전을 붙입니다."
+      ],
+      "caution": "새 이름은 새 매장이나 순위 이동의 증거가 아닙니다. 보고서 배포 권한과 원본 이용 범위는 별도입니다.",
+      "headers": [
+        "snapshot",
+        "placeId",
+        "placeName",
+        "rank",
+        "report_action"
+      ],
+      "rows": [
+        [
+          "DEMO-T1",
+          "DEMO-P1",
+          "Studio A",
+          "4",
+          "keep_original_snapshot"
+        ],
+        [
+          "DEMO-T2",
+          "DEMO-P1",
+          "Studio A Annex",
+          "4",
+          "verify_name_then_annotate"
+        ],
+        [
+          "DEMO-T2",
+          "DEMO-P2",
+          "Studio A",
+          "9",
+          "separate_entity"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Correct a Place name without rewriting the rank",
+      "summary": "Keep label corrections separate from ranking corrections in a delivered report.",
+      "steps": [
+        "Preserve placeId, placeName, rank and scrapedAt from the report's original keyword, location and search surface.",
+        "Compare the ID first, then check the new label on Maps. Keep a same-name result with a different ID separate.",
+        "If the ID and rank are unchanged, annotate only the verified name. Retain the delivered original and attach a revision."
+      ],
+      "caution": "A new label is not proof of a new store or rank movement. Check reporting and data-use rights separately.",
+      "headers": [
+        "snapshot",
+        "placeId",
+        "placeName",
+        "rank",
+        "report_action"
+      ],
+      "rows": [
+        [
+          "DEMO-T1",
+          "DEMO-P1",
+          "Studio A",
+          "4",
+          "keep_original_snapshot"
+        ],
+        [
+          "DEMO-T2",
+          "DEMO-P1",
+          "Studio A Annex",
+          "4",
+          "verify_name_then_annotate"
+        ],
+        [
+          "DEMO-T2",
+          "DEMO-P2",
+          "Studio A",
+          "9",
+          "separate_entity"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "更正门店名称而不改写 Naver Place 排名",
+      "summary": "在已发报告中区分名称更正和排名更正。",
+      "steps": [
+        "按原关键词、位置和搜索入口保存 placeId、placeName、rank 与 scrapedAt。",
+        "先核对新记录的 placeId，再到地图确认名称；同名不同 ID 另列。",
+        "若同一 ID 的排名未变，只标注核实后的名称；保留已发报告，另附修订版。"
+      ],
+      "caution": "名称变化不能证明新开店或排名变化；报告分发和数据使用权限另行核对。",
+      "headers": [
+        "snapshot",
+        "placeId",
+        "placeName",
+        "rank",
+        "report_action"
+      ],
+      "rows": [
+        [
+          "DEMO-T1",
+          "DEMO-P1",
+          "Studio A",
+          "4",
+          "keep_original_snapshot"
+        ],
+        [
+          "DEMO-T2",
+          "DEMO-P1",
+          "Studio A Annex",
+          "4",
+          "verify_name_then_annotate"
+        ],
+        [
+          "DEMO-T2",
+          "DEMO-P2",
+          "Studio A",
+          "9",
+          "separate_entity"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-queue-stage-staffing",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "리뷰 속 25분 대기를 입장과 주방 문제로 나누기",
+      "summary": "같은 대기 시간이라도 매니저가 점검할 운영 구간을 다르게 지정합니다.",
+      "steps": [
+        "대상 지점의 방문자 리뷰를 뽑아 reviewId, text, visitedAt을 보관하고 방문일이 없으면 미상으로 둡니다.",
+        "원문에 적힌 시작과 끝을 찾아 입장 전 대기, 주문 후 대기, 구간 불명으로 나눕니다. 시간은 숫자가 명시된 경우만 옮깁니다.",
+        "입장 대기는 현장 접수 기록, 주문 후 대기는 주문표와 주방 기록으로 확인합니다. 구간을 섞어 평균 내지 않습니다."
+      ],
+      "caution": "리뷰는 자발적 경험담입니다. 표본 평균을 매장 대기 시간이나 인력 부족의 증거로 쓰지 않습니다.",
+      "headers": [
+        "sample_review",
+        "reported_stage",
+        "reported_minutes",
+        "timing_basis",
+        "manager_action"
+      ],
+      "rows": [
+        [
+          "DEMO-Q1",
+          "waiting_to_be_seated",
+          "25",
+          "explicit",
+          "check_door_queue"
+        ],
+        [
+          "DEMO-Q2",
+          "order_to_food",
+          "25",
+          "explicit",
+          "check_kitchen_handoff"
+        ],
+        [
+          "DEMO-Q3",
+          "unknown",
+          "",
+          "vague",
+          "do_not_time"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Route a 25-minute review complaint to the right queue",
+      "summary": "A wait at the door and a wait after ordering need different staffing checks.",
+      "steps": [
+        "Export visitor reviews for the exact branch; keep reviewId, text and visitedAt, leaving the visit time unknown where missing.",
+        "Tag door-to-seat, order-to-food or unclear from the words used. Record minutes only when explicitly stated.",
+        "Check host records for door waits and kitchen tickets for order waits. Do not average the two stages together."
+      ],
+      "caution": "Voluntary reviews cannot establish actual queue averages or prove understaffing.",
+      "headers": [
+        "sample_review",
+        "reported_stage",
+        "reported_minutes",
+        "timing_basis",
+        "manager_action"
+      ],
+      "rows": [
+        [
+          "DEMO-Q1",
+          "waiting_to_be_seated",
+          "25",
+          "explicit",
+          "check_door_queue"
+        ],
+        [
+          "DEMO-Q2",
+          "order_to_food",
+          "25",
+          "explicit",
+          "check_kitchen_handoff"
+        ],
+        [
+          "DEMO-Q3",
+          "unknown",
+          "",
+          "vague",
+          "do_not_time"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "把评论中的等候 25 分钟分到正确流程",
+      "summary": "门口排队和下单后等餐需要检查不同的岗位。",
+      "steps": [
+        "导出指定分店的到访评论，保留 reviewId、text、visitedAt；到访日期缺失就留空。",
+        "根据原句区分门口到入座、下单到上菜或阶段不明；只记录明确写出的分钟数。",
+        "门口排队查迎宾记录，下单后等待查厨房工单，不把两个阶段混算平均值。"
+      ],
+      "caution": "自愿评论不代表真实平均等候时间，也不能证明人手不足。",
+      "headers": [
+        "sample_review",
+        "reported_stage",
+        "reported_minutes",
+        "timing_basis",
+        "manager_action"
+      ],
+      "rows": [
+        [
+          "DEMO-Q1",
+          "waiting_to_be_seated",
+          "25",
+          "explicit",
+          "check_door_queue"
+        ],
+        [
+          "DEMO-Q2",
+          "order_to_food",
+          "25",
+          "explicit",
+          "check_kitchen_handoff"
+        ],
+        [
+          "DEMO-Q3",
+          "unknown",
+          "",
+          "vague",
+          "do_not_time"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-leaflet-language-handoff",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "올리브영 리뷰에서 설명서와 상품 페이지 번역 요청 나누기",
+      "summary": "언어 불편을 어디에서 고쳐야 하는지 원문과 상품 옵션을 기준으로 넘깁니다.",
+      "steps": [
+        "리뷰를 받아 reviewId, reviewedProductId, text를 보존하고 같은 용량·구성에 달린 글인지 확인합니다.",
+        "상자 속 설명서, 제품 라벨, 온라인 페이지를 원문이 지목한 경우만 구분합니다. 리뷰 작성 언어로 부족한 안내 언어를 추정하지 않습니다.",
+        "설명서는 포장팀, 온라인 문구는 현지화팀에 넘기고 어느 쪽인지 모르면 범위를 먼저 확인합니다."
+      ],
+      "caution": "한 리뷰로 전체 지역 패키지의 언어 구성이나 규정 부적합 여부를 단정할 수 없습니다.",
+      "headers": [
+        "sample",
+        "reviewedProductId",
+        "instruction_location",
+        "explicit_language_gap",
+        "owner"
+      ],
+      "rows": [
+        [
+          "DEMO-L1",
+          "DEMO-ITEM",
+          "in_box_leaflet",
+          "yes",
+          "packaging_translation"
+        ],
+        [
+          "DEMO-L2",
+          "DEMO-ITEM",
+          "website",
+          "yes",
+          "localization_team"
+        ],
+        [
+          "DEMO-L3",
+          "DEMO-SET",
+          "unspecified",
+          "unknown",
+          "hold_for_scope"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Send Olive Young instruction-language fixes to the right team",
+      "summary": "Distinguish a missing translated leaflet from a missing online instruction.",
+      "steps": [
+        "Keep reviewId, reviewedProductId and text. Check the review belongs to the same size and set as the product under review.",
+        "Tag an in-box leaflet, label or webpage only when named. Do not infer the missing instruction language from the review's language.",
+        "Route leaflet fixes to packaging and webpage fixes to localization. Hold ambiguous cases for a scope check."
+      ],
+      "caution": "An individual review does not establish the packaging language for a region or a compliance failure.",
+      "headers": [
+        "sample",
+        "reviewedProductId",
+        "instruction_location",
+        "explicit_language_gap",
+        "owner"
+      ],
+      "rows": [
+        [
+          "DEMO-L1",
+          "DEMO-ITEM",
+          "in_box_leaflet",
+          "yes",
+          "packaging_translation"
+        ],
+        [
+          "DEMO-L2",
+          "DEMO-ITEM",
+          "website",
+          "yes",
+          "localization_team"
+        ],
+        [
+          "DEMO-L3",
+          "DEMO-SET",
+          "unspecified",
+          "unknown",
+          "hold_for_scope"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "将 Olive Young 说明语言问题分给正确团队",
+      "summary": "区分包装内说明书缺少翻译与线上页面缺少说明。",
+      "steps": [
+        "保留 reviewId、reviewedProductId 和 text，核对评论对应的容量和套装。",
+        "仅在原文点名时标注盒内说明、标签或网页；不要按评论所用语言猜缺少哪种说明。",
+        "纸质说明给包装组，网页给本地化组；位置不清的先核实。"
+      ],
+      "caution": "单条评论不能证明某地区所有包装的语言配置或合规问题。",
+      "headers": [
+        "sample",
+        "reviewedProductId",
+        "instruction_location",
+        "explicit_language_gap",
+        "owner"
+      ],
+      "rows": [
+        [
+          "DEMO-L1",
+          "DEMO-ITEM",
+          "in_box_leaflet",
+          "yes",
+          "packaging_translation"
+        ],
+        [
+          "DEMO-L2",
+          "DEMO-ITEM",
+          "website",
+          "yes",
+          "localization_team"
+        ],
+        [
+          "DEMO-L3",
+          "DEMO-SET",
+          "unspecified",
+          "unknown",
+          "hold_for_scope"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-tutorial-app-version-routing",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 블로그·카페 튜토리얼을 앱 버전별로 분류하기",
+      "summary": "고객지원 답변에서 검색 상위의 구버전 화면을 최신 안내로 보내지 않습니다.",
+      "steps": [
+        "제품명과 버튼명을 같이 검색하고 summary, 링크, publishedAt 및 publishedAtPrecision을 남깁니다.",
+        "원문 화면이나 본문의 앱 버전 표기를 직접 확인해 지원 중인 버전과 대조합니다.",
+        "일치한 문서의 단계도 현재 앱에서 다시 확인하고, 구버전은 별도 표시하고 버전 불명 링크는 보내지 않습니다."
+      ],
+      "caution": "최근에 게시·검색된 글도 옛날 화면을 담을 수 있습니다. 접근 불가나 스니펫만 있는 글은 확인되지 않은 상태입니다.",
+      "headers": [
+        "sample",
+        "search_date_precision",
+        "visible_app_version_manual",
+        "matches_supported_build",
+        "support_action"
+      ],
+      "rows": [
+        [
+          "DEMO-U1",
+          "day",
+          "4.2",
+          "yes",
+          "review_current_steps"
+        ],
+        [
+          "DEMO-U2",
+          "day",
+          "3.8",
+          "no",
+          "mark_legacy"
+        ],
+        [
+          "DEMO-U3",
+          "month",
+          "unknown",
+          "unknown",
+          "hold_link"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Screen Naver tutorials for the app version they show",
+      "summary": "Keep a top-ranked legacy screenshot out of a current support reply.",
+      "steps": [
+        "Search for the product and button label together. Save the link, summary, publishedAt and publishedAtPrecision.",
+        "Open the source and look for a visible build or version in the screenshots or text. Compare it with the supported version.",
+        "Retest matching instructions in the current app. Label legacy guides and hold links with an unknown version."
+      ],
+      "caution": "A recent post can show an older screen. A blocked source or a search snippet alone is unverified.",
+      "headers": [
+        "sample",
+        "search_date_precision",
+        "visible_app_version_manual",
+        "matches_supported_build",
+        "support_action"
+      ],
+      "rows": [
+        [
+          "DEMO-U1",
+          "day",
+          "4.2",
+          "yes",
+          "review_current_steps"
+        ],
+        [
+          "DEMO-U2",
+          "day",
+          "3.8",
+          "no",
+          "mark_legacy"
+        ],
+        [
+          "DEMO-U3",
+          "month",
+          "unknown",
+          "unknown",
+          "hold_link"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "按应用版本筛选 Naver 博客和论坛教程",
+      "summary": "避免客服把排名靠前的旧版截图当成当前指引。",
+      "steps": [
+        "同时搜索产品名和按钮名，保存链接、summary、publishedAt 与 publishedAtPrecision。",
+        "打开原文，在截图或正文找明确标注的版本，再与当前支持版本核对。",
+        "版本相符的步骤仍在当前应用试一遍；旧版单列，版本不明的链接先不发。"
+      ],
+      "caution": "新发文章也可能用旧版截图；原文不可访问或只有摘要都算未核实。",
+      "headers": [
+        "sample",
+        "search_date_precision",
+        "visible_app_version_manual",
+        "matches_supported_build",
+        "support_action"
+      ],
+      "rows": [
+        [
+          "DEMO-U1",
+          "day",
+          "4.2",
+          "yes",
+          "review_current_steps"
+        ],
+        [
+          "DEMO-U2",
+          "day",
+          "3.8",
+          "no",
+          "mark_legacy"
+        ],
+        [
+          "DEMO-U3",
+          "month",
+          "unknown",
+          "unknown",
+          "hold_link"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-caption-safe-area-storyboard",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 클립에서 자막이 버튼에 가리는 컷 찾아 고치기",
+      "summary": "참고 영상의 해상도와 실제 플레이어 가림을 분리해서 촬영 콘티를 수정합니다.",
+      "steps": [
+        "원본 클립을 clipUrl로 하나씩 불러와 width·height가 실제로 반환된 경우에만 화면 비율을 기록합니다.",
+        "휴대폰에서 원문을 보고 중요한 자막이 오른쪽 버튼이나 하단 정보와 겹치는 시점을 수동으로 적습니다.",
+        "가린 자막만 콘티에서 이동하고 게시 전 테스트 영상에서 다시 확인합니다. 재생하지 못한 참고 영상은 보류합니다."
+      ],
+      "caution": "해상도는 자막 위치·전사·안전 영역이나 영상 재사용 권리를 알려주지 않습니다.",
+      "headers": [
+        "reference",
+        "width",
+        "height",
+        "tracked_caption_issue_manual",
+        "storyboard_change"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "1080",
+          "1920",
+          "bottom_hidden",
+          "raise_price_label"
+        ],
+        [
+          "DEMO-C2",
+          "1080",
+          "1920",
+          "right_icons_overlap",
+          "move_caption_left"
+        ],
+        [
+          "DEMO-C3",
+          "",
+          "",
+          "unviewed",
+          "hold_reference"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Move Clip storyboard captions away from player controls",
+      "summary": "Use reference dimensions and a phone playback check to find obscured labels.",
+      "steps": [
+        "Look up each known clip with clipUrl. Record width and height only when the Actor returns them.",
+        "Open the original on a phone and manually note where key text overlaps right-side buttons or the bottom overlay.",
+        "Move only affected storyboard labels and recheck in a test preview before posting. Hold clips you couldn't play."
+      ],
+      "caution": "Dimensions don't provide caption coordinates, a transcript, a universal safe area or reuse rights.",
+      "headers": [
+        "reference",
+        "width",
+        "height",
+        "tracked_caption_issue_manual",
+        "storyboard_change"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "1080",
+          "1920",
+          "bottom_hidden",
+          "raise_price_label"
+        ],
+        [
+          "DEMO-C2",
+          "1080",
+          "1920",
+          "right_icons_overlap",
+          "move_caption_left"
+        ],
+        [
+          "DEMO-C3",
+          "",
+          "",
+          "unviewed",
+          "hold_reference"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "调整 Clip 分镜字幕，避免被播放器按钮遮挡",
+      "summary": "把分辨率与手机实际播放时的遮挡情况分开检查。",
+      "steps": [
+        "逐条用 clipUrl 查原视频，仅在返回 width 和 height 时记录画面尺寸。",
+        "在手机打开原片，手工记下重要字幕被右侧按钮或底部信息遮住的时段。",
+        "在分镜里移动有问题的字幕，发布前通过预览复查；不能播放的素材先搁置。"
+      ],
+      "caution": "分辨率不能证明字幕坐标、文字稿、安全区或内容复用权。",
+      "headers": [
+        "reference",
+        "width",
+        "height",
+        "tracked_caption_issue_manual",
+        "storyboard_change"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "1080",
+          "1920",
+          "bottom_hidden",
+          "raise_price_label"
+        ],
+        [
+          "DEMO-C2",
+          "1080",
+          "1920",
+          "right_icons_overlap",
+          "move_caption_left"
+        ],
+        [
+          "DEMO-C3",
+          "",
+          "",
+          "unviewed",
+          "hold_reference"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-catalog-volume-quote-price-break",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 카탈로그 낱개 가격과 30개 견적을 분리하기",
+      "summary": "판매처를 찾는 데 공개 가격을 쓰고 실제 발주는 같은 수량의 견적으로 비교합니다.",
+      "steps": [
+        "정확한 catalogUrls로 수집하고 RUN_SUMMARY를 확인한 뒤 판매처, 상품명, price를 낱개 관측값으로 따로 남깁니다.",
+        "같은 규격 30개 조건에서 최소 수량, 단가, 세금, 배송을 공급처의 견적서나 공개 약관으로 확인해 수동 열에 기록합니다.",
+        "30개 견적의 조건이 맞는 공급처만 비교하고, 최소 주문이 50개인 곳은 30개 비교표에서 제외합니다."
+      ],
+      "caution": "액터는 계정별 가격이나 대량 견적을 발행하지 않습니다. 공개 단가에 수량을 곱해 확정 발주 비용으로 쓰지 않습니다.",
+      "headers": [
+        "supplier",
+        "public_single_unit_krw",
+        "manual_quote_qty",
+        "manual_quote_unit_krw",
+        "scope",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          "10000",
+          "30",
+          "9000",
+          "same_pack_tax_confirmed",
+          "compare_quotes"
+        ],
+        [
+          "DEMO-V2",
+          "9800",
+          "50",
+          "8000",
+          "moq_above_30",
+          "exclude_at_30"
+        ],
+        [
+          "DEMO-V3",
+          "9300",
+          "",
+          "",
+          "no_written_quote",
+          "request_quote"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Keep Naver catalog unit prices separate from 30-item quotes",
+      "summary": "Discover vendors from listing prices, then compare actual quotes at a common quantity.",
+      "steps": [
+        "Collect the exact catalogUrls and inspect RUN_SUMMARY; keep vendor, title and price as observed listing signals.",
+        "Manually capture a written or published quote for 30 matching units, including minimum quantity, unit price, tax and delivery.",
+        "Compare only applicable 30-unit quotes. Exclude a quote with a 50-unit minimum from that comparison."
+      ],
+      "caution": "The Actor doesn't issue bulk quotes or account-specific prices. A listing price times quantity is not a confirmed order cost.",
+      "headers": [
+        "supplier",
+        "public_single_unit_krw",
+        "manual_quote_qty",
+        "manual_quote_unit_krw",
+        "scope",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          "10000",
+          "30",
+          "9000",
+          "same_pack_tax_confirmed",
+          "compare_quotes"
+        ],
+        [
+          "DEMO-V2",
+          "9800",
+          "50",
+          "8000",
+          "moq_above_30",
+          "exclude_at_30"
+        ],
+        [
+          "DEMO-V3",
+          "9300",
+          "",
+          "",
+          "no_written_quote",
+          "request_quote"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "分开记录 Naver 目录零售价与 30 件报价",
+      "summary": "用公开标价找供货商，再以同数量的实际报价做采购对比。",
+      "steps": [
+        "按准确的 catalogUrls 采集并检查 RUN_SUMMARY，将店铺、标题、price 记为页面观测值。",
+        "通过书面或公开报价人工核对同一规格 30 件的最小起订量、单价、税费和运费。",
+        "只比较适用于 30 件的报价；最低 50 件的供应商不参加该数量的比较。"
+      ],
+      "caution": "Actor 不提供批量或账户专属报价；标价乘数量不是确认的采购总价。",
+      "headers": [
+        "supplier",
+        "public_single_unit_krw",
+        "manual_quote_qty",
+        "manual_quote_unit_krw",
+        "scope",
+        "handoff"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          "10000",
+          "30",
+          "9000",
+          "same_pack_tax_confirmed",
+          "compare_quotes"
+        ],
+        [
+          "DEMO-V2",
+          "9800",
+          "50",
+          "8000",
+          "moq_above_30",
+          "exclude_at_30"
+        ],
+        [
+          "DEMO-V3",
+          "9300",
+          "",
+          "",
+          "no_written_quote",
+          "request_quote"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-policy-stage-approval-gate",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 뉴스에서 정책 검토안과 시행을 나눠 업무 배정하기",
+      "summary": "같은 정책이 기사에 여러 번 나올 때 당장 바꿀 일과 지켜볼 일을 구분합니다.",
+      "steps": [
+        "정책명과 담당 기관으로 검색해 기사 url, pressName, articleId를 보관합니다. 전문을 요청했다면 contentStatus도 확인합니다.",
+        "기관의 원문에서 의견수렴, 확정됐지만 미시행, 시행 중을 구분해 시행일과 적용 대상을 수동 기록합니다.",
+        "의견수렴은 관찰, 미래 시행은 점검 예정, 시행 중은 담당자의 적용 검토로 넘깁니다."
+      ],
+      "caution": "기사 제목이나 dateFrom이 법적 시행일을 나타내지 않습니다. 관할 기관 원문과 적용 범위를 별도로 확인합니다.",
+      "headers": [
+        "sample",
+        "article_wording",
+        "official_stage_manual",
+        "effective_date_manual",
+        "brief_action"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "proposal",
+          "consultation",
+          "",
+          "monitor"
+        ],
+        [
+          "DEMO-N2",
+          "approved",
+          "adopted_not_effective",
+          "2027-02-01",
+          "set_future_review"
+        ],
+        [
+          "DEMO-N3",
+          "takes_effect",
+          "effective",
+          "2026-12-01",
+          "route_for_compliance_review"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Keep proposed and effective policies separate in a Naver News brief",
+      "summary": "Prevent a proposal headline from triggering an immediate operational change.",
+      "steps": [
+        "Search the policy and issuing authority, retaining url, pressName and articleId. Check contentStatus if full text was requested.",
+        "Read the issuing authority's document and manually record consultation, adopted-not-effective or effective, plus date and scope.",
+        "Monitor consultation, schedule future review for adopted changes, and route effective items to the accountable owner."
+      ],
+      "caution": "A headline or dateFrom does not identify the legal effective date. Verify the authority's original and scope.",
+      "headers": [
+        "sample",
+        "article_wording",
+        "official_stage_manual",
+        "effective_date_manual",
+        "brief_action"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "proposal",
+          "consultation",
+          "",
+          "monitor"
+        ],
+        [
+          "DEMO-N2",
+          "approved",
+          "adopted_not_effective",
+          "2027-02-01",
+          "set_future_review"
+        ],
+        [
+          "DEMO-N3",
+          "takes_effect",
+          "effective",
+          "2026-12-01",
+          "route_for_compliance_review"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "在 Naver 新闻简报中区分拟议政策与已生效政策",
+      "summary": "不要因一条提案标题就立刻调整运营流程。",
+      "steps": [
+        "按政策名和发布机构搜索，保留 url、pressName 和 articleId；请求全文时检查 contentStatus。",
+        "读主管机构原文，人工记下征求意见、已通过未生效或已生效，并记日期及范围。",
+        "提案持续观察，未来生效的安排复查，已生效的交负责人评估适用性。"
+      ],
+      "caution": "标题和 dateFrom 都不是法定生效日；请核对主管机构原文和适用范围。",
+      "headers": [
+        "sample",
+        "article_wording",
+        "official_stage_manual",
+        "effective_date_manual",
+        "brief_action"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "proposal",
+          "consultation",
+          "",
+          "monitor"
+        ],
+        [
+          "DEMO-N2",
+          "approved",
+          "adopted_not_effective",
+          "2027-02-01",
+          "set_future_review"
+        ],
+        [
+          "DEMO-N3",
+          "takes_effect",
+          "effective",
+          "2026-12-01",
+          "route_for_compliance_review"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-search-repair-intake-mode",
+    "actor": "naver-place-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-search-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 지도 수리 후보를 출장 수리와 매장 접수로 나누기",
+      "summary": "지도에 같은 업종으로 분류된 업체를 서비스 운영 방식에 따라 배정합니다.",
+      "steps": [
+        "지역과 수리 품목으로 queries 검색을 하고 name, category, url로 점포 목록을 만듭니다.",
+        "원문 안내에서 고객이 매장에 맡겨야 하는지, 현장 방문 예약을 받는지 확인하고 대상 지역과 품목을 적습니다.",
+        "현장 접수가 확인된 업체만 방문 작업 후보에 넣고, 매장 접수와 불명 업체는 별도 표로 보냅니다."
+      ],
+      "caution": "카테고리나 지도 기능 표시는 출장 가능·약속 시간·수리 보증의 증거가 아닙니다.",
+      "headers": [
+        "sample_place",
+        "listing_category",
+        "manual_service_mode",
+        "needs_install_address",
+        "dispatch_action"
+      ],
+      "rows": [
+        [
+          "DEMO-D1",
+          "repair",
+          "drop_off_only",
+          "no",
+          "counter_list"
+        ],
+        [
+          "DEMO-D2",
+          "repair",
+          "on_site_booking",
+          "yes",
+          "field_route"
+        ],
+        [
+          "DEMO-D3",
+          "repair",
+          "unknown",
+          "unknown",
+          "hold_for_verification"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Separate shop-drop-off and on-site repair in a Naver Map shortlist",
+      "summary": "Route repair providers by intake mode, not just listing category.",
+      "steps": [
+        "Search queries for the area and repair type. Build a shortlist with name, category and url.",
+        "Verify in the original listing whether customers drop off at the shop or book a technician visit, and record eligible areas and items.",
+        "Use only confirmed on-site providers for the dispatch shortlist. Keep drop-off and unknown providers in separate lanes."
+      ],
+      "caution": "A listing category or feature tag cannot establish service radius, appointment time or warranty.",
+      "headers": [
+        "sample_place",
+        "listing_category",
+        "manual_service_mode",
+        "needs_install_address",
+        "dispatch_action"
+      ],
+      "rows": [
+        [
+          "DEMO-D1",
+          "repair",
+          "drop_off_only",
+          "no",
+          "counter_list"
+        ],
+        [
+          "DEMO-D2",
+          "repair",
+          "on_site_booking",
+          "yes",
+          "field_route"
+        ],
+        [
+          "DEMO-D3",
+          "repair",
+          "unknown",
+          "unknown",
+          "hold_for_verification"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "将 Naver 地图上的维修服务区分为送修和上门",
+      "summary": "同一地图分类不代表接单方式相同。",
+      "steps": [
+        "按地区和维修品类用 queries 搜索，用 name、category 和 url 建候选名单。",
+        "在原始页面确认需到店送修还是能预约上门，再记录服务区域和可维修品类。",
+        "只把确认上门的商家放进派工表；送修与未知分别列出。"
+      ],
+      "caution": "分类或地图功能标记不证明上门范围、预约时间或维修保修。",
+      "headers": [
+        "sample_place",
+        "listing_category",
+        "manual_service_mode",
+        "needs_install_address",
+        "dispatch_action"
+      ],
+      "rows": [
+        [
+          "DEMO-D1",
+          "repair",
+          "drop_off_only",
+          "no",
+          "counter_list"
+        ],
+        [
+          "DEMO-D2",
+          "repair",
+          "on_site_booking",
+          "yes",
+          "field_route"
+        ],
+        [
+          "DEMO-D3",
+          "repair",
+          "unknown",
+          "unknown",
+          "hold_for_verification"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "ohouse-delivery-box-lift-feasibility",
+    "actor": "ohouse-scraper",
+    "source": "https://apify.com/magenta_courser/ohouse-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "오늘의집 가구가 엘리베이터에 들어갈지 배송 전에 확인하기",
+      "summary": "판매가나 배송 배지와 별개로 실제 반입 경로에 맞는 포장 규격을 검토합니다.",
+      "steps": [
+        "정확한 상품을 products 모드의 productUrls로 확인하고 productId와 옵션을 기록합니다. 상품 ID가 같아도 포장은 옵션별로 다를 수 있습니다.",
+        "상품 안내나 배송팀에서 포장된 상태의 세 변과 분리 배송 여부를 확인하고, 출입문·엘리베이터·회전 구간을 직접 잽니다.",
+        "폭이 모자라거나 포장 치수가 없으면 배송 예약 전에 대체 경로와 반입 조건부터 확인합니다."
+      ],
+      "caution": "액터의 배송 필드는 포장 치수·사다리차 가능·현장 요금을 보장하지 않습니다. 폭 하나가 통과해도 반입 확정이 아닙니다.",
+      "headers": [
+        "sample",
+        "package_width_cm_manual",
+        "lift_clear_width_cm_manual",
+        "carry_in_confirmed",
+        "receiving_action"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "78",
+          "85",
+          "yes",
+          "check_remaining_dimensions"
+        ],
+        [
+          "DEMO-F2",
+          "94",
+          "85",
+          "unknown",
+          "ask_about_alternate_route"
+        ],
+        [
+          "DEMO-F3",
+          "",
+          "85",
+          "unknown",
+          "hold_delivery_plan"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Check whether an Ohouse furniture carton fits the lift",
+      "summary": "Plan the receiving route separately from the listing price and delivery badge.",
+      "steps": [
+        "Look up the exact listing with productUrls in products mode. Record productId plus the selected variant; packaging can differ across variants.",
+        "Verify packed dimensions and split cartons with the seller's instructions, then measure doorway and lift clearance and turns.",
+        "Hold the booking if the clearance is too small or carton size is missing. Confirm an alternate route and carry-in terms first."
+      ],
+      "caution": "Delivery fields don't verify carton dimensions, lift-truck access or site fees. Passing one width check is not enough.",
+      "headers": [
+        "sample",
+        "package_width_cm_manual",
+        "lift_clear_width_cm_manual",
+        "carry_in_confirmed",
+        "receiving_action"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "78",
+          "85",
+          "yes",
+          "check_remaining_dimensions"
+        ],
+        [
+          "DEMO-F2",
+          "94",
+          "85",
+          "unknown",
+          "ask_about_alternate_route"
+        ],
+        [
+          "DEMO-F3",
+          "",
+          "85",
+          "unknown",
+          "hold_delivery_plan"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "配送前核对 Ohouse 家具包装能否进入电梯",
+      "summary": "把搬入路线与商品标价和配送标记分开审核。",
+      "steps": [
+        "在 products 模式用 productUrls 查准确商品，记录 productId 和选项；不同选项的包装可能不同。",
+        "根据商品说明确认包装三边尺寸和是否分箱，再实测门、电梯净空和转弯位置。",
+        "净宽不足或包装尺寸缺失时暂缓约配送，先确认替代路线及搬入条件。"
+      ],
+      "caution": "配送字段不能验证包装尺寸、吊装车辆可用性或现场费用；只通过宽度检查不足以确认搬入。",
+      "headers": [
+        "sample",
+        "package_width_cm_manual",
+        "lift_clear_width_cm_manual",
+        "carry_in_confirmed",
+        "receiving_action"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "78",
+          "85",
+          "yes",
+          "check_remaining_dimensions"
+        ],
+        [
+          "DEMO-F2",
+          "94",
+          "85",
+          "unknown",
+          "ask_about_alternate_route"
+        ],
+        [
+          "DEMO-F3",
+          "",
+          "85",
+          "unknown",
+          "hold_delivery_plan"
+        ]
+      ]
+    }
+  }
+]

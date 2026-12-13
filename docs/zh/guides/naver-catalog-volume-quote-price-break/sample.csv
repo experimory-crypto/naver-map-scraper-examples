@@ -1,0 +1,4 @@
+﻿supplier,public_single_unit_krw,manual_quote_qty,manual_quote_unit_krw,scope,handoff
+DEMO-V1,10000,30,9000,same_pack_tax_confirmed,compare_quotes
+DEMO-V2,9800,50,8000,moq_above_30,exclude_at_30
+DEMO-V3,9300,,,no_written_quote,request_quote

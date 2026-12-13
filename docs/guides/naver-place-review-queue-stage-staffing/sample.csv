@@ -1,0 +1,4 @@
+﻿sample_review,reported_stage,reported_minutes,timing_basis,manager_action
+DEMO-Q1,waiting_to_be_seated,25,explicit,check_door_queue
+DEMO-Q2,order_to_food,25,explicit,check_kitchen_handoff
+DEMO-Q3,unknown,,vague,do_not_time

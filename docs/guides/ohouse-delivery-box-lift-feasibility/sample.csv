@@ -1,0 +1,4 @@
+﻿sample,package_width_cm_manual,lift_clear_width_cm_manual,carry_in_confirmed,receiving_action
+DEMO-F1,78,85,yes,check_remaining_dimensions
+DEMO-F2,94,85,unknown,ask_about_alternate_route
+DEMO-F3,,85,unknown,hold_delivery_plan

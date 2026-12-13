@@ -1,0 +1,4 @@
+﻿sample_place,listing_category,manual_service_mode,needs_install_address,dispatch_action
+DEMO-D1,repair,drop_off_only,no,counter_list
+DEMO-D2,repair,on_site_booking,yes,field_route
+DEMO-D3,repair,unknown,unknown,hold_for_verification

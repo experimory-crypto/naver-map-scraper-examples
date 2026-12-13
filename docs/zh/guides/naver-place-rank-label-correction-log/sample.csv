@@ -1,0 +1,4 @@
+﻿snapshot,placeId,placeName,rank,report_action
+DEMO-T1,DEMO-P1,Studio A,4,keep_original_snapshot
+DEMO-T2,DEMO-P1,Studio A Annex,4,verify_name_then_annotate
+DEMO-T2,DEMO-P2,Studio A,9,separate_entity

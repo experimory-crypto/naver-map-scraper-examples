@@ -1,0 +1,4 @@
+﻿sample,search_date_precision,visible_app_version_manual,matches_supported_build,support_action
+DEMO-U1,day,4.2,yes,review_current_steps
+DEMO-U2,day,3.8,no,mark_legacy
+DEMO-U3,month,unknown,unknown,hold_link
