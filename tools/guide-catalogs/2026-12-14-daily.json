@@ -1,0 +1,1234 @@
+[
+  {
+    "slug": "naver-shopping-qna-evidence-rma-kit",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 상품 Q&A에서 반품 접수 안내에 쓸 답변 고르기",
+      "summary": "다른 옵션의 답변이 고객센터 공통 문구로 복사되는 일을 막습니다.",
+      "steps": [
+        "검토할 상품에서 includeQna를 켜고 questionText, answerText, isAnswered가 나온 질문을 모읍니다.",
+        "질문과 답변이 어느 옵션·판매자·구매 시점에 적용되는지 원문에서 확인하고, 모호하면 공란으로 둡니다.",
+        "현재 옵션에 유효하다고 확인한 내용만 고객센터 문구 초안으로 넘기고 담당자가 승인하도록 합니다."
+      ],
+      "caution": "공개 Q&A는 현재 반품 권리나 판매자의 최신 정책을 확정하지 않습니다.",
+      "headers": [
+        "sample",
+        "seller_answer_scope",
+        "reusable_verified",
+        "support_action"
+      ],
+      "rows": [
+        [
+          "DEMO-A1",
+          "exact_option",
+          "yes",
+          "draft_pending_signoff"
+        ],
+        [
+          "DEMO-A2",
+          "other_option",
+          "no",
+          "ask_seller"
+        ],
+        [
+          "DEMO-A3",
+          "no_answer",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Choose Naver Shopping answers for a return-intake script",
+      "summary": "Stop an answer about one option from becoming a storewide support rule.",
+      "steps": [
+        "Enable includeQna for the products under review and retain questionText, answerText and isAnswered where returned.",
+        "Read the original exchange and record the seller, option and purchase period it actually covers. Leave ambiguous scope unresolved.",
+        "Send only currently verified, option-specific statements for human sign-off before they become support copy."
+      ],
+      "caution": "A public answer is not proof of current return rights or policy.",
+      "headers": [
+        "sample",
+        "seller_answer_scope",
+        "reusable_verified",
+        "support_action"
+      ],
+      "rows": [
+        [
+          "DEMO-A1",
+          "exact_option",
+          "yes",
+          "draft_pending_signoff"
+        ],
+        [
+          "DEMO-A2",
+          "other_option",
+          "no",
+          "ask_seller"
+        ],
+        [
+          "DEMO-A3",
+          "no_answer",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "为退货受理话术筛选 Naver 商品问答",
+      "summary": "避免把只适用于某个选项的答复写成全店规则。",
+      "steps": [
+        "对待核商品启用 includeQna，保留返回的 questionText、answerText 和 isAnswered。",
+        "查看原始问答，核实卖家、适用选项和购买时段；范围不清则留待确认。",
+        "只把当前选项已核实的内容送交负责人审批，再写入客服话术。"
+      ],
+      "caution": "公开答复不能证明当前退货权利或最新规则。",
+      "headers": [
+        "sample",
+        "seller_answer_scope",
+        "reusable_verified",
+        "support_action"
+      ],
+      "rows": [
+        [
+          "DEMO-A1",
+          "exact_option",
+          "yes",
+          "draft_pending_signoff"
+        ],
+        [
+          "DEMO-A2",
+          "other_option",
+          "no",
+          "ask_seller"
+        ],
+        [
+          "DEMO-A3",
+          "no_answer",
+          "unknown",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-network-visibility-rollup",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "플레이스 상위권에 보인 지점 수와 노출 칸 수 나누기",
+      "summary": "같은 지점이 여러 검색 위치에 나타나도 프랜차이즈 지점 수를 부풀리지 않습니다.",
+      "steps": [
+        "같은 검색면·검색어·관측 구간에서 위치별 순위표를 보관하고 placeId가 반환된 행을 확인합니다.",
+        "위치별 순위 보고는 그대로 두고, 전체 지점 수는 동일 placeId를 한 번만 계산합니다.",
+        "ID가 없거나 상호는 같지만 ID가 다른 행은 자동 병합하지 말고 주소를 대조할 목록으로 분리합니다."
+      ],
+      "caution": "상위권 결과의 집계이지 전체 지점 수, 고유 고객 도달이나 상권 점유율이 아닙니다.",
+      "headers": [
+        "sample",
+        "place_key",
+        "observed_slots",
+        "location_count",
+        "rollup_action"
+      ],
+      "rows": [
+        [
+          "DEMO-B1",
+          "BRANCH_A",
+          "2",
+          "2",
+          "count_one_branch"
+        ],
+        [
+          "DEMO-B2",
+          "BRANCH_B",
+          "1",
+          "1",
+          "count_one_branch"
+        ],
+        [
+          "DEMO-B3",
+          "UNKNOWN",
+          "1",
+          "1",
+          "exclude_pending_id"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Separate ranked slots from unique branches in Naver Place",
+      "summary": "Count a chain branch only once across search locations while preserving every observed slot.",
+      "steps": [
+        "Keep location-specific lists for the same surface, keyword and observation window, and identify rows with a returned placeId.",
+        "Preserve the per-location rankings, then count each distinct placeId once in the network total.",
+        "Do not auto-merge missing IDs or different IDs with the same name; queue those rows for an address check."
+      ],
+      "caution": "This counts observed ranked slots, not all branches, unique customer reach or market share.",
+      "headers": [
+        "sample",
+        "place_key",
+        "observed_slots",
+        "location_count",
+        "rollup_action"
+      ],
+      "rows": [
+        [
+          "DEMO-B1",
+          "BRANCH_A",
+          "2",
+          "2",
+          "count_one_branch"
+        ],
+        [
+          "DEMO-B2",
+          "BRANCH_B",
+          "1",
+          "1",
+          "count_one_branch"
+        ],
+        [
+          "DEMO-B3",
+          "UNKNOWN",
+          "1",
+          "1",
+          "exclude_pending_id"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "区分 Naver Place 排名位置与独立门店",
+      "summary": "同一门店在多个搜索位置出现时，连锁门店数只算一次。",
+      "steps": [
+        "保留相同搜索界面、关键词与观察时段下的各位置排名，标出返回 placeId 的行。",
+        "保留各位置原排名，在连锁汇总中对每个 placeId 只计一次。",
+        "缺少 ID，或同名但 ID 不同的记录不要自动合并，另行核对地址。"
+      ],
+      "caution": "这只代表观察到的排名记录，并非全部门店、独立触达或市场份额。",
+      "headers": [
+        "sample",
+        "place_key",
+        "observed_slots",
+        "location_count",
+        "rollup_action"
+      ],
+      "rows": [
+        [
+          "DEMO-B1",
+          "BRANCH_A",
+          "2",
+          "2",
+          "count_one_branch"
+        ],
+        [
+          "DEMO-B2",
+          "BRANCH_B",
+          "1",
+          "1",
+          "count_one_branch"
+        ],
+        [
+          "DEMO-B3",
+          "UNKNOWN",
+          "1",
+          "1",
+          "exclude_pending_id"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-rain-route-test",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "장마 전에 방문 리뷰로 비 피하는 입구 후보 찾기",
+      "summary": "후기 속 우천 동선을 현장 점검 목록으로 바꿉니다.",
+      "steps": [
+        "정확한 플레이스 ID로 방문 리뷰를 모으고, 알려진 방문일과 게시일을 분리합니다.",
+        "리뷰에 비나 지붕이 명시된 문장만 남기고 해당 출입구를 특정할 수 없는 행은 보류합니다.",
+        "후기에 나온 우천 동선을 현장에서 재확인한 뒤에만 방문 안내에 반영합니다."
+      ],
+      "caution": "게시일이나 비가 왔다는 후기만으로 정확한 날씨·누수·안전 상태를 판단할 수 없습니다.",
+      "headers": [
+        "sample",
+        "visit_date_known",
+        "covered_route_reported",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "yes",
+          "no",
+          "inspect_side_door"
+        ],
+        [
+          "DEMO-C2",
+          "yes",
+          "yes",
+          "retain_route"
+        ],
+        [
+          "DEMO-C3",
+          "no",
+          "unknown",
+          "do_not_date_match"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Audit covered entrances mentioned in Naver visitor reviews",
+      "summary": "Turn rainy-day route comments into a site inspection checklist.",
+      "steps": [
+        "Collect visitor reviews for the exact Place ID and keep known visit dates separate from publication dates.",
+        "Retain comments that explicitly mention rain or shelter and hold entries that do not identify an entrance.",
+        "Inspect each reported route in person before updating visitor directions."
+      ],
+      "caution": "A publication date or rain comment cannot establish weather, leaks or route safety.",
+      "headers": [
+        "sample",
+        "visit_date_known",
+        "covered_route_reported",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "yes",
+          "no",
+          "inspect_side_door"
+        ],
+        [
+          "DEMO-C2",
+          "yes",
+          "yes",
+          "retain_route"
+        ],
+        [
+          "DEMO-C3",
+          "no",
+          "unknown",
+          "do_not_date_match"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "用 Naver 到访评价排查雨天有遮挡的入口",
+      "summary": "把雨天到访体验整理成现场检查表。",
+      "steps": [
+        "按准确的地点 ID 获取到访评价，区分已知到访日期与发布日期。",
+        "只保留明确提到雨水或遮挡的描述，无法确定入口的记录暂缓。",
+        "实地确认所述动线后再修改到访指引。"
+      ],
+      "caution": "发布日期或雨天描述不能证明具体天气、渗漏或通行安全。",
+      "headers": [
+        "sample",
+        "visit_date_known",
+        "covered_route_reported",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "yes",
+          "no",
+          "inspect_side_door"
+        ],
+        [
+          "DEMO-C2",
+          "yes",
+          "yes",
+          "retain_route"
+        ],
+        [
+          "DEMO-C3",
+          "no",
+          "unknown",
+          "do_not_date_match"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-scent-reference-test",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "올리브영 향 후기에서 첫 향과 잔향 테스트 나누기",
+      "summary": "같은 향 불만이라도 개봉 직후와 몇 시간 뒤를 따로 실험합니다.",
+      "steps": [
+        "같은 스토어와 정확한 상품의 리뷰에서 reviewId·text·optionName을 보관하고 옵션을 확인합니다.",
+        "향 강도와 지속 얘기를 나누고, 시점이 글에 명시된 사례만 개봉 직후 또는 사용 후로 분류합니다.",
+        "한쪽 사례만 있어도 해당 시점을 평가 패널에 넣되 미상 옵션이나 시점은 별도 검토합니다."
+      ],
+      "caution": "후기는 감각 표현입니다. 성분, 자극 위험이나 대표적인 지속 시간의 측정치가 아닙니다.",
+      "headers": [
+        "sample",
+        "reviewed_option",
+        "sample_condition",
+        "scent_issue",
+        "test_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-D1",
+          "full_size",
+          "opened_initial",
+          "intensity",
+          "run_open_test"
+        ],
+        [
+          "DEMO-D2",
+          "full_size",
+          "after_wear",
+          "fade",
+          "run_wear_test"
+        ],
+        [
+          "DEMO-D3",
+          "unknown",
+          "unknown",
+          "fragrance",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Separate opening scent from dry-down in Olive Young feedback",
+      "summary": "Pick different sensory checks for initial intensity and later wear.",
+      "steps": [
+        "Keep reviewId, text and optionName for the same storefront and exact product, and verify the mentioned option.",
+        "Tag intensity separately from longevity, and assign opening or after-wear only when the text says when.",
+        "Add the evidenced timepoint to the sensory brief and route missing options or timing to manual review."
+      ],
+      "caution": "Reviews are perceptions, not evidence of ingredients, irritation risk or measured longevity.",
+      "headers": [
+        "sample",
+        "reviewed_option",
+        "sample_condition",
+        "scent_issue",
+        "test_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-D1",
+          "full_size",
+          "opened_initial",
+          "intensity",
+          "run_open_test"
+        ],
+        [
+          "DEMO-D2",
+          "full_size",
+          "after_wear",
+          "fade",
+          "run_wear_test"
+        ],
+        [
+          "DEMO-D3",
+          "unknown",
+          "unknown",
+          "fragrance",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "区分 Olive Young 评价中的初闻与留香",
+      "summary": "为刚开封的气味和使用数小时后的气味设计不同测试。",
+      "steps": [
+        "对同一店面和准确商品保留 reviewId、text、optionName，并核对选项。",
+        "分开标记强度和持久度，仅在原文明确时归类为开封或使用后。",
+        "将有线索的时点加入感官测试，选项或时点不明的条目交人工复核。"
+      ],
+      "caution": "评价是主观描述，不证明成分、刺激风险或测得的留香时间。",
+      "headers": [
+        "sample",
+        "reviewed_option",
+        "sample_condition",
+        "scent_issue",
+        "test_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-D1",
+          "full_size",
+          "opened_initial",
+          "intensity",
+          "run_open_test"
+        ],
+        [
+          "DEMO-D2",
+          "full_size",
+          "after_wear",
+          "fade",
+          "run_wear_test"
+        ],
+        [
+          "DEMO-D3",
+          "unknown",
+          "unknown",
+          "fragrance",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-sample-recruitment-form-gate",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 체험단 글에서 공식 신청 창구만 확인하기",
+      "summary": "검색에 남은 모집 글의 링크를 바로 배포하지 않고 주최 측 창구를 확인합니다.",
+      "steps": [
+        "브랜드명과 모집 유형으로 검색하고 제목·원문 URL·제공된 게시 시점을 보관합니다.",
+        "읽을 수 있는 원문에서 주최자를 찾고 그 주최자가 직접 연결한 신청 페이지와 명시된 마감일을 대조합니다.",
+        "확인된 창구만 내부 안내 목록에 넣고, 링크가 돌아가거나 마감이 모호하면 전달을 보류합니다."
+      ],
+      "caution": "검색 노출은 모집 중이라는 뜻이 아닙니다. 개인정보나 로그인 제한 글을 수집하지 않습니다.",
+      "headers": [
+        "sample",
+        "registration_host",
+        "deadline_scope",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-E1",
+          "organizer",
+          "future",
+          "consider"
+        ],
+        [
+          "DEMO-E2",
+          "third_party",
+          "future",
+          "verify_official"
+        ],
+        [
+          "DEMO-E3",
+          "organizer",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Find the official application route behind a Naver recruitment post",
+      "summary": "Verify the organizer’s application page before forwarding a trial recruitment link.",
+      "steps": [
+        "Search the brand and programme type, retaining the title, source URL and publication timing where supplied.",
+        "From the readable source, identify the organizer and verify its own linked application page and stated deadline.",
+        "Keep verified channels on an internal list; hold unclear deadlines and unexpected redirect destinations."
+      ],
+      "caution": "Search visibility does not mean applications are open. Do not collect applicant data or restricted posts.",
+      "headers": [
+        "sample",
+        "registration_host",
+        "deadline_scope",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-E1",
+          "organizer",
+          "future",
+          "consider"
+        ],
+        [
+          "DEMO-E2",
+          "third_party",
+          "future",
+          "verify_official"
+        ],
+        [
+          "DEMO-E3",
+          "organizer",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "核对 Naver 体验招募帖的官方报名入口",
+      "summary": "转发招募链接前先确认主办方的报名页面。",
+      "steps": [
+        "搜索品牌与活动类型，保留标题、原文链接和可用的发布时间。",
+        "从可读原文确认主办方，核对其直接给出的报名页与截止日期。",
+        "只将核实的入口写入内部清单，遇到异常跳转或截止时间不清则暂缓。"
+      ],
+      "caution": "能搜到不等于仍在招募；不要收集申请人资料或受限帖子。",
+      "headers": [
+        "sample",
+        "registration_host",
+        "deadline_scope",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-E1",
+          "organizer",
+          "future",
+          "consider"
+        ],
+        [
+          "DEMO-E2",
+          "third_party",
+          "future",
+          "verify_official"
+        ],
+        [
+          "DEMO-E3",
+          "organizer",
+          "unknown",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-trim-timecode-reference",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 클립 레퍼런스가 편집된 뒤 콘티 타임코드 갱신하기",
+      "summary": "같은 링크가 살아 있어도 이전 초 단위 지시를 다시 검증합니다.",
+      "steps": [
+        "공개 clipUrl과 기존 콘티의 수동 시점을 모으고, duration이 반환되면 이전 기록과 비교합니다.",
+        "길이의 변화 여부와 무관하게 원본을 열어 같은 장면이 있는지와 현재 재생 시점을 직접 기록합니다.",
+        "이동한 장면은 새 타임코드로 바꾸고, 사라졌거나 재생이 안 되면 해당 지시를 보류합니다."
+      ],
+      "caution": "duration으로 수정 여부나 장면을 자동 확인할 수 없으며 영상 사용 권한도 알 수 없습니다.",
+      "headers": [
+        "sample",
+        "old_duration",
+        "new_duration",
+        "manual_cue",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "30",
+          "26",
+          "moved_to_07",
+          "revise_edit_sheet"
+        ],
+        [
+          "DEMO-F2",
+          "30",
+          "30",
+          "cue_missing",
+          "do_not_reuse_timecode"
+        ],
+        [
+          "DEMO-F3",
+          "30",
+          "unknown",
+          "unviewable",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Refresh storyboard timecodes after a Naver Clip reference changes",
+      "summary": "A working URL does not make an old second-by-second instruction safe to reuse.",
+      "steps": [
+        "Collect the public clipUrl and the old manual cue; compare duration only where returned.",
+        "Whether or not length changed, open the source and verify that the same moment exists at the new playback time.",
+        "Replace moved cues; hold any that disappeared or that cannot be played."
+      ],
+      "caution": "Duration cannot prove which edit was made, identify a scene or grant reuse rights.",
+      "headers": [
+        "sample",
+        "old_duration",
+        "new_duration",
+        "manual_cue",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "30",
+          "26",
+          "moved_to_07",
+          "revise_edit_sheet"
+        ],
+        [
+          "DEMO-F2",
+          "30",
+          "30",
+          "cue_missing",
+          "do_not_reuse_timecode"
+        ],
+        [
+          "DEMO-F3",
+          "30",
+          "unknown",
+          "unviewable",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "Naver Clip 参考视频改剪后更新分镜时间码",
+      "summary": "链接仍能打开，不代表原来的秒点还能使用。",
+      "steps": [
+        "汇总公开 clipUrl 与旧分镜的手工时间码，仅在返回 duration 时比较时长。",
+        "无论时长是否变化，都打开原片核对相同画面与当前播放位置。",
+        "更新已移动的时间码；画面已消失或无法播放则暂缓。"
+      ],
+      "caution": "duration 不能证明具体剪辑、识别场景或授予使用权限。",
+      "headers": [
+        "sample",
+        "old_duration",
+        "new_duration",
+        "manual_cue",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "30",
+          "26",
+          "moved_to_07",
+          "revise_edit_sheet"
+        ],
+        [
+          "DEMO-F2",
+          "30",
+          "30",
+          "cue_missing",
+          "do_not_reuse_timecode"
+        ],
+        [
+          "DEMO-F3",
+          "30",
+          "unknown",
+          "unviewable",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kakao-map-group-menu-preorder-confirmation",
+    "actor": "kakaomap-place-search-scraper",
+    "source": "https://apify.com/magenta_courser/kakaomap-place-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "카카오맵 메뉴로 단체 사전주문 가능 후보 좁히기",
+      "summary": "메뉴가 보이는 것과 단체 수량이 확약된 것을 따로 기록합니다.",
+      "steps": [
+        "장소 검색에서 includeDetails를 켜고 해당 지점의 메뉴·연락 채널이 실제로 나온 후보를 모읍니다.",
+        "표시 메뉴의 1인 기준 가격과 단체 세트 표시를 나누고 수량·주문 마감·연락 가능 여부를 확인합니다.",
+        "지점이 주문 수량과 납기를 확인해 준 경우만 확정 목록에 옮기고 나머지는 질문 목록으로 남깁니다."
+      ],
+      "caution": "메뉴나 카카오톡 채널 표시만으로 재고, 응답 가능, 단체 접수를 보장할 수 없습니다.",
+      "headers": [
+        "sample",
+        "listed_menu",
+        "serving_scope",
+        "preorder_verified",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-G1",
+          "present",
+          "group",
+          "yes",
+          "candidate"
+        ],
+        [
+          "DEMO-G2",
+          "present",
+          "individual",
+          "no",
+          "ask_group_set"
+        ],
+        [
+          "DEMO-G3",
+          "unknown",
+          "unknown",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Shortlist venues for group preorders from Kakao Map menus",
+      "summary": "Keep a displayed dish separate from a confirmed group order.",
+      "steps": [
+        "Enable includeDetails in place search and shortlist branches with returned menus or contact channels.",
+        "Distinguish individual prices from group sets, and verify quantity, cutoff and a working contact route.",
+        "Move only branches that confirmed quantity and timing to the agreed list; keep the others as questions."
+      ],
+      "caution": "A menu or Kakao Talk channel does not guarantee stock, responsiveness or group orders.",
+      "headers": [
+        "sample",
+        "listed_menu",
+        "serving_scope",
+        "preorder_verified",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-G1",
+          "present",
+          "group",
+          "yes",
+          "candidate"
+        ],
+        [
+          "DEMO-G2",
+          "present",
+          "individual",
+          "no",
+          "ask_group_set"
+        ],
+        [
+          "DEMO-G3",
+          "unknown",
+          "unknown",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "用 Kakao Map 菜单筛选团体预订候选",
+      "summary": "把菜单展示与已确认的团体订单分开。",
+      "steps": [
+        "在地点搜索中启用 includeDetails，筛选返回菜单或联系渠道的门店。",
+        "区分单人价格与团体套餐，核对数量、下单截止和联系渠道。",
+        "只有门店确认数量和时间才移入确认清单，其余保留为待询。"
+      ],
+      "caution": "菜单或 Kakao Talk 渠道不保证库存、响应或接受团体订单。",
+      "headers": [
+        "sample",
+        "listed_menu",
+        "serving_scope",
+        "preorder_verified",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-G1",
+          "present",
+          "group",
+          "yes",
+          "candidate"
+        ],
+        [
+          "DEMO-G2",
+          "present",
+          "individual",
+          "no",
+          "ask_group_set"
+        ],
+        [
+          "DEMO-G3",
+          "unknown",
+          "unknown",
+          "unknown",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "datalab-release-week-reportability",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper/input-schema",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "데이터랩 주간 차트에서 진행 중인 주를 월요일 보고에서 빼기",
+      "summary": "현재 주의 미완성 기간을 지난 주와 동일한 확정 수치로 발표하지 않습니다.",
+      "steps": [
+        "같은 키워드 묶음과 필터에서 주 단위 결과 및 RUN_SUMMARY를 보관합니다.",
+        "보고 기준 달력에서 아직 끝나지 않은 주와 실행 실패 구간을 구분해 별도 표시합니다.",
+        "닫힌 주만 본 비교에 넣고, 다음 정상 관측에서 진행 중 수치를 확정본으로 교체합니다."
+      ],
+      "caution": "ratio는 절대 검색건수가 아니며 기간 전체가 달라져 재정규화되면 시계열을 그대로 붙이지 않습니다.",
+      "headers": [
+        "sample",
+        "week_scope",
+        "completed_ratio",
+        "reporting_label"
+      ],
+      "rows": [
+        [
+          "DEMO-H1",
+          "full",
+          "42",
+          "comparable"
+        ],
+        [
+          "DEMO-H2",
+          "partial",
+          "51",
+          "provisional"
+        ],
+        [
+          "DEMO-H3",
+          "failed",
+          "unknown",
+          "unavailable"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Keep an open week out of a Monday DataLab comparison",
+      "summary": "Do not publish a still-open weekly bucket as a final like-for-like result.",
+      "steps": [
+        "Keep weekly rows and RUN_SUMMARY for the same keyword groups and filters.",
+        "Use the reporting calendar to flag an unfinished week separately from failed collection.",
+        "Compare only closed weeks in the main chart and replace provisional observations after a valid follow-up."
+      ],
+      "caution": "Ratio is not search volume; do not splice periods if the new window changes normalization.",
+      "headers": [
+        "sample",
+        "week_scope",
+        "completed_ratio",
+        "reporting_label"
+      ],
+      "rows": [
+        [
+          "DEMO-H1",
+          "full",
+          "42",
+          "comparable"
+        ],
+        [
+          "DEMO-H2",
+          "partial",
+          "51",
+          "provisional"
+        ],
+        [
+          "DEMO-H3",
+          "failed",
+          "unknown",
+          "unavailable"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "周一 DataLab 报告不比较尚未结束的一周",
+      "summary": "不要把进行中的周数据当成已结算数据。",
+      "steps": [
+        "保留相同关键词组与筛选条件的周数据和 RUN_SUMMARY。",
+        "按报告日历把尚未结束的一周与采集失败区间分别标记。",
+        "主图只比较已结束的周，等后续有效观测后替换暂定值。"
+      ],
+      "caution": "ratio 不是绝对搜索量；窗口变化导致重新归一化时不可直接拼接。",
+      "headers": [
+        "sample",
+        "week_scope",
+        "completed_ratio",
+        "reporting_label"
+      ],
+      "rows": [
+        [
+          "DEMO-H1",
+          "full",
+          "42",
+          "comparable"
+        ],
+        [
+          "DEMO-H2",
+          "partial",
+          "51",
+          "provisional"
+        ],
+        [
+          "DEMO-H3",
+          "failed",
+          "unknown",
+          "unavailable"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "ohouse-assembly-and-waste-service-confirmation",
+    "actor": "ohouse-scraper",
+    "source": "https://apify.com/magenta_courser/ohouse-scraper/input-schema",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "오늘의집 가구 배송 전에 조립과 기존 가구 수거 따로 확인하기",
+      "summary": "배송비가 낮더라도 조립과 폐가구 처리 비용을 빼먹지 않습니다.",
+      "steps": [
+        "products 모드에 productUrls를 넣어 정확한 상품을 찾고 주문할 옵션과 배송 안내를 따로 기록합니다.",
+        "상품 안내와 판매자에게 조립 포함 여부, 수거 품목·크기 조건, 같은 날 서비스 여부를 각각 확인합니다.",
+        "조립·수거가 별도라면 각 비용을 예산에 더하고, 빠진 답이 있으면 주문 전 확인 목록에 남깁니다."
+      ],
+      "caution": "배송 표시나 상품 ID만으로 조립, 수거, 설치 가능 여부를 확정할 수 없습니다.",
+      "headers": [
+        "sample",
+        "variant_known",
+        "assembly_verified",
+        "waste_removal_verified",
+        "order_gate"
+      ],
+      "rows": [
+        [
+          "DEMO-I1",
+          "yes",
+          "yes",
+          "no",
+          "budget_disposal"
+        ],
+        [
+          "DEMO-I2",
+          "yes",
+          "no",
+          "unknown",
+          "confirm_services"
+        ],
+        [
+          "DEMO-I3",
+          "no",
+          "unknown",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Confirm Ohouse assembly and old-furniture removal separately",
+      "summary": "Budget both services instead of treating a delivery badge as an all-in quote.",
+      "steps": [
+        "Look up the exact product using productUrls in products mode, then record the intended option and delivery terms separately.",
+        "Verify assembly, removal item and size limits, and whether both services can happen on delivery day.",
+        "Budget separate fees and keep unanswered conditions on the pre-order checklist."
+      ],
+      "caution": "A shipping badge or product ID does not prove assembly, removal or installation eligibility.",
+      "headers": [
+        "sample",
+        "variant_known",
+        "assembly_verified",
+        "waste_removal_verified",
+        "order_gate"
+      ],
+      "rows": [
+        [
+          "DEMO-I1",
+          "yes",
+          "yes",
+          "no",
+          "budget_disposal"
+        ],
+        [
+          "DEMO-I2",
+          "yes",
+          "no",
+          "unknown",
+          "confirm_services"
+        ],
+        [
+          "DEMO-I3",
+          "no",
+          "unknown",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "分别确认 Ohouse 家具组装与旧家具清运",
+      "summary": "不要把配送标签当成包含组装与清运的报价。",
+      "steps": [
+        "在 products 模式用 productUrls 核对商品，另记准备购买的选项与配送说明。",
+        "分别核实组装、旧家具品类和尺寸限制，以及是否能在配送当天完成。",
+        "需单独付费时分项列入预算，未明确的条件保留在下单前核对清单。"
+      ],
+      "caution": "配送标签或商品 ID 不证明能组装、清运或安装。",
+      "headers": [
+        "sample",
+        "variant_known",
+        "assembly_verified",
+        "waste_removal_verified",
+        "order_gate"
+      ],
+      "rows": [
+        [
+          "DEMO-I1",
+          "yes",
+          "yes",
+          "no",
+          "budget_disposal"
+        ],
+        [
+          "DEMO-I2",
+          "yes",
+          "no",
+          "unknown",
+          "confirm_services"
+        ],
+        [
+          "DEMO-I3",
+          "no",
+          "unknown",
+          "unknown",
+          "hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-search-public-document-authority-routing",
+    "actor": "naver-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 검색에서 배포 자료의 발행기관 원본 골라내기",
+      "summary": "고객 안내에 링크할 최신 원본을 사본이나 오래된 공지와 구분합니다.",
+      "steps": [
+        "정확한 자료명과 발행기관을 함께 queries에 넣고 결과의 제목·링크·검색 구역을 보관합니다.",
+        "검색 구역과 순서는 참고만 하고 발행기관 도메인 및 문서 안의 발행일·개정판 표기를 직접 확인합니다.",
+        "같은 문서 복사본은 안내에서 제외하고 기관 원본도 판본을 확인하지 못하면 링크를 보류합니다."
+      ],
+      "caution": "검색 순위나 제목의 최신 표기는 공식성·현재 유효성을 보장하지 않습니다.",
+      "headers": [
+        "sample",
+        "displayed_domain",
+        "issuer_verified",
+        "edition_scope",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-J1",
+          "issuer",
+          "yes",
+          "current",
+          "cite_source"
+        ],
+        [
+          "DEMO-J2",
+          "mirror",
+          "no",
+          "old",
+          "exclude"
+        ],
+        [
+          "DEMO-J3",
+          "issuer",
+          "yes",
+          "unknown",
+          "check_edition"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Find the issuing organization’s current document in Naver Search",
+      "summary": "Choose an authoritative link for a client brief instead of a mirror or obsolete notice.",
+      "steps": [
+        "Put the exact document title and organization into queries and keep the result title, URL and search section.",
+        "Use search position only as a clue; verify the issuer’s domain, publication date and edition on the document itself.",
+        "Exclude mirrors and hold even an official URL when its edition cannot be verified."
+      ],
+      "caution": "Rank or a title saying latest does not establish authority or current validity.",
+      "headers": [
+        "sample",
+        "displayed_domain",
+        "issuer_verified",
+        "edition_scope",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-J1",
+          "issuer",
+          "yes",
+          "current",
+          "cite_source"
+        ],
+        [
+          "DEMO-J2",
+          "mirror",
+          "no",
+          "old",
+          "exclude"
+        ],
+        [
+          "DEMO-J3",
+          "issuer",
+          "yes",
+          "unknown",
+          "check_edition"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "在 Naver 搜索中找出发布机构的现行文件",
+      "summary": "给客户发送原始权威链接，而非转载或过时公告。",
+      "steps": [
+        "在 queries 中输入准确的文件名和机构名，保留结果标题、链接及搜索区块。",
+        "排名仅作线索，亲自核对发布机构域名与文件内的发布日期、版本。",
+        "排除转载，即使是官网链接，版本不明时也先不发送。"
+      ],
+      "caution": "排名或标题自称最新不能证明权威性或现行有效。",
+      "headers": [
+        "sample",
+        "displayed_domain",
+        "issuer_verified",
+        "edition_scope",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-J1",
+          "issuer",
+          "yes",
+          "current",
+          "cite_source"
+        ],
+        [
+          "DEMO-J2",
+          "mirror",
+          "no",
+          "old",
+          "exclude"
+        ],
+        [
+          "DEMO-J3",
+          "issuer",
+          "yes",
+          "unknown",
+          "check_edition"
+        ]
+      ]
+    }
+  }
+]

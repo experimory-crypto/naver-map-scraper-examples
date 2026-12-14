@@ -1,0 +1,4 @@
+﻿sample,listed_menu,serving_scope,preorder_verified,action
+DEMO-G1,present,group,yes,candidate
+DEMO-G2,present,individual,no,ask_group_set
+DEMO-G3,unknown,unknown,unknown,hold

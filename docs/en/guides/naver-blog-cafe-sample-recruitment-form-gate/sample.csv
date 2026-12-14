@@ -1,0 +1,4 @@
+﻿sample,registration_host,deadline_scope,action
+DEMO-E1,organizer,future,consider
+DEMO-E2,third_party,future,verify_official
+DEMO-E3,organizer,unknown,hold

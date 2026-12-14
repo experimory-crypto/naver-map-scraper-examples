@@ -1,0 +1,4 @@
+﻿sample,displayed_domain,issuer_verified,edition_scope,decision
+DEMO-J1,issuer,yes,current,cite_source
+DEMO-J2,mirror,no,old,exclude
+DEMO-J3,issuer,yes,unknown,check_edition

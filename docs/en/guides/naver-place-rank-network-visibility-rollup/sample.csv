@@ -1,0 +1,4 @@
+﻿sample,place_key,observed_slots,location_count,rollup_action
+DEMO-B1,BRANCH_A,2,2,count_one_branch
+DEMO-B2,BRANCH_B,1,1,count_one_branch
+DEMO-B3,UNKNOWN,1,1,exclude_pending_id

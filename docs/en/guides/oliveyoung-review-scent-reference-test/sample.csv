@@ -1,0 +1,4 @@
+﻿sample,reviewed_option,sample_condition,scent_issue,test_decision
+DEMO-D1,full_size,opened_initial,intensity,run_open_test
+DEMO-D2,full_size,after_wear,fade,run_wear_test
+DEMO-D3,unknown,unknown,fragrance,hold

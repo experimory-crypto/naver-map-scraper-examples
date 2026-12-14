@@ -1,0 +1,4 @@
+﻿sample,visit_date_known,covered_route_reported,action
+DEMO-C1,yes,no,inspect_side_door
+DEMO-C2,yes,yes,retain_route
+DEMO-C3,no,unknown,do_not_date_match

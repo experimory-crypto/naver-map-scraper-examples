@@ -1,0 +1,4 @@
+﻿sample,variant_known,assembly_verified,waste_removal_verified,order_gate
+DEMO-I1,yes,yes,no,budget_disposal
+DEMO-I2,yes,no,unknown,confirm_services
+DEMO-I3,no,unknown,unknown,hold

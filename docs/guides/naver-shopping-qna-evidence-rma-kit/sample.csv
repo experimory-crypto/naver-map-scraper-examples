@@ -1,0 +1,4 @@
+﻿sample,seller_answer_scope,reusable_verified,support_action
+DEMO-A1,exact_option,yes,draft_pending_signoff
+DEMO-A2,other_option,no,ask_seller
+DEMO-A3,no_answer,unknown,hold

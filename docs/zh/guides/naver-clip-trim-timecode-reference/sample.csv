@@ -1,0 +1,4 @@
+﻿sample,old_duration,new_duration,manual_cue,action
+DEMO-F1,30,26,moved_to_07,revise_edit_sheet
+DEMO-F2,30,30,cue_missing,do_not_reuse_timecode
+DEMO-F3,30,unknown,unviewable,hold
