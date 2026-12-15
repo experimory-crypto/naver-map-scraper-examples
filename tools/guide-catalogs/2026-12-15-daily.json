@@ -1,0 +1,1444 @@
+[
+  {
+    "slug": "oliveyoung-review-net-content-pdp-strip",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "리뷰 분석",
+      "title": "올리브영 리뷰에서 용량 오해를 골라 상품 페이지 비교표 만들기",
+      "summary": "구매 옵션과 본문에서 실제로 중량·용량을 헷갈린 사례만 모아 본품·미니 표기의 수정 여부를 정한다.",
+      "steps": [
+        [
+          "수집할 범위 정하기",
+          "정확한 상품 주소나 번호를 넣고 스토어와 보고 기간을 고정한다. 리뷰의 구매 옵션을 보존하고 SKU별로 묶는다. 입력 항목은 products다."
+        ],
+        [
+          "검증해서 갈라내기",
+          "본문에서 예상한 용량이 언급된 행만 골라 제품 설명의 실제 표기와 비교한다. 뚜껑 불량, 누액, 배송 불만은 다른 목록으로 보낸다."
+        ],
+        [
+          "결정과 예외 남기기",
+          "DEMO-A1처럼 옵션과 오해 지점이 모두 확인되면 선택 버튼 옆의 정량 표기를 수정 후보로 올린다. 옵션이 빈 DEMO-A2는 제외 사유를 남긴다."
+        ]
+      ],
+      "caution": "리뷰를 구매자 전체의 오해율로 해석할 수 없다. 실제 용량은 라벨을 확인하고 g와 mL를 합산하지 않는다.",
+      "headers": [
+        "review_ref",
+        "purchased_option_note",
+        "expected_amount_note",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A1",
+          "Mini 15 mL",
+          "Expected 50 mL",
+          "Add side-by-side amount"
+        ],
+        [
+          "DEMO-A2",
+          "",
+          "Expected 50 mL",
+          "Hold: option missing"
+        ],
+        [
+          "DEMO-A3",
+          "Full 50 mL",
+          "No size issue",
+          "Route to cap issue list"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Review analysis",
+      "title": "Use Olive Young reviews to decide whether a product page needs a size strip",
+      "summary": "Use the purchased option and the review text to isolate size misunderstandings before changing a full-size versus mini label.",
+      "steps": [
+        [
+          "Set the scope",
+          "Enter the product URL or number; fix the store and reporting period. Keep the purchased option when grouping by SKU. The input field is products."
+        ],
+        [
+          "Verify and separate",
+          "Compare rows that explicitly mention an expected size with the label shown on the product page. Route caps, leaks and shipping complaints elsewhere."
+        ],
+        [
+          "Decide and log exceptions",
+          "For DEMO-A1, propose a content amount next to the variant selector. Keep DEMO-A2 out of the decision and record its missing option."
+        ]
+      ],
+      "caution": "Reviews do not measure misunderstanding across all buyers. Verify the pack label and never add grams to millilitres.",
+      "headers": [
+        "review_ref",
+        "purchased_option_note",
+        "expected_amount_note",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A1",
+          "Mini 15 mL",
+          "Expected 50 mL",
+          "Add side-by-side amount"
+        ],
+        [
+          "DEMO-A2",
+          "",
+          "Expected 50 mL",
+          "Hold: option missing"
+        ],
+        [
+          "DEMO-A3",
+          "Full 50 mL",
+          "No size issue",
+          "Route to cap issue list"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "评论分析",
+      "title": "用 Olive Young 评论判断商品页是否需要规格对照条",
+      "summary": "结合购买选项和评论正文，筛出真正混淆规格的案例，再决定是否改写正装与迷你装标识。",
+      "steps": [
+        [
+          "确定范围",
+          "输入商品网址或编号，固定店区和报告周期，按 SKU 分组时保留购买选项。 输入字段为 products。"
+        ],
+        [
+          "核验与分类",
+          "只把明确提到预期规格的评论与商品页标识比较；盖子、漏液和物流投诉另行处理。"
+        ],
+        [
+          "记录决定与例外",
+          "对选项和误解点均明确的 DEMO-A1，建议把净含量放到选项按钮旁；DEMO-A2 缺少选项，记录排除原因。"
+        ]
+      ],
+      "caution": "评论不能代表所有买家的误解率。净含量以标签为准，不把克与毫升相加。",
+      "headers": [
+        "review_ref",
+        "purchased_option_note",
+        "expected_amount_note",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A1",
+          "Mini 15 mL",
+          "Expected 50 mL",
+          "Add side-by-side amount"
+        ],
+        [
+          "DEMO-A2",
+          "",
+          "Expected 50 mL",
+          "Hold: option missing"
+        ],
+        [
+          "DEMO-A3",
+          "Full 50 mL",
+          "No size issue",
+          "Route to cap issue list"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-retire-old-brand-keyword",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker/input-schema",
+    "ko": {
+      "topic": "매장 검색·순위",
+      "title": "간판을 바꾼 매장, 보고서에서 옛 상호를 언제 뺄까",
+      "summary": "상호 변경 전후를 한 줄로 이어 붙이지 말고, 동일 장소 ID의 옛 상호와 새 상호를 따로 관측해 종료 후보를 만든다.",
+      "steps": [
+        [
+          "수집할 범위 정하기",
+          "동일한 장소 ID에 대해 옛 상호·새 상호 두 키워드를 등록한다. 검색 화면과 관측 범위를 고정한다. keywords에 두 검색어, myPlaces에 동일 ID를 넣고 maxRank와 searchLocation을 유지한다."
+        ],
+        [
+          "검증해서 갈라내기",
+          "두 키워드를 같은 보고 주기에 확인한다. 관측 범위 내 미발견과 실행 실패는 다른 상태로 기록한다."
+        ],
+        [
+          "결정과 예외 남기기",
+          "DEMO-B처럼 새 상호가 연속 확인되고 옛 상호는 완료 관측에서만 연속 미발견이면 종료 후보로 옮긴다. DEMO-C처럼 종료 확인 주기가 부족하면 연장한다."
+        ]
+      ],
+      "caution": "종료 기준은 보고서 운영 규칙이지 검색 수요가 사라졌다는 뜻이 아니다. 장소 ID 자체가 바뀌면 별도 이력으로 남긴다.",
+      "headers": [
+        "place_ref",
+        "new_name_seen_cycles",
+        "old_name_complete_miss_cycles",
+        "report_action"
+      ],
+      "rows": [
+        [
+          "DEMO-B",
+          "3",
+          "3",
+          "Review retirement"
+        ],
+        [
+          "DEMO-C",
+          "2",
+          "1",
+          "Keep both terms"
+        ],
+        [
+          "DEMO-D",
+          "3",
+          "0",
+          "Keep old line"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Local search and rank",
+      "title": "Decide when to drop a retired business name from a Naver rank report",
+      "summary": "Track the old and new name as separate keywords for one place ID before retiring a reporting line.",
+      "steps": [
+        [
+          "Set the scope",
+          "Register the old and new names against one place ID. Fix the search surface and observation depth. Use keywords for the two terms and myPlaces for the shared ID; keep maxRank and searchLocation consistent."
+        ],
+        [
+          "Verify and separate",
+          "Check both terms in the same reporting cycle. Record a miss within the observed window separately from a failed run."
+        ],
+        [
+          "Decide and log exceptions",
+          "Move DEMO-B to a review queue after consecutive observations with the new name present and the old one missing in completed scans. Extend checks for DEMO-C."
+        ]
+      ],
+      "caution": "Retiring a reporting line does not mean nobody searches the old name. If the place ID changes, keep separate histories.",
+      "headers": [
+        "place_ref",
+        "new_name_seen_cycles",
+        "old_name_complete_miss_cycles",
+        "report_action"
+      ],
+      "rows": [
+        [
+          "DEMO-B",
+          "3",
+          "3",
+          "Review retirement"
+        ],
+        [
+          "DEMO-C",
+          "2",
+          "1",
+          "Keep both terms"
+        ],
+        [
+          "DEMO-D",
+          "3",
+          "0",
+          "Keep old line"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "门店搜索与排名",
+      "title": "门店更名后，何时从 Naver 排名报告中移除旧名称",
+      "summary": "针对同一地点 ID 分别观测新旧店名，再决定是否退出旧名称报表。",
+      "steps": [
+        [
+          "确定范围",
+          "用同一地点 ID 登记旧店名和新店名，固定搜索界面与观测深度。 用 keywords 填两个搜索词、myPlaces 填同一地点 ID，并保持 maxRank 与 searchLocation 一致。"
+        ],
+        [
+          "核验与分类",
+          "在同一报告周期检查两个词，分别记录观测范围内未找到与运行失败。"
+        ],
+        [
+          "记录决定与例外",
+          "如果像 DEMO-B 一样连续确认新名称、且旧名称在完整观测中连续未出现，则列为退出候选；DEMO-C 的确认周期不足，继续观察。"
+        ]
+      ],
+      "caution": "退出报表不代表没人再搜旧名。地点 ID 变化时应分别保存历史。",
+      "headers": [
+        "place_ref",
+        "new_name_seen_cycles",
+        "old_name_complete_miss_cycles",
+        "report_action"
+      ],
+      "rows": [
+        [
+          "DEMO-B",
+          "3",
+          "3",
+          "Review retirement"
+        ],
+        [
+          "DEMO-C",
+          "2",
+          "1",
+          "Keep both terms"
+        ],
+        [
+          "DEMO-D",
+          "3",
+          "0",
+          "Keep old line"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-device-vs-accessory-shelf",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "쇼핑·가격",
+      "title": "네이버 쇼핑 순위에서 본체와 액세서리 섞임 걸러내기",
+      "summary": "같은 모델명을 쓰는 본체·충전기·케이스를 나눠 바이어에게 본체 후보만 넘긴다.",
+      "steps": [
+        [
+          "수집할 범위 정하기",
+          "기기 모델 키워드로 순위를 모으고 상품 ID, 제목, 카테고리와 원래 순위를 보존한다."
+        ],
+        [
+          "검증해서 갈라내기",
+          "제목과 카테고리를 같이 보고 본체, 액세서리, 확인 필요로 분리한다. ‘호환’만으로 단정하지 말고 무엇이 판매되는지 페이지에서 확인한다."
+        ],
+        [
+          "결정과 예외 남기기",
+          "DEMO-S1은 본체 후보로 내보내고, DEMO-S2는 제외하며, 선택형 번들 DEMO-S3는 옵션 확인 전까지 보류한다. 순위 숫자는 다시 매기지 않는다."
+        ]
+      ],
+      "caution": "선별된 표의 첫 줄이 검색 1위는 아니다. 모델명 일치는 구성이나 정품 여부를 증명하지 않는다.",
+      "headers": [
+        "listing_ref",
+        "observed_rank",
+        "classified_as",
+        "buyer_action"
+      ],
+      "rows": [
+        [
+          "DEMO-S1",
+          "4",
+          "Device",
+          "Send to buyer"
+        ],
+        [
+          "DEMO-S2",
+          "1",
+          "Charger only",
+          "Exclude"
+        ],
+        [
+          "DEMO-S3",
+          "2",
+          "Variant bundle",
+          "Check option"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Shopping and price",
+      "title": "Separate devices from accessories in a Naver Shopping shelf audit",
+      "summary": "Route only real device candidates to a buyer when chargers and cases use the same model name.",
+      "steps": [
+        [
+          "Set the scope",
+          "Collect the device-model query and retain product ID, title, category and observed rank."
+        ],
+        [
+          "Verify and separate",
+          "Use title and category together to label device, accessory or needs check. Verify what is actually sold; the word ‘compatible’ alone is not decisive."
+        ],
+        [
+          "Decide and log exceptions",
+          "Export DEMO-S1 to the device shortlist, exclude DEMO-S2 and hold DEMO-S3 until options are checked. Keep the original rank numbers."
+        ]
+      ],
+      "caution": "The first retained row is not necessarily search rank one. A model-name match does not prove contents or authenticity.",
+      "headers": [
+        "listing_ref",
+        "observed_rank",
+        "classified_as",
+        "buyer_action"
+      ],
+      "rows": [
+        [
+          "DEMO-S1",
+          "4",
+          "Device",
+          "Send to buyer"
+        ],
+        [
+          "DEMO-S2",
+          "1",
+          "Charger only",
+          "Exclude"
+        ],
+        [
+          "DEMO-S3",
+          "2",
+          "Variant bundle",
+          "Check option"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "购物与价格",
+      "title": "在 Naver Shopping 排名中分离主机与配件",
+      "summary": "当充电器和保护壳共用型号词时，只向采购交付真正的主机候选。",
+      "steps": [
+        [
+          "确定范围",
+          "采集设备型号词，保存商品 ID、标题、类目和原始排名。"
+        ],
+        [
+          "核验与分类",
+          "结合标题和类目标记主机、配件或待核验，查看页面实际卖什么，不凭“兼容”一词定性。"
+        ],
+        [
+          "记录决定与例外",
+          "将 DEMO-S1 加入主机清单，排除 DEMO-S2，等核验可选套装后再处理 DEMO-S3。保留原排名。"
+        ]
+      ],
+      "caution": "筛选后第一行不一定是搜索第一。型号同名不能证明配置或真伪。",
+      "headers": [
+        "listing_ref",
+        "observed_rank",
+        "classified_as",
+        "buyer_action"
+      ],
+      "rows": [
+        [
+          "DEMO-S1",
+          "4",
+          "Device",
+          "Send to buyer"
+        ],
+        [
+          "DEMO-S2",
+          "1",
+          "Charger only",
+          "Exclude"
+        ],
+        [
+          "DEMO-S3",
+          "2",
+          "Variant bundle",
+          "Check option"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "ohouse-room-set-components-reconcile",
+    "actor": "ohouse-scraper",
+    "source": "https://apify.com/magenta_courser/ohouse-scraper/input-schema",
+    "ko": {
+      "topic": "쇼핑·가격",
+      "title": "오늘의집 방 꾸미기 견적에서 세트와 단품 중복 잡기",
+      "summary": "세트 상품과 별도 단품을 나란히 놓고, 실제 포함이 확인된 구성만 구매 목록에서 뺀다.",
+      "steps": [
+        [
+          "수집할 범위 정하기",
+          "제품 모드에 세트와 단품 URL을 넣어 상품 ID와 표시가를 확보하고, 견적 품목의 규격 및 수량 열을 만든다. 입력에서 mode는 products, 링크 항목은 productUrls다."
+        ],
+        [
+          "검증해서 갈라내기",
+          "구매 예정 옵션의 구성표에서 품목, 규격, 포함 수량을 확인한다. 생활 사진에만 보이는 물건은 포함으로 적지 않는다."
+        ],
+        [
+          "결정과 예외 남기기",
+          "DEMO-H1의 동일 규격 선반은 별도 구매 수량을 1개 줄인다. 규격이 다른 DEMO-H2는 유지하고, 사진에만 있는 DEMO-H3는 확인 대기로 남긴다."
+        ]
+      ],
+      "caution": "상품 ID와 표시가는 옵션별 세트 구성표가 아니다. 실제 결제 금액이나 구성의 자동 확인으로 해석하지 않는다.",
+      "headers": [
+        "line_ref",
+        "component",
+        "confirmed_in_set",
+        "budget_action"
+      ],
+      "rows": [
+        [
+          "DEMO-H1",
+          "Shelf 60 cm",
+          "1",
+          "Reduce separate order by one"
+        ],
+        [
+          "DEMO-H2",
+          "Shelf 80 cm",
+          "0",
+          "Keep"
+        ],
+        [
+          "DEMO-H3",
+          "Lamp",
+          "",
+          "Verify contents"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Shopping and price",
+      "title": "Catch double-counted components in an Ohouse room budget",
+      "summary": "Put the set and standalone listings side by side and remove a line only after confirming that exact component is included.",
+      "steps": [
+        [
+          "Set the scope",
+          "Use product mode with the set and standalone URLs. Retain product IDs and shown prices, and add size and quantity columns to the budget. Set mode to products and enter links under productUrls."
+        ],
+        [
+          "Verify and separate",
+          "Read the included components, dimensions and quantities for the selected variant. Objects shown only in lifestyle photos are not confirmed inclusions."
+        ],
+        [
+          "Decide and log exceptions",
+          "Reduce the separate order by one for the exact matching shelf DEMO-H1. Keep the different-sized DEMO-H2 and hold DEMO-H3 for confirmation."
+        ]
+      ],
+      "caution": "A product ID and shown price are not a component bill for the chosen option. Do not treat the estimate as verified checkout pricing or contents.",
+      "headers": [
+        "line_ref",
+        "component",
+        "confirmed_in_set",
+        "budget_action"
+      ],
+      "rows": [
+        [
+          "DEMO-H1",
+          "Shelf 60 cm",
+          "1",
+          "Reduce separate order by one"
+        ],
+        [
+          "DEMO-H2",
+          "Shelf 80 cm",
+          "0",
+          "Keep"
+        ],
+        [
+          "DEMO-H3",
+          "Lamp",
+          "",
+          "Verify contents"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "购物与价格",
+      "title": "核对 Ohouse 房间预算中的套装与单件重复计价",
+      "summary": "并排核对套装和单件商品，只在确认确实包含同一部件后删除单独采购项。",
+      "steps": [
+        [
+          "确定范围",
+          "在商品模式输入套装和单件链接，保留商品 ID 和展示价，并在预算表加上规格与数量。 将 mode 设为 products，链接填入 productUrls。"
+        ],
+        [
+          "核验与分类",
+          "核验所选规格的组成、尺寸与包含数量。仅出现在场景图中的物件不算已包含。"
+        ],
+        [
+          "记录决定与例外",
+          "对规格一致的 DEMO-H1，单独采购减一；保留不同规格的 DEMO-H2，图片里才出现的 DEMO-H3 待确认。"
+        ]
+      ],
+      "caution": "商品 ID 与展示价不是所选规格的部件清单。预算不是已核实的结算金额或套装内容。",
+      "headers": [
+        "line_ref",
+        "component",
+        "confirmed_in_set",
+        "budget_action"
+      ],
+      "rows": [
+        [
+          "DEMO-H1",
+          "Shelf 60 cm",
+          "1",
+          "Reduce separate order by one"
+        ],
+        [
+          "DEMO-H2",
+          "Shelf 80 cm",
+          "0",
+          "Keep"
+        ],
+        [
+          "DEMO-H3",
+          "Lamp",
+          "",
+          "Verify contents"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-search-mall-unit-directory",
+    "actor": "naver-place-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-search-scraper/input-schema",
+    "ko": {
+      "topic": "매장 검색·순위",
+      "title": "네이버 플레이스에서 같은 건물 안의 층·호수별 매장 안내 만들기",
+      "summary": "도로명 주소가 같은 매장을 합치지 말고, 시설의 층·호수 자료를 대조해 방문자용 안내를 만든다.",
+      "steps": [
+        [
+          "수집할 범위 정하기",
+          "건물명이나 상권으로 후보를 찾고, 알려진 장소는 장소 URL 또는 ID와 상세 조회를 사용한다. 원래 주소와 링크를 남긴다. 알려진 장소에는 placeUrls와 includeDetails를 사용한다."
+        ],
+        [
+          "검증해서 갈라내기",
+          "매장명과 층·호수 표기를 건물 안내판이나 시설 공식 디렉터리와 비교한다. 두 자료가 다르면 어느 쪽도 임의로 덮지 않는다."
+        ],
+        [
+          "결정과 예외 남기기",
+          "DEMO-M1과 DEMO-M2는 같은 건물이어도 확인된 층이 다르므로 두 안내로 나눈다. DEMO-M3는 층이 확인될 때까지 상세 길안내 없이 표시한다."
+        ]
+      ],
+      "caution": "지도상의 점이나 도로명 주소만으로 매장 입구, 층, 영업 여부를 확인할 수 없다.",
+      "headers": [
+        "place_ref",
+        "building_ref",
+        "directory_unit",
+        "publication"
+      ],
+      "rows": [
+        [
+          "DEMO-M1",
+          "DEMO-MALL",
+          "B1 B08",
+          "Show lower level"
+        ],
+        [
+          "DEMO-M2",
+          "DEMO-MALL",
+          "3F 307",
+          "Show third floor"
+        ],
+        [
+          "DEMO-M3",
+          "DEMO-MALL",
+          "",
+          "Floor unverified"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Local search and rank",
+      "title": "Build a floor-and-unit directory from Naver Place candidates",
+      "summary": "Keep venues with the same street address separate until the property’s floor and unit directory confirms their entries.",
+      "steps": [
+        [
+          "Set the scope",
+          "Discover candidates by building or area. For known venues, use their place URLs or IDs and detail lookup. Keep the original address and link. For known venues, use placeUrls and includeDetails."
+        ],
+        [
+          "Verify and separate",
+          "Compare the store name and floor/unit with a property sign or official directory. If they conflict, do not silently overwrite either one."
+        ],
+        [
+          "Decide and log exceptions",
+          "Keep DEMO-M1 and DEMO-M2 as separate directions because their floors differ. Show DEMO-M3 without detailed directions until the floor is confirmed."
+        ]
+      ],
+      "caution": "A map pin or street address alone does not establish the entrance, floor or operating status.",
+      "headers": [
+        "place_ref",
+        "building_ref",
+        "directory_unit",
+        "publication"
+      ],
+      "rows": [
+        [
+          "DEMO-M1",
+          "DEMO-MALL",
+          "B1 B08",
+          "Show lower level"
+        ],
+        [
+          "DEMO-M2",
+          "DEMO-MALL",
+          "3F 307",
+          "Show third floor"
+        ],
+        [
+          "DEMO-M3",
+          "DEMO-MALL",
+          "",
+          "Floor unverified"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "门店搜索与排名",
+      "title": "从 Naver Place 候选门店制作楼层与铺位目录",
+      "summary": "不要合并街道地址相同的门店；与物业楼层和铺位资料核验后再制作访客目录。",
+      "steps": [
+        [
+          "确定范围",
+          "按楼宇或片区搜索候选；已知门店用地点链接或 ID 查询详情，保留原始地址和链接。 已知地点用 placeUrls 和 includeDetails。"
+        ],
+        [
+          "核验与分类",
+          "把店名和楼层铺位与物业指示牌或官方目录比较。如不一致，不擅自覆盖任何一方。"
+        ],
+        [
+          "记录决定与例外",
+          "DEMO-M1 与 DEMO-M2 即便在同一栋楼也应按不同楼层分别指引；DEMO-M3 未核实前不写具体路线。"
+        ]
+      ],
+      "caution": "地图坐标和街道地址不能证明门店入口、楼层或营业状态。",
+      "headers": [
+        "place_ref",
+        "building_ref",
+        "directory_unit",
+        "publication"
+      ],
+      "rows": [
+        [
+          "DEMO-M1",
+          "DEMO-MALL",
+          "B1 B08",
+          "Show lower level"
+        ],
+        [
+          "DEMO-M2",
+          "DEMO-MALL",
+          "3F 307",
+          "Show third floor"
+        ],
+        [
+          "DEMO-M3",
+          "DEMO-MALL",
+          "",
+          "Floor unverified"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-acoustic-zone-check",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "리뷰 분석",
+      "title": "매장 리뷰의 ‘시끄럽다’를 좌석 배치 점검표로 바꾸기",
+      "summary": "전체 평균 별점이 아니라 어느 구역과 어느 소음원이 언급됐는지 보고 현장 측정 위치를 정한다.",
+      "steps": [
+        [
+          "수집할 범위 정하기",
+          "동일 장소의 방문자 리뷰를 가져와 리뷰 ID로 중복을 정리한다. 본문에서 구역과 소음원이 명시된 문장만 분류한다. 장소 입력은 places다."
+        ],
+        [
+          "검증해서 갈라내기",
+          "입구 음악과 주방 기기처럼 소음원을 나누고, 구역 미상 리뷰는 별도 목록에 둔다. 글 작성일을 실제 방문 시각으로 바꾸지 않는다."
+        ],
+        [
+          "결정과 예외 남기기",
+          "DEMO-N1은 스피커 인근 좌석을, DEMO-N2는 오픈 주방 옆을 각각 점검한다. 실제 혼잡 시간대를 정해 측정한 뒤 좌석 배치 변경을 결정한다."
+        ]
+      ],
+      "caution": "리뷰 글은 소음 수준 측정값이나 구역별 불만 발생률이 아니다.",
+      "headers": [
+        "review_ref",
+        "zone",
+        "noise_source",
+        "inspection"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "Entry",
+          "Speaker",
+          "Measure by seats near entrance"
+        ],
+        [
+          "DEMO-N2",
+          "Open kitchen",
+          "Equipment",
+          "Measure adjacent row"
+        ],
+        [
+          "DEMO-N3",
+          "",
+          "",
+          "Unlocated notes"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Review analysis",
+      "title": "Turn noisy-venue reviews into an acoustic seating check",
+      "summary": "Choose measurement locations from named seating zones and noise sources rather than average star ratings.",
+      "steps": [
+        [
+          "Set the scope",
+          "Collect visitor reviews for the same place and deduplicate by review ID. Code only text that explicitly names a zone and a noise source. Enter the place in places."
+        ],
+        [
+          "Verify and separate",
+          "Separate sources such as entry music and kitchen equipment. Keep unlocated comments apart, and do not turn posting time into visit time."
+        ],
+        [
+          "Decide and log exceptions",
+          "Inspect the seats by the speaker for DEMO-N1 and by the open kitchen for DEMO-N2. Measure at a planned busy time before moving seats."
+        ]
+      ],
+      "caution": "Review text is neither a sound-level reading nor a complaint rate by zone.",
+      "headers": [
+        "review_ref",
+        "zone",
+        "noise_source",
+        "inspection"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "Entry",
+          "Speaker",
+          "Measure by seats near entrance"
+        ],
+        [
+          "DEMO-N2",
+          "Open kitchen",
+          "Equipment",
+          "Measure adjacent row"
+        ],
+        [
+          "DEMO-N3",
+          "",
+          "",
+          "Unlocated notes"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "评论分析",
+      "title": "把门店的“太吵”评论变成座位区域巡检表",
+      "summary": "不看平均星级，依据评论点名的座区和噪声来源选择实测点。",
+      "steps": [
+        [
+          "确定范围",
+          "采集同店访客评论，按评论 ID 去重，只标注明确写出区域与噪声来源的内容。 在 places 中填写地点。"
+        ],
+        [
+          "核验与分类",
+          "区分入口音乐与厨房设备等噪声源；不明区域另列，不把发帖时间当成到访时间。"
+        ],
+        [
+          "记录决定与例外",
+          "DEMO-N1 检查音箱旁座位，DEMO-N2 检查开放式厨房旁座位；计划在繁忙时段实测，再决定是否调座。"
+        ]
+      ],
+      "caution": "评论文字既不是分贝读数，也不是各区域投诉发生率。",
+      "headers": [
+        "review_ref",
+        "zone",
+        "noise_source",
+        "inspection"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "Entry",
+          "Speaker",
+          "Measure by seats near entrance"
+        ],
+        [
+          "DEMO-N2",
+          "Open kitchen",
+          "Equipment",
+          "Measure adjacent row"
+        ],
+        [
+          "DEMO-N3",
+          "",
+          "",
+          "Unlocated notes"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "datalab-weekend-editorial-support-window",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper/input-schema",
+    "ko": {
+      "topic": "검색 트렌드",
+      "title": "네이버 데이터랩 검색 추이로 주말 FAQ 점검 시간 정하기",
+      "summary": "동일 키워드 그룹의 일별 지표를 비교해 주말에 도움말을 재검토할지 정한다. 콜센터 인원 전망으로 사용하지 않는다.",
+      "steps": [
+        [
+          "수집할 범위 정하기",
+          "한 요청에 동일 주제와 필터를 고정하고 일 단위로 여러 완전한 주를 수집한다. 기간과 그룹 이름을 보존한다. 일 단위는 timeUnit에 date를 지정한다."
+        ],
+        [
+          "검증해서 갈라내기",
+          "현지 날짜로 평일과 주말을 나누고, 휴일이나 프로모션으로 미리 표시한 날을 별도 집계한다. 비교 값은 같은 요청에서만 뽑는다."
+        ],
+        [
+          "결정과 예외 남기기",
+          "DEMO-T1처럼 주말 강세가 여러 완전한 주에서 반복되면 금요일 FAQ 검토를 시험한다. DEMO-T2처럼 특별 행사 하루뿐이면 기본 운영을 바꾸지 않는다."
+        ]
+      ],
+      "caution": "검색 지수는 상대값이다. 방문, 문의 수나 구매량을 예측하거나 서로 다른 요청을 그대로 합치지 않는다.",
+      "headers": [
+        "window_ref",
+        "qualifying_weeks",
+        "pattern",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-T1",
+          "4",
+          "Weekend higher in 3 weeks",
+          "Trial Friday FAQ review"
+        ],
+        [
+          "DEMO-T2",
+          "4",
+          "Event-day only",
+          "Keep schedule"
+        ],
+        [
+          "DEMO-T3",
+          "0",
+          "Incomplete window",
+          "Collect complete weeks"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Search trends",
+      "title": "Use Naver DataLab to choose a weekend FAQ review window",
+      "summary": "Compare daily indices from one keyword group to decide whether to review help content on weekends, not how many agents to staff.",
+      "steps": [
+        [
+          "Set the scope",
+          "Use one request with a fixed topic and filters and daily granularity covering several complete weeks. Preserve the time range and group name. For daily rows, set timeUnit to date."
+        ],
+        [
+          "Verify and separate",
+          "Bucket observations into local weekdays and weekends. Set aside premarked holidays and promotions, and compare only values from the same request."
+        ],
+        [
+          "Decide and log exceptions",
+          "When weekend strength repeats across full weeks as in DEMO-T1, trial a Friday FAQ check. Do not change routine for a lone event in DEMO-T2."
+        ]
+      ],
+      "caution": "Search indices are relative. Do not use them as visit, contact or sales forecasts or pool unrelated requests.",
+      "headers": [
+        "window_ref",
+        "qualifying_weeks",
+        "pattern",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-T1",
+          "4",
+          "Weekend higher in 3 weeks",
+          "Trial Friday FAQ review"
+        ],
+        [
+          "DEMO-T2",
+          "4",
+          "Event-day only",
+          "Keep schedule"
+        ],
+        [
+          "DEMO-T3",
+          "0",
+          "Incomplete window",
+          "Collect complete weeks"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "搜索趋势",
+      "title": "用 Naver DataLab 选择周末 FAQ 巡检时段",
+      "summary": "用同一关键词组的日指数决定周末是否巡检帮助内容，不据此估算客服人数。",
+      "steps": [
+        [
+          "确定范围",
+          "在同一请求里锁定主题和过滤条件，按日覆盖多个完整周，保留时间范围与组名。 日粒度设置为 timeUnit: date。"
+        ],
+        [
+          "核验与分类",
+          "按当地日期区分工作日与周末，预先标记的节假日与活动日单独统计，只比较同一请求里的值。"
+        ],
+        [
+          "记录决定与例外",
+          "像 DEMO-T1 那样多个完整周反复出现周末偏高，可试行周五巡检；DEMO-T2 只有单日活动，不改常规。"
+        ]
+      ],
+      "caution": "搜索指数是相对值，不是访问、咨询或销量预测，也不要直接合并不同请求。",
+      "headers": [
+        "window_ref",
+        "qualifying_weeks",
+        "pattern",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-T1",
+          "4",
+          "Weekend higher in 3 weeks",
+          "Trial Friday FAQ review"
+        ],
+        [
+          "DEMO-T2",
+          "4",
+          "Event-day only",
+          "Keep schedule"
+        ],
+        [
+          "DEMO-T3",
+          "0",
+          "Incomplete window",
+          "Collect complete weeks"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-end-card-action-audit",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
+    "ko": {
+      "topic": "콘텐츠 조사",
+      "title": "네이버 클립 레퍼런스에서 영상 끝의 행동 유도 방식 비교하기",
+      "summary": "짧은 클립의 끝 화면을 직접 보고, 행동 유도가 영상·설명 중 어디에 나오는지 정리해 다음 촬영에 반영한다.",
+      "steps": [
+        [
+          "수집할 범위 정하기",
+          "배치 검색에 다른 키워드 두 개를 넣고 후보의 공개 링크를 보존한다. 중복 링크는 하나만 남긴다. 배치 검색 입력은 queries다."
+        ],
+        [
+          "검증해서 갈라내기",
+          "공개 플레이어에서 마지막 구간을 직접 보고 화면 내 문구, 설명에만 있는 문구, 재생 불가를 구분한다. 정확한 타임코드는 편집표에 수동 기록한다."
+        ],
+        [
+          "결정과 예외 남기기",
+          "DEMO-V1의 화면 내 한 가지 요청은 스토리보드 후보에 넣는다. DEMO-V2는 설명 카피 사례로만, DEMO-V3는 판단 제외로 둔다."
+        ]
+      ],
+      "caution": "검색 데이터로 화면 속 글이나 효과를 자동 검증하지 않는다. 타인의 영상·카피 재사용 권한도 생기지 않는다.",
+      "headers": [
+        "clip_ref",
+        "verification",
+        "cta_location",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          "Ending watched",
+          "On screen",
+          "Test a single request"
+        ],
+        [
+          "DEMO-V2",
+          "Ending watched",
+          "Description only",
+          "Copy reference only"
+        ],
+        [
+          "DEMO-V3",
+          "Unplayable",
+          "",
+          "No judgment"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Content research",
+      "title": "Audit the end-card call to action in Naver Clip references",
+      "summary": "Watch the ending to identify whether a call to action is on-screen or only in the description, then choose a shot to test.",
+      "steps": [
+        [
+          "Set the scope",
+          "Search two keywords in batch mode and retain public candidate links. Keep a single record for a repeated link. The batch search input is queries."
+        ],
+        [
+          "Verify and separate",
+          "Inspect the ending in the public player and separate on-screen wording, description-only wording and unplayable links. Log any timecode manually."
+        ],
+        [
+          "Decide and log exceptions",
+          "Put DEMO-V1’s single on-screen request in the storyboard queue. Treat DEMO-V2 as description-copy inspiration only; exclude DEMO-V3 from judgment."
+        ]
+      ],
+      "caution": "Search data does not verify on-screen text or effectiveness and does not grant rights to reuse footage or copy.",
+      "headers": [
+        "clip_ref",
+        "verification",
+        "cta_location",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          "Ending watched",
+          "On screen",
+          "Test a single request"
+        ],
+        [
+          "DEMO-V2",
+          "Ending watched",
+          "Description only",
+          "Copy reference only"
+        ],
+        [
+          "DEMO-V3",
+          "Unplayable",
+          "",
+          "No judgment"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "内容调研",
+      "title": "核对 Naver Clip 参考短片的片尾行动引导",
+      "summary": "亲看短片结尾，区分行动提示出现在画面还是仅在描述中，再选一个镜头用于测试。",
+      "steps": [
+        [
+          "确定范围",
+          "用批量模式搜索两个词，保存候选公开链接；重复链接只保留一条。 批量搜索字段为 queries。"
+        ],
+        [
+          "核验与分类",
+          "在公开播放器核对片尾，区分画面文字、仅描述有字和无法播放，时间码手工记录。"
+        ],
+        [
+          "记录决定与例外",
+          "将 DEMO-V1 的单一画面请求放入分镜候选；DEMO-V2 仅作描述文案参考，DEMO-V3 不作判断。"
+        ]
+      ],
+      "caution": "搜索数据不能验证画面文字或效果，也不获得素材及文案复用权。",
+      "headers": [
+        "clip_ref",
+        "verification",
+        "cta_location",
+        "editorial_action"
+      ],
+      "rows": [
+        [
+          "DEMO-V1",
+          "Ending watched",
+          "On screen",
+          "Test a single request"
+        ],
+        [
+          "DEMO-V2",
+          "Ending watched",
+          "Description only",
+          "Copy reference only"
+        ],
+        [
+          "DEMO-V3",
+          "Unplayable",
+          "",
+          "No judgment"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-entity-rename-dictionary",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper/input-schema",
+    "ko": {
+      "topic": "뉴스·검색",
+      "title": "네이버 뉴스로 상호 변경 사전 만들 때 법인과 브랜드를 나누기",
+      "summary": "같은 새 이름이 보여도 브랜드명 변경·법인명 변경·그룹 재편을 나눠 모니터링 검색어를 정한다.",
+      "steps": [
+        [
+          "수집할 범위 정하기",
+          "옛 이름과 새 이름을 뉴스에서 각각 검색한다. 기사 제목, 게시 날짜, 매체와 원문 링크를 보관한다."
+        ],
+        [
+          "검증해서 갈라내기",
+          "원문으로 가서 회사 공지나 공시의 대상과 효력 날짜를 대조한다. 기사 날짜를 변경 적용일로 놓지 않는다."
+        ],
+        [
+          "결정과 예외 남기기",
+          "DEMO-R1은 브랜드 별칭만 추가하고 DEMO-R2는 법인 사전에 적용일을 기록한다. 확인 자료가 없는 DEMO-R3는 자동 병합하지 않는다."
+        ]
+      ],
+      "caution": "뉴스 검색은 법인 동일성이나 실제 사명 변경을 증명하지 않는다. 추후 정정에 대비해 근거 링크를 남긴다.",
+      "headers": [
+        "item_ref",
+        "verified_change_scope",
+        "effective_date_known",
+        "dictionary_action"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "Brand",
+          "Yes",
+          "Add brand alias only"
+        ],
+        [
+          "DEMO-R2",
+          "Legal name",
+          "Yes",
+          "Version company record"
+        ],
+        [
+          "DEMO-R3",
+          "Unconfirmed",
+          "No",
+          "Hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "News and search",
+      "title": "Build a rename dictionary from Naver News without merging brands and companies",
+      "summary": "Distinguish a brand rename, a legal-entity rename and a group restructure before changing monitoring queries.",
+      "steps": [
+        [
+          "Set the scope",
+          "Search the old and new names separately. Preserve article title, publication date, publisher and original link."
+        ],
+        [
+          "Verify and separate",
+          "Open the source and cross-check the entity and effective date against a company notice or filing. The publication date is not the effective date."
+        ],
+        [
+          "Decide and log exceptions",
+          "Add only a brand alias for DEMO-R1. Record DEMO-R2 with an effective date in the company dictionary. Do not auto-merge unverified DEMO-R3."
+        ]
+      ],
+      "caution": "News search does not establish legal identity or confirm an actual rename. Keep evidence links for later corrections.",
+      "headers": [
+        "item_ref",
+        "verified_change_scope",
+        "effective_date_known",
+        "dictionary_action"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "Brand",
+          "Yes",
+          "Add brand alias only"
+        ],
+        [
+          "DEMO-R2",
+          "Legal name",
+          "Yes",
+          "Version company record"
+        ],
+        [
+          "DEMO-R3",
+          "Unconfirmed",
+          "No",
+          "Hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "新闻与搜索",
+      "title": "用 Naver News 建立更名词典，同时区分公司与品牌",
+      "summary": "先区分品牌更名、法人更名与集团重组，再修改监测词。",
+      "steps": [
+        [
+          "确定范围",
+          "分别搜索旧名和新名，保留标题、发布日期、媒体与原文链接。"
+        ],
+        [
+          "核验与分类",
+          "打开原文，与公司公告或披露核对更名对象和生效日期，不把新闻日期当成生效日。"
+        ],
+        [
+          "记录决定与例外",
+          "DEMO-R1 只加品牌别名；DEMO-R2 在法人词典登记生效日；DEMO-R3 未核实，不自动合并。"
+        ]
+      ],
+      "caution": "新闻搜索不能确认法人是否相同或真实更名。保留证据链接以便事后更正。",
+      "headers": [
+        "item_ref",
+        "verified_change_scope",
+        "effective_date_known",
+        "dictionary_action"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "Brand",
+          "Yes",
+          "Add brand alias only"
+        ],
+        [
+          "DEMO-R2",
+          "Legal name",
+          "Yes",
+          "Version company record"
+        ],
+        [
+          "DEMO-R3",
+          "Unconfirmed",
+          "No",
+          "Hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-catalog-seller-pickup-vs-shipping-gate",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers/input-schema",
+    "ko": {
+      "topic": "쇼핑·가격",
+      "title": "네이버 카탈로그 최저가가 현장 수령 전용인지 확인하기",
+      "summary": "배송료 숫자만 보고 발송 가능한 셀러로 넘기지 않고, 수령 방식과 목적지를 구매 전에 확인한다.",
+      "steps": [
+        [
+          "수집할 범위 정하기",
+          "카탈로그 링크나 ID로 동일 모델의 셀러 오퍼를 가져온다. 셀러명, 판매 링크, 표시가와 배송료 원본을 보존한다. 입력 항목은 catalogUrls다."
+        ],
+        [
+          "검증해서 갈라내기",
+          "구매할 옵션을 판매 페이지에서 열어 택배, 매장 수령 전용, 지역 미확인으로 나눈다. 배송료 0과 배송 불가를 같은 상태로 쓰지 않는다."
+        ],
+        [
+          "결정과 예외 남기기",
+          "발송이 필요한 주문이라면 DEMO-C1을 제외하고, 주소지 발송이 확인된 DEMO-C2를 검토한다. DEMO-C3는 배송 방식이 확인될 때까지 견적 순위에서 뺀다."
+        ]
+      ],
+      "caution": "오퍼 정보는 관측 시점 값이다. 주소, 옵션, 실제 배송료와 재고는 결제 전에 다시 확인한다.",
+      "headers": [
+        "offer_ref",
+        "seen_price_krw",
+        "seen_shipping_krw",
+        "confirmed_route",
+        "quote_action"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          42000,
+          0,
+          "Pickup only",
+          "Exclude"
+        ],
+        [
+          "DEMO-C2",
+          45000,
+          3000,
+          "Ships to destination",
+          "Consider"
+        ],
+        [
+          "DEMO-C3",
+          43000,
+          "",
+          "Unknown",
+          "Hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Shopping and price",
+      "title": "Check whether a cheap Naver catalog offer is pickup-only",
+      "summary": "Do not treat a shipping-fee amount as proof that the seller ships; verify fulfilment method and destination individually.",
+      "steps": [
+        [
+          "Set the scope",
+          "Use a catalog URL or ID to collect offers for one model. Keep seller name, listing link, displayed price and raw shipping fee. The input field is catalogUrls."
+        ],
+        [
+          "Verify and separate",
+          "Open the intended variant and classify it as shipped, pickup-only or destination unconfirmed. Zero shipping fee and unavailable delivery are separate states."
+        ],
+        [
+          "Decide and log exceptions",
+          "For an order requiring shipment, exclude DEMO-C1 and consider DEMO-C2 after verifying the destination. Keep DEMO-C3 out of the quote ranking until fulfilment is known."
+        ]
+      ],
+      "caution": "An offer is a snapshot. Recheck destination, variant, actual shipping cost and availability before checkout.",
+      "headers": [
+        "offer_ref",
+        "seen_price_krw",
+        "seen_shipping_krw",
+        "confirmed_route",
+        "quote_action"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          42000,
+          0,
+          "Pickup only",
+          "Exclude"
+        ],
+        [
+          "DEMO-C2",
+          45000,
+          3000,
+          "Ships to destination",
+          "Consider"
+        ],
+        [
+          "DEMO-C3",
+          43000,
+          "",
+          "Unknown",
+          "Hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "购物与价格",
+      "title": "核验 Naver 商品目录的低价报价是否只支持自提",
+      "summary": "不要把运费数字当成商家可发货的证明；单独确认履约方式及目的地。",
+      "steps": [
+        [
+          "确定范围",
+          "用目录链接或 ID 获取同款商家报价，保存商家、销售链接、展示价和原始运费。 输入字段为 catalogUrls。"
+        ],
+        [
+          "核验与分类",
+          "在销售页打开拟购规格，分为可发货、仅自提、地区未确认。零运费和不能配送不是同一状态。"
+        ],
+        [
+          "记录决定与例外",
+          "若订单必须邮寄，排除 DEMO-C1；核实目的地址可达后考虑 DEMO-C2。DEMO-C3 履约方式未知，不参加报价排序。"
+        ]
+      ],
+      "caution": "报价是观测时点的快照。付款前重新确认地址、规格、实际运费与库存。",
+      "headers": [
+        "offer_ref",
+        "seen_price_krw",
+        "seen_shipping_krw",
+        "confirmed_route",
+        "quote_action"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          42000,
+          0,
+          "Pickup only",
+          "Exclude"
+        ],
+        [
+          "DEMO-C2",
+          45000,
+          3000,
+          "Ships to destination",
+          "Consider"
+        ],
+        [
+          "DEMO-C3",
+          43000,
+          "",
+          "Unknown",
+          "Hold"
+        ]
+      ]
+    }
+  }
+]

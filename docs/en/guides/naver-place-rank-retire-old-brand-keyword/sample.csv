@@ -1,0 +1,4 @@
+﻿place_ref,new_name_seen_cycles,old_name_complete_miss_cycles,report_action
+DEMO-B,3,3,Review retirement
+DEMO-C,2,1,Keep both terms
+DEMO-D,3,0,Keep old line

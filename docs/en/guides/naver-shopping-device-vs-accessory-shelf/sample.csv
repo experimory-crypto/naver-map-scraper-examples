@@ -1,0 +1,4 @@
+﻿listing_ref,observed_rank,classified_as,buyer_action
+DEMO-S1,4,Device,Send to buyer
+DEMO-S2,1,Charger only,Exclude
+DEMO-S3,2,Variant bundle,Check option

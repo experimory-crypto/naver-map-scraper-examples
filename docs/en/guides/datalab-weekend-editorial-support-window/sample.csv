@@ -1,0 +1,4 @@
+﻿window_ref,qualifying_weeks,pattern,action
+DEMO-T1,4,Weekend higher in 3 weeks,Trial Friday FAQ review
+DEMO-T2,4,Event-day only,Keep schedule
+DEMO-T3,0,Incomplete window,Collect complete weeks

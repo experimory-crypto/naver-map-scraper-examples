@@ -1,0 +1,4 @@
+﻿review_ref,purchased_option_note,expected_amount_note,action
+DEMO-A1,Mini 15 mL,Expected 50 mL,Add side-by-side amount
+DEMO-A2,,Expected 50 mL,Hold: option missing
+DEMO-A3,Full 50 mL,No size issue,Route to cap issue list

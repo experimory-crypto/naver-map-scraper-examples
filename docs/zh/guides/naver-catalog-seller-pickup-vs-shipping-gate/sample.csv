@@ -1,0 +1,4 @@
+﻿offer_ref,seen_price_krw,seen_shipping_krw,confirmed_route,quote_action
+DEMO-C1,42000,0,Pickup only,Exclude
+DEMO-C2,45000,3000,Ships to destination,Consider
+DEMO-C3,43000,,Unknown,Hold
