@@ -49,6 +49,7 @@ curl -X POST "https://api.apify.com/v2/acts/magenta_courser~naver-place-search-s
 - [Claude + Apify MCP: 네이버 블로그·카페 브랜드 언급 표 만들기](blog/apify-mcp-01-naver-brand-monitor-ko.md) (한국어) · 공개된 예시 두 줄로 결과부터 확인. 읽는 데 Apify 계정은 필요 없고, 내 키워드로 수집할 때만 연결이 필요합니다.
 - [Apify MCP + 엑셀: 네이버 쇼핑 순위 두 번 비교하기](blog/apify-mcp-02-naver-shopping-rank-ko.md) (한국어) · 로그인 없이 가상 결과로 이전 순위와 변동을 확인합니다. 내 검색어로 실행할 때만 Apify 계정이 필요합니다.
 - [Apify MCP: 올리브영 글로벌 리뷰에서 본품과 세트 나누기](blog/apify-mcp-03-olive-young-global-reviews-ko.md) (한국어) · 로그인 없이 가상 리뷰 10행으로 집계에 넣을 3건을 골라봅니다.
+- [Apify MCP: 오늘의집 가구 쿠폰 확정 전에 경쟁 상품 한 개 고르기](blog/apify-mcp-04-ohouse-furniture-coupon-ko.md) (한국어) · 가상 상위 20개 목록을 이틀 비교해 조건이 같은 상품을 고릅니다.
 - [chatgpt/README.md](chatgpt/README.md) — build a custom GPT with these Actors as actions
 - [blog/how-to-get-naver-map-data.md](blog/how-to-get-naver-map-data.md) — why Naver Map, and a step-by-step walkthrough
 
