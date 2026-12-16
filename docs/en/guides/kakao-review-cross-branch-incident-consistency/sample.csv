@@ -1,0 +1,4 @@
+﻿review_ref,branch,case_overlap,manual_status
+DEMO-K1,A,Same phrasing,Separate until confirmed
+DEMO-K2,B,Same phrasing,Separate until confirmed
+DEMO-K1,A,Repeated export,One review

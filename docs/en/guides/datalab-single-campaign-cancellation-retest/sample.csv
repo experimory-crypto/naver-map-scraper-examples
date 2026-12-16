@@ -1,0 +1,4 @@
+﻿planned_day,campaign_state,relative_signal,planning_action
+DEMO-1,Campaign cancelled,72,Check non-campaign causes
+DEMO-2,Confirmed rerun,81,Compare matched window
+DEMO-3,Unknown,65,Request campaign evidence

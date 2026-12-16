@@ -1,0 +1,1468 @@
+[
+  {
+    "slug": "oliveyoung-review-lot-evidence-request",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "유통·운영 검증",
+      "title": "리뷰 불만을 제조 로트 조사로 넘길 근거 만들기",
+      "summary": "제조 로트별 품질 조사에 넘길 건과 일반 문의를 구분한다.",
+      "steps": [
+        [
+          "상품과 옵션 대조",
+          "정확한 상품을 products에 넣고 reviewedProductId·구매 옵션·원문으로 대상 제품을 확인한다."
+        ],
+        [
+          "QA 증빙 분리",
+          "로트는 리뷰에서 추정하지 않는다. 승인된 지원 채널에서 받은 라벨을 QA가 별도 기록한다."
+        ],
+        [
+          "로트 조사 배정",
+          "DEMO-01만 보관 샘플 조사로 보내고, 로트나 옵션이 없는 건 확인 대기로 둔다."
+        ]
+      ],
+      "caution": "리뷰 액터는 제조 로트나 불량률을 검증하지 않는다. 공개 자료에 실제 고객 라벨을 싣지 않는다.",
+      "headers": [
+        "review_ref",
+        "option_note",
+        "lot_evidence",
+        "qa_action"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Exact full size",
+          "Lot transcribed by QA",
+          "Inspect retained unit"
+        ],
+        [
+          "DEMO-02",
+          "Exact full size",
+          "No lot evidence",
+          "Ask for label through support"
+        ],
+        [
+          "DEMO-03",
+          "Option unavailable",
+          "None",
+          "Keep out of batch queue"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Commerce & operations checks",
+      "title": "Turn Olive Young complaints into a lot-evidence request",
+      "summary": "Separate cases ready for a batch inspection from ordinary support cases.",
+      "steps": [
+        [
+          "Confirm the exact pack",
+          "Enter exact products and confirm the reviewed listing and purchased option against the source text."
+        ],
+        [
+          "Collect QA evidence separately",
+          "Do not infer a lot from review timing. Have QA transcribe labels received through an approved support channel."
+        ],
+        [
+          "Assign lot inspection",
+          "Send DEMO-01 to retained-sample inspection; leave missing identifiers in the evidence queue."
+        ]
+      ],
+      "caution": "The Actor does not verify manufacturing lots or defect rates. Do not publish customer labels.",
+      "headers": [
+        "review_ref",
+        "option_note",
+        "lot_evidence",
+        "qa_action"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Exact full size",
+          "Lot transcribed by QA",
+          "Inspect retained unit"
+        ],
+        [
+          "DEMO-02",
+          "Exact full size",
+          "No lot evidence",
+          "Ask for label through support"
+        ],
+        [
+          "DEMO-03",
+          "Option unavailable",
+          "None",
+          "Keep out of batch queue"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商业与运营核查",
+      "title": "用 Olive Young 评论建立批次核查队列",
+      "summary": "区分可启动批次核查的投诉和普通客服问题。",
+      "steps": [
+        [
+          "核对商品规格",
+          "在 products 填入准确商品，用评论所属商品、购买选项和原文核对对象。"
+        ],
+        [
+          "单独登记质检证据",
+          "不要根据评论时间推断批次；由质检人员登记获准渠道收到的标签。"
+        ],
+        [
+          "分配批次检查",
+          "仅将 DEMO-01 送去检查留样，其余缺失证据的案例继续待核。"
+        ]
+      ],
+      "caution": "工具不验证生产批号或缺陷率；不要公开客户标签。",
+      "headers": [
+        "review_ref",
+        "option_note",
+        "lot_evidence",
+        "qa_action"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Exact full size",
+          "Lot transcribed by QA",
+          "Inspect retained unit"
+        ],
+        [
+          "DEMO-02",
+          "Exact full size",
+          "No lot evidence",
+          "Ask for label through support"
+        ],
+        [
+          "DEMO-03",
+          "Option unavailable",
+          "None",
+          "Keep out of batch queue"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-two-unit-cart-threshold",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "유통·운영 검증",
+      "title": "네이버 쇼핑에서 두 개 살 때 장바구니 총액 비교하기",
+      "summary": "검색 최저가 대신 동일 상품 2개를 받을 때의 결제 예상액으로 후보를 정한다.",
+      "steps": [
+        [
+          "같은 규격만 고르기",
+          "같은 검색어와 정렬에서 상품·판매자·표시 가격·shippingFee를 남기고 동일 옵션인지 확인한다."
+        ],
+        [
+          "두 개 배송 조건 확인",
+          "배송지와 수량 2개를 고정해 판매 페이지의 묶음 및 무료배송 문턱을 확인한다."
+        ],
+        [
+          "결제 예상액 비교",
+          "장바구니로 확인된 총액을 정렬한다. DEMO-A가 DEMO-B보다 낱개는 비싸지만 두 개 총액은 싸다."
+        ]
+      ],
+      "caution": "검색 배송비를 장바구니 확정 요금으로 쓰지 않는다. 혜택·배송지·묶음 조건은 따로 확인한다.",
+      "headers": [
+        "offer",
+        "price_each",
+        "listed_fee",
+        "verified_two_unit_total",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          12000,
+          3000,
+          24000,
+          "Shortlist"
+        ],
+        [
+          "DEMO-B",
+          11500,
+          3000,
+          26000,
+          "Backup"
+        ],
+        [
+          "DEMO-C",
+          10900,
+          "unknown",
+          "",
+          "Check seller"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Commerce & operations checks",
+      "title": "Compare the delivered cost of buying two items on Naver Shopping",
+      "summary": "Choose a supplier by the verified two-unit cart total, not the lowest search price.",
+      "steps": [
+        [
+          "Match equivalent offers",
+          "Capture product, seller, price and shippingFee for the same query and sort; match the exact variant."
+        ],
+        [
+          "Check two-unit shipping",
+          "Fix a destination and quantity of two. Check bundle shipping and any free-shipping threshold on the seller page."
+        ],
+        [
+          "Compare verified cart totals",
+          "Sort only verified totals. DEMO-A has a higher unit price than DEMO-B but costs less for two."
+        ]
+      ],
+      "caution": "Search shipping is not a final cart quote. Check promotion, destination and bundling rules.",
+      "headers": [
+        "offer",
+        "price_each",
+        "listed_fee",
+        "verified_two_unit_total",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          12000,
+          3000,
+          24000,
+          "Shortlist"
+        ],
+        [
+          "DEMO-B",
+          11500,
+          3000,
+          26000,
+          "Backup"
+        ],
+        [
+          "DEMO-C",
+          10900,
+          "unknown",
+          "",
+          "Check seller"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商业与运营核查",
+      "title": "比较 Naver Shopping 两件商品的到手总价",
+      "summary": "按核实后的两件购物车总价筛选卖家，而非按搜索最低价。",
+      "steps": [
+        [
+          "匹配同规格报价",
+          "固定查询及排序，记录商品、卖家、价格、shippingFee，核对规格。"
+        ],
+        [
+          "核实两件运费",
+          "固定收货地和两件数量，在卖家页面确认合并运费及包邮门槛。"
+        ],
+        [
+          "比较到手总价",
+          "仅排序已核实的总价；DEMO-A 单价更高，两件却更便宜。"
+        ]
+      ],
+      "caution": "搜索运费不是结算报价；优惠、地区和合并条件要另查。",
+      "headers": [
+        "offer",
+        "price_each",
+        "listed_fee",
+        "verified_two_unit_total",
+        "action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          12000,
+          3000,
+          24000,
+          "Shortlist"
+        ],
+        [
+          "DEMO-B",
+          11500,
+          3000,
+          26000,
+          "Backup"
+        ],
+        [
+          "DEMO-C",
+          10900,
+          "unknown",
+          "",
+          "Check seller"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-late-observation-no-backfill",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker",
+    "ko": {
+      "topic": "유통·운영 검증",
+      "title": "놓친 네이버 플레이스 순위를 나중 관측값으로 덮어쓰지 않는 법",
+      "summary": "아침 보고가 빠졌을 때 오후 재수집은 별도로 남기고 원래 칸은 결측 상태로 유지한다.",
+      "steps": [
+        [
+          "예정 회차와 관측 시각 분리",
+          "키워드·지점·검색 화면과 예정 회차 키를 미리 저장한다. 결과의 scrapedAt을 별도 열로 둔다."
+        ],
+        [
+          "늦은 재수집 별도 기록",
+          "시간이 맞지 않는 재실행은 새 관측으로 기록하고 이전 칸은 비워 둔다."
+        ],
+        [
+          "순위 변화 계산에서 제외",
+          "DEMO-Tue-AM은 오후 관측으로 보완하되 아침 대비 상승·하락 계산에서는 제외한다."
+        ]
+      ],
+      "caution": "수집 시각은 과거 검색 화면을 증명하지 않는다. 내용 없는 성공과 정상 관측을 구분한다.",
+      "headers": [
+        "report_slot",
+        "observed_slot",
+        "rank",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-Mon-AM",
+          "Mon AM",
+          4,
+          "Publish observed"
+        ],
+        [
+          "DEMO-Tue-AM",
+          "Tue PM",
+          2,
+          "Separate recovery"
+        ],
+        [
+          "DEMO-Wed-AM",
+          "No verified time",
+          "",
+          "Keep missing"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Commerce & operations checks",
+      "title": "Keep late Naver Place observations out of missed report slots",
+      "summary": "Preserve a morning gap instead of filling it with an afternoon rank.",
+      "steps": [
+        [
+          "Separate slot from observation",
+          "Save the keyword, place, search surface and planned slot. Keep scrapedAt in a separate column."
+        ],
+        [
+          "Keep late retries separate",
+          "Record a late retry as a new observation and leave the original time slot empty."
+        ],
+        [
+          "Exclude the gap from rank changes",
+          "Attach DEMO-Tue-AM's afternoon recovery as a note but exclude it from morning-to-morning movement."
+        ]
+      ],
+      "caution": "A collection timestamp does not prove what the earlier search showed. Check coverage as well as status.",
+      "headers": [
+        "report_slot",
+        "observed_slot",
+        "rank",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-Mon-AM",
+          "Mon AM",
+          4,
+          "Publish observed"
+        ],
+        [
+          "DEMO-Tue-AM",
+          "Tue PM",
+          2,
+          "Separate recovery"
+        ],
+        [
+          "DEMO-Wed-AM",
+          "No verified time",
+          "",
+          "Keep missing"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商业与运营核查",
+      "title": "不要用迟到数据补写 Naver Place 历史排名",
+      "summary": "没有采集到上午排名时保留缺测，把下午结果单独登记。",
+      "steps": [
+        [
+          "区分计划与观察",
+          "预存关键词、门店、搜索入口和计划时段；另存 scrapedAt。"
+        ],
+        [
+          "单记迟到重试",
+          "超出时段的重试记作新观察，原时段留空。"
+        ],
+        [
+          "排除错误的变化计算",
+          "DEMO-Tue-AM 的下午结果只作补充，不参与上午排名变化。"
+        ]
+      ],
+      "caution": "采集时间不能证明先前排名；还需区分成功状态和实际覆盖。",
+      "headers": [
+        "report_slot",
+        "observed_slot",
+        "rank",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-Mon-AM",
+          "Mon AM",
+          4,
+          "Publish observed"
+        ],
+        [
+          "DEMO-Tue-AM",
+          "Tue PM",
+          2,
+          "Separate recovery"
+        ],
+        [
+          "DEMO-Wed-AM",
+          "No verified time",
+          "",
+          "Keep missing"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "ohouse-room-dimensions-masking-tape",
+    "actor": "ohouse-scraper",
+    "source": "https://apify.com/magenta_courser/ohouse-scraper",
+    "ko": {
+      "topic": "유통·운영 검증",
+      "title": "오늘의집 가구를 바닥 테이프로 배치 검증하기",
+      "summary": "배송 경로가 아니라 실제 사용 공간과 문 여는 폭을 기준으로 주문 후보를 거른다.",
+      "steps": [
+        [
+          "선택 옵션의 도면 찾기",
+          "mode products와 productUrls로 동일 가구 주소를 목록화하고 정확한 옵션의 실측 도면을 원문에서 확인한다."
+        ],
+        [
+          "테이프로 사용 공간 재기",
+          "바닥에 가구 외곽을 표시하고 걸레받이·케이블·문짝 회전 여유를 직접 재어 적는다."
+        ],
+        [
+          "여유 폭 부족 건 보류",
+          "DEMO-O2는 본체가 들어가도 케이블 여유를 더하면 공간을 넘으므로 보류한다."
+        ]
+      ],
+      "caution": "액터가 설치 적합성이나 정확한 치수 도면을 보증하지 않는다.",
+      "headers": [
+        "listing",
+        "depth_cm",
+        "floor_allowance_cm",
+        "manual_constraint",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-O1",
+          45,
+          52,
+          "Door sweep clear",
+          "Mock with tape"
+        ],
+        [
+          "DEMO-O2",
+          49,
+          52,
+          "Needs 8 cm cable room",
+          "Hold"
+        ],
+        [
+          "DEMO-O3",
+          "",
+          52,
+          "Depth not stated",
+          "Request drawing"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Commerce & operations checks",
+      "title": "Tape out the installed footprint before ordering Ohouse furniture",
+      "summary": "Screen by usable floor space and door clearance, not by delivery access.",
+      "steps": [
+        [
+          "Find the selected variant drawing",
+          "Use products mode and productUrls for exact listings, then check the selected variant's drawing on the source page."
+        ],
+        [
+          "Tape the usable footprint",
+          "Tape the outline on the floor and measure baseboard, cable and door-swing allowances."
+        ],
+        [
+          "Hold items without clearance",
+          "Hold DEMO-O2: the body fits but the required cable clearance takes it beyond the available depth."
+        ]
+      ],
+      "caution": "The Actor does not certify dimensions or fit. Confirm missing drawings with the seller.",
+      "headers": [
+        "listing",
+        "depth_cm",
+        "floor_allowance_cm",
+        "manual_constraint",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-O1",
+          45,
+          52,
+          "Door sweep clear",
+          "Mock with tape"
+        ],
+        [
+          "DEMO-O2",
+          49,
+          52,
+          "Needs 8 cm cable room",
+          "Hold"
+        ],
+        [
+          "DEMO-O3",
+          "",
+          52,
+          "Depth not stated",
+          "Request drawing"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商业与运营核查",
+      "title": "在下单 Ohouse 家具前用地板胶带验证占地",
+      "summary": "按使用空间和开门余量筛选，而不是按搬运路径。",
+      "steps": [
+        [
+          "查找选定规格图",
+          "用 products 模式和 productUrls 保存商品，再到原页核对选定规格图。"
+        ],
+        [
+          "贴出实用占地",
+          "在地面贴出轮廓，实测踢脚线、电线和门扇的余量。"
+        ],
+        [
+          "搁置余量不足的候选",
+          "DEMO-O2 本体能放下，但加上布线距离后超出深度，先搁置。"
+        ]
+      ],
+      "caution": "工具不保证尺寸或安装适配；缺图纸时向卖家确认。",
+      "headers": [
+        "listing",
+        "depth_cm",
+        "floor_allowance_cm",
+        "manual_constraint",
+        "decision"
+      ],
+      "rows": [
+        [
+          "DEMO-O1",
+          45,
+          52,
+          "Door sweep clear",
+          "Mock with tape"
+        ],
+        [
+          "DEMO-O2",
+          49,
+          52,
+          "Needs 8 cm cable room",
+          "Hold"
+        ],
+        [
+          "DEMO-O3",
+          "",
+          52,
+          "Depth not stated",
+          "Request drawing"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-preview-full-video-editorial-proof",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper",
+    "ko": {
+      "topic": "유통·운영 검증",
+      "title": "네이버 클립 미리보기를 본편 근거로 쓰지 않는 법",
+      "summary": "광고 검수에서 예고편과 본편의 출처를 분리하고 실제 문구가 나오는 시점을 남긴다.",
+      "steps": [
+        [
+          "예고편 링크 라벨링",
+          "목록을 확보하고 preview_video_url이 있는 행은 예고편이라고 표시한다. 단건 확인에는 지원되는 clipUrl을 쓴다."
+        ],
+        [
+          "본편 타임코드 확인",
+          "본편에서만 주장·상품 노출·타임코드를 직접 확인한다. 예고편에 없는 주장을 본편에도 없다고 판단하지 않는다."
+        ],
+        [
+          "재생 근거만 인용",
+          "DEMO-C2처럼 시점이 확인된 건만 근거표에 넣고 본편 확인이 안 된 행은 보류한다."
+        ]
+      ],
+      "caution": "액터는 영상 내용이나 광고 문구의 사실 여부를 판정하지 않는다. 영상 재사용 권리는 별도다.",
+      "headers": [
+        "clip_ref",
+        "asset_role",
+        "manual_check",
+        "endorsement_evidence"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "Preview",
+          "Intro only",
+          "Hold"
+        ],
+        [
+          "DEMO-C2",
+          "Full playback",
+          "Claim shown at 00:21",
+          "Cite timestamp"
+        ],
+        [
+          "DEMO-C3",
+          "Full unavailable",
+          "Not checked",
+          "Leave unknown"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Commerce & operations checks",
+      "title": "Do not use a Naver Clip preview as evidence for the full video",
+      "summary": "Separate a trailer from actual playback when auditing a product claim.",
+      "steps": [
+        [
+          "Label previews explicitly",
+          "Label preview_video_url as a preview. For a one-clip check use a supported clipUrl."
+        ],
+        [
+          "Verify the full-playback timestamp",
+          "Verify the claim and timestamp only during full playback. Absence in a trailer does not prove absence in the full clip."
+        ],
+        [
+          "Cite only verified playback",
+          "Cite verified timestamps such as DEMO-C2; keep unavailable playback out of the evidence table."
+        ]
+      ],
+      "caution": "The Actor does not verify claim accuracy or grant reuse rights.",
+      "headers": [
+        "clip_ref",
+        "asset_role",
+        "manual_check",
+        "endorsement_evidence"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "Preview",
+          "Intro only",
+          "Hold"
+        ],
+        [
+          "DEMO-C2",
+          "Full playback",
+          "Claim shown at 00:21",
+          "Cite timestamp"
+        ],
+        [
+          "DEMO-C3",
+          "Full unavailable",
+          "Not checked",
+          "Leave unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商业与运营核查",
+      "title": "不要拿 Naver Clip 预告片当正片证据",
+      "summary": "审核宣传声明时区分预告与正片，并记录实际出现时间。",
+      "steps": [
+        [
+          "标注预告链接",
+          "将 preview_video_url 标为预告；单条核查使用受支持的 clipUrl。"
+        ],
+        [
+          "核对完整播放时间",
+          "只在完整播放时确认声明、产品和时间点；预告没出现不代表正片没有。"
+        ],
+        [
+          "仅引已核实的正片",
+          "像 DEMO-C2 一样只引用已查时间，无法完整播放的条目先搁置。"
+        ]
+      ],
+      "caution": "工具不判断声明真伪，也不授予素材使用权。",
+      "headers": [
+        "clip_ref",
+        "asset_role",
+        "manual_check",
+        "endorsement_evidence"
+      ],
+      "rows": [
+        [
+          "DEMO-C1",
+          "Preview",
+          "Intro only",
+          "Hold"
+        ],
+        [
+          "DEMO-C2",
+          "Full playback",
+          "Claim shown at 00:21",
+          "Cite timestamp"
+        ],
+        [
+          "DEMO-C3",
+          "Full unavailable",
+          "Not checked",
+          "Leave unknown"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-publisher-paywall-handoff",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "유통·운영 검증",
+      "title": "네이버 뉴스 원문 접근이 막힌 기사를 편집자에게 넘기는 기준",
+      "summary": "제목만 읽은 문장을 사실로 쓰지 않고 출처를 확인할 편집 작업을 따로 만든다.",
+      "steps": [
+        [
+          "원문 링크와 접근 상태 기록",
+          "originalUrl과 contentStatus를 원래 기사 링크와 함께 저장한다. unsupported는 기사 부재가 아니다."
+        ],
+        [
+          "공식 원문에서 핵심 확인",
+          "합법적으로 읽을 수 있는 원문이나 공식 발표에서 핵심 문장을 직접 확인한다."
+        ],
+        [
+          "미확인 주장은 편집자에 인계",
+          "DEMO-N2는 구체 주장 인용을 보류하고 원문을 볼 권한 있는 편집자에게 확인 항목만 넘긴다."
+        ]
+      ],
+      "caution": "제목과 요약은 본문 확인을 대신하지 않는다. 제한 우회나 원문 재배포를 하지 않는다.",
+      "headers": [
+        "article_ref",
+        "source_access",
+        "verified_evidence",
+        "editor_action"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "Public original",
+          "Statement verified",
+          "Summarize and link"
+        ],
+        [
+          "DEMO-N2",
+          "Access restricted",
+          "Headline only",
+          "Hold exact claim"
+        ],
+        [
+          "DEMO-N3",
+          "Naver copy unsupported",
+          "Original unchecked",
+          "Review original"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Commerce & operations checks",
+      "title": "Route inaccessible Naver News originals to editorial review",
+      "summary": "Do not publish a precise claim on headline evidence alone.",
+      "steps": [
+        [
+          "Record original and access state",
+          "Save originalUrl and contentStatus with the article link; unsupported does not mean no article exists."
+        ],
+        [
+          "Verify the primary statement",
+          "Check the relevant statement in a lawfully accessible original or official announcement."
+        ],
+        [
+          "Hand off unverified claims",
+          "For DEMO-N2, hold the claim and hand off the question to an editor with legitimate access."
+        ]
+      ],
+      "caution": "Headlines and snippets are not verified article text. Do not bypass access controls or republish the article.",
+      "headers": [
+        "article_ref",
+        "source_access",
+        "verified_evidence",
+        "editor_action"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "Public original",
+          "Statement verified",
+          "Summarize and link"
+        ],
+        [
+          "DEMO-N2",
+          "Access restricted",
+          "Headline only",
+          "Hold exact claim"
+        ],
+        [
+          "DEMO-N3",
+          "Naver copy unsupported",
+          "Original unchecked",
+          "Review original"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商业与运营核查",
+      "title": "将无法访问的 Naver 新闻原文交给编辑核查",
+      "summary": "只有标题证据时，不发布具体断言。",
+      "steps": [
+        [
+          "登记原文和访问状态",
+          "保存 originalUrl 和 contentStatus；unsupported 不等于文章不存在。"
+        ],
+        [
+          "核对原始说法",
+          "在合法可访问的原文或官方声明中核查关键说法。"
+        ],
+        [
+          "移交未核声明",
+          "对 DEMO-N2 暂缓引用，把需要确认的问题交给有正常访问权限的编辑。"
+        ]
+      ],
+      "caution": "标题和摘要不能替代原文；不要绕过访问限制或转载全文。",
+      "headers": [
+        "article_ref",
+        "source_access",
+        "verified_evidence",
+        "editor_action"
+      ],
+      "rows": [
+        [
+          "DEMO-N1",
+          "Public original",
+          "Statement verified",
+          "Summarize and link"
+        ],
+        [
+          "DEMO-N2",
+          "Access restricted",
+          "Headline only",
+          "Hold exact claim"
+        ],
+        [
+          "DEMO-N3",
+          "Naver copy unsupported",
+          "Original unchecked",
+          "Review original"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "daiso-online-order-max-kitting-plan",
+    "actor": "daiso-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/daiso-ranking-scraper",
+    "ko": {
+      "topic": "유통·운영 검증",
+      "title": "다이소 온라인 주문 한도로 키트 조달 가능성 점검하기",
+      "summary": "재고가 있어 보여도 주문 상한 때문에 단체 키트 수량을 못 채울 상품을 거른다.",
+      "steps": [
+        [
+          "상품별 주문 상한 확인",
+          "후보를 찾고 includeDetails를 켜서 문서에 있는 maxOrderQty와 온라인 품절 여부를 확인한다."
+        ],
+        [
+          "옵션별 필요 수량 대조",
+          "정확한 옵션별 필요 수량과 비교한다. 비어 있으면 상한 없음으로 기록하지 않는다."
+        ],
+        [
+          "대량구매 경로 확인",
+          "DEMO-D1은 여러 주문으로 제한을 우회하지 말고 정식 대량구매 경로를 확인한다."
+        ]
+      ],
+      "caution": "노출된 상한은 계정이나 장바구니의 최종 승인 수량이 아니다. 오프라인 재고와도 구분한다.",
+      "headers": [
+        "sku",
+        "required_qty",
+        "observed_max_order",
+        "online_status",
+        "buyer_action"
+      ],
+      "rows": [
+        [
+          "DEMO-D1",
+          24,
+          10,
+          "Listed",
+          "Escalate quantity limit"
+        ],
+        [
+          "DEMO-D2",
+          8,
+          20,
+          "Listed",
+          "Check cart"
+        ],
+        [
+          "DEMO-D3",
+          12,
+          "",
+          "Unknown",
+          "Hold"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Commerce & operations checks",
+      "title": "Check Daiso order limits before sourcing an event kit",
+      "summary": "Flag bulk kit quantities a product may not cover even when it appears in stock.",
+      "steps": [
+        [
+          "Read the published order cap",
+          "Find the item, enable includeDetails, and capture documented maxOrderQty and the online stock flag."
+        ],
+        [
+          "Compare variant quantities",
+          "Compare quantities for the exact variant. A missing limit is not unlimited supply."
+        ],
+        [
+          "Use an official bulk route",
+          "For DEMO-D1, ask about a legitimate bulk-purchase route rather than splitting orders to evade a limit."
+        ]
+      ],
+      "caution": "Listed limits are not a final cart guarantee and do not establish shop stock.",
+      "headers": [
+        "sku",
+        "required_qty",
+        "observed_max_order",
+        "online_status",
+        "buyer_action"
+      ],
+      "rows": [
+        [
+          "DEMO-D1",
+          24,
+          10,
+          "Listed",
+          "Escalate quantity limit"
+        ],
+        [
+          "DEMO-D2",
+          8,
+          20,
+          "Listed",
+          "Check cart"
+        ],
+        [
+          "DEMO-D3",
+          12,
+          "",
+          "Unknown",
+          "Hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商业与运营核查",
+      "title": "用 Daiso 线上限购量筛查活动物资",
+      "summary": "商品显示有货，也可能因限购而无法满足活动套装数量。",
+      "steps": [
+        [
+          "读取公开限购量",
+          "找到商品后开启 includeDetails，记录 maxOrderQty 和线上缺货标志。"
+        ],
+        [
+          "核对规格需求量",
+          "按准确规格比较需求数量；缺失的限额不能视为无限。"
+        ],
+        [
+          "确认正规团购渠道",
+          "DEMO-D1 应确认正规批量采购渠道，不拆单规避限制。"
+        ]
+      ],
+      "caution": "页面限额不保证结算成功，也不代表门店库存。",
+      "headers": [
+        "sku",
+        "required_qty",
+        "observed_max_order",
+        "online_status",
+        "buyer_action"
+      ],
+      "rows": [
+        [
+          "DEMO-D1",
+          24,
+          10,
+          "Listed",
+          "Escalate quantity limit"
+        ],
+        [
+          "DEMO-D2",
+          8,
+          20,
+          "Listed",
+          "Check cart"
+        ],
+        [
+          "DEMO-D3",
+          12,
+          "",
+          "Unknown",
+          "Hold"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-shared-switchboard-call-routing",
+    "actor": "naver-place-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-search-scraper",
+    "ko": {
+      "topic": "유통·운영 검증",
+      "title": "네이버 지도 지점 연락처에서 공용 대표번호를 분리하기",
+      "summary": "같은 번호를 쓰는 지점을 합치지 않고, 고객이 눌러야 할 지점 연결 안내를 정리한다.",
+      "steps": [
+        [
+          "지점 번호와 주소 저장",
+          "공개 전화번호·도로명 주소·장소 ID를 가져오고 두 행이 실제 같은 지점인지 주소로 확인한다."
+        ],
+        [
+          "공용 대표번호 확인",
+          "공유 번호는 본사 대표번호 후보로 분류하고 지점 연결 방법을 공식 안내에서 대조한다."
+        ],
+        [
+          "공개 연결 경로 정리",
+          "DEMO-P1은 지점 내선 확인 후 연결 안내만 보강하고, 전화가 비어 있는 DEMO-P3에는 번호를 복사하지 않는다."
+        ]
+      ],
+      "caution": "번호 중복은 같은 사업장 증거가 아니다. 공개 사업용 연락처만 다룬다.",
+      "headers": [
+        "branch_ref",
+        "public_line",
+        "address_match",
+        "verify_action"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "Shared HQ",
+          "Exact",
+          "Ask for branch extension"
+        ],
+        [
+          "DEMO-P2",
+          "Dedicated",
+          "Exact",
+          "Publish branch line"
+        ],
+        [
+          "DEMO-P3",
+          "Missing",
+          "Exact",
+          "Leave blank"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Commerce & operations checks",
+      "title": "Separate shared switchboards from Naver Map branch numbers",
+      "summary": "Keep branches separate when they use one published number, and give customers the right routing instruction.",
+      "steps": [
+        [
+          "Record branch numbers and addresses",
+          "Collect public phone, road address and place ID; check matches using addresses rather than numbers alone."
+        ],
+        [
+          "Verify shared switchboards",
+          "Flag shared numbers as switchboard candidates and verify the official branch-routing instruction."
+        ],
+        [
+          "Publish verified routing",
+          "Add a verified extension for DEMO-P1; never copy its number onto missing DEMO-P3."
+        ]
+      ],
+      "caution": "A repeated phone does not establish one branch. Use only published business contact details.",
+      "headers": [
+        "branch_ref",
+        "public_line",
+        "address_match",
+        "verify_action"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "Shared HQ",
+          "Exact",
+          "Ask for branch extension"
+        ],
+        [
+          "DEMO-P2",
+          "Dedicated",
+          "Exact",
+          "Publish branch line"
+        ],
+        [
+          "DEMO-P3",
+          "Missing",
+          "Exact",
+          "Leave blank"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商业与运营核查",
+      "title": "区分 Naver 地图中的总机号码与分店电话",
+      "summary": "多店共用同一号码时不要合并分店，整理正确的转接说明。",
+      "steps": [
+        [
+          "记录分店号码与地址",
+          "收集公开电话、道路地址和场所 ID，以地址核对门店。"
+        ],
+        [
+          "核对共用总机",
+          "将重复号码标为总机候选，并查对官方分店转接方式。"
+        ],
+        [
+          "整理公开转接方式",
+          "DEMO-P1 确认分机后补说明；不要把其号码复制到空白的 DEMO-P3。"
+        ]
+      ],
+      "caution": "同号码不能证明同一门店；只处理公开业务联系方式。",
+      "headers": [
+        "branch_ref",
+        "public_line",
+        "address_match",
+        "verify_action"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "Shared HQ",
+          "Exact",
+          "Ask for branch extension"
+        ],
+        [
+          "DEMO-P2",
+          "Dedicated",
+          "Exact",
+          "Publish branch line"
+        ],
+        [
+          "DEMO-P3",
+          "Missing",
+          "Exact",
+          "Leave blank"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kakao-review-cross-branch-incident-consistency",
+    "actor": "kakaomap-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/kakaomap-reviews-scraper",
+    "ko": {
+      "topic": "유통·운영 검증",
+      "title": "카카오맵 여러 지점의 비슷한 불만을 한 사건으로 단정하지 않는 법",
+      "summary": "본사 교육 이슈를 찾되 비슷한 문장이나 반복 수집을 실제 중복 사건과 구분한다.",
+      "steps": [
+        [
+          "같은 리뷰 내보내기 병합",
+          "지점 ID별 리뷰를 가져와 reviewId로 같은 리뷰의 반복 내보내기를 한 번만 센다."
+        ],
+        [
+          "다른 지점 문장 별개 보관",
+          "다른 지점 리뷰의 문장이 같아도 별개 관측으로 두고, 운영 기록에서 공동 원인이 확인될 때만 이슈를 연결한다."
+        ],
+        [
+          "원인 확인 후 연결",
+          "DEMO-K1과 K2는 원인 확인 전까지 별개로 남기고, K1의 반복 행은 합친다."
+        ]
+      ],
+      "caution": "리뷰 ID는 사건 ID가 아니다. 작성자 신원·지점별 발생률은 추정하지 않는다.",
+      "headers": [
+        "review_ref",
+        "branch",
+        "case_overlap",
+        "manual_status"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "A",
+          "Same phrasing",
+          "Separate until confirmed"
+        ],
+        [
+          "DEMO-K2",
+          "B",
+          "Same phrasing",
+          "Separate until confirmed"
+        ],
+        [
+          "DEMO-K1",
+          "A",
+          "Repeated export",
+          "One review"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Commerce & operations checks",
+      "title": "Keep similar Kakao Map branch complaints separate until verified",
+      "summary": "Spot a possible training issue without treating matching phrases as a single incident.",
+      "steps": [
+        [
+          "Merge repeat exports",
+          "Collect reviews by place ID and count repeated exports of the same reviewId once."
+        ],
+        [
+          "Keep other branches separate",
+          "Leave wording matches across branches as separate observations. Link them only with corroborating operations evidence."
+        ],
+        [
+          "Link only corroborated incidents",
+          "Keep DEMO-K1 and K2 separate while merging the repeated export of K1."
+        ]
+      ],
+      "caution": "A review ID is not an incident ID. Do not infer reviewer identity or incidence rates.",
+      "headers": [
+        "review_ref",
+        "branch",
+        "case_overlap",
+        "manual_status"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "A",
+          "Same phrasing",
+          "Separate until confirmed"
+        ],
+        [
+          "DEMO-K2",
+          "B",
+          "Same phrasing",
+          "Separate until confirmed"
+        ],
+        [
+          "DEMO-K1",
+          "A",
+          "Repeated export",
+          "One review"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商业与运营核查",
+      "title": "核实前不要把 Kakao 地图门店的相似投诉当成同一事件",
+      "summary": "识别可能的培训问题，但不把相似表述误判成重复事件。",
+      "steps": [
+        [
+          "合并重复导出",
+          "按门店 ID 收集评论，用 reviewId 合并同评论的重复导出。"
+        ],
+        [
+          "分开各分店表述",
+          "不同门店措辞相同也先分开；仅在运营证据确认共同原因后关联。"
+        ],
+        [
+          "有证据后才关联",
+          "DEMO-K1 与 K2 暂分开，只合并 K1 的重复记录。"
+        ]
+      ],
+      "caution": "评论 ID 不是事件 ID；不要推断作者身份或发生率。",
+      "headers": [
+        "review_ref",
+        "branch",
+        "case_overlap",
+        "manual_status"
+      ],
+      "rows": [
+        [
+          "DEMO-K1",
+          "A",
+          "Same phrasing",
+          "Separate until confirmed"
+        ],
+        [
+          "DEMO-K2",
+          "B",
+          "Same phrasing",
+          "Separate until confirmed"
+        ],
+        [
+          "DEMO-K1",
+          "A",
+          "Repeated export",
+          "One review"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "datalab-single-campaign-cancellation-retest",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper",
+    "ko": {
+      "topic": "유통·운영 검증",
+      "title": "취소된 캠페인 날의 네이버 검색 상승을 성과에서 빼는 법",
+      "summary": "원래 집행일과 실제 집행일이 달랐을 때 취소일 신호를 원인 재검토에 쓴다.",
+      "steps": [
+        [
+          "같은 요청의 일별 지수 비교",
+          "timeUnit을 date로 고정하고 같은 요청 안에서 키워드와 기간을 비교한다."
+        ],
+        [
+          "취소일과 집행일 구분",
+          "계획 달력과 실제 집행 기록을 대조해 취소·재개·확인 불가를 각각 표시한다."
+        ],
+        [
+          "취소일 신호 재검토",
+          "DEMO-1은 광고 성과에서 빼고 검색 상승의 다른 원인을 조사한 뒤 실제 재집행 기간을 따로 본다."
+        ]
+      ],
+      "caution": "상대 검색지수는 검색량이나 광고 효과의 인과 증거가 아니다.",
+      "headers": [
+        "planned_day",
+        "campaign_state",
+        "relative_signal",
+        "planning_action"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "Campaign cancelled",
+          72,
+          "Check non-campaign causes"
+        ],
+        [
+          "DEMO-2",
+          "Confirmed rerun",
+          81,
+          "Compare matched window"
+        ],
+        [
+          "DEMO-3",
+          "Unknown",
+          65,
+          "Request campaign evidence"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Commerce & operations checks",
+      "title": "Exclude a cancelled campaign day from Naver DataLab lift claims",
+      "summary": "Use a cancelled slot as a reason to investigate, not as campaign credit.",
+      "steps": [
+        [
+          "Compare daily indices in one request",
+          "Set timeUnit to date and compare keywords within one consistent request and period."
+        ],
+        [
+          "Separate cancelled and delivered dates",
+          "Reconcile the planned calendar to confirmed delivery; distinguish cancelled, rerun and unknown days."
+        ],
+        [
+          "Investigate the cancelled-day signal",
+          "Remove DEMO-1 from campaign credit, then examine other explanations before reviewing the confirmed rerun."
+        ]
+      ],
+      "caution": "A relative search index is neither absolute volume nor causal campaign lift.",
+      "headers": [
+        "planned_day",
+        "campaign_state",
+        "relative_signal",
+        "planning_action"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "Campaign cancelled",
+          72,
+          "Check non-campaign causes"
+        ],
+        [
+          "DEMO-2",
+          "Confirmed rerun",
+          81,
+          "Compare matched window"
+        ],
+        [
+          "DEMO-3",
+          "Unknown",
+          65,
+          "Request campaign evidence"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "商业与运营核查",
+      "title": "不要将取消投放日的 Naver 搜索上涨计为广告成效",
+      "summary": "实际日期变更时，把取消日作为查找其他原因的线索。",
+      "steps": [
+        [
+          "在同一请求比较日指数",
+          "将 timeUnit 设为 date，在同一请求与时期内比较关键词。"
+        ],
+        [
+          "区分取消日与执行日",
+          "核对计划与实际投放，分别标出取消、重投和待确认日期。"
+        ],
+        [
+          "复查取消日的信号",
+          "DEMO-1 不计入广告成效；先查其他原因，再看确认的重投期。"
+        ]
+      ],
+      "caution": "相对搜索指数不代表绝对搜索量，也不能证明广告因果。",
+      "headers": [
+        "planned_day",
+        "campaign_state",
+        "relative_signal",
+        "planning_action"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "Campaign cancelled",
+          72,
+          "Check non-campaign causes"
+        ],
+        [
+          "DEMO-2",
+          "Confirmed rerun",
+          81,
+          "Compare matched window"
+        ],
+        [
+          "DEMO-3",
+          "Unknown",
+          65,
+          "Request campaign evidence"
+        ]
+      ]
+    }
+  }
+]

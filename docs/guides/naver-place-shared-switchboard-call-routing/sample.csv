@@ -1,0 +1,4 @@
+﻿branch_ref,public_line,address_match,verify_action
+DEMO-P1,Shared HQ,Exact,Ask for branch extension
+DEMO-P2,Dedicated,Exact,Publish branch line
+DEMO-P3,Missing,Exact,Leave blank

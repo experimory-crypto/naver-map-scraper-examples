@@ -1,0 +1,4 @@
+﻿sku,required_qty,observed_max_order,online_status,buyer_action
+DEMO-D1,24,10,Listed,Escalate quantity limit
+DEMO-D2,8,20,Listed,Check cart
+DEMO-D3,12,,Unknown,Hold

@@ -1,0 +1,4 @@
+﻿report_slot,observed_slot,rank,decision
+DEMO-Mon-AM,Mon AM,4,Publish observed
+DEMO-Tue-AM,Tue PM,2,Separate recovery
+DEMO-Wed-AM,No verified time,,Keep missing

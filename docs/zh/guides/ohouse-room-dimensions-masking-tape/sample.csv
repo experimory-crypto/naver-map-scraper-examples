@@ -1,0 +1,4 @@
+﻿listing,depth_cm,floor_allowance_cm,manual_constraint,decision
+DEMO-O1,45,52,Door sweep clear,Mock with tape
+DEMO-O2,49,52,Needs 8 cm cable room,Hold
+DEMO-O3,,52,Depth not stated,Request drawing

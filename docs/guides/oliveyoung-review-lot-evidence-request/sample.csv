@@ -1,0 +1,4 @@
+﻿review_ref,option_note,lot_evidence,qa_action
+DEMO-01,Exact full size,Lot transcribed by QA,Inspect retained unit
+DEMO-02,Exact full size,No lot evidence,Ask for label through support
+DEMO-03,Option unavailable,None,Keep out of batch queue
