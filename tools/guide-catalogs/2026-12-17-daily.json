@@ -1,0 +1,892 @@
+[
+  {
+    "slug": "oliveyoung-review-instruction-unit-test",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "리뷰로 사용량 단위 혼동을 찾아 설명서 문구 고르기",
+      "summary": "DEMO-01은 단위 예시를 덧붙이는 후보로, 용량이 불명인 DEMO-02는 문구 근거에서 제외한다.",
+      "steps": [
+        "같은 구매 옵션의 text에서 ‘펌프 횟수’와 ‘mL’를 직접 언급한 문장만 표시한다.",
+        "설명서 초안 두 개에 같은 의미를 적어 사내 성인 검토자에게 어느 쪽이 읽기 쉬운지 묻는다.",
+        "DEMO-01은 단위 예시를 덧붙이는 후보로, 용량이 불명인 DEMO-02는 문구 근거에서 제외한다."
+      ],
+      "caution": "리뷰는 권장 사용량이나 효능을 입증하지 않는다. 승인된 사용법은 바꾸지 않는다.",
+      "headers": [
+        "가상 ID",
+        "관찰 예시",
+        "판정 예시"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "펌프 횟수 명시",
+          "문구 이해도 확인"
+        ],
+        [
+          "DEMO-02",
+          "단위 미표기",
+          "근거에서 제외"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Choose clearer dose-unit wording from review evidence",
+      "summary": "Use DEMO-01 to nominate a worked wording example; exclude ambiguous DEMO-02.",
+      "steps": [
+        "Mark explicit pump-count and mL wording in text for one purchased option.",
+        "Show two equivalent draft instructions to adult internal readers and compare comprehension.",
+        "Use DEMO-01 to nominate a worked wording example; exclude ambiguous DEMO-02."
+      ],
+      "caution": "Reviews do not establish directions or efficacy; keep approved directions unchanged.",
+      "headers": [
+        "fictional_id",
+        "example_observation",
+        "example_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Pump count named",
+          "Test clarification"
+        ],
+        [
+          "DEMO-02",
+          "Unit unstated",
+          "Exclude"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "用评论证据选择更清楚的用量单位写法",
+      "summary": "用 DEMO-01 提议加入单位示例；排除含义不明的 DEMO-02。",
+      "steps": [
+        "只标记同一购买选项中明确提到按压次数或毫升的原文。",
+        "让内部成年审阅者比较两份等义草稿的可读性。",
+        "用 DEMO-01 提议加入单位示例；排除含义不明的 DEMO-02。"
+      ],
+      "caution": "评论不证明用法或功效；不更改获准用法。",
+      "headers": [
+        "虚构编号",
+        "观测示例",
+        "处理示例"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "明确按压次数",
+          "测试说明文字"
+        ],
+        [
+          "DEMO-02",
+          "未标单位",
+          "从依据中排除"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-qr-shelf-shortlist",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "오프라인 진열대 QR에 연결할 상품 페이지 고르기",
+      "summary": "정확한 랜딩만 인쇄 교정지에서 스캔하고, 유사 옵션은 승인 대기한다.",
+      "steps": [
+        "같은 검색어와 정렬의 상품 행에서 name·storeName·url을 추린다.",
+        "자사 승인 상품표의 SKU와 실제 랜딩에서 보이는 옵션을 사람이 대조한다.",
+        "정확한 랜딩만 인쇄 교정지에서 스캔하고, 유사 옵션은 승인 대기한다."
+      ],
+      "caution": "순위는 자사 판매 권한이나 QR 링크 유지 기간을 보증하지 않는다.",
+      "headers": [
+        "가상 ID",
+        "관찰 예시",
+        "판정 예시"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "정확한 랜딩",
+          "교정지 스캔"
+        ],
+        [
+          "DEMO-02",
+          "유사 옵션",
+          "인쇄 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Choose a product landing page for a shelf QR code",
+      "summary": "Scan an unambiguous landing from a print proof; hold lookalike variants.",
+      "steps": [
+        "Shortlist name, storeName and url from product rows in one keyword and sort.",
+        "Manually compare the approved SKU list with options actually displayed on the landing page.",
+        "Scan an unambiguous landing from a print proof; hold lookalike variants."
+      ],
+      "caution": "Search rank does not establish selling rights or link permanence.",
+      "headers": [
+        "fictional_id",
+        "example_observation",
+        "example_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Exact landing",
+          "Scan proof"
+        ],
+        [
+          "DEMO-02",
+          "Similar variant",
+          "Hold print"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "为线下货架二维码选择商品页",
+      "summary": "用印刷校样扫码核对清晰匹配的页面，近似规格暂缓。",
+      "steps": [
+        "从同一关键词和排序的商品行中筛出名称、店名与链接。",
+        "人工核对已批准的 SKU 与目标页实际展示的选项。",
+        "用印刷校样扫码核对清晰匹配的页面，近似规格暂缓。"
+      ],
+      "caution": "搜索排名不代表销售授权或链接永久有效。",
+      "headers": [
+        "虚构编号",
+        "观测示例",
+        "处理示例"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "准确落地页",
+          "扫描校样"
+        ],
+        [
+          "DEMO-02",
+          "相近规格",
+          "暂停印刷"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-public-support-canonical-link",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "오래된 고객지원 안내 링크의 교체 후보 찾기",
+      "summary": "끊어진 자사 링크만 수정 목록에 넣고, 정상 리디렉션과 본문 미확인은 분리한다.",
+      "steps": [
+        "지원 문서 이름과 제품명을 검색하고 제목·요약·URL로 공개 글 후보를 찾는다.",
+        "접근 가능한 글의 링크를 현재 공식 도움말의 리디렉션 및 대상 버전과 비교한다.",
+        "끊어진 자사 링크만 수정 목록에 넣고, 정상 리디렉션과 본문 미확인은 분리한다."
+      ],
+      "caution": "검색 요약만으로 외부 글 수정 권한이나 링크 상태를 판단하지 않는다.",
+      "headers": [
+        "가상 ID",
+        "관찰 예시",
+        "판정 예시"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "자사 링크 끊김",
+          "수정 대기"
+        ],
+        [
+          "DEMO-02",
+          "공식 리디렉션 정상",
+          "유지"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Find stale support links to replace in help articles",
+      "summary": "Queue broken owned links for repair; separate working redirects and unverified references.",
+      "steps": [
+        "Search the help article title and product name; shortlist public posts by title, snippet and URL.",
+        "Compare public references with the official help center’s redirect and supported version.",
+        "Queue broken owned links for repair; separate working redirects and unverified references."
+      ],
+      "caution": "Snippets prove neither edit rights nor live link status.",
+      "headers": [
+        "fictional_id",
+        "example_observation",
+        "example_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Owned link broken",
+          "Queue correction"
+        ],
+        [
+          "DEMO-02",
+          "Official redirect works",
+          "Retain"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "找出帮助中心中需要更换的旧链接",
+      "summary": "仅将失效的自有链接纳入修复；正常跳转和未核实引用另列。",
+      "steps": [
+        "搜索帮助文章标题和产品名，由标题、摘要和链接筛选公开帖子。",
+        "将公开引用与官方帮助中心的跳转及适用版本核对。",
+        "仅将失效的自有链接纳入修复；正常跳转和未核实引用另列。"
+      ],
+      "caution": "摘要不能证明外部文章编辑权限或链接状态。",
+      "headers": [
+        "虚构编号",
+        "观测示例",
+        "处理示例"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "自有链接失效",
+          "列入修复"
+        ],
+        [
+          "DEMO-02",
+          "官方跳转正常",
+          "保留"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-accessible-route-card",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "검색 노출을 보고 접근성 안내 카드 배포 지점 고르기",
+      "summary": "노출된 지점 중 안내가 아직 확인되지 않은 곳부터 검토에 배정한다.",
+      "steps": [
+        "같은 키워드·위치·검색 화면에서 placeId와 관측 순위를 기록한다.",
+        "지점 직원이 승인한 경사로·출입구 안내의 확인일을 별도 표로 결합한다.",
+        "노출된 지점 중 안내가 아직 확인되지 않은 곳부터 검토에 배정한다."
+      ],
+      "caution": "순위로 접근성 상태나 방문량을 추정하지 않는다.",
+      "headers": [
+        "가상 ID",
+        "관찰 예시",
+        "판정 예시"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "노출·안내 오래됨",
+          "현장 담당자 확인"
+        ],
+        [
+          "DEMO-02",
+          "노출·안내 최신",
+          "카드 유지"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Prioritize branches for accessibility directions cards",
+      "summary": "Assign review first to visible branches whose directions remain unverified.",
+      "steps": [
+        "Record placeId and observed rank for a fixed query, location and search surface.",
+        "Join a separate staff-approved entrance and ramp directions sheet by branch ID and check date.",
+        "Assign review first to visible branches whose directions remain unverified."
+      ],
+      "caution": "Rank does not establish accessibility or footfall.",
+      "headers": [
+        "fictional_id",
+        "example_observation",
+        "example_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Visible / directions stale",
+          "Verify with site staff"
+        ],
+        [
+          "DEMO-02",
+          "Visible / directions current",
+          "Keep card"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "选择优先提供无障碍路线卡的分店",
+      "summary": "优先安排已曝光但路线尚未核实的分店复核。",
+      "steps": [
+        "在固定关键词、位置及搜索界面下记录门店 ID 和观测排名。",
+        "按店铺 ID 关联员工确认过的坡道与入口说明及确认日期。",
+        "优先安排已曝光但路线尚未核实的分店复核。"
+      ],
+      "caution": "排名不能证明无障碍条件或到店量。",
+      "headers": [
+        "虚构编号",
+        "观测示例",
+        "处理示例"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "有曝光，指引过时",
+          "与门店核实"
+        ],
+        [
+          "DEMO-02",
+          "有曝光，指引有效",
+          "保留指引卡"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "ohouse-trade-sample-room-return-bin",
+    "actor": "ohouse-scraper",
+    "source": "https://apify.com/magenta_courser/ohouse-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "오늘의집 상품 링크로 전시 샘플 반납표 대조하기",
+      "summary": "자산번호 일치 건만 반납 완료로 바꾸고, 같은 URL의 다른 실물은 보류한다.",
+      "steps": [
+        "제품 모드에 샘플대장의 상품 URL을 넣고 결과를 원본 링크와 맞춘다.",
+        "가구 실물에 붙인 내부 자산번호와 대여 당시의 색상·상태를 별도 확인한다.",
+        "자산번호 일치 건만 반납 완료로 바꾸고, 같은 URL의 다른 실물은 보류한다."
+      ],
+      "caution": "상품 페이지는 실물 자산 ID나 반납 상태를 제공하지 않는다.",
+      "headers": [
+        "가상 ID",
+        "관찰 예시",
+        "판정 예시"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "실물 자산번호 일치",
+          "반납 완료"
+        ],
+        [
+          "DEMO-02",
+          "같은 URL·다른 번호",
+          "반납 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Reconcile showroom sample returns against Ohouse links",
+      "summary": "Close only the matching physical asset; hold another piece sharing that product URL.",
+      "steps": [
+        "Enter the sample ledger’s productUrls in products mode and match returned products to the listed links.",
+        "Check the actual internal asset tag, borrowed color and outgoing condition separately.",
+        "Close only the matching physical asset; hold another piece sharing that product URL."
+      ],
+      "caution": "A store listing does not supply asset IDs or prove a return.",
+      "headers": [
+        "fictional_id",
+        "example_observation",
+        "example_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Asset tag matches",
+          "Close loan"
+        ],
+        [
+          "DEMO-02",
+          "Same URL, other tag",
+          "Hold return"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "用 Ohouse 商品链接核对展厅样品归还",
+      "summary": "仅关闭实物编号匹配的记录；同链接的其他实物暂缓。",
+      "steps": [
+        "在商品模式输入样品台账的商品链接，并核对返回商品。",
+        "另行核对实物资产标签、借出颜色与初始状态。",
+        "仅关闭实物编号匹配的记录；同链接的其他实物暂缓。"
+      ],
+      "caution": "商城页面不提供实物资产 ID，也不能证明已归还。",
+      "headers": [
+        "虚构编号",
+        "观测示例",
+        "处理示例"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "实物标签匹配",
+          "关闭借用单"
+        ],
+        [
+          "DEMO-02",
+          "同链接，不同标签",
+          "暂缓确认归还"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "daiso-retail-receiving-substitute-barcode",
+    "actor": "daiso-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/daiso-ranking-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "다이소 온라인 대체품을 매장 입고 검수에 섞지 않기",
+      "summary": "정확히 일치한 건만 입고 후보로 두고 미스캔·대체품은 담당자 검수로 보낸다.",
+      "steps": [
+        "상세 옵션을 켜고 barcode와 상품 이름을 참고표에 저장한다.",
+        "실물 스캔값을 주문서 바코드와 먼저 비교하고 온라인 대체품은 별도 열에 둔다.",
+        "정확히 일치한 건만 입고 후보로 두고 미스캔·대체품은 담당자 검수로 보낸다."
+      ],
+      "caution": "온라인 바코드로 매장 실물 수량이나 실제 입고를 확인할 수 없다.",
+      "headers": [
+        "가상 ID",
+        "관찰 예시",
+        "판정 예시"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "주문서와 실물 일치",
+          "대조 완료"
+        ],
+        [
+          "DEMO-02",
+          "온라인만 일치",
+          "입고 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Prevent online substitutes from clearing Daiso receiving",
+      "summary": "Only exact matches qualify for receiving; send missing scans and substitutes for manual review.",
+      "steps": [
+        "Use includeDetails and capture barcode and product name for a reference sheet.",
+        "Compare the scanned item with the purchase-order barcode first; put online substitutes in a separate column.",
+        "Only exact matches qualify for receiving; send missing scans and substitutes for manual review."
+      ],
+      "caution": "Online barcode data does not verify physical inventory or receiving.",
+      "headers": [
+        "fictional_id",
+        "example_observation",
+        "example_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "PO matches scan",
+          "Reconcile item"
+        ],
+        [
+          "DEMO-02",
+          "Online match only",
+          "Hold receiving"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "避免线上替代品被误判为门店验收入库",
+      "summary": "仅完全匹配者进入收货候选；缺扫码和替代品交由人工复核。",
+      "steps": [
+        "启用详情，将条码与商品名称存入参考表。",
+        "先把实物条码与采购单核对，线上替代品另列。",
+        "仅完全匹配者进入收货候选；缺扫码和替代品交由人工复核。"
+      ],
+      "caution": "线上条码不能验证实物库存或实际入库。",
+      "headers": [
+        "虚构编号",
+        "观测示例",
+        "处理示例"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "采购单与实物一致",
+          "完成核对"
+        ],
+        [
+          "DEMO-02",
+          "仅线上相符",
+          "暂停收货"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-speaker-embargo-release-log",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "보도 시각을 엠바고 해제 기록과 대조하기",
+      "summary": "분 단위 증거로만 이른 보도를 검토하고, 해제시각과 같은 시간대의 시간 단위 자료는 보류한다.",
+      "steps": [
+        "알려진 기사 URL의 게시 시각·정밀도·언론사를 모은다.",
+        "승인된 보도자료 해제시각과 시간대를 내부 기록에서 가져오고 수정 시각과 구분한다.",
+        "분 단위 증거로만 이른 보도를 검토하고, 해제시각과 같은 시간대의 시간 단위 자료는 보류한다."
+      ],
+      "caution": "관측 시각만으로 엠바고 적용이나 계약 위반을 단정하지 않는다.",
+      "headers": [
+        "가상 ID",
+        "관찰 예시",
+        "판정 예시"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "분 단위 확인",
+          "해제 기록 대조"
+        ],
+        [
+          "DEMO-02",
+          "해제시각이 포함된 시간대",
+          "원문 시각 확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Reconcile publication time with an embargo release log",
+      "summary": "Review early publication only with minute-level evidence; hold hour-level entries that overlap release.",
+      "steps": [
+        "Collect publication time, precision and publisher from known article URLs.",
+        "Use the approved release log with timezone; do not substitute article update time.",
+        "Review early publication only with minute-level evidence; hold hour-level entries that overlap release."
+      ],
+      "caution": "A timestamp alone does not establish a binding embargo or a breach.",
+      "headers": [
+        "fictional_id",
+        "example_observation",
+        "example_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Minute precision",
+          "Review log"
+        ],
+        [
+          "DEMO-02",
+          "Hour overlaps boundary",
+          "Get exact source time"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "将报道时间与解禁记录对照",
+      "summary": "只有分钟级证据才提交提前发布复核；与解禁边界重叠的小时级数据暂缓。",
+      "steps": [
+        "对已知文章链接收集发布时间、精度和媒体。",
+        "读取含时区的已批准解禁记录，不以文章更新时间替代。",
+        "只有分钟级证据才提交提前发布复核；与解禁边界重叠的小时级数据暂缓。"
+      ],
+      "caution": "时间戳本身不能证明禁发义务或违约。",
+      "headers": [
+        "虚构编号",
+        "观测示例",
+        "处理示例"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "分钟级时间",
+          "核对解禁记录"
+        ],
+        [
+          "DEMO-02",
+          "小时范围跨越边界",
+          "核实准确时间"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "datalab-survey-question-wording-priority",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "설문 보기 용어 중 먼저 이해도 검증할 표현 고르기",
+      "summary": "소수 검토자에게 같은 뜻인지 말로 설명하도록 하고 혼동 많은 항목을 바꾼다.",
+      "steps": [
+        "비교할 후보 표현을 같은 기간과 기기 조건에서 한 비교에 넣는다.",
+        "상대 관심도가 높은 표현과 낮은 표현을 골라 같은 문맥의 설문 보기 두 버전을 만든다.",
+        "소수 검토자에게 같은 뜻인지 말로 설명하도록 하고 혼동 많은 항목을 바꾼다."
+      ],
+      "caution": "검색 비율은 인지도나 선호도 응답이 아니다. 표현은 이해도 시험으로 고른다.",
+      "headers": [
+        "가상 ID",
+        "관찰 예시",
+        "판정 예시"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "상대 관심도 높음",
+          "뜻 이해도 확인"
+        ],
+        [
+          "DEMO-02",
+          "상대 관심도 낮음",
+          "뜻 이해도 확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Prioritize survey wording for a comprehension check",
+      "summary": "Ask a small panel to explain the meaning aloud; revise the more misunderstood item.",
+      "steps": [
+        "Put candidate terms in one comparison with shared dates and device settings.",
+        "Pick higher and lower relative-interest terms and build two same-context answer lists.",
+        "Ask a small panel to explain the meaning aloud; revise the more misunderstood item."
+      ],
+      "caution": "Interest ratios are not comprehension or preference responses.",
+      "headers": [
+        "fictional_id",
+        "example_observation",
+        "example_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Higher relative index",
+          "Check meaning"
+        ],
+        [
+          "DEMO-02",
+          "Lower relative index",
+          "Check meaning"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "选出优先做理解度测试的问卷用语",
+      "summary": "让少量测试者复述含义，修改更易误解的选项。",
+      "steps": [
+        "将备选用语放入同一比较，保持日期与设备设置一致。",
+        "选出相对热度高低各一的用语，制作语境一致的两版选项。",
+        "让少量测试者复述含义，修改更易误解的选项。"
+      ],
+      "caution": "相对搜索热度不等于理解度或偏好。",
+      "headers": [
+        "虚构编号",
+        "观测示例",
+        "处理示例"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "较高相对热度",
+          "测试理解度"
+        ],
+        [
+          "DEMO-02",
+          "较低相对热度",
+          "测试理解度"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-vertical-display-black-bars",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "매장 세로 전광판의 레터박스 문제를 촬영 전에 확인하기",
+      "summary": "메타데이터 비율이 맞아도 테스트 화면에 여백이 보이면 촬영 전에 출력 설정을 고친다.",
+      "steps": [
+        "공개 클립의 width·height로 세로 비율이 가까운 레퍼런스를 추린다.",
+        "권한이 있는 자체 테스트 영상을 전광판 실제 프리셋으로 내보내 사방의 검은 여백을 확인한다.",
+        "메타데이터 비율이 맞아도 테스트 화면에 여백이 보이면 촬영 전에 출력 설정을 고친다."
+      ],
+      "caution": "가로세로 값만으로 영상에 포함된 여백이나 상영 권리를 확인할 수 없다.",
+      "headers": [
+        "가상 ID",
+        "관찰 예시",
+        "판정 예시"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "비율 맞음·검은 여백 있음",
+          "출력 설정 수정"
+        ],
+        [
+          "DEMO-02",
+          "비율 맞음·검은 여백 없음",
+          "설정 유지"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Screen store-display references for unwanted black bars",
+      "summary": "If the display adds bars despite matching metadata, fix its export preset before the shoot.",
+      "steps": [
+        "Shortlist public references by width and height for a similar portrait aspect ratio.",
+        "Export an owned test clip with the actual display preset and check all four edges.",
+        "If the display adds bars despite matching metadata, fix its export preset before the shoot."
+      ],
+      "caution": "Dimensions prove neither embedded borders nor display rights.",
+      "headers": [
+        "fictional_id",
+        "example_observation",
+        "example_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Ratio matches / bars visible",
+          "Fix export"
+        ],
+        [
+          "DEMO-02",
+          "Ratio matches / no bars",
+          "Keep preset"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "拍摄前筛查门店竖屏的黑边风险",
+      "summary": "即使元数据比例匹配，若试播有黑边，也先修正输出预设再拍摄。",
+      "steps": [
+        "按宽高筛选与门店竖屏比例接近的公开视频参考。",
+        "用自有测试片按实际屏幕预设导出，检查四边黑边。",
+        "即使元数据比例匹配，若试播有黑边，也先修正输出预设再拍摄。"
+      ],
+      "caution": "尺寸不能证明内嵌边框或公开播放授权。",
+      "headers": [
+        "虚构编号",
+        "观测示例",
+        "处理示例"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "比例匹配，有黑边",
+          "调整输出预设"
+        ],
+        [
+          "DEMO-02",
+          "比例匹配，无黑边",
+          "保留预设"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kakao-review-mystery-visit-instruction-check",
+    "actor": "kakaomap-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/kakaomap-reviews-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "카카오 리뷰에서 미스터리 방문 과제 고르기",
+      "summary": "가상의 ‘안내판을 찾지 못함’은 현장 점검에 넣고 일반 불만은 별도 분류한다.",
+      "steps": [
+        "지점별 리뷰 원문과 날짜에서 실제 방문 동선과 관련된 구체적 표현을 모은다.",
+        "입구에서 키오스크까지처럼 사람이 같은 방법으로 재현할 과제와 중단 조건을 만든다.",
+        "가상의 ‘안내판을 찾지 못함’은 현장 점검에 넣고 일반 불만은 별도 분류한다."
+      ],
+      "caution": "리뷰는 현장 상태·발생 빈도·직원 잘못을 입증하지 않는다.",
+      "headers": [
+        "가상 ID",
+        "관찰 예시",
+        "판정 예시"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "구체적 동선 단계 누락",
+          "안내판 확인"
+        ],
+        [
+          "DEMO-02",
+          "막연한 불만",
+          "주제 분류만"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Turn Kakao review clues into one mystery-visit task",
+      "summary": "Send the fictional missing-sign clue to field QA; classify general complaints separately.",
+      "steps": [
+        "Collect specific visit-flow clues from review text and dates for each branch.",
+        "Define a reproducible task and stop rule, such as finding the kiosk from the entrance.",
+        "Send the fictional missing-sign clue to field QA; classify general complaints separately."
+      ],
+      "caution": "A review does not establish site conditions, prevalence or employee fault.",
+      "headers": [
+        "fictional_id",
+        "example_observation",
+        "example_decision"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "Concrete step missing",
+          "Check signage"
+        ],
+        [
+          "DEMO-02",
+          "General dissatisfaction",
+          "Keep theme only"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "将 Kakao 评论线索变成一次神秘到访任务",
+      "summary": "将虚构的找不到标识线索安排到现场复核，泛泛抱怨单列。",
+      "steps": [
+        "按分店从评论原文与日期中提取具体到访流程线索。",
+        "定义可复现的任务与停止条件，例如从入口找到自助机。",
+        "将虚构的找不到标识线索安排到现场复核，泛泛抱怨单列。"
+      ],
+      "caution": "评论不能证明现场状态、发生频率或员工过错。",
+      "headers": [
+        "虚构编号",
+        "观测示例",
+        "处理示例"
+      ],
+      "rows": [
+        [
+          "DEMO-01",
+          "缺少具体指引",
+          "现场检查标识"
+        ],
+        [
+          "DEMO-02",
+          "笼统不满",
+          "仅作主题归类"
+        ]
+      ]
+    }
+  }
+]
