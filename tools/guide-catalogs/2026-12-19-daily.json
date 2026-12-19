@@ -1,0 +1,922 @@
+[
+  {
+    "slug": "naver-shopping-b2b-pack-unit-break",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "묶음 상품을 낱개 예산으로 비교하기",
+      "summary": "같은 규격의 견적만 낱개 기준으로 바꿔 구매 후보를 고른다.",
+      "steps": [
+        "키워드 검색 결과에서 규격이 같은 후보 URL을 모은다.",
+        "상세 페이지에서 묶음 수량과 표시 가격을 확인해 낱개 가격을 계산한다.",
+        "수량 불명 행은 비교에서 빼고 배송비는 별도 기록한다."
+      ],
+      "caution": "단위 가격은 직접 계산한 값이며 검색 순위나 결제 금액이 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 12개 / ₩18,000",
+          "개당 ₩1,500"
+        ],
+        [
+          "B · 20개 / ₩26,000",
+          "개당 ₩1,300"
+        ],
+        [
+          "C · 수량 불명",
+          "견적 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Normalize multipack listings for a unit budget",
+      "summary": "Convert only like-for-like packs before shortlisting purchasing options.",
+      "steps": [
+        "Collect search-result links with matching specifications.",
+        "Verify pack count and listed price on each product page; compute price per piece.",
+        "Hold unknown pack sizes and track shipping separately."
+      ],
+      "caution": "The unit figure is calculated manually and is neither rank nor checkout price.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · 12 / ₩18,000",
+          "₩1,500 each"
+        ],
+        [
+          "B · 20 / ₩26,000",
+          "₩1,300 each"
+        ],
+        [
+          "C · pack size unknown",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "采购预算：把同规格多件装换成单件价",
+      "summary": "只对同规格候选换算单价。",
+      "steps": [
+        "从关键词结果收集同规格商品链接。",
+        "到商品页确认件数和标价，再计算单件价。",
+        "件数未知时暂缓比较，运费另记。"
+      ],
+      "caution": "单价为手工计算，并非搜索排名或结账金额。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 12件 / ₩18,000",
+          "₩1,500/件"
+        ],
+        [
+          "B · 20件 / ₩26,000",
+          "₩1,300/件"
+        ],
+        [
+          "C · 件数未知",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-pump-first-use-vs-late",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "펌프 고장 리뷰를 첫 사용과 사용 중으로 나누기",
+      "summary": "품질팀이 초기 작동 점검과 내구성 점검을 구분한다.",
+      "steps": [
+        "동일 시장·구매 옵션의 리뷰를 선별한다.",
+        "본문에서 첫 사용인지 사용 도중인지 명시된 사례만 분류한다.",
+        "첫 사용은 초기 작동, 사용 중은 반복 작동 검사 후보로 넘긴다."
+      ],
+      "caution": "언급률은 불량률이 아니다. 옵션이나 시점이 불명확하면 별도 보류한다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 첫날부터 분사 불가",
+          "초기 작동"
+        ],
+        [
+          "B · 3주 후 막힘",
+          "내구성"
+        ],
+        [
+          "C · 펌프 별로",
+          "시점 불명"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate first-use pump defects from later failures",
+      "summary": "Give the quality team different checks for startup and durability.",
+      "steps": [
+        "Select reviews for the same market and purchased option.",
+        "Tag timing only where the text explicitly states first use or later use.",
+        "Send first-use cases to startup checks and later cases to durability review."
+      ],
+      "caution": "Review mentions are not a defect rate. Hold unknown timing or options.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · no spray on first use",
+          "startup"
+        ],
+        [
+          "B · clogged after three weeks",
+          "durability"
+        ],
+        [
+          "C · poor pump",
+          "unknown timing"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "区分泵头首次使用故障与后续故障",
+      "summary": "分别安排初次启动和耐久性检查。",
+      "steps": [
+        "选取同一市场与购买规格的评价。",
+        "仅标注明确说明故障时点的记录。",
+        "首次故障交初始功能检查，后续故障交耐久检查。"
+      ],
+      "caution": "评价提及不等于故障率，规格或时点不明单列。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 首次不出液",
+          "初始功能"
+        ],
+        [
+          "B · 三周后堵塞",
+          "耐久性"
+        ],
+        [
+          "C · 泵不好用",
+          "时点未知"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-service-query-priority",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "같은 매장의 서비스 검색어별 개선 순서 정하기",
+      "summary": "브랜드명보다 실제 제공 서비스 검색어의 노출 문제를 먼저 찾는다.",
+      "steps": [
+        "동일 매장 ID를 고정하고 실제 제공 서비스만 키워드에 넣는다.",
+        "같은 검색 화면·지역·확인 깊이의 관측끼리 비교한다.",
+        "노출이 약하고 예약 가치가 높은 서비스를 검토 대상으로 고른다."
+      ],
+      "caution": "검색어 사이 순위 차이가 검색량이나 예약 전환 차이를 뜻하진 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 브랜드명 1위",
+          "참고"
+        ],
+        [
+          "B · 수선 31위 / 제공 중",
+          "우선 검토"
+        ],
+        [
+          "C · 배달 / 미제공",
+          "제외"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Prioritize service queries for the same store",
+      "summary": "Find visibility gaps on services actually offered, not just on the brand name.",
+      "steps": [
+        "Use one place ID and enter only services actually offered.",
+        "Keep the surface, location and observation depth consistent.",
+        "Review genuinely valuable services with weak observed visibility first."
+      ],
+      "caution": "Ranks across queries do not measure relative searches or bookings.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · brand query, rank 1",
+          "reference"
+        ],
+        [
+          "B · alterations, rank 31, offered",
+          "review first"
+        ],
+        [
+          "C · delivery, not offered",
+          "exclude"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "给同一门店的服务关键词排改善优先级",
+      "summary": "优先找实际服务的曝光缺口，不只看品牌名。",
+      "steps": [
+        "固定门店 ID，只选确实提供的服务词。",
+        "统一搜索界面、地点和观察深度。",
+        "优先检查曝光较弱、且业务价值明确的服务。"
+      ],
+      "caution": "关键词排名差异不代表搜索量或预约量差异。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 品牌词第1",
+          "参照"
+        ],
+        [
+          "B · 改衣第31且有服务",
+          "优先检查"
+        ],
+        [
+          "C · 不提供配送",
+          "排除"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-disclosure-claim-verification",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "협찬 안내 문구를 검색 결과와 원문에서 구분하기",
+      "summary": "표시 확인이 필요한 글만 검토자에게 보낸다.",
+      "steps": [
+        "제품명과 협찬 관련 표현을 함께 검색해 후보 URL을 모은다.",
+        "원문을 열어 글 단위로 광고·협찬 표기가 실제 보이는지 확인한다.",
+        "표시 확인·원문 접근 불가·추가 검토로 나눠 기록한다."
+      ],
+      "caution": "검색 결과에 표기가 없다고 광고 여부나 법 위반을 단정하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 원문에 제품 제공 문구",
+          "표시 확인"
+        ],
+        [
+          "B · 검색 요약에만 문구",
+          "원문 재확인"
+        ],
+        [
+          "C · 로그인 필요",
+          "보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Verify sponsorship disclosures on the original post",
+      "summary": "Send only unresolved disclosure checks for review.",
+      "steps": [
+        "Search using the product and disclosure-related words to find candidates.",
+        "Open source posts and check whether a disclosure is actually visible.",
+        "Separate verified disclosures, inaccessible originals and unresolved cases."
+      ],
+      "caution": "Absence in a search snippet is not proof of advertising status or a violation.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · gift disclosed on original",
+          "confirmed text"
+        ],
+        [
+          "B · snippet only",
+          "check original"
+        ],
+        [
+          "C · sign-in needed",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "在原帖核对赞助声明",
+      "summary": "将无法判定的候选交给复核。",
+      "steps": [
+        "用商品词和赞助相关词查找候选链接。",
+        "打开原帖，检查是否实际显示声明。",
+        "区分已见声明、原文不可访问和待复核。"
+      ],
+      "caution": "摘要无声明不代表非广告，也不能认定违规。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 原帖写明赠品",
+          "已见声明"
+        ],
+        [
+          "B · 仅摘要出现",
+          "核对原帖"
+        ],
+        [
+          "C · 需登录",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-queue-estimate-signage",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "대기시간 리뷰를 현장 안내 개선으로 연결하기",
+      "summary": "줄이 긴 문제와 대기시간 설명이 부족한 문제를 따로 다룬다.",
+      "steps": [
+        "같은 지점의 리뷰에서 대기 관련 언급을 찾는다.",
+        "장시간 대기와 예상시간 안내 부재를 겹칠 수 있는 두 항목으로 표시한다.",
+        "안내 부재는 입구 표기 점검, 장시간 대기는 운영 기록 대조로 넘긴다."
+      ],
+      "caution": "리뷰를 평균 대기시간으로 환산하지 않는다. 실제 운영 기록이 별도로 필요하다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 40분 기다렸지만 미리 안내",
+          "운영 대조"
+        ],
+        [
+          "B · 얼마나 걸릴지 못 들음",
+          "안내 점검"
+        ],
+        [
+          "C · 40분·설명 없음",
+          "둘 다"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Turn wait-related reviews into a signage check",
+      "summary": "Separate long waits from missing wait-time information.",
+      "steps": [
+        "Find wait mentions in reviews for one branch.",
+        "Tag reported long waits and missing estimates separately; allow both.",
+        "Send missing estimates to signage checks and long waits to operations records."
+      ],
+      "caution": "Reviews cannot establish average waiting times. Use operations records for that.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · waited 40 min with warning",
+          "operations"
+        ],
+        [
+          "B · no estimate given",
+          "signage"
+        ],
+        [
+          "C · long wait and no estimate",
+          "both"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "用排队评价检查等候提示",
+      "summary": "把等得久和没告知时长分开处理。",
+      "steps": [
+        "查找同一门店评价中的等候描述。",
+        "分别标注长时间等待与未告知预计时长，允许同时标注。",
+        "前者核对运营记录，后者检查入口提示。"
+      ],
+      "caution": "不能用评价计算平均等候时间。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 等40分钟但提前告知",
+          "运营核对"
+        ],
+        [
+          "B · 没有时长说明",
+          "检查提示"
+        ],
+        [
+          "C · 久等且无提示",
+          "两项"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "ohouse-warranty-start-proof",
+    "actor": "ohouse-scraper",
+    "source": "https://apify.com/magenta_courser/ohouse-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "가구 구매 전 보증 시작일을 확인하기",
+      "summary": "기간 숫자보다 보증 시작 기준을 발주 기록에 남긴다.",
+      "steps": [
+        "상품 URL로 후보를 찾고 원문 보증 안내를 연다.",
+        "주문일·배송일·설치일 중 명시된 시작 기준과 증빙을 적는다.",
+        "기준이 모호하거나 특정 옵션이 제외되면 발주 전 확인한다."
+      ],
+      "caution": "보증은 액터의 확정 판정이 아니다. 상품 원문과 판매자 조건이 우선이다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 설치일+설치 확인서",
+          "증빙 보관"
+        ],
+        [
+          "B · 구매일+영수증",
+          "일자 기록"
+        ],
+        [
+          "C · 1년만 표기",
+          "시작일 문의"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Verify when furniture warranty coverage starts",
+      "summary": "Record the warranty clock and required proof before ordering.",
+      "steps": [
+        "Use product links to shortlist items and open the original warranty terms.",
+        "Record whether coverage starts on order, delivery or installation and note proof.",
+        "Hold options with an unclear start rule or stated exclusions."
+      ],
+      "caution": "The Actor does not determine coverage. Original terms and seller conditions control.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · installation plus receipt",
+          "retain proof"
+        ],
+        [
+          "B · purchase and receipt",
+          "record date"
+        ],
+        [
+          "C · one year only",
+          "verify start"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "下单前确认家具保修起算日",
+      "summary": "在采购记录中写清起算规则和凭证。",
+      "steps": [
+        "用商品链接筛选候选，再查看原始保修条款。",
+        "记录按订单、送达还是安装日起算，以及需要的凭证。",
+        "起算不明或规格被排除时先核实。"
+      ],
+      "caution": "采集结果不是保修判定，以原始条款和卖家条件为准。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 按安装日并需安装单",
+          "保留凭证"
+        ],
+        [
+          "B · 按购买日并需收据",
+          "记录日期"
+        ],
+        [
+          "C · 只写一年",
+          "核实起算"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-datalab-holiday-offset-brief",
+    "actor": "naver-datalab-trends-scraper",
+    "source": "https://apify.com/magenta_courser/naver-datalab-trends-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "명절 기획 날짜를 달력이 아닌 연휴 기준으로 비교하기",
+      "summary": "명절 날짜 이동에 맞춰 콘텐츠 발행일 후보를 정한다.",
+      "steps": [
+        "같은 검색어와 집계 단위로 연휴 전후 추이를 모은다.",
+        "각 해의 공식 연휴 시작일을 별도로 적고 관측일을 D±일로 바꾼다.",
+        "반복되는 사전 상승 구간만 편집 일정 후보로 남긴다."
+      ],
+      "caution": "서로 다른 실행의 상대 지수 높이를 그대로 비교하지 않고, 패턴만 참고한다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 전년 D−8 상승",
+          "사전 구간"
+        ],
+        [
+          "B · 올해 D−7 상승",
+          "D−8~7 검토"
+        ],
+        [
+          "C · 비교 기간 누락",
+          "판단 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Plan holiday content by days to the holiday",
+      "summary": "Use the moving holiday, rather than the calendar date, to compare timing.",
+      "steps": [
+        "Collect periods around each holiday using the same terms and aggregation.",
+        "Record each official start separately and relabel observations by relative day.",
+        "Only use repeated pre-holiday rises as editorial timing candidates."
+      ],
+      "caution": "Compare shape rather than index levels across separate runs.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · previous rise D−8",
+          "lead-up"
+        ],
+        [
+          "B · current rise D−7",
+          "review D−8 to D−7"
+        ],
+        [
+          "C · missing comparison",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "按距节日天数安排内容",
+      "summary": "避免因假期日期移动而错放发布时间。",
+      "steps": [
+        "用一致关键词和聚合单位获取假期前后趋势。",
+        "单独记录官方假期起日，将观测日期换算成相对天数。",
+        "只把重复出现的节前上升区间当成排期候选。"
+      ],
+      "caution": "独立运行的相对指数高低不要直接对比。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 去年D−8上升",
+          "节前趋势"
+        ],
+        [
+          "B · 今年D−7上升",
+          "检查D−8至D−7"
+        ],
+        [
+          "C · 对照期缺失",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-correction-reuse-check",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "뉴스 숫자를 보고서에 재인용하기 전 정정 확인하기",
+      "summary": "제출 직전 같은 원문에서 수정된 수치를 발견하면 초안을 멈춘다.",
+      "steps": [
+        "기사 검색으로 후보 URL을 확보한다.",
+        "보고서 수치와 단위를 원문에 대조하고, 정정 표시나 업데이트 시각을 확인한다.",
+        "바뀐 수치는 사유를 남겨 갱신하고 원문을 못 열면 인용을 보류한다."
+      ],
+      "caution": "검색 결과가 정정 이력 전부를 제공하는 것은 아니다. 보관과 인용 권한은 별도다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 120→102 정정",
+          "102로 갱신"
+        ],
+        [
+          "B · 수치 동일·단위 변경",
+          "재검산"
+        ],
+        [
+          "C · 원문 차단",
+          "인용 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Check corrections before reusing a news figure",
+      "summary": "Stop a draft when the source figure has changed.",
+      "steps": [
+        "Find candidate article links through search.",
+        "Compare the source figure and unit with the draft; inspect correction or update notices.",
+        "Document changed values and hold citations where the original is inaccessible."
+      ],
+      "caution": "Search does not provide a complete correction history. Retention and quotation rights are separate.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · corrected 120 to 102",
+          "update"
+        ],
+        [
+          "B · same number, different unit",
+          "recalculate"
+        ],
+        [
+          "C · original blocked",
+          "hold citation"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "报告再次引用新闻数字前检查更正",
+      "summary": "若原始数字已经变更，暂停提交。",
+      "steps": [
+        "通过搜索找到候选原文链接。",
+        "核对数值和单位，查看更正说明或更新时间。",
+        "记录变更并更新；原文无法打开则暂缓引用。"
+      ],
+      "caution": "搜索结果并非完整更正史，保存与引用权限另行核对。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 120更正为102",
+          "更新"
+        ],
+        [
+          "B · 数字相同但单位变了",
+          "重算"
+        ],
+        [
+          "C · 原文无法打开",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-silent-hook-storyboard",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "무음으로도 이해되는 클립 첫 장면 고르기",
+      "summary": "후보만 직접 시청해 촬영 첫 장면의 시각 단서를 고른다.",
+      "steps": [
+        "키워드로 후보 URL을 모으고 세 편만 선별한다.",
+        "실제 클립의 시작 몇 초를 무음으로 보고 제품·행동·맥락이 보이는지 체크한다.",
+        "핵심이 안 읽히면 자막이나 첫 화면 구도를 다시 잡는다."
+      ],
+      "caution": "무음으로 이해되는지는 수동 판정이며 조회수나 성과를 뜻하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 컵에 붓는 장면과 제품명",
+          "구도 참고"
+        ],
+        [
+          "B · 사람 얼굴만·설명은 음성",
+          "첫 화면 수정"
+        ],
+        [
+          "C · 재생 불가",
+          "평가 제외"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Pick a clip opening that makes sense muted",
+      "summary": "Watch a small shortlist and identify a visual cue worth shooting.",
+      "steps": [
+        "Collect clip links by keyword and shortlist three.",
+        "Watch the opening muted and check whether the product, action and context are visible.",
+        "Rework caption or framing if the point requires audio."
+      ],
+      "caution": "Muted clarity is a manual judgment, not view or performance evidence.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · pouring action and label",
+          "framing reference"
+        ],
+        [
+          "B · face only, explanation in audio",
+          "revise opening"
+        ],
+        [
+          "C · playback unavailable",
+          "exclude"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "选出静音也看得懂的短片开头",
+      "summary": "只观看少量候选，寻找可用于拍摄的视觉线索。",
+      "steps": [
+        "按关键词收集短片链接，筛出三条。",
+        "静音观看开头，检查产品、动作和场景。",
+        "若关键信息必须靠声音，调整首屏构图或字幕。"
+      ],
+      "caution": "静音可理解性是人工判断，不代表观看量或效果。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 倒入动作和品名可见",
+          "参考构图"
+        ],
+        [
+          "B · 只有人脸，声音解释",
+          "改开头"
+        ],
+        [
+          "C · 无法播放",
+          "不评分"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kakao-map-event-venue-entrance-handoff",
+    "actor": "kakaomap-place-search-scraper",
+    "source": "https://apify.com/magenta_courser/kakaomap-place-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "행사 장소로 가는 방문객용 입구 안내 만들기",
+      "summary": "같은 주소의 주차장 입구와 보행 출입구를 분리한다.",
+      "steps": [
+        "장소명으로 후보를 검색하고 공식 행사장의 주소와 대조한다.",
+        "행사 안내에서 보행 출입구·층·개방 시간을 확인해 주소와 별도로 적는다.",
+        "차량과 보행 안내를 두 줄로 분리하고 미확인 입구는 가정하지 않는다."
+      ],
+      "caution": "검색 장소 핀은 행사 당일 개방 입구나 이동 경로의 증거가 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 북문 보행 확인",
+          "방문객 안내"
+        ],
+        [
+          "B · 지하차량 입구",
+          "주차 안내만"
+        ],
+        [
+          "C · 입구 공지 없음",
+          "확인 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Write entrance instructions for event visitors",
+      "summary": "Separate the pedestrian doors from car access at the same site.",
+      "steps": [
+        "Search venue candidates and match the official event address.",
+        "Confirm pedestrian entrance, floor and access hours from event guidance.",
+        "Write separate walking and parking instructions; hold unverified entrances."
+      ],
+      "caution": "A search pin is not evidence of which doors are open on event day.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · north pedestrian door confirmed",
+          "visitor instructions"
+        ],
+        [
+          "B · basement vehicle ramp",
+          "parking only"
+        ],
+        [
+          "C · no entrance notice",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "给活动访客写正确的入口指引",
+      "summary": "区分同一地址的步行入口和车辆入口。",
+      "steps": [
+        "搜索场地并与主办方公布的地址核对。",
+        "从活动指引确认步行入口、楼层及开放时段。",
+        "分开填写步行和停车指引，不猜测未确认入口。"
+      ],
+      "caution": "地图点位不能证明活动当天哪扇门开放。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 北门步行入口已确认",
+          "访客指引"
+        ],
+        [
+          "B · 地下车道",
+          "仅停车指引"
+        ],
+        [
+          "C · 未公布入口",
+          "暂缓"
+        ]
+      ]
+    }
+  }
+]
