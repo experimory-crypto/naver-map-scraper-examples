@@ -1,0 +1,922 @@
+[
+  {
+    "slug": "naver-shopping-tied-price-second-bid",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "동일 표시가 상품에서 두 번째 견적 후보 고르기",
+      "summary": "동률이면 두 제조사 견적을 남겨 공급 리스크를 나눈다.",
+      "steps": [
+        "같은 검색에서 동일 규격과 표시가를 확인한다.",
+        "판매처와 제조사가 별개인지 원문에서 확인한다.",
+        "별개가 확인된 두 후보만 구매팀으로 넘긴다."
+      ],
+      "caution": "표시가는 견적이나 재고 보장이 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 동일 제조사",
+          "대체 후보 제외"
+        ],
+        [
+          "B · 다른 제조사",
+          "2차 견적 후보"
+        ],
+        [
+          "C · 제조사 불명",
+          "확인 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Shortlist a second quote when listing prices tie",
+      "summary": "Keep a real backup supplier rather than two links to the same source.",
+      "steps": [
+        "Find equal-price results with matching specs.",
+        "Check seller and manufacturer separately in original listings.",
+        "Send two confirmed independent candidates to purchasing."
+      ],
+      "caution": "A listed price is not a quote or stock commitment.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · same maker",
+          "not a backup"
+        ],
+        [
+          "B · different maker",
+          "second quote candidate"
+        ],
+        [
+          "C · unknown maker",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "同价商品如何选第二家报价候选",
+      "summary": "避免把同一个供货方的两条链接当作备选。",
+      "steps": [
+        "查找同规格、同标价的结果。",
+        "在原链接分别核对卖家和制造方。",
+        "给采购团队留下两个已核实的独立候选。"
+      ],
+      "caution": "标价不是正式报价，也不保证有货。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 同制造方",
+          "不是备选"
+        ],
+        [
+          "B · 不同制造方",
+          "第二报价候选"
+        ],
+        [
+          "C · 制造方不明",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-capacity-refill-confusion",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "리필 용기가 본품과 호환된다는 문구 검수하기",
+      "summary": "후기에서 호환 주장과 실제 조립 경험을 분리한다.",
+      "steps": [
+        "같은 시장·구매 옵션의 후기만 남긴다.",
+        "리필과 본품의 세대가 명시된 조립 사례를 표시한다.",
+        "서로 다른 세대는 제품팀 검증 전 상세페이지 문구에 반영하지 않는다."
+      ],
+      "caution": "리뷰는 치수 검증이나 제조사 보증이 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 구형 탭 불일치",
+          "실물 재현"
+        ],
+        [
+          "B · 동일 세대 결합",
+          "보조 근거"
+        ],
+        [
+          "C · 세대 불명",
+          "미확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Audit a refill compatibility claim",
+      "summary": "Separate packaging fit evidence from a buyer's assumption.",
+      "steps": [
+        "Filter reviews to one market and purchased option.",
+        "Tag fit reports only when both refill and bottle generations are stated.",
+        "Hold cross-generation claims until product QA verifies fit."
+      ],
+      "caution": "A review is not a dimension check or manufacturer warranty.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · legacy tab mismatch",
+          "reproduce"
+        ],
+        [
+          "B · same generation fits",
+          "supporting evidence"
+        ],
+        [
+          "C · unknown generation",
+          "unverified"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "核查补充装兼容说明",
+      "summary": "把实际装配体验和买家推测分开。",
+      "steps": [
+        "只看同市场、同购买选项的评论。",
+        "仅标记同时说清补充装和瓶身代际的装配反馈。",
+        "跨代兼容宣传先由产品团队验证。"
+      ],
+      "caution": "评论不能替代尺寸检测或厂家保证。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 旧款卡扣不合",
+          "复现"
+        ],
+        [
+          "B · 同代可装",
+          "辅助依据"
+        ],
+        [
+          "C · 代际不明",
+          "未确认"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-report-midnight-assignment",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "자정 넘긴 순위 결과를 어느 날짜에 적을지 정하기",
+      "summary": "실행 예약일과 관측일을 분리해 날짜가 뒤섞이지 않게 한다.",
+      "steps": [
+        "매장 ID·검색어·위치별 작업에 예약된 날짜를 기록한다.",
+        "실행 메타데이터의 시각과 데이터가 실제로 관측된 시각을 구분한다.",
+        "관측 시각을 확인할 수 없으면 실행날짜만 기록하고 관측일은 비운다."
+      ],
+      "caution": "시작·종료 시각만으로 실제 조회 시각을 단정하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 23:58 관측 확인",
+          "당일"
+        ],
+        [
+          "B · 00:04 관측 확인",
+          "다음 날"
+        ],
+        [
+          "C · 종료만 확인",
+          "관측일 비움"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Assign a reporting date when a rank run crosses midnight",
+      "summary": "Keep planned dates separate from observation dates.",
+      "steps": [
+        "Record the scheduled day per place ID, keyword and location.",
+        "Distinguish execution timestamps from an evidenced observation time.",
+        "Leave observation date blank if only execution time is known."
+      ],
+      "caution": "A start or finish timestamp is not proof of the exact query time.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · observed 23:58",
+          "same day"
+        ],
+        [
+          "B · observed 00:04",
+          "next day"
+        ],
+        [
+          "C · only finish known",
+          "leave blank"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "处理跨午夜排名的归属日期",
+      "summary": "把计划日期和实际观测日期分别记录。",
+      "steps": [
+        "按地点 ID、关键词和位置记录计划日期。",
+        "区分运行时间和有证据的实际观测时间。",
+        "只有运行时间则留空观测日期。"
+      ],
+      "caution": "开始或结束时间不能证明查询时刻。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 23:58已核实",
+          "当天"
+        ],
+        [
+          "B · 00:04已核实",
+          "次日"
+        ],
+        [
+          "C · 仅有结束时间",
+          "观测日留空"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-recall-public-count-brief",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "리콜 보도와 고객 질문을 같은 인입 건수로 세지 않기",
+      "summary": "안내문 수정에 쓸 직접 질문만 추려낸다.",
+      "steps": [
+        "제품명과 리콜 관련 문구로 게시 유형별 검색 결과를 나눈다.",
+        "공식 공지 인용과 직접 질문을 제목·요약으로 구별해 원문을 확인한다.",
+        "직접 질문만 도움말 후보로 넘기고 민감한 세부 정보는 옮기지 않는다."
+      ],
+      "caution": "검색 게시물은 실제 신고 건수나 피해 규모가 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 공지 재인용",
+          "맥락"
+        ],
+        [
+          "B · 접수 창구 질문",
+          "도움말 후보"
+        ],
+        [
+          "C · 제목만 있음",
+          "원문 확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate recall coverage from customer questions",
+      "summary": "Route actual questions to the help-page team without turning posts into incident counts.",
+      "steps": [
+        "Search by product and recall terms; keep post types separate.",
+        "Use titles and snippets for triage, then confirm direct questions on the original page.",
+        "Forward only question themes and omit sensitive details."
+      ],
+      "caution": "Search posts are not complaint volume or injury evidence.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · notice quotation",
+          "context"
+        ],
+        [
+          "B · asks where to register",
+          "help candidate"
+        ],
+        [
+          "C · title only",
+          "check original"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "区分召回报道与用户求助",
+      "summary": "只把真实问题交给帮助页团队。",
+      "steps": [
+        "用产品名和召回词搜索，分开帖子类型。",
+        "根据标题和摘要初筛，再在原文核实直接提问。",
+        "只转交问题主题，不复制敏感细节。"
+      ],
+      "caution": "搜索帖子不是举报数量或伤害证据。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 转引公告",
+          "背景"
+        ],
+        [
+          "B · 问登记入口",
+          "帮助页候选"
+        ],
+        [
+          "C · 只有标题",
+          "查原文"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-numeric-forecast-vs-observation",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "뉴스에 나온 전망치를 관측 실적으로 옮기지 않기",
+      "summary": "보고서의 수치 칸에 전망·목표·실측을 분리한다.",
+      "steps": [
+        "기사 날짜와 원문 링크로 후보 숫자를 모은다.",
+        "원문에서 예상, 목표, 집계 완료 중 어떤 표현인지 확인한다.",
+        "출처와 기간을 확인한 실측만 실적 표에 입력한다."
+      ],
+      "caution": "기사 제목의 숫자만으로 시점이나 분모를 단정하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 내년 6% 전망",
+          "전망"
+        ],
+        [
+          "B · 목표 10만 개",
+          "목표"
+        ],
+        [
+          "C · 분기 누계 7만 개",
+          "출처 확인 후 실적"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Keep forecast numbers out of actuals",
+      "summary": "Separate forecasts, targets and measured figures in an internal brief.",
+      "steps": [
+        "Capture dated article links around the number.",
+        "Read the original wording and label forecast, target or measured result.",
+        "Enter only measured figures with verified periods and sources into actuals."
+      ],
+      "caution": "A headline number does not establish timing or denominator.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · forecasts 6% next year",
+          "forecast"
+        ],
+        [
+          "B · aims for 100,000",
+          "target"
+        ],
+        [
+          "C · reported quarterly total 70,000",
+          "actual after source check"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "不要把新闻预测填入实绩",
+      "summary": "在报告中分开预测、目标和已观测数字。",
+      "steps": [
+        "收集带日期的文章链接。",
+        "查看原文标记预测、目标或实测。",
+        "只有核实期间和来源的实测值进入实绩表。"
+      ],
+      "caution": "标题数字不能证明时间或分母。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 明年预计6%",
+          "预测"
+        ],
+        [
+          "B · 目标10万",
+          "目标"
+        ],
+        [
+          "C · 季度累计7万",
+          "核源后填实绩"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "google-ads-platform-unknown-reference-packet",
+    "actor": "google-youtube-ads-scraper",
+    "source": "https://apify.com/magenta_courser/google-youtube-ads-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "유튜브 광고 참고 목록에 플랫폼 미확인 행을 넣지 않기",
+      "summary": "크리에이티브와 게재 플랫폼을 별개로 확인한다.",
+      "steps": [
+        "선택한 광고주 결과에서 광고 링크와 플랫폼 확인 정보를 보존한다.",
+        "영상 소재라도 YouTube 게재가 확인된 행만 별도 묶는다.",
+        "플랫폼 불명은 후보로 남기고 확인된 목록에는 섞지 않는다."
+      ],
+      "caution": "소재가 영상이라는 사실만으로 YouTube에 게재된 것은 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · YouTube 확인",
+          "참고 포함"
+        ],
+        [
+          "B · 검색만 확인",
+          "별도 분류"
+        ],
+        [
+          "C · 영상·플랫폼 불명",
+          "확인 대기"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Keep unconfirmed platforms out of a YouTube reference packet",
+      "summary": "Treat creative format and confirmed platform as different facts.",
+      "steps": [
+        "Preserve original ad links and platform evidence for one advertiser.",
+        "Shortlist only ads with confirmed YouTube membership, even when all creatives are videos.",
+        "Keep unknown platforms in review rather than the verified packet."
+      ],
+      "caution": "Being a video does not prove YouTube delivery.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · YouTube confirmed",
+          "include"
+        ],
+        [
+          "B · Search only",
+          "separate"
+        ],
+        [
+          "C · video, platform unknown",
+          "review"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "YouTube 广告参考包只收已确认平台",
+      "summary": "区分素材格式和已确认投放平台。",
+      "steps": [
+        "保留同一个广告主的广告链接和平台证据。",
+        "视频素材也只有确认属于 YouTube 才纳入。",
+        "平台未知放进待核对表。"
+      ],
+      "caution": "视频格式不能证明在 YouTube 投放。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 确认 YouTube",
+          "收录"
+        ],
+        [
+          "B · 仅确认搜索",
+          "另列"
+        ],
+        [
+          "C · 视频平台不明",
+          "待核对"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "meta-ads-archived-media-rights-approval-lane",
+    "actor": "meta-ads-library-scraper",
+    "source": "https://apify.com/magenta_courser/meta-ads-library-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "광고 아카이브 파일의 내부 참고와 재사용 승인을 분리하기",
+      "summary": "외부 공유 목록에는 권리가 확인된 소재만 넣는다.",
+      "steps": [
+        "광고 스냅샷의 공개 원문 링크와 파일 존재 여부를 구별한다.",
+        "내부 참고·외부 공유·재사용 승인 상태를 자체 표에 적는다.",
+        "허락 근거가 없는 파일은 외부 전달에서 제외한다."
+      ],
+      "caution": "파일이나 링크 접근은 소재 재사용 허락이 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 링크만 확인",
+          "내부 참고"
+        ],
+        [
+          "B · 아카이브만 있음",
+          "외부 제외"
+        ],
+        [
+          "C · 재사용 허락 확인",
+          "허락 범위 확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate archive access from reuse approval",
+      "summary": "Keep third-party creative out of external exports until the scope is verified.",
+      "steps": [
+        "Record public source link and whether an archive asset exists as separate fields.",
+        "Track internal reference, external sharing and reuse approval separately.",
+        "Exclude files with no documented permission from external delivery."
+      ],
+      "caution": "Being able to open an asset is not a reuse license.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · source link only",
+          "internal reference"
+        ],
+        [
+          "B · archive only",
+          "exclude externally"
+        ],
+        [
+          "C · documented permission",
+          "check exact scope"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "分开广告素材归档与再使用许可",
+      "summary": "外发清单只放已核实授权范围的素材。",
+      "steps": [
+        "分别记录来源链接和归档文件是否存在。",
+        "在自有表中分开内部参考、对外分享和再使用许可。",
+        "无书面许可的文件不外发。"
+      ],
+      "caution": "可以打开素材不代表可以再使用。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 只有来源链接",
+          "内部参考"
+        ],
+        [
+          "B · 只有归档",
+          "不外发"
+        ],
+        [
+          "C · 有许可记录",
+          "核查范围"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-self-service-step-order",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "무인 주문에서 결제와 주문번호 확인 순서를 점검하기",
+      "summary": "리뷰에서 어느 화면에서 막혔는지 골라 현장 재현표를 만든다.",
+      "steps": [
+        "같은 매장의 방문자 리뷰에서 무인 주문 이야기를 모은다.",
+        "결제 전, 결제 후 번호 확인, 음식 수령을 나눠 표시한다.",
+        "막힌 단계만 동선 재현표에 넘기고 성공 여부는 현장에서 확인한다."
+      ],
+      "caution": "후기를 시스템 로그나 결제 승인 기록으로 보지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 결제 후 번호 못 찾음",
+          "번호 화면 확인"
+        ],
+        [
+          "B · 결제 전 선택 중단",
+          "메뉴 경로 확인"
+        ],
+        [
+          "C · 단계 불명",
+          "미분류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Find the blocking step in an unattended order flow",
+      "summary": "Build a walkthrough checklist from reports of where ordering broke.",
+      "steps": [
+        "Collect self-service order mentions from one branch's visitor reviews.",
+        "Tag menu selection, order-number display and pickup separately.",
+        "Recreate only the flagged step in a walkthrough before changing signage."
+      ],
+      "caution": "A review is not a payment or terminal log.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · number missing after payment",
+          "check number display"
+        ],
+        [
+          "B · stopped before paying",
+          "inspect menu path"
+        ],
+        [
+          "C · unknown step",
+          "unclassified"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "定位自助点单是在哪一步卡住",
+      "summary": "用评论制作现场复查清单。",
+      "steps": [
+        "从同一门店的访客评论提取自助点单描述。",
+        "分开菜单选择、付款后取号、取餐。",
+        "先在现场复现被标记的环节，再修改指引。"
+      ],
+      "caution": "评论不是交易或终端日志。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 付款后找不到号码",
+          "检查号码页"
+        ],
+        [
+          "B · 付款前停止",
+          "检查菜单路径"
+        ],
+        [
+          "C · 步骤不明",
+          "未分类"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-separate-dialogue-and-room-noise",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "촬영 참고 영상에서 대사와 현장 소리를 분리해 메모하기",
+      "summary": "다음 촬영에서 현장음 채집이 필요한 컷을 구분한다.",
+      "steps": [
+        "후보 클립 링크를 모아 원본의 같은 구간을 직접 듣는다.",
+        "대사, 장소 고유 소리, 배경음악을 각각 표시한다.",
+        "장소 소리가 중요한 컷만 별도 현장음 촬영 목록에 올린다."
+      ],
+      "caution": "원본을 듣지 못한 클립은 무음으로 분류하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 에스프레소 추출음",
+          "현장음 후보"
+        ],
+        [
+          "B · 음악만 식별",
+          "음악 메모"
+        ],
+        [
+          "C · 재생 불가",
+          "판단 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate dialogue and room sound in shoot references",
+      "summary": "Decide which shots need a separate ambience recording.",
+      "steps": [
+        "Save candidate Clip links and listen to the same segment on the original.",
+        "Mark dialogue, location sound and music independently.",
+        "Add only location-dependent shots to the ambience capture list."
+      ],
+      "caution": "An inaccessible clip is not a silent clip.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · espresso machine audible",
+          "capture ambience"
+        ],
+        [
+          "B · music only identifiable",
+          "music note"
+        ],
+        [
+          "C · playback unavailable",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "拍摄参考：分开对白、环境声和配乐",
+      "summary": "判断哪些镜头还需要单独采集环境音。",
+      "steps": [
+        "保存候选链接并听原视频同一段。",
+        "分别标记对白、现场声音和配乐。",
+        "只有依赖现场声音的镜头加入收音清单。"
+      ],
+      "caution": "无法播放不等于静音。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 能听到咖啡机",
+          "采集环境音"
+        ],
+        [
+          "B · 仅识别配乐",
+          "音乐备注"
+        ],
+        [
+          "C · 无法播放",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-outer-cap-opening-force",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "제품 개봉 불편에서 잠금 방식과 힘 문제 구분하기",
+      "summary": "포장팀이 설명 개선과 개봉력 검증을 다른 실험으로 잡는다.",
+      "steps": [
+        "동일 시장과 용기 타입에 해당하는 리뷰를 모은다.",
+        "잠금 방향을 못 찾았다는 표현과 방향을 알아도 힘이 많이 든 경우를 나눈다.",
+        "잠금 혼선은 사용 안내, 힘 문제는 개봉력 시험 후보로 넘긴다."
+      ],
+      "caution": "리뷰의 느낌은 계측된 개봉력이 아니며 제품 불량률도 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A · 잠금 방향 못 찾음",
+          "안내 확인"
+        ],
+        [
+          "B · 방향 알고도 안 열림",
+          "힘 측정"
+        ],
+        [
+          "C · 열기 어렵다고만 함",
+          "미분류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate lock confusion from high opening force",
+      "summary": "Route packaging feedback to instructions or a force check.",
+      "steps": [
+        "Collect reviews for the same market and container type.",
+        "Distinguish uncertainty about lock direction from force needed after correct alignment.",
+        "Send lock confusion to instructions review and effort reports to opening-force testing."
+      ],
+      "caution": "Perceived effort is not measured force or a defect rate.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A · cannot find lock direction",
+          "check instructions"
+        ],
+        [
+          "B · correct direction but stuck",
+          "measure force"
+        ],
+        [
+          "C · difficult, no detail",
+          "unclassified"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "区分不会解锁和开启力过大",
+      "summary": "把反馈分别交给说明检查和开启力测试。",
+      "steps": [
+        "收集同市场、同容器类型的评论。",
+        "区分不知道解锁方向和方向正确但难以打开。",
+        "前者看使用说明，后者安排开启力测试。"
+      ],
+      "caution": "主观费力不是实测数值，也不是缺陷率。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A · 找不到解锁方向",
+          "检查说明"
+        ],
+        [
+          "B · 方向正确但卡住",
+          "测量开启力"
+        ],
+        [
+          "C · 只说难开",
+          "未分类"
+        ]
+      ]
+    }
+  }
+]
