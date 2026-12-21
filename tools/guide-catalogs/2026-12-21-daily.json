@@ -1,0 +1,922 @@
+[
+  {
+    "slug": "naver-blog-cafe-quiet-period-negative-control",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "캠페인 언급이 늘었을 때 비교 검색어 하나로 점검하기",
+      "summary": "캠페인 영향과 업계 전체 이슈를 분리하는 검토표를 만든다.",
+      "steps": [
+        "캠페인명과 무관하지만 같은 업계의 비교 검색어를 정한다.",
+        "같은 기간·글 유형과 같은 완료 기준으로 고유 링크 수를 비교한다.",
+        "두 검색어가 함께 오르면 외부 이슈를 먼저 검토한다."
+      ],
+      "caution": "비교 검색어는 참고 기준이지 인과관계의 증거가 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "캠페인만 4→12",
+          "캠페인 글 검토"
+        ],
+        [
+          "둘 다 4→12",
+          "공통 이슈 검토"
+        ],
+        [
+          "비교 검색 일부만 저장",
+          "판정 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Check a campaign mention spike against one comparison query",
+      "summary": "Separate campaign-specific attention from an industry-wide event.",
+      "steps": [
+        "Choose a same-industry query unrelated to the campaign name.",
+        "Compare unique links over the same period, post type and completion standard.",
+        "Check for a shared outside event if both queries rise."
+      ],
+      "caution": "A comparison query is a check, not proof of causality.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Campaign only 4 to 12",
+          "review campaign posts"
+        ],
+        [
+          "Both 4 to 12",
+          "review shared event"
+        ],
+        [
+          "Comparison scan partial",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "活动提及量增加时先核对一个对照关键词",
+      "summary": "区分活动关注与行业共同事件。",
+      "steps": [
+        "选择同一行业且与活动名称无关的对照词。",
+        "以相同时间、帖子类型与采集完整性标准比较不同链接数。",
+        "两者同时上涨时优先核查共同外部事件。"
+      ],
+      "caution": "对照词只能辅助判断，不证明因果。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "仅活动词从4升至12",
+          "核查活动帖子"
+        ],
+        [
+          "两者均从4升至12",
+          "核查共同事件"
+        ],
+        [
+          "对照采集不完整",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-printed-coupon-correction-desk",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "기사와 게시글에 남은 만료 쿠폰을 수정 요청 목록으로 만들기",
+      "summary": "광고팀에 삭제 요청 대신 수정할 문구와 원문 위치를 넘긴다.",
+      "steps": [
+        "종료된 쿠폰명으로 검색하고 고유 URL을 모은다.",
+        "원문에 적용 가능하다고 남았는지, 단순 후기인지 확인한다.",
+        "오인 문구가 있는 링크에 교체 문구와 담당자를 기록한다."
+      ],
+      "caution": "검색 요약만으로 쿠폰이 실제 적용되거나 글이 수정됐다고 판단하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "현재 사용 가능 문구",
+          "수정 검토"
+        ],
+        [
+          "지난 행사 후기",
+          "보존"
+        ],
+        [
+          "원문 접근 불가",
+          "판정 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Build a correction queue for expired coupons still advertised in posts",
+      "summary": "Hand marketing the exact passage and URL, not a generic removal request.",
+      "steps": [
+        "Search for the expired coupon name and collect distinct URLs.",
+        "Open posts to distinguish a live promise from a dated recap.",
+        "Record replacement copy and an owner only for misleading passages."
+      ],
+      "caution": "A search snippet does not verify current redemption or an edit.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Claims coupon is valid now",
+          "review correction"
+        ],
+        [
+          "Dated recap",
+          "keep"
+        ],
+        [
+          "Original inaccessible",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "整理过期券仍被当作可用券的更正清单",
+      "summary": "将需要修改的原句和链接交给营销负责人。",
+      "steps": [
+        "搜索过期券名称并收集不同链接。",
+        "查看原文，区分仍可用的承诺和带日期的回顾。",
+        "仅对易误解的段落填写替换文案和负责人。"
+      ],
+      "caution": "搜索摘要不能核实实际核销或原文已修改。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "仍写着当前可用",
+          "审核更正"
+        ],
+        [
+          "有日期的过往回顾",
+          "保留"
+        ],
+        [
+          "原文不可访问",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-test-strip-vs-skin-fragrance",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "향 지속 후기에서 종이 시향과 피부 사용을 나눠 테스트 잡기",
+      "summary": "향 시험에서 어느 사용 환경을 재현할지 결정한다.",
+      "steps": [
+        "동일 시장과 SKU의 리뷰 텍스트를 확인한다.",
+        "종이 시향·피부 직접 사용·방법 미기재를 따로 표시한다.",
+        "반복 이슈가 있는 환경만 테스트 조건으로 넘긴다."
+      ],
+      "caution": "리뷰는 향 지속 시간이나 제품 표시 주장을 검증하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "시향지에서 빠르게 사라짐",
+          "시향지 테스트"
+        ],
+        [
+          "손목에 바르고 약함",
+          "피부 조건 테스트"
+        ],
+        [
+          "방법 미기재",
+          "분리 보관"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate blotter and skin fragrance feedback before testing longevity",
+      "summary": "Decide which application conditions the product team should reproduce.",
+      "steps": [
+        "Read review text for the same market and SKU.",
+        "Label blotter, direct skin and unspecified application separately.",
+        "Send repeated observations to the matching test condition."
+      ],
+      "caution": "Reviews do not verify longevity or substantiate a label claim.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Fades on blotter",
+          "blotter test"
+        ],
+        [
+          "Weak after wrist application",
+          "skin-condition test"
+        ],
+        [
+          "Method unspecified",
+          "keep separate"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "测试留香前区分试香纸与皮肤使用反馈",
+      "summary": "决定产品团队需要复现哪种使用条件。",
+      "steps": [
+        "查看同一市场和SKU的评论正文。",
+        "分别标注试香纸、直接涂皮肤和方式未说明。",
+        "将重复问题派给对应条件的测试。"
+      ],
+      "caution": "评论不能验证留香时间或证明标签宣称。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "试香纸很快变淡",
+          "测试试香纸条件"
+        ],
+        [
+          "涂手腕后很淡",
+          "测试皮肤条件"
+        ],
+        [
+          "方法未知",
+          "单独保留"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-pouch-one-hand-open-test",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "파우치를 한 손으로 못 뜯는 후기에서 테스트 동작 정하기",
+      "summary": "절취선 위치와 손에 잡히는 면적 중 무엇을 시험할지 나눈다.",
+      "steps": [
+        "해당 SKU의 파우치 후기만 읽고 병이나 상자는 제외한다.",
+        "시작점을 못 찾음과 잡을 여유가 없음을 별개로 태깅한다.",
+        "테스트에 각각 시작점 찾기와 한 손 파지 기준을 넣는다."
+      ],
+      "caution": "한 리뷰의 설명으로 결함률을 계산하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "절취선 위치를 못 찾음",
+          "시인성 시험"
+        ],
+        [
+          "잡을 면적 부족",
+          "파지 시험"
+        ],
+        [
+          "병뚜껑 후기",
+          "제외"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Turn one-handed pouch complaints into two opening tests",
+      "summary": "Distinguish a hidden tear point from too little material to grip.",
+      "steps": [
+        "Read pouch reviews for the SKU and exclude bottles and boxes.",
+        "Tag missing tear-point cues separately from poor grip area.",
+        "Add one find-the-notch task and one single-hand grip task."
+      ],
+      "caution": "Do not infer a defect rate from review wording.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Cannot find tear point",
+          "visibility test"
+        ],
+        [
+          "Too little material to grip",
+          "grip test"
+        ],
+        [
+          "Bottle-cap comment",
+          "exclude"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "把单手撕不开小袋的反馈改成两个测试动作",
+      "summary": "区分找不到撕口与没有足够空间可握。",
+      "steps": [
+        "仅查看该SKU的小袋评论，排除瓶子和盒子。",
+        "分别标注撕口难找和抓握面积不足。",
+        "设计寻找撕口与单手抓握两个测试。"
+      ],
+      "caution": "不能用评论措辞计算缺陷率。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "找不到撕口",
+          "识别测试"
+        ],
+        [
+          "抓握面积太小",
+          "抓握测试"
+        ],
+        [
+          "瓶盖反馈",
+          "排除"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-board-fallback-threshold",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "순위 알림이 너무 많을 때 연속 하락 조건을 정하기",
+      "summary": "한 번 튄 값과 실제 확인할 변화를 운영 규칙으로 분리한다.",
+      "steps": [
+        "한 지점·키워드·검색면에서 서로 비교 가능한 순위만 모은다.",
+        "기준 순위 대비 이틀 연속 5칸 이상 하락을 예시로 시험한다.",
+        "중간 누락이 있으면 연속성을 끊고 확인표에 남긴다."
+      ],
+      "caution": "예시 기준은 사용자 후처리이며 Actor 기본 알림이나 매출 기준이 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "3→9→10",
+          "확인 알림"
+        ],
+        [
+          "3→9→4",
+          "일회 변동"
+        ],
+        [
+          "3→누락→9",
+          "연속 판정 불가"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Set a consecutive-drop rule to reduce ranking alerts",
+      "summary": "Turn one-day swings and sustained change into different operational actions.",
+      "steps": [
+        "Use comparable ranks for one place, keyword and search surface.",
+        "Trial a drop of at least five positions on two consecutive days.",
+        "Break the streak at a missing observation and log the gap."
+      ],
+      "caution": "This is a downstream example, not a built-in alert or revenue threshold.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "3 to 9 to 10",
+          "send review alert"
+        ],
+        [
+          "3 to 9 to 4",
+          "one-day swing"
+        ],
+        [
+          "3 to missing to 9",
+          "streak unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "用连续下滑规则减少排名提醒",
+      "summary": "将单日波动与持续变化分别处理。",
+      "steps": [
+        "收集同一地点、关键词和搜索界面的可比排名。",
+        "试用相对基线连续两天至少下滑五位的规则。",
+        "遇到缺失记录就中断连续计数并保留缺口。"
+      ],
+      "caution": "这是用户侧示例，不是内置提醒或收入阈值。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "3到9到10",
+          "发出复核提醒"
+        ],
+        [
+          "3到9到4",
+          "单日波动"
+        ],
+        [
+          "3到缺失到9",
+          "不可判定连续"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-snapshot-redaction-review",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "플레이스 순위 예시에서 고객 키워드를 공개 전에 가리기",
+      "summary": "보고서 레이아웃 검증과 실제 고객 데이터 공유를 분리한다.",
+      "steps": [
+        "가상 매장·키워드로 순위와 누락 사례를 만든다.",
+        "표뿐 아니라 CSV 이름·메모·이미지에 실제 검색어가 없는지 확인한다.",
+        "승인되지 않은 원본 링크나 매장 ID가 남으면 발행하지 않는다."
+      ],
+      "caution": "가림은 출처 데이터 재배포 권한을 부여하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "가상 매장+가상 숫자",
+          "예시 검수"
+        ],
+        [
+          "파일명에 실검색어",
+          "이름 교체"
+        ],
+        [
+          "승인 없는 결과 링크",
+          "발행 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Redact customer search terms before publishing a place rank example",
+      "summary": "Validate the layout without distributing real client data.",
+      "steps": [
+        "Create rank and missing-data scenarios with fictional stores and queries.",
+        "Check the table, CSV filename, notes and images for live terms.",
+        "Block publication if an unapproved result URL or place ID remains."
+      ],
+      "caution": "Redaction does not grant redistribution rights.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Fictional stores and numbers",
+          "example review"
+        ],
+        [
+          "Real query in filename",
+          "rename"
+        ],
+        [
+          "Unapproved result URL",
+          "hold publication"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "发布地点排名示例前清除客户搜索词",
+      "summary": "验证报表版式，不分发真实客户数据。",
+      "steps": [
+        "使用虚构门店和词制作排名与缺失示例。",
+        "同时检查表格、CSV文件名、备注与截图。",
+        "若仍含未经批准的结果链接或地点ID，则不发布。"
+      ],
+      "caution": "脱敏并不授予数据再分发权。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "虚构门店和数字",
+          "审核示例"
+        ],
+        [
+          "文件名含真实词",
+          "改名"
+        ],
+        [
+          "未获批准的结果链接",
+          "暂停发布"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-warranty-region-purchase-gate",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "같은 모델의 국내 보증과 해외 보증을 구매 후보에서 분리하기",
+      "summary": "가격이 낮아도 국내 수리 조건이 불명확한 상품을 따로 둔다.",
+      "steps": [
+        "순위 결과에서 같은 모델명을 가진 두 후보 링크를 찾는다.",
+        "원문에서 보증 주체·지역·기간과 구매 증빙 조건을 확인한다.",
+        "국내 보증 확인·해외 전용·조건 불명 세 칸으로 분류한다."
+      ],
+      "caution": "랭킹 행과 모델명만으로 정품·보증을 증명하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "국내 보증 문서 확인",
+          "국내 후보"
+        ],
+        [
+          "해외 전용",
+          "별도 비교"
+        ],
+        [
+          "상세 조건 미기재",
+          "확인 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate domestic and overseas warranty offers for the same model",
+      "summary": "Keep cheaper listings with unverified local service out of the main shortlist.",
+      "steps": [
+        "Find links for the same model in ranking results.",
+        "Check warranty provider, region, duration and purchase evidence in original listings.",
+        "Group as locally verified, overseas only or unknown."
+      ],
+      "caution": "A ranking row and model name do not prove authenticity or coverage.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Local warranty documented",
+          "local shortlist"
+        ],
+        [
+          "Overseas only",
+          "compare separately"
+        ],
+        [
+          "Terms not shown",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "将同型号商品的国内保修和海外保修分开筛选",
+      "summary": "不把本地维修条件不明的低价商品混入主清单。",
+      "steps": [
+        "从排名结果找到同型号商品链接。",
+        "在原始页面核对保修方、地区、期限和购买凭证要求。",
+        "分为国内已核实、仅海外和未确认。"
+      ],
+      "caution": "排名与型号无法证明正品或保修资格。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "有国内保修文件",
+          "国内候选"
+        ],
+        [
+          "仅海外",
+          "另做比较"
+        ],
+        [
+          "未写明条件",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-catalog-freight-zone-quote-exception",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "제주 배송비가 불명확한 판매처는 비교표에서 따로 표시하기",
+      "summary": "일반 배송비가 아닌 실제 배송 지역 기준으로 발주 후보를 고른다.",
+      "steps": [
+        "같은 카탈로그의 판매처 링크와 표시 배송비를 모은다.",
+        "원문에서 제주 추가 금액, 배송 불가, 조건 불명을 구분한다.",
+        "추가 금액이 확인된 곳만 제주 기준 합계로 비교한다."
+      ],
+      "caution": "표시 배송비만으로 제주 결제 금액을 확정하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "표시 0, 제주 5천원 추가",
+          "합계에 5천원 포함"
+        ],
+        [
+          "제주 배송 불가",
+          "제주 후보 제외"
+        ],
+        [
+          "제주 안내 없음",
+          "합계 미확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Flag catalog offers with unknown Jeju shipping terms",
+      "summary": "Compare purchasing options for the actual destination, not a generic shipping estimate.",
+      "steps": [
+        "Collect offer links and listed shipping for one catalog.",
+        "Check original terms for a Jeju surcharge, exclusion or unknown status.",
+        "Compare Jeju totals only where the additional amount is confirmed."
+      ],
+      "caution": "Displayed shipping alone does not establish the Jeju checkout total.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Listed free, Jeju adds KRW 5,000",
+          "add KRW 5,000"
+        ],
+        [
+          "No delivery to Jeju",
+          "exclude for Jeju"
+        ],
+        [
+          "No Jeju terms",
+          "total unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "将济州运费未知的价格比较报价单独标记",
+      "summary": "按真实送达地区筛选，而不是按通用运费。",
+      "steps": [
+        "收集同一目录的卖家链接和标示运费。",
+        "在原始条款核对济州附加费、不配送或不明确。",
+        "仅在确认附加费后比较济州总额。"
+      ],
+      "caution": "标示运费本身不能确认济州结算价。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "标示免运费，济州另收5000韩元",
+          "总额加5000韩元"
+        ],
+        [
+          "不配送济州",
+          "从济州候选排除"
+        ],
+        [
+          "未见济州规则",
+          "总额未知"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-receipt-item-naming-test",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "영수증 품목명이 헷갈린다는 후기를 POS 표시 테스트로 옮기기",
+      "summary": "메뉴판 이름과 영수증 줄 이름 중 어느 쪽이 혼선을 만드는지 확인한다.",
+      "steps": [
+        "동일 매장의 후기에서 영수증과 메뉴명 관련 표현을 분리한다.",
+        "개인정보 없는 테스트 영수증과 최신 메뉴판을 내부에서 비교한다.",
+        "불일치만 계산대 표시명 점검표에 넣는다."
+      ],
+      "caution": "후기 문구로 실제 청구 오류나 주문 내역을 단정하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "메뉴와 영수증 명칭 다름",
+          "POS 명칭 시험"
+        ],
+        [
+          "영수증 동일, 메뉴판 옛 이름",
+          "메뉴판 확인"
+        ],
+        [
+          "영수증 언급만 있음",
+          "증거 부족"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Turn receipt-item naming complaints into a POS display test",
+      "summary": "Check whether confusion starts on the menu or the receipt.",
+      "steps": [
+        "Separate receipt and menu-name mentions in reviews for one branch.",
+        "Compare an internal test receipt without personal information with the current menu.",
+        "Send confirmed mismatches to the checkout display checklist."
+      ],
+      "caution": "Review language does not prove a billing error or order history.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Menu and receipt differ",
+          "test POS label"
+        ],
+        [
+          "Receipt matches, menu uses old name",
+          "check menu"
+        ],
+        [
+          "Receipt only mentioned",
+          "insufficient evidence"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "把收据品名看不懂的评论改成收银显示测试",
+      "summary": "核对顾客是在菜单还是收据上看到不同名称。",
+      "steps": [
+        "从同一门店的评论中分别提取小票与菜单名称问题。",
+        "用不含个人信息的内部测试小票对照最新菜单。",
+        "仅把确认的不一致交给收银显示检查。"
+      ],
+      "caution": "评论不能证明账单错误或订单记录。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "菜单和小票品名不同",
+          "测试收银名称"
+        ],
+        [
+          "小票正确、菜单仍用旧名",
+          "检查菜单"
+        ],
+        [
+          "只提到小票",
+          "证据不足"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-headline-correction-distribution-check",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "기사 제목 정정 후 배포용 링크와 인용문 다시 확인하기",
+      "summary": "예전 제목 캡처와 최신 원문이 섞이지 않도록 한다.",
+      "steps": [
+        "뉴스 검색 결과에서 후보 기사 URL과 표시 제목을 확보한다.",
+        "원문 제목·정정 안내·확인 시각을 별도 칸에 적는다.",
+        "원문만 바뀐 경우 배포할 인용문을 다시 검토하고 검증 못 한 링크는 뺀다."
+      ],
+      "caution": "검색 제목 차이만으로 공식 정정이나 누락을 단정하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "원문에 정정 표시",
+          "수정 인용 검토"
+        ],
+        [
+          "검색 제목만 다름",
+          "확인 보류"
+        ],
+        [
+          "원문이 열리지 않음",
+          "배포 제외"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Recheck quotation and distribution links after a headline correction",
+      "summary": "Keep old search snapshots from being mistaken for a current source.",
+      "steps": [
+        "Capture candidate news URLs and displayed titles from search results.",
+        "Log the original page title, any correction notice and verification time separately.",
+        "Review quotations against the original and omit links that cannot be verified."
+      ],
+      "caution": "A search-title mismatch alone does not prove a formal correction or omission.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Correction shown on original",
+          "review revised quote"
+        ],
+        [
+          "Only search title differs",
+          "hold"
+        ],
+        [
+          "Original will not open",
+          "exclude from distribution"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "新闻标题更正后复核引用与分发链接",
+      "summary": "避免把旧的搜索结果截图误当成当前原文。",
+      "steps": [
+        "从新闻搜索结果记录候选链接和显示标题。",
+        "分别记录原文标题、更正说明和核对时间。",
+        "对照原文复核引文，无法核实的链接不分发。"
+      ],
+      "caution": "仅凭搜索标题差异不能认定正式更正或缺漏。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "原文有更正说明",
+          "审核更新的引文"
+        ],
+        [
+          "只有搜索标题不同",
+          "暂缓"
+        ],
+        [
+          "无法打开原文",
+          "不分发"
+        ]
+      ]
+    }
+  }
+]
