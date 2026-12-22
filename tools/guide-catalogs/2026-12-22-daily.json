@@ -1,0 +1,922 @@
+[
+  {
+    "slug": "naver-blog-cafe-sample-vs-certification-claim",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "후기에서 ‘인증 완료’ 문구가 보이면 어떤 근거를 받을까",
+      "summary": "사용 후기와 인증 범위를 나눠 구매팀의 증빙 요청을 만든다.",
+      "steps": [
+        "상품명과 인증 용어로 관련 글을 찾는다.",
+        "원문에서 인증 번호와 모델 범위가 정확히 적혔는지 확인한다.",
+        "번호·모델·유효 상태가 공식 조회와 맞는 건만 증빙으로 넘긴다."
+      ],
+      "caution": "검색 글 자체는 인증서가 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "체험단 사용 후기",
+          "인증 증빙 아님"
+        ],
+        [
+          "번호만 적힘",
+          "모델 범위 확인"
+        ],
+        [
+          "공식 조회에서 모델·상태 일치",
+          "증빙 첨부"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Check certification claims in product mentions",
+      "summary": "Turn vague certification claims into an evidence request for procurement.",
+      "steps": [
+        "Find posts using the product name and certification term.",
+        "Open the cited page and record the certificate ID and model scope.",
+        "Pass only claims whose ID, model and status match the official registry."
+      ],
+      "caution": "A search hit is not a certificate.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Product trial post",
+          "not evidence"
+        ],
+        [
+          "Certificate ID only",
+          "check model scope"
+        ],
+        [
+          "Registry matches model and status",
+          "attach evidence"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "核查帖子中的产品认证说法",
+      "summary": "将模糊的认证说法转为采购所需的证据。",
+      "steps": [
+        "用产品名和认证术语找相关帖子。",
+        "打开原文，记录证书编号及适用型号。",
+        "仅提交编号、型号和状态均与官方记录吻合的证据。"
+      ],
+      "caution": "搜索命中不等于认证证书。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "试用帖",
+          "不是认证证据"
+        ],
+        [
+          "只有编号",
+          "核对适用型号"
+        ],
+        [
+          "官方记录吻合",
+          "附上证据"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-recycling-label-clarity",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "분리배출 안내에서 소비자가 막히는 부품 한 개 고르기",
+      "summary": "포장 분리배출 질문을 부품 단위로 읽고 다음 라벨 개정 대상을 정한다.",
+      "steps": [
+        "같은 상품·포장 세대 리뷰에서 분리배출 질문의 원문을 모은다.",
+        "뚜껑·라벨·용기 중 질문의 부품을 표시하고 확인할 수 없는 건 보류한다.",
+        "자주 혼동된 부품을 하나 골라 공식 배출 안내와 맞는 문구를 포장팀에 요청한다."
+      ],
+      "caution": "리뷰 댓글이나 소재 추정만으로 배출 방법을 확정하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "펌프 탈거 질문 반복",
+          "펌프 안내 검토"
+        ],
+        [
+          "용기 라벨 떼는 법 문의",
+          "라벨 단계 확인"
+        ],
+        [
+          "부품 미상",
+          "보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Pick one confusing component for a recycling-label revision",
+      "summary": "Turn packaging disposal questions into a specific label change request.",
+      "steps": [
+        "Collect recycling questions for the same product and packaging revision.",
+        "Tag cap, label or container; hold questions that name no component.",
+        "Choose one recurring component and ask packaging to match wording to official disposal guidance."
+      ],
+      "caution": "Comments or guessed materials do not establish a disposal rule.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Repeated pump removal question",
+          "review pump instructions"
+        ],
+        [
+          "Label removal question",
+          "check label step"
+        ],
+        [
+          "Unknown component",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "选出一个需要改进回收标签的部件",
+      "summary": "把包装回收问题转为具体的标签修改请求。",
+      "steps": [
+        "收集相同商品和包装版本的回收问题。",
+        "标记盖子、标签或容器；部位不明的先搁置。",
+        "选择反复被问到的部件，请包装团队依据官方指引修改说明。"
+      ],
+      "caution": "评论或对材质的猜测不能确定回收方式。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "反复问如何拆泵",
+          "检查泵头说明"
+        ],
+        [
+          "询问撕标签",
+          "核对标签步骤"
+        ],
+        [
+          "部件不明",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-handoff-observation-cutoff",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "아침 순위 보고가 비었을 때 마감 뒤 관측값을 어떻게 붙일까",
+      "summary": "보고 마감과 실제 관측 시각을 나눠 빈칸을 나중에 정정한다.",
+      "steps": [
+        "매장·검색어에 보고 날짜, 마감 시각, 관측 시각을 별도 기록한다.",
+        "마감 안에 유효 순위가 없으면 본문은 미확인으로 낸다.",
+        "늦은 새 관측은 별도 행으로 붙이고 원본 보고를 덮어쓰지 않는다."
+      ],
+      "caution": "오후 순위로 오전 순위를 소급 확정하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "09시 관측 완료",
+          "오전 보고"
+        ],
+        [
+          "09시 실패·14시 성공",
+          "오후 참고행"
+        ],
+        [
+          "재실행도 실패",
+          "미확인 유지"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Handle a late rank observation after a report cutoff",
+      "summary": "Correct a missing morning result without rewriting observation time.",
+      "steps": [
+        "Store report date, cutoff and observation time alongside place and keyword.",
+        "Publish unknown if no valid rank was observed by cutoff.",
+        "Append a later observation separately without overwriting the original report."
+      ],
+      "caution": "An afternoon observation cannot prove the morning rank.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "09:00 observation complete",
+          "morning report"
+        ],
+        [
+          "09:00 failed, 14:00 valid",
+          "afternoon note"
+        ],
+        [
+          "Retry also failed",
+          "keep unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "处理报告截止后才得到的排名观测",
+      "summary": "保留观测时间，避免用下午数据覆盖上午空缺。",
+      "steps": [
+        "为门店与关键词分别记录报告日期、截止时间和观测时间。",
+        "截止前无有效排名则填写未确认。",
+        "之后的观测另起一行，不覆盖原报告。"
+      ],
+      "caution": "下午的观测不能证明上午的排名。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "09:00观测成功",
+          "纳入晨报"
+        ],
+        [
+          "09:00失败，14:00成功",
+          "附午后记录"
+        ],
+        [
+          "重试仍失败",
+          "保留未确认"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-purchase-adapter-in-box",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "본체 가격이 같을 때 전원 어댑터 포함 여부로 구매 후보 고르기",
+      "summary": "필수 부속품 비용이 빠진 후보를 비교표에서 분리한다.",
+      "steps": [
+        "쇼핑 검색에서 동일 본체 모델 후보를 찾는다.",
+        "판매 페이지의 구성품 목록과 전원 규격을 확인한다.",
+        "미포함이면 호환 어댑터 가격을 더하고 규격이 모호하면 보류한다."
+      ],
+      "caution": "검색 제목의 ‘충전 가능’은 어댑터 동봉을 뜻하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "49,000원·어댑터 포함",
+          "49,000원"
+        ],
+        [
+          "43,000원·호환품 9,000원",
+          "52,000원"
+        ],
+        [
+          "39,000원·규격 미상",
+          "보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Compare device offers after checking the included power adapter",
+      "summary": "Include the cost of a required accessory before choosing a seller.",
+      "steps": [
+        "Find offers for the identical device model in Shopping search.",
+        "Check the seller’s box contents and power specification.",
+        "Add the compatible adapter price if excluded; hold if compatibility is unclear."
+      ],
+      "caution": "A title saying rechargeable does not mean the adapter is included.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "49,000 KRW with adapter",
+          "49,000 KRW"
+        ],
+        [
+          "43,000 plus compatible 9,000 adapter",
+          "52,000 KRW"
+        ],
+        [
+          "39,000, unclear power spec",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "按电源适配器是否随附比较设备报价",
+      "summary": "选商家前把必需配件的费用计入总价。",
+      "steps": [
+        "在购物搜索中找到相同设备型号的报价。",
+        "核对商家的装箱清单和电源规格。",
+        "未随附则加上兼容适配器价格；规格不清则暂缓。"
+      ],
+      "caution": "标题写可充电不代表随附适配器。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "49000韩元含适配器",
+          "49000韩元"
+        ],
+        [
+          "43000加兼容配件9000",
+          "52000韩元"
+        ],
+        [
+          "39000，电源规格未知",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-catalog-seller-tax-line-procurement",
+    "actor": "naver-shopping-catalog-sellers",
+    "source": "https://apify.com/magenta_courser/naver-shopping-catalog-sellers/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "부가세 포함과 별도를 같은 기준으로 견적 비교하기",
+      "summary": "판매처 후보에서 세금 표기가 모호한 행을 구매 승인 전에 제외한다.",
+      "steps": [
+        "같은 카탈로그 상품의 판매처와 제시가를 모은다.",
+        "판매처 견적서에서 세율과 포함 여부를 확인한다.",
+        "확인된 세율로 총액을 비교하고 불명확한 행은 견적을 다시 받는다."
+      ],
+      "caution": "예시 세율은 계산용이다. 실제 세율과 공제 가능 여부는 여기서 판단하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "110,000원 포함 확인",
+          "110,000원"
+        ],
+        [
+          "100,000원 + 확인된 10%",
+          "110,000원"
+        ],
+        [
+          "98,000원·표기 없음",
+          "재견적"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Normalize tax-inclusive and tax-exclusive supplier quotes",
+      "summary": "Remove ambiguous price rows before approving procurement.",
+      "steps": [
+        "Collect offers for the same catalog item.",
+        "Verify the rate and tax basis on each seller’s quotation.",
+        "Compare totals using the confirmed rate; request a new quote when unclear."
+      ],
+      "caution": "The rates are fictional arithmetic examples, not tax or deduction advice.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "110,000 KRW confirmed inclusive",
+          "110,000 KRW"
+        ],
+        [
+          "100,000 plus confirmed 10%",
+          "110,000 KRW"
+        ],
+        [
+          "98,000 with no tax basis",
+          "re-quote"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "按同一含税口径比较供应商报价",
+      "summary": "采购审批前单独处理税费不明确的报价。",
+      "steps": [
+        "收集同一目录商品的卖家报价。",
+        "从正式报价单核对税率和含税口径。",
+        "用核实后的税率比较总价，无法核实则重新询价。"
+      ],
+      "caution": "示例税率仅用于演算，不构成税务建议。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "确认含税110000韩元",
+          "110000韩元"
+        ],
+        [
+          "100000另加已确认10%",
+          "110000韩元"
+        ],
+        [
+          "98000无税费说明",
+          "重新询价"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-indoor-queue-communication",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "대기 불만이 길이 때문인지 호출 안내 때문인지 나누기",
+      "summary": "리뷰에 반복되는 문제를 읽고 좌석 운영과 호출 안내 중 먼저 바꿀 것을 고른다.",
+      "steps": [
+        "한 매장의 방문자 리뷰에서 대기 관련 원문을 모은다.",
+        "대기 시간, 호출을 못 들음, 등록 여부 불명으로 나눈다.",
+        "호출 불만은 표시·안내 점검에, 시간 불만은 운영 시간대 점검에 넘긴다."
+      ],
+      "caution": "리뷰 건수는 실제 대기 시간이나 미응답 비율이 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "20분 기다림",
+          "운영 시간대 확인"
+        ],
+        [
+          "호출 소리 안 들림",
+          "시각 안내 확인"
+        ],
+        [
+          "대기등록 여부 불명",
+          "원문 재검토"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate queue length complaints from missed calls",
+      "summary": "Choose between a capacity review and clearer queue notifications.",
+      "steps": [
+        "Collect queue-related visitor reviews for one location.",
+        "Tag long wait, missed call or unclear check-in.",
+        "Review signage for missed calls and staffing periods for long waits."
+      ],
+      "caution": "Reviews do not measure actual wait time or the missed-call rate.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Waited 20 minutes",
+          "check staffing period"
+        ],
+        [
+          "Did not hear the call",
+          "check visual notice"
+        ],
+        [
+          "Check-in unclear",
+          "review original"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "区分排队时间长和未听到叫号",
+      "summary": "判断是先检查接待能力，还是改善叫号提示。",
+      "steps": [
+        "收集一个门店的排队相关访客评论。",
+        "标记久等、未听到叫号或签到不明。",
+        "漏听叫号时检查可视提示，久等时检查相应班次。"
+      ],
+      "caution": "评论条数不是实际等待时间或漏听比例。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "等了20分钟",
+          "检查班次"
+        ],
+        [
+          "没听到叫号",
+          "检查可视提示"
+        ],
+        [
+          "签到不明",
+          "复核原文"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-earnings-consolidation-check",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "분기 뉴스 숫자가 다를 때 연결·별도 실적부터 대조하기",
+      "summary": "같은 회사 기사에 수치가 두 개 나와도 모순으로 표시하기 전에 회계 범위를 확인한다.",
+      "steps": [
+        "회사와 분기명으로 기사를 찾고 원문 링크를 보관한다.",
+        "공시 표에서 분기·통화·연결/별도·지표 이름을 각각 적는다.",
+        "범위가 같은 수치만 비교하고 범위가 미상인 기사 값은 보고에 보류한다."
+      ],
+      "caution": "이 절차는 출처 확인용이며 투자 판단이나 감사 결과가 아니다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "연결 매출 120",
+          "연결 칸"
+        ],
+        [
+          "별도 매출 80",
+          "별도 칸"
+        ],
+        [
+          "범위 없이 100",
+          "공시 확인 전 보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Check consolidated versus standalone figures before flagging an earnings conflict",
+      "summary": "Use the filing’s reporting scope to reconcile different headlines.",
+      "steps": [
+        "Find articles for the company and quarter, keeping source links.",
+        "Record quarter, currency, consolidated or standalone scope, and metric from the filing.",
+        "Compare like-for-like figures only; hold numbers with unclear scope."
+      ],
+      "caution": "This is a source check, not investment guidance or an audit conclusion.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Consolidated revenue 120",
+          "consolidated column"
+        ],
+        [
+          "Standalone revenue 80",
+          "standalone column"
+        ],
+        [
+          "100 with no scope",
+          "hold pending filing"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "新闻财报数字不同时先核对合并与单体口径",
+      "summary": "先查披露范围，再判断同一公司的不同报道是否冲突。",
+      "steps": [
+        "用公司和季度关键词找报道并保留链接。",
+        "从披露表记录季度、币种、合并或单体口径和指标名称。",
+        "只比较同口径数字；无法确认范围则暂不纳入报告。"
+      ],
+      "caution": "这是来源核对，不是投资建议或审计结论。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "合并营收120",
+          "合并栏"
+        ],
+        [
+          "单体营收80",
+          "单体栏"
+        ],
+        [
+          "100未标范围",
+          "等待披露核对"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kakao-map-shuttle-boarding-or-office",
+    "actor": "kakaomap-place-search-scraper",
+    "source": "https://apify.com/magenta_courser/kakaomap-place-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "셔틀 출발점과 운영 사무실이 섞일 때 탑승 장소 고르기",
+      "summary": "지도 검색 결과를 집결 안내에 넣기 전에 운영사의 탑승 공지와 대조한다.",
+      "steps": [
+        "노선명과 탑승 지점 후보를 카카오맵 검색에서 찾는다.",
+        "공식 안내에서 정류장 방향·승차 위치·운행 날짜를 대조한다.",
+        "일치한 탑승 핀만 공유하고 사무실이나 하차 전용은 뺀다."
+      ],
+      "caution": "검색 핀은 실시간 운행이나 좌석을 보장하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "운영사 사무실",
+          "제외"
+        ],
+        [
+          "반대 방향 하차 지점",
+          "제외"
+        ],
+        [
+          "출발 방향과 표지판 일치",
+          "공유"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Find the shuttle boarding point, not the operator’s office",
+      "summary": "Verify the pickup pin before sending group directions.",
+      "steps": [
+        "Search Kakao Map for the route and candidate stops.",
+        "Match boarding position, direction and date against the operator notice.",
+        "Share only the verified boarding pin; exclude offices and drop-off-only stops."
+      ],
+      "caution": "A search pin does not guarantee a live trip or an available seat.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Operator office",
+          "exclude"
+        ],
+        [
+          "Opposite-direction drop-off",
+          "exclude"
+        ],
+        [
+          "Departure direction and sign match",
+          "share"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "核对接驳车的上车点而不是运营方办公室",
+      "summary": "发送集合指引前，用官方通知核对地图标记。",
+      "steps": [
+        "在Kakao地图搜索路线和候选站点。",
+        "对照运营公告核对上车位置、方向和日期。",
+        "仅分享已核实的上车点，剔除办公室和仅下客站点。"
+      ],
+      "caution": "地图标记不保证实时发车或有座。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "运营方办公室",
+          "排除"
+        ],
+        [
+          "反方向下客点",
+          "排除"
+        ],
+        [
+          "方向和站牌均吻合",
+          "分享"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "ohouse-rental-wall-fastener-approval",
+    "actor": "ohouse-scraper",
+    "source": "https://apify.com/magenta_courser/ohouse-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "전셋집 선반을 고를 때 벽 타공 승인을 배송 전에 확인하기",
+      "summary": "가격보다 설치 가능 여부를 먼저 보고 주문 실패를 막는다.",
+      "steps": [
+        "오늘의집에서 동일 폭과 용도의 선반을 후보로 모은다.",
+        "상세 설치 설명에서 벽 고정 필수 여부와 하중 제한을 확인한다.",
+        "벽 고정이 필요하면 허가를 확보한 뒤 주문하고, 미확인은 보류한다."
+      ],
+      "caution": "자립형이라도 제조사가 전도 방지 고정을 요구할 수 있다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "벽 앵커 필수·허가 없음",
+          "보류"
+        ],
+        [
+          "바닥 자립·고정 요구 없음 확인",
+          "후보"
+        ],
+        [
+          "설명 누락",
+          "설치 안내 요청"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Check wall-fastener approval before ordering rental-home shelving",
+      "summary": "Screen for installation permission before comparing delivery prices.",
+      "steps": [
+        "Shortlist shelves for the same width and purpose on Ohouse.",
+        "Read the installation guide for wall anchors and load limits.",
+        "Order anchor-required designs only after approval; hold unclear ones."
+      ],
+      "caution": "Freestanding shelves may still require anti-tip wall attachment.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Wall anchor required, no approval",
+          "hold"
+        ],
+        [
+          "Confirmed no wall attachment required",
+          "candidate"
+        ],
+        [
+          "No instructions",
+          "request installation guide"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "租屋买置物架前先确认墙面打孔许可",
+      "summary": "先筛掉无法安装的商品，再比较配送价格。",
+      "steps": [
+        "在今日之家挑选同宽度和用途的置物架。",
+        "查安装说明，确认墙面固定要求和承重限制。",
+        "要求固定的商品先取得许可；说明不清则暂缓。"
+      ],
+      "caution": "自立式也可能要求安装防倾倒固定件。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "需固定且无许可",
+          "暂缓"
+        ],
+        [
+          "已确认无需墙面固定",
+          "候选"
+        ],
+        [
+          "没有安装说明",
+          "索要说明"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-product-travel-liquid-volume",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "기내용 화장품 목록은 총량보다 개별 용기 용량부터 확인하기",
+      "summary": "여행 키트 목록에서 용기별 표기가 확인된 상품만 남긴다.",
+      "steps": [
+        "올리브영 상품 검색에서 여행용 후보를 모은다.",
+        "상품 상세나 용기 라벨에서 개별 용량과 개수를 확인한다.",
+        "여행 노선의 최신 공식 규정과 대조하고 용량이 불명확하면 보류한다."
+      ],
+      "caution": "세트 합계나 남은 내용물 양만으로 탑승 가능 여부를 보장할 수 없다.",
+      "headers": [
+        "가상 관측",
+        "판정"
+      ],
+      "rows": [
+        [
+          "30mL 용기 3개",
+          "개별 용량 확인"
+        ],
+        [
+          "90mL라고만 기재",
+          "용기 확인"
+        ],
+        [
+          "150mL 용기에 20mL 남음",
+          "규정 별도 확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Check each container size in a carry-on cosmetics shortlist",
+      "summary": "Keep products only when the individual container size is known.",
+      "steps": [
+        "Find travel-size candidate products in Olive Young search.",
+        "Read the detail page or packaging for each container capacity and quantity.",
+        "Compare with current official itinerary rules and hold uncertain items."
+      ],
+      "caution": "A kit total or the amount left inside does not guarantee clearance.",
+      "headers": [
+        "Fictional case",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Three 30 mL containers",
+          "individual sizes known"
+        ],
+        [
+          "Only 90 mL total shown",
+          "check containers"
+        ],
+        [
+          "150 mL container holding 20 mL",
+          "check rule separately"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "随身化妆品清单先核对单个容器容量",
+      "summary": "只保留已确认单个容器标注的备选商品。",
+      "steps": [
+        "在Olive Young搜索旅行装候选商品。",
+        "从详情或标签核对各容器容量和数量。",
+        "对照行程适用的最新官方规则，容量不明则暂缓。"
+      ],
+      "caution": "套装总容量或剩余液体量不保证能带上飞机。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "3个30毫升容器",
+          "单瓶容量已知"
+        ],
+        [
+          "只标总量90毫升",
+          "核对各容器"
+        ],
+        [
+          "150毫升容器剩20毫升",
+          "另查规则"
+        ]
+      ]
+    }
+  }
+]
