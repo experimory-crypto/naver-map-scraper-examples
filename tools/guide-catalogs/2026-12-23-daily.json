@@ -1,0 +1,922 @@
+[
+  {
+    "slug": "naver-blog-cafe-event-age-admission-check",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "행사 입장 연령과 체험 프로그램 연령을 구별하기",
+      "summary": "가족 행사 문의를 두 가지 참가 조건으로 분리한다.",
+      "steps": [
+        "행사명과 연령 관련 키워드로 공개 글을 찾는다",
+        "원문에서 입장과 체험 조건을 따로 적는다",
+        "주최 측 최신 안내와 일치하는 조건만 참가 FAQ에 반영한다."
+      ],
+      "caution": "후기는 공식 참가 조건이 아니다.",
+      "headers": [
+        "가상 관측",
+        "처리"
+      ],
+      "rows": [
+        [
+          "입장 전 연령",
+          "입장 가능"
+        ],
+        [
+          "체험 만 8세 이상",
+          "체험 제한 별도 표시"
+        ],
+        [
+          "나이 언급 없음",
+          "주최 측 확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate event admission age from workshop eligibility",
+      "summary": "Build a family-event FAQ with separate participation rules.",
+      "steps": [
+        "Search the event name and age-related words",
+        "Open the source and record entry and workshop restrictions separately",
+        "Check the organizer’s current notice before adding a rule to the FAQ."
+      ],
+      "caution": "A personal post is not the official admission policy.",
+      "headers": [
+        "Fictional case",
+        "Action"
+      ],
+      "rows": [
+        [
+          "All-age entry",
+          "entry allowed"
+        ],
+        [
+          "Workshop age 8+",
+          "separate workshop restriction"
+        ],
+        [
+          "Age not mentioned",
+          "ask organizer"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "区分活动入场年龄和体验课程年龄",
+      "summary": "为亲子活动FAQ分开记录两类条件。",
+      "steps": [
+        "搜索活动名称与年龄词",
+        "打开原文分别记录入场和体验条件",
+        "核对主办方最新公告再填写FAQ。"
+      ],
+      "caution": "个人帖子不是官方入场政策。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "全年龄入场",
+          "可以入场"
+        ],
+        [
+          "体验限8岁以上",
+          "单独标注"
+        ],
+        [
+          "未提年龄",
+          "向主办方确认"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-troubleshooting-outcome-branch",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "해결 방법과 실제 해결 여부를 분리한 고객지원 문서",
+      "summary": "공개 검색 글의 해결 결과로 다음 확인 항목을 만든다.",
+      "steps": [
+        "제품명과 증상으로 글을 검색한다",
+        "원문에서 시도한 조치와 그 이후 상태를 나눠 적는다",
+        "성공과 재발 사례를 바탕으로 지원팀이 재현할 조건을 고른다."
+      ],
+      "caution": "검색 결과의 조치가 안전하거나 효과적이라는 뜻은 아니다.",
+      "headers": [
+        "가상 관측",
+        "처리"
+      ],
+      "rows": [
+        [
+          "재시작 후 정상 유지",
+          "재현 후보"
+        ],
+        [
+          "재시작 후 다시 오류",
+          "재발 조건 확인"
+        ],
+        [
+          "조치 결과 없음",
+          "효과 미확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate attempted fixes from observed outcomes in support research",
+      "summary": "Use public search leads to prepare a troubleshooting validation checklist.",
+      "steps": [
+        "Search the product name and symptom",
+        "Open each source and distinguish the attempted action from its subsequent state",
+        "Choose conditions for support staff to reproduce based on successes and recurrences."
+      ],
+      "caution": "A search hit does not establish safety or effectiveness.",
+      "headers": [
+        "Fictional case",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Restart remained normal",
+          "candidate for validation"
+        ],
+        [
+          "Error returned after restart",
+          "check recurrence conditions"
+        ],
+        [
+          "No follow-up",
+          "outcome unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "区分客户支持资料中的尝试与实际结果",
+      "summary": "利用公开搜索线索准备故障验证清单。",
+      "steps": [
+        "搜索产品名及症状",
+        "打开原文区分采取的措施和之后的状态",
+        "根据成功与复发案例选择支持团队需要复现的条件。"
+      ],
+      "caution": "搜索结果不能证明措施安全有效。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "重启后持续正常",
+          "待验证"
+        ],
+        [
+          "重启后再次出错",
+          "核查复发条件"
+        ],
+        [
+          "无结果",
+          "效果未知"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-makeup-layer-pilling-test",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "밀림 후기에서 메이크업 레이어 테스트 조건 고르기",
+      "summary": "상품팀이 단독 사용과 레이어 사용의 확인 항목을 나눈다.",
+      "steps": [
+        "같은 시장과 제품의 리뷰 텍스트를 수집한다",
+        "언급된 사용 순서와 동반 제품을 원문 기준으로 기록한다",
+        "동일한 도포량과 대기시간을 정해 단독·레이어 사용을 비교한다."
+      ],
+      "caution": "후기만으로 특정 성분이 원인이라 단정하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "처리"
+      ],
+      "rows": [
+        [
+          "단독 사용 밀림",
+          "단독 도포 테스트"
+        ],
+        [
+          "파운데이션 위 밀림",
+          "사용 순서 테스트"
+        ],
+        [
+          "사용 순서 없음",
+          "조건 미확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Choose makeup layering conditions from Olive Young pilling reviews",
+      "summary": "Give the product team separate single-product and layering checks.",
+      "steps": [
+        "Collect review text for the same market and product",
+        "Record application order and accompanying products when stated",
+        "Compare standalone and layered use at a fixed amount and waiting time."
+      ],
+      "caution": "Reviews do not establish an ingredient-level cause.",
+      "headers": [
+        "Fictional case",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Pills when used alone",
+          "standalone test"
+        ],
+        [
+          "Pills over foundation",
+          "application order test"
+        ],
+        [
+          "Order not stated",
+          "conditions unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "从搓泥评价中选择叠涂测试条件",
+      "summary": "协助产品团队分别验证单用和叠涂。",
+      "steps": [
+        "收集同市场同产品的评价文本",
+        "按原文记录使用顺序和搭配产品",
+        "固定用量与等待时间比较单用和叠涂。"
+      ],
+      "caution": "评价不能证明具体成分是原因。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "单用搓泥",
+          "单用测试"
+        ],
+        [
+          "粉底上搓泥",
+          "使用顺序测试"
+        ],
+        [
+          "未写顺序",
+          "条件未知"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-seal-integrity-intake",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "밀봉 스티커 불만을 개봉 흔적 점검표로 바꾸기",
+      "summary": "포장팀이 봉인 누락과 훼손 신고를 별개로 검증한다.",
+      "steps": [
+        "제품과 구매 옵션이 같은 리뷰를 읽는다",
+        "사진이나 텍스트에서 봉인 없음과 훼손, 설계 미확인을 구분한다",
+        "공식 포장 사양과 출고 표본을 대조해 확인할 항목을 정한다."
+      ],
+      "caution": "후기만으로 위조·재판매를 판단하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "처리"
+      ],
+      "rows": [
+        [
+          "봉인 스티커 없음",
+          "정상 사양 확인"
+        ],
+        [
+          "스티커 찢어짐",
+          "출고 상태 확인"
+        ],
+        [
+          "사진 없이 개봉 의심",
+          "추가 확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Turn seal complaints into a packaging integrity checklist",
+      "summary": "Distinguish a missing seal from a reported damaged seal.",
+      "steps": [
+        "Read reviews for the same product and purchased option",
+        "Separate missing, damaged and unspecified seals using the text or photos",
+        "Compare official packaging specifications with outbound samples before opening a quality case."
+      ],
+      "caution": "A review alone cannot prove tampering or counterfeiting.",
+      "headers": [
+        "Fictional case",
+        "Action"
+      ],
+      "rows": [
+        [
+          "No seal visible",
+          "check standard design"
+        ],
+        [
+          "Torn seal",
+          "check outbound condition"
+        ],
+        [
+          "Suspected opening without photo",
+          "request verification"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "将封签投诉转成包装完整性检查表",
+      "summary": "分别核验封签缺失和破损。",
+      "steps": [
+        "阅读同产品同购买选项的评价",
+        "按文字或照片区分无封签、破损及未知",
+        "对照正式包装规格与出货样本后确定质检项。"
+      ],
+      "caution": "单条评价不能证明拆封或假货。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "未见封签",
+          "核对标准设计"
+        ],
+        [
+          "封签破损",
+          "检查出货状态"
+        ],
+        [
+          "无照片怀疑拆封",
+          "待验证"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-median-censored-observations",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "검색 범위 밖 순위를 중앙값 계산에서 어떻게 다룰까",
+      "summary": "동일 조건의 일별 순위 보고서에 관측 범위와 중앙값을 명시한다.",
+      "steps": [
+        "같은 키워드·장소·검색면·완료된 탐색 상한의 일별 결과를 맞춘다",
+        "정확 순위와 상한 밖, 실패를 분리한다",
+        "정확 순위만의 중앙값을 표본 수와 함께 표시하고 상한 밖 비율을 별도로 적는다."
+      ],
+      "caution": "관측되지 않은 순위를 상한+1로 채워 전체 중앙값이라고 부르지 않는다.",
+      "headers": [
+        "가상 관측",
+        "처리"
+      ],
+      "rows": [
+        [
+          "3일 순위 12·18·24",
+          "정확 순위 중앙값 18"
+        ],
+        [
+          "상한 100까지 완료 후 못 찾음",
+          "100 밖으로 별도 집계"
+        ],
+        [
+          "탐색 실패",
+          "미확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Report a median rank without inventing ranks beyond the search limit",
+      "summary": "Show the observation scope alongside a median for daily rank measurements.",
+      "steps": [
+        "Align daily results for the same keyword, place, surface and completed search limit",
+        "Separate exact ranks, beyond-limit observations and failed scans",
+        "Label the median of exact ranks with its sample count and report the beyond-limit share separately."
+      ],
+      "caution": "Do not substitute limit plus one and call it the overall median.",
+      "headers": [
+        "Fictional case",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Three ranks 12, 18, 24",
+          "observed median 18"
+        ],
+        [
+          "Not found in completed top 100",
+          "separate beyond-limit count"
+        ],
+        [
+          "Failed scan",
+          "unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "报告排名中位数时不要虚构搜索范围外的名次",
+      "summary": "在每日排名报告中标明观察范围。",
+      "steps": [
+        "对齐相同关键词、地点、搜索界面和已完成上限",
+        "分离准确名次、超出上限和失败",
+        "标明准确名次的中位数及样本数并单列超范围比例。"
+      ],
+      "caution": "不可把未观察名次填为上限加一后称为总体中位数。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "三日为12、18、24",
+          "观察中位数18"
+        ],
+        [
+          "完整前100未找到",
+          "单列超范围"
+        ],
+        [
+          "扫描失败",
+          "未知"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-refurbished-condition-screen",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "리퍼비시와 새 제품을 분리한 네이버 쇼핑 견적 후보",
+      "summary": "상태가 다른 저가 상품을 구매 비교에서 제외할 기준을 만든다.",
+      "steps": [
+        "모델명으로 같은 정렬 조건의 상품을 검색한다",
+        "상품 제목과 판매 페이지에서 새 제품·리퍼·중고 상태를 확인한다",
+        "동일 상태끼리 가격을 비교하고 불명확한 상품은 확인 대기열에 둔다."
+      ],
+      "caution": "검색어에 새 제품을 넣어도 상태를 보장하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "처리"
+      ],
+      "rows": [
+        [
+          "새 제품 확인 120000원",
+          "새 제품 비교"
+        ],
+        [
+          "리퍼 확인 89000원",
+          "별도 비교"
+        ],
+        [
+          "상태 미표시 78000원",
+          "확인 대기"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate refurbished and new Naver Shopping offers before quoting",
+      "summary": "Create a comparable procurement shortlist by condition.",
+      "steps": [
+        "Search the model name using the same sort order",
+        "Check listing titles and merchant pages for new, refurbished or used condition",
+        "Compare prices only within the same condition and queue ambiguous offers for verification."
+      ],
+      "caution": "A new-product keyword does not guarantee item condition.",
+      "headers": [
+        "Fictional case",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Confirmed new KRW 120000",
+          "new-item shortlist"
+        ],
+        [
+          "Confirmed refurbished KRW 89000",
+          "separate comparison"
+        ],
+        [
+          "Unspecified condition KRW 78000",
+          "verify"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "报价前区分Naver Shopping翻新与全新商品",
+      "summary": "按商品状态建立可比采购候选。",
+      "steps": [
+        "用型号和相同排序搜索",
+        "查看标题与商家页面确认全新、翻新或二手",
+        "仅同状态比较价格，未知状态待核验。"
+      ],
+      "caution": "关键词含全新不代表实际状态。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "确认全新120000韩元",
+          "全新候选"
+        ],
+        [
+          "翻新89000韩元",
+          "单独比较"
+        ],
+        [
+          "状态未知78000韩元",
+          "待核验"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-subscription-vs-single-purchase-price",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "정기구독 첫 회 가격을 1회 구매가와 섞지 않는 쇼핑 시트",
+      "summary": "상품 가격의 적용 조건을 구분해 실제 견적 비교 후보를 정한다.",
+      "steps": [
+        "동일 상품 모델이나 용량으로 검색한 상품 링크를 모은다",
+        "판매 페이지에서 표시가가 1회 구매인지 정기구독 첫 회인지 확인한다",
+        "해당 구매 방식별 가격을 별도 열에 기록하고 조건 불명은 비워 둔다."
+      ],
+      "caution": "할인 표시만으로 이후 구독료와 해지 조건을 알 수 없다.",
+      "headers": [
+        "가상 관측",
+        "처리"
+      ],
+      "rows": [
+        [
+          "1회 24000원",
+          "1회 가격"
+        ],
+        [
+          "구독 첫 회 12000원",
+          "첫 회 별도"
+        ],
+        [
+          "구독 이후 가격 미표시",
+          "후속 비용 미확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Keep introductory subscription prices out of single-purchase comparisons",
+      "summary": "Classify the purchase condition behind displayed shopping prices.",
+      "steps": [
+        "Search for the same model or volume and retain product links",
+        "Check whether each displayed price is for one purchase or an initial subscription order",
+        "Record each purchase mode separately and leave unknown conditions blank."
+      ],
+      "caution": "A discount label does not establish renewal price or cancellation terms.",
+      "headers": [
+        "Fictional case",
+        "Action"
+      ],
+      "rows": [
+        [
+          "One purchase KRW 24000",
+          "single-purchase price"
+        ],
+        [
+          "First subscription KRW 12000",
+          "introductory price"
+        ],
+        [
+          "No renewal price shown",
+          "later cost unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "将首期订阅价与单次购买价分开",
+      "summary": "按实际购买条件整理商品比价候选。",
+      "steps": [
+        "搜索相同型号或容量并保留商品链接",
+        "查看卖家页面确认价格对应单次购买还是订阅首期",
+        "分列记录购买方式，未知条件留空。"
+      ],
+      "caution": "折扣标签无法证明续期费用或取消条件。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "单次24000韩元",
+          "单次价格"
+        ],
+        [
+          "首期订阅12000韩元",
+          "首期另列"
+        ],
+        [
+          "未显示续期价",
+          "后续费用未知"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-split-bill-counter-test",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "각자 결제 불만을 매장 계산대 테스트로 바꾸기",
+      "summary": "매장 운영팀이 분할 결제와 영수증 안내를 각각 점검한다.",
+      "steps": [
+        "동일 매장의 공개 방문 리뷰에서 결제 관련 텍스트를 찾는다",
+        "개별 결제 거절인지 금액 분배 오류인지 영수증 혼동인지 나눈다",
+        "POS 테스트와 직원 안내 문구를 가상 주문으로 확인한다."
+      ],
+      "caution": "리뷰는 실제 결제 거래 내역이 아니다.",
+      "headers": [
+        "가상 관측",
+        "처리"
+      ],
+      "rows": [
+        [
+          "각자 결제 불가 안내",
+          "매장 정책 확인"
+        ],
+        [
+          "분배 금액 오류",
+          "가상 주문 테스트"
+        ],
+        [
+          "개별 영수증 혼동",
+          "안내 문구 검토"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Turn split-bill complaints into a checkout counter test",
+      "summary": "Distinguish split-payment policy, calculation and receipt problems.",
+      "steps": [
+        "Find payment-related text in public visitor reviews for the same venue",
+        "Separate refusals, incorrect allocation and receipt confusion",
+        "Test the POS flow and staff instructions with fictional orders."
+      ],
+      "caution": "Reviews are not transaction records.",
+      "headers": [
+        "Fictional case",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Split payment refused",
+          "verify venue policy"
+        ],
+        [
+          "Wrong split amounts",
+          "test fictional order"
+        ],
+        [
+          "Individual receipt confusion",
+          "review counter instructions"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "将分单结账投诉转成收银台测试",
+      "summary": "分别核查分单政策、金额计算和收据指导。",
+      "steps": [
+        "找同门店公开访客评价中的支付内容",
+        "区分拒绝分单、分配金额错误和收据混淆",
+        "用虚构订单验证收银流程和员工说明。"
+      ],
+      "caution": "评价并非实际交易记录。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "拒绝分单",
+          "核实门店政策"
+        ],
+        [
+          "分配金额错误",
+          "测试虚构订单"
+        ],
+        [
+          "个人收据混淆",
+          "检查指导"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-percent-vs-percentage-point-qa",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "뉴스에서 퍼센트와 퍼센트포인트를 확인하는 수치 검수표",
+      "summary": "기사 숫자를 보고서에 옮길 때 변화율과 비율 차이를 구분한다.",
+      "steps": [
+        "이슈 기사 링크와 발표 기관을 모은다",
+        "원문에서 기준 값, 새 값, 단위를 확인한다",
+        "비율 차이와 상대 변화율을 각각 계산하고 기준 값이 없으면 검수 대기로 남긴다."
+      ],
+      "caution": "제목의 퍼센트 표현으로 기준 값을 추정하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "처리"
+      ],
+      "rows": [
+        [
+          "10%에서 12%",
+          "2%p 상승·상대 20% 상승"
+        ],
+        [
+          "5%에서 4%",
+          "1%p 하락·상대 20% 하락"
+        ],
+        [
+          "상승 10%만 표시",
+          "기준 확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Check percent versus percentage points before citing news figures",
+      "summary": "Separate relative change from a difference in rates in a reporting worksheet.",
+      "steps": [
+        "Gather article links and the reporting organization",
+        "Open the source for the baseline, new value and unit",
+        "Calculate the rate difference and relative change separately or queue missing baselines for review."
+      ],
+      "caution": "Do not infer a baseline from a headline percentage.",
+      "headers": [
+        "Fictional case",
+        "Action"
+      ],
+      "rows": [
+        [
+          "10% to 12%",
+          "up 2 pp and 20% relative"
+        ],
+        [
+          "5% to 4%",
+          "down 1 pp and 20% relative"
+        ],
+        [
+          "Only 10% increase stated",
+          "verify baseline"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "引用新闻数据前核对百分比与百分点",
+      "summary": "在报告表中区分比率差值和相对变化。",
+      "steps": [
+        "收集报道链接和发布机构",
+        "查原文的起始值、新值和单位",
+        "分别计算百分点差和相对变化，缺基准则待审。"
+      ],
+      "caution": "不要从标题百分比推断基准。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "10%到12%",
+          "升2个百分点、相对升20%"
+        ],
+        [
+          "5%到4%",
+          "降1个百分点、相对降20%"
+        ],
+        [
+          "仅称增长10%",
+          "核对基准"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-product-set-component-ingredient-qa",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "올리브영 기획세트 구성품별 전성분 확인표 만들기",
+      "summary": "세트 상세의 전성분이 어떤 구성품에 해당하는지 확인한다.",
+      "steps": [
+        "세트와 별도 판매 상품의 페이지 및 제품 식별자를 맞춘다",
+        "공개 상세의 성분표가 본품, 증정품 중 무엇에 연결되는지 원문을 확인한다",
+        "명확히 연결된 표만 구성품별로 기록하고 불명확하면 제조사 확인으로 넘긴다."
+      ],
+      "caution": "공개 성분표로 성분 안전성이나 개인 적합성을 판단하지 않는다.",
+      "headers": [
+        "가상 관측",
+        "처리"
+      ],
+      "rows": [
+        [
+          "본품에 성분표 명시",
+          "본품 연결"
+        ],
+        [
+          "증정품 성분표 별도 표시",
+          "별도 연결"
+        ],
+        [
+          "세트 공통 성분표만 있음",
+          "구성품별 확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Check which component an Olive Young gift-set ingredient list describes",
+      "summary": "Build one ingredient-evidence slot per set component.",
+      "steps": [
+        "Match the set and separately sold product pages using product identifiers",
+        "Open the published details and check whether each ingredient list names the main item or gift",
+        "Record only explicit component matches and send ambiguous ones for manufacturer confirmation."
+      ],
+      "caution": "A published ingredient list does not establish safety or individual suitability.",
+      "headers": [
+        "Fictional case",
+        "Action"
+      ],
+      "rows": [
+        [
+          "List labeled main item",
+          "attach to main item"
+        ],
+        [
+          "Separate gift list",
+          "attach to gift"
+        ],
+        [
+          "One unlabeled set list",
+          "verify each component"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "核查Olive Young套装成分表对应哪个组件",
+      "summary": "为每个套装组件建立成分证据栏。",
+      "steps": [
+        "按产品标识匹配套装和单售产品页",
+        "查看详情的成分表是否注明正装或赠品",
+        "仅记录明确组件对应，模糊项向厂家确认。"
+      ],
+      "caution": "公开成分表不能证明安全性或个人适用性。",
+      "headers": [
+        "虚构案例",
+        "处理"
+      ],
+      "rows": [
+        [
+          "注明正装成分",
+          "关联正装"
+        ],
+        [
+          "赠品独立成分表",
+          "关联赠品"
+        ],
+        [
+          "套装仅一张未注明表",
+          "逐项确认"
+        ]
+      ]
+    }
+  }
+]
