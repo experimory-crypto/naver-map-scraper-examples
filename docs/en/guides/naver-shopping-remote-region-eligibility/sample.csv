@@ -1,0 +1,4 @@
+﻿Fictional seller,Delivery eligibility,Action
+A,Eligible,Compare after fee check
+B,Ineligible,Exclude
+C,Unknown,Hold

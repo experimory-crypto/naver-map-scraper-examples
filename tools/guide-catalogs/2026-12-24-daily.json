@@ -1,0 +1,982 @@
+[
+  {
+    "slug": "oliveyoung-review-remaining-fill-visibility",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "잔량 확인이 어려운 용기 리뷰로 투명창 테스트 설계하기",
+      "summary": "잔량을 못 보는 문제와 실제 부족을 구분해 용기 디자인을 개선한다.",
+      "steps": [
+        "한 시장의 제품 ID를 확인하고 최신 리뷰에서 잔량 확인 표현을 찾는다",
+        "구매 옵션별로 보이지 않음·실제 부족 주장·기타를 수동 분류한다",
+        "잔량 표시 불만은 투명창 또는 눈금 비교 시험으로 전환하고 부족 주장은 별도 품질 확인으로 넘긴다."
+      ],
+      "caution": "리뷰는 실제 충전량을 측정한 자료가 아니다.",
+      "headers": [
+        "사례",
+        "다음 조치"
+      ],
+      "rows": [
+        [
+          "얼마 남았는지 안 보임",
+          "투명창 테스트"
+        ],
+        [
+          "절반만 든 것 같음",
+          "실제 충전량 확인"
+        ],
+        [
+          "병 디자인 좋음",
+          "보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Design a remaining-fill visibility test from Olive Young reviews",
+      "summary": "Separate visibility complaints from alleged underfill before changing a bottle.",
+      "steps": [
+        "Use verified product IDs in one market and read recent review text for remaining-fill mentions",
+        "Group by purchased option; manually distinguish unreadable remainder, alleged underfill and other comments",
+        "Turn visibility complaints into a window or marking comparison; route underfill allegations to separate quality checks."
+      ],
+      "caution": "Review text is not a measurement of the actual fill.",
+      "headers": [
+        "Case",
+        "Next action"
+      ],
+      "rows": [
+        [
+          "Cannot see remaining amount",
+          "Window test"
+        ],
+        [
+          "Seems half full",
+          "Verify actual fill"
+        ],
+        [
+          "Nice bottle",
+          "Hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "用Olive Young评价设计余量可视性测试",
+      "summary": "区分看不到余量和疑似少装，再改进瓶身。",
+      "steps": [
+        "核对同一市场商品ID，读取近期与余量有关的评价",
+        "按购买规格手工区分看不到余量、疑似少装及其他评价",
+        "针对可视性比较透明窗或刻度；少装疑虑交给质量核查。"
+      ],
+      "caution": "评价不是实际灌装量的测量。",
+      "headers": [
+        "案例",
+        "下一步"
+      ],
+      "rows": [
+        [
+          "看不到剩余量",
+          "测试透明窗"
+        ],
+        [
+          "似乎只有半瓶",
+          "核查实际灌装量"
+        ],
+        [
+          "瓶子好看",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-review-travel-orientation-leak-test",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "여행 중 누액 리뷰로 보관 방향 시험 설계하기",
+      "summary": "이동 중 뒤집힘·가로 보관·방향 불명 사례를 별도 시험 조건으로 정리한다.",
+      "steps": [
+        "제품 ID와 구매 옵션을 확인하고 이동 중 누액 언급을 읽는다",
+        "글에 명시된 보관 방향만 기록하고 누락은 미확인으로 둔다",
+        "세로·가로·뒤집힌 조건을 각각 시험표에 넣고 누액이 재현되는지 기록한다."
+      ],
+      "caution": "실제 원인이나 안전성은 리뷰만으로 확정할 수 없다.",
+      "headers": [
+        "가상 표현",
+        "시험 조건"
+      ],
+      "rows": [
+        [
+          "가방에서 가로로 샘",
+          "가로"
+        ],
+        [
+          "거꾸로 넣었더니 샘",
+          "뒤집힘"
+        ],
+        [
+          "여행 중 샘",
+          "방향 미확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Build a travel-orientation leakage test from Olive Young reviews",
+      "summary": "Turn travel leaks into separate orientation test conditions.",
+      "steps": [
+        "Read travel-leak mentions for a verified product and purchased option",
+        "Record only stated orientation; mark unstated orientation unknown",
+        "Test upright, sideways and inverted placements separately and record actual reproduction."
+      ],
+      "caution": "Reviews alone do not establish cause or safety.",
+      "headers": [
+        "Illustrative wording",
+        "Test condition"
+      ],
+      "rows": [
+        [
+          "Leaked sideways in bag",
+          "Sideways"
+        ],
+        [
+          "Leaked upside down",
+          "Inverted"
+        ],
+        [
+          "Leaked on trip",
+          "Orientation unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "用Olive Young旅行漏液评价设计摆放方向测试",
+      "summary": "将旅行漏液转为不同摆放方向测试条件。",
+      "steps": [
+        "核对商品ID和购买规格，阅读旅行漏液评价",
+        "只记录原文明示方向，缺失标为未知",
+        "分别测试直立、横放和倒置并记录实际复现。"
+      ],
+      "caution": "评价不能单独确定原因或安全性。",
+      "headers": [
+        "虚构表述",
+        "测试条件"
+      ],
+      "rows": [
+        [
+          "包内横放漏液",
+          "横放"
+        ],
+        [
+          "倒放时漏液",
+          "倒置"
+        ],
+        [
+          "旅行中漏液",
+          "方向未知"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-dispatch-cutoff-vs-arrival",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "출고 마감과 도착 예정을 구분한 배송 FAQ 만들기",
+      "summary": "당일 출고 표현을 당일 도착으로 잘못 안내하는 일을 줄인다.",
+      "steps": [
+        "상품과 출고 마감 키워드로 블로그·카페 제목 및 링크를 찾는다",
+        "원문에서 주문 마감·출고·도착 표현을 각각 기록한다",
+        "판매처 최신 배송 정책에서 휴일과 예외를 확인하고 FAQ에는 보장된 조건만 반영한다."
+      ],
+      "caution": "후기 작성자의 배송 경험은 현재 배송 보장이 아니다.",
+      "headers": [
+        "가상 표현",
+        "FAQ 처리"
+      ],
+      "rows": [
+        [
+          "14시 전 당일 출고",
+          "출고 마감"
+        ],
+        [
+          "내일 도착 예정",
+          "예정일 별도"
+        ],
+        [
+          "당일 받았음",
+          "개인 경험"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Build a dispatch-cutoff versus arrival FAQ from Naver posts",
+      "summary": "Prevent same-day dispatch from being presented as same-day delivery.",
+      "steps": [
+        "Search Blog and Cafe for product and dispatch cutoff terms",
+        "Open the original and record order cutoff, dispatch and arrival separately",
+        "Check current seller policy for holidays and exceptions before writing the FAQ."
+      ],
+      "caution": "A personal delivery experience is not a current guarantee.",
+      "headers": [
+        "Fictional wording",
+        "FAQ decision"
+      ],
+      "rows": [
+        [
+          "Dispatch today before 14:00",
+          "Dispatch cutoff"
+        ],
+        [
+          "Expected tomorrow",
+          "Separate ETA"
+        ],
+        [
+          "Arrived same day",
+          "Personal experience"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "用Naver帖子区分发货截止与到货时间",
+      "summary": "避免将当日发货误写成当日送达。",
+      "steps": [
+        "搜索商品名称和发货截止词的博客及社区结果",
+        "打开原文分别记录下单截止、发货、到货",
+        "核对商家最新节假日规则及例外后编写FAQ。"
+      ],
+      "caution": "个人配送体验不是当前保证。",
+      "headers": [
+        "虚构表述",
+        "FAQ处理"
+      ],
+      "rows": [
+        [
+          "14点前当日发货",
+          "发货截止"
+        ],
+        [
+          "预计明天到",
+          "另列预计时间"
+        ],
+        [
+          "当天收到",
+          "个人体验"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-required-tool-vs-optional",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "튜토리얼의 필수 준비물과 선택 도구를 나눠 비용 줄이기",
+      "summary": "튜토리얼 시작 전에 꼭 필요한 도구만 준비하는 체크리스트를 만든다.",
+      "steps": [
+        "작업명과 준비물 관련 검색어로 글을 수집하고 원문을 읽는다",
+        "대체 가능 여부와 사용 단계가 명확한 도구만 필수 또는 선택으로 기록한다",
+        "필수 목록을 실제 매뉴얼과 대조하고 모호한 도구는 시험 전 확인으로 남긴다."
+      ],
+      "caution": "검색 요약에 없는 도구가 불필요하다고 단정하지 않는다.",
+      "headers": [
+        "가상 도구 설명",
+        "분류"
+      ],
+      "rows": [
+        [
+          "전용 육각렌치 필수",
+          "필수 여부 확인"
+        ],
+        [
+          "집게도 사용 가능",
+          "대체 후보"
+        ],
+        [
+          "추천 매트",
+          "선택"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate required and optional tools in Naver tutorials",
+      "summary": "Create a preparation list without purchasing optional tools just because a tutorial uses them.",
+      "steps": [
+        "Search for the task and preparation terms; open the original posts",
+        "Record tools only when their step and substitution status are stated",
+        "Cross-check required items with the actual manual; queue ambiguous items for validation."
+      ],
+      "caution": "A missing tool in a search snippet is not proof it is unnecessary.",
+      "headers": [
+        "Fictional description",
+        "Classification"
+      ],
+      "rows": [
+        [
+          "Specific hex key required",
+          "Verify required"
+        ],
+        [
+          "Clips also work",
+          "Substitute candidate"
+        ],
+        [
+          "Recommended mat",
+          "Optional"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "区分Naver教程里的必备用具和可选工具",
+      "summary": "避免因教程使用某个工具就多采购。",
+      "steps": [
+        "搜索任务和准备用品相关帖子，阅读原文",
+        "仅在使用步骤和可替代性明确时分类工具",
+        "对照实际说明书，模糊项目留待试验前核实。"
+      ],
+      "caution": "摘要没提到某工具不代表无需使用。",
+      "headers": [
+        "虚构描述",
+        "分类"
+      ],
+      "rows": [
+        [
+          "需要专用内六角",
+          "核实必需性"
+        ],
+        [
+          "也可使用夹子",
+          "替代候选"
+        ],
+        [
+          "推荐垫子",
+          "可选"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-cable-length-budget",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "케이블 길이 조건을 충족하는 쇼핑 견적 후보 고르기",
+      "summary": "가격순 후보 중 실제 길이 요구조건을 충족할 상품을 고른다.",
+      "steps": [
+        "케이블 키워드와 동일 정렬·상위 10개 검색으로 이름 가격 링크를 저장한다",
+        "원문 상품 옵션에서 길이 단위와 선택 옵션을 확인해 cm로 기록한다",
+        "예상 경로 180cm와 여유 20cm를 합쳐 200cm 이상만 견적 후보에 남긴다."
+      ],
+      "caution": "명칭이나 대표 옵션만으로 실제 배송 옵션 길이를 확정하지 않는다.",
+      "headers": [
+        "가상 옵션",
+        "확인 길이 cm",
+        "판정"
+      ],
+      "rows": [
+        [
+          "1.5m",
+          "150",
+          "제외"
+        ],
+        [
+          "2m",
+          "200",
+          "후보"
+        ],
+        [
+          "길이 미표기",
+          "",
+          "확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Shortlist Naver Shopping cable offers by required length",
+      "summary": "Choose offers meeting a measured route before comparing prices.",
+      "steps": [
+        "Search one cable keyword and save names, prices and links from the same top-10 sort",
+        "Open each option and normalize the confirmed length to cm",
+        "For a 180 cm route plus 20 cm slack, shortlist only confirmed lengths of at least 200 cm."
+      ],
+      "caution": "A listing name or default option does not establish the delivered length.",
+      "headers": [
+        "Fictional option",
+        "Confirmed cm",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "1.5 m",
+          "150",
+          "Exclude"
+        ],
+        [
+          "2 m",
+          "200",
+          "Shortlist"
+        ],
+        [
+          "Not stated",
+          "",
+          "Verify"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "按所需长度筛选Naver购物线缆报价",
+      "summary": "先满足实测走线路径，再比较报价。",
+      "steps": [
+        "用同一关键词和排序保存前十商品名、价格和链接",
+        "打开各商品规格，将确认的长度换算为厘米",
+        "路径180厘米加20厘米余量，仅保留确认至少200厘米的候选。"
+      ],
+      "caution": "标题和默认规格不能证明实际交付长度。",
+      "headers": [
+        "虚构规格",
+        "确认厘米",
+        "处理"
+      ],
+      "rows": [
+        [
+          "1.5米",
+          "150",
+          "排除"
+        ],
+        [
+          "2米",
+          "200",
+          "候选"
+        ],
+        [
+          "未标注",
+          "",
+          "待确认"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-remote-region-eligibility",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "도서산간 배송 가능 여부부터 확인하는 구매 후보표",
+      "summary": "배송비 비교 전에 실제 배송 가능 여부를 따로 확인한다.",
+      "steps": [
+        "동일 상품 키워드와 정렬로 가격 판매처 링크를 모은다",
+        "판매처의 배송 조건에서 목적지 배송 가능 여부와 추가비용을 별도 확인한다",
+        "불가 상품은 제외하고 비용 미확인 상품은 견적 보류로 둔 뒤 나머지만 총액 비교한다."
+      ],
+      "caution": "검색 결과의 무료 배송 표시는 모든 주소 배송을 보장하지 않는다.",
+      "headers": [
+        "가상 판매처",
+        "배송 가능",
+        "처리"
+      ],
+      "rows": [
+        [
+          "A",
+          "가능",
+          "추가비 확인 후 비교"
+        ],
+        [
+          "B",
+          "불가",
+          "제외"
+        ],
+        [
+          "C",
+          "미확인",
+          "보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Check remote-region eligibility before ranking Naver Shopping offers",
+      "summary": "Separate delivery availability from the shipping price before selecting an offer.",
+      "steps": [
+        "Collect prices, sellers and links with a fixed query and sort",
+        "Check the seller's destination eligibility and any surcharge separately",
+        "Exclude ineligible offers and hold quotes with unknown fees; compare only confirmed delivered totals."
+      ],
+      "caution": "A free-shipping label does not guarantee shipping to every address.",
+      "headers": [
+        "Fictional seller",
+        "Delivery eligibility",
+        "Action"
+      ],
+      "rows": [
+        [
+          "A",
+          "Eligible",
+          "Compare after fee check"
+        ],
+        [
+          "B",
+          "Ineligible",
+          "Exclude"
+        ],
+        [
+          "C",
+          "Unknown",
+          "Hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "先核实偏远地区配送资格再比较Naver购物报价",
+      "summary": "将能否配送和运费分开核实。",
+      "steps": [
+        "用固定关键词和排序收集价格、商家、链接",
+        "核实目的地可配送性及附加费用",
+        "排除无法配送的商品；费用未知暂缓，仅比较确认的到手价。"
+      ],
+      "caution": "免运费标签不能保证所有地区可配送。",
+      "headers": [
+        "虚构商家",
+        "配送资格",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A",
+          "可以",
+          "核实附加费后比较"
+        ],
+        [
+          "B",
+          "不可",
+          "排除"
+        ],
+        [
+          "C",
+          "未知",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-review-stroller-storage-check",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "유모차 보관 불편 리뷰로 매장 공간 확인표 만들기",
+      "summary": "통행 공간과 보관 정책에 대한 불만을 각각 현장 확인으로 연결한다.",
+      "steps": [
+        "확인한 매장 ID의 방문자 리뷰에서 유모차 보관 관련 문구를 읽는다",
+        "통행 공간·보관 구역·정책 불명으로 분리하고 지점명과 관찰 시점을 남긴다",
+        "직접 매장 동선과 운영 규칙을 점검해 보관 구역 또는 안내판 변경 여부를 결정한다."
+      ],
+      "caution": "리뷰만으로 실제 접근성이나 현재 운영 정책을 인증하지 않는다.",
+      "headers": [
+        "가상 표현",
+        "확인 과제"
+      ],
+      "rows": [
+        [
+          "통로가 좁음",
+          "통행 폭 확인"
+        ],
+        [
+          "둘 곳이 없었음",
+          "보관 구역 확인"
+        ],
+        [
+          "입구에 두라고 들음",
+          "정책 확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Turn stroller-storage reviews into a venue space check",
+      "summary": "Route stroller passage and storage concerns to distinct on-site checks.",
+      "steps": [
+        "Read visitor-review text for verified venue IDs and stroller storage mentions",
+        "Separate passage, storage zone and unclear policy; retain branch and observation date",
+        "Inspect circulation and current policy on-site before changing the storage zone or signs."
+      ],
+      "caution": "Reviews do not certify accessibility or current operating policy.",
+      "headers": [
+        "Fictional wording",
+        "Check"
+      ],
+      "rows": [
+        [
+          "Narrow aisle",
+          "Check passage width"
+        ],
+        [
+          "Nowhere to leave stroller",
+          "Check storage zone"
+        ],
+        [
+          "Told to leave it at entrance",
+          "Verify policy"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "用婴儿车存放评价制作门店空间核查表",
+      "summary": "分别核查通行空间和存放规则。",
+      "steps": [
+        "核对门店ID，读取涉及婴儿车的访客评价",
+        "区分通道、存放区和规则不明，保留门店与观察日期",
+        "现场核实动线和运营规则后决定是否调整存放区或标识。"
+      ],
+      "caution": "评价不能认证无障碍条件或当前规则。",
+      "headers": [
+        "虚构表述",
+        "核查"
+      ],
+      "rows": [
+        [
+          "通道窄",
+          "测量通行宽度"
+        ],
+        [
+          "没有存放处",
+          "检查存放区"
+        ],
+        [
+          "被要求放门口",
+          "核实规则"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-news-fiscal-calendar-period-check",
+    "actor": "naver-news-scraper",
+    "source": "https://apify.com/magenta_courser/naver-news-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "회계연도와 달력연도 기준이 다른 뉴스 수치 비교하기",
+      "summary": "같은 연도 표기가 실제 다른 집계기간일 때 직접 비교를 막는다.",
+      "steps": [
+        "키워드로 기사 제목 언론사 URL을 수집하고 원문 수치의 기간 표기를 읽는다",
+        "회계연도 시작·종료일을 원 공시에서 확인해 관측값과 함께 기록한다",
+        "똑같은 기간과 지표만 비교하고 다른 기간은 별도 열에 표시한다."
+      ],
+      "caution": "기사 요약과 FY 표기만으로 회계기간을 확정하지 않는다.",
+      "headers": [
+        "가상 표기",
+        "기간",
+        "처리"
+      ],
+      "rows": [
+        [
+          "FY2025",
+          "2025-04~2026-03",
+          "회계연도"
+        ],
+        [
+          "2025년",
+          "2025-01~2025-12",
+          "달력연도"
+        ],
+        [
+          "2025년 실적",
+          "",
+          "기간 확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Compare news figures only after matching fiscal and calendar periods",
+      "summary": "Prevent different reporting periods from being compared as the same year.",
+      "steps": [
+        "Search headlines, publisher names and URLs and inspect the original reporting label",
+        "Confirm fiscal start and end dates in the original disclosure; record alongside the value",
+        "Compare only identical periods and measures; put unmatched periods in a separate column."
+      ],
+      "caution": "A snippet and an FY label do not establish the reporting period.",
+      "headers": [
+        "Fictional label",
+        "Period",
+        "Action"
+      ],
+      "rows": [
+        [
+          "FY2025",
+          "2025-04 to 2026-03",
+          "Fiscal year"
+        ],
+        [
+          "2025",
+          "2025-01 to 2025-12",
+          "Calendar year"
+        ],
+        [
+          "2025 performance",
+          "",
+          "Verify period"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "对比新闻数字前匹配财年和自然年",
+      "summary": "防止把不同统计期间当成同一年比较。",
+      "steps": [
+        "搜索标题、媒体名称、链接并阅读原文期间标签",
+        "从原始披露核实财年起止时间，与数值一起记录",
+        "仅比较同期间同指标，将不匹配期间另列。"
+      ],
+      "caution": "新闻摘要和FY标签不能确定实际统计期。",
+      "headers": [
+        "虚构标签",
+        "期间",
+        "处理"
+      ],
+      "rows": [
+        [
+          "FY2025",
+          "2025-04至2026-03",
+          "财年"
+        ],
+        [
+          "2025年",
+          "2025-01至2025-12",
+          "自然年"
+        ],
+        [
+          "2025年业绩",
+          "",
+          "核实期间"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-clip-jump-cut-object-continuity",
+    "actor": "naver-clip-scraper",
+    "source": "https://apify.com/magenta_courser/naver-clip-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "네이버 클립 참고 영상에서 컷 전후 소품 위치 이어맞추기",
+      "summary": "영상 제작 전 손과 소품 위치 불연속을 줄이는 촬영 체크를 준비한다.",
+      "steps": [
+        "키워드로 소량의 클립 메타데이터와 링크만 수집해 참고 영상을 고른다",
+        "재생이 허용된 원본에서 컷 직전·직후 손과 소품 위치를 수동 기록한다",
+        "끊기는 위치는 스케치로 남겨 실제 촬영 때 매치컷 또는 별도 연결 컷을 검증한다."
+      ],
+      "caution": "액터가 자동으로 컷 경계나 소품 위치를 검출하는 것은 아니다.",
+      "headers": [
+        "가상 컷",
+        "관찰",
+        "조치"
+      ],
+      "rows": [
+        [
+          "A",
+          "컵 왼쪽→왼쪽",
+          "유지"
+        ],
+        [
+          "B",
+          "컵 왼쪽→오른쪽",
+          "연결 컷 검사"
+        ],
+        [
+          "C",
+          "다음 컷 가려짐",
+          "미확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Check object continuity across jump cuts in Naver Clip references",
+      "summary": "Prepare a shoot checklist for hand and prop continuity before editing.",
+      "steps": [
+        "Collect a small set of clip metadata and links by keyword, without archiving",
+        "Watch authorized originals and manually note hand and prop position before and after each cut",
+        "Sketch mismatches and test a matched action or bridging shot on your own footage."
+      ],
+      "caution": "The Actor does not automatically detect shot boundaries or prop positions.",
+      "headers": [
+        "Fictional cut",
+        "Observation",
+        "Action"
+      ],
+      "rows": [
+        [
+          "A",
+          "Cup left to left",
+          "Keep"
+        ],
+        [
+          "B",
+          "Cup left to right",
+          "Check bridging shot"
+        ],
+        [
+          "C",
+          "Next shot obscured",
+          "Unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "用Naver Clip参考视频检查跳剪前后道具连续性",
+      "summary": "拍摄前准备手部与道具位置核查清单。",
+      "steps": [
+        "按关键词少量收集短视频元数据和链接，不归档视频",
+        "观看获准播放的原片，手动记录剪切前后手部与道具位置",
+        "画出不连续处，在自有素材中测试动作匹配或过渡镜头。"
+      ],
+      "caution": "Actor并不自动检测镜头边界或道具位置。",
+      "headers": [
+        "虚构镜头",
+        "观察",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A",
+          "杯子左到左",
+          "保留"
+        ],
+        [
+          "B",
+          "杯子左到右",
+          "检查过渡镜头"
+        ],
+        [
+          "C",
+          "下一镜头遮挡",
+          "未知"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-product-ingredient-vs-usage-warning",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "성분 목록과 사용상 주의 문구의 근거를 구별하기",
+      "summary": "제품 페이지 성분 확인과 별도 사용 안내 검수를 분리한다.",
+      "steps": [
+        "한 시장의 제품 검색 결과에서 상품 ID를 확인한 후 선택적으로 상세를 조회한다",
+        "성분 목록과 실제 제품 페이지 또는 포장에 명시된 사용상 주의 문구를 별도 출처로 적는다",
+        "누락·불일치 문구는 공식 최신 제품 정보 확인 전까지 사내 검수 대기로 둔다."
+      ],
+      "caution": "성분 목록만으로 금기 사항이나 안전성 결론을 내리지 않는다.",
+      "headers": [
+        "가상 항목",
+        "확인 근거",
+        "조치"
+      ],
+      "rows": [
+        [
+          "성분 X",
+          "상세 성분 목록",
+          "그대로 기록"
+        ],
+        [
+          "눈가 사용 관련 문구",
+          "포장 확인 필요",
+          "검수"
+        ],
+        [
+          "주의 문구 없음",
+          "미확인",
+          "확인 요청"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate ingredient lists from usage-warning evidence on Olive Young",
+      "summary": "Review listing ingredients and product instructions as different evidence sources.",
+      "steps": [
+        "Identify the product in one market and optionally retrieve product details",
+        "Record ingredient lists and usage warnings observed on the actual product page or packaging under separate evidence fields",
+        "Queue missing or contradictory statements for official current product information review."
+      ],
+      "caution": "Do not infer contraindications or safety from an ingredient list alone.",
+      "headers": [
+        "Fictional item",
+        "Evidence",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Ingredient X",
+          "Detail ingredient list",
+          "Record"
+        ],
+        [
+          "Eye-area wording",
+          "Packaging check needed",
+          "Review"
+        ],
+        [
+          "Warning not visible",
+          "Unknown",
+          "Verify"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "区分Olive Young成分表与使用注意事项证据",
+      "summary": "分别审核商品页成分和使用说明。",
+      "steps": [
+        "核对单一市场商品ID，按需获取详情",
+        "分别记录成分表和实际商品页或包装上的注意文字及出处",
+        "缺失或冲突文字进入官方最新产品资料审核队列。"
+      ],
+      "caution": "不能仅凭成分表推断禁忌或安全性。",
+      "headers": [
+        "虚构项目",
+        "证据",
+        "处理"
+      ],
+      "rows": [
+        [
+          "成分X",
+          "详情成分表",
+          "记录"
+        ],
+        [
+          "眼周使用文字",
+          "需查包装",
+          "审核"
+        ],
+        [
+          "未见注意文字",
+          "未知",
+          "核实"
+        ]
+      ]
+    }
+  }
+]
