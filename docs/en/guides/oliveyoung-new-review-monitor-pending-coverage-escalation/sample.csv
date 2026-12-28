@@ -1,0 +1,5 @@
+﻿Fictional case,Status label,Action
+New rows saved,Normal,Report
+"No new reviews, successful check",Confirmed zero,Report
+Undelivered items,Pending,Follow up
+Lost overlap,Unverified,Record gap

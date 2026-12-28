@@ -1,0 +1,1081 @@
+[
+  {
+    "slug": "oliveyoung-new-review-monitor-row-vs-check-cost",
+    "actor": "oliveyoung-new-review-monitor",
+    "source": "https://apify.com/magenta_courser/oliveyoung-new-review-monitor/pricing",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "올리브영 신규 리뷰 확인과 본문 수집의 비용을 분리하기",
+      "summary": "상품별 일일 확인 요금과 리뷰 행 요금을 비교해 보고서의 범위를 정한다.",
+      "steps": [
+        "30일간 상품별 정상 확인 횟수와 실제 필요한 리뷰 본문 행 수를 따로 계획한다.",
+        "공개 요금 기준 신규 모니터는 정상 확인당 $0.0025, 별도 리뷰 스크래퍼는 Free 저장 리뷰당 $0.0005와 시작 요금을 계산한다.",
+        "별점과 옵션으로 우선 조사 상품을 고르고 본문이 필요한 상품만 별도 수집하는 계획을 작성한다."
+      ],
+      "caution": "가상 비용이며 기능이 다르다. 신규 모니터는 본문과 사진 URL을 내보내지 않으며 최초·변화 없는 정상 확인도 유료다.",
+      "headers": [
+        "상품 수",
+        "정상 확인 수",
+        "확인 비용 USD"
+      ],
+      "rows": [
+        [
+          "1",
+          "30",
+          "0.075"
+        ],
+        [
+          "5",
+          "150",
+          "0.375"
+        ],
+        [
+          "10",
+          "300",
+          "0.750"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Separate Olive Young review-check and text-export costs",
+      "summary": "Budget daily product checks independently from full-text review rows.",
+      "steps": [
+        "Plan the successful product checks over 30 days and the full-text rows actually needed separately.",
+        "Use current published rates: $0.0025 per successful monitor product check; the separate Reviews scraper has a Free rate of $0.0005 per saved review plus start fees.",
+        "Use rating and option signals to shortlist products, then plan a separate text export only where needed."
+      ],
+      "caution": "Illustrative cost, not equivalent functionality. The monitor omits text and photo URLs; baseline and unchanged successful checks are charged.",
+      "headers": [
+        "Products",
+        "Successful checks",
+        "Check cost USD"
+      ],
+      "rows": [
+        [
+          "1",
+          "30",
+          "0.075"
+        ],
+        [
+          "5",
+          "150",
+          "0.375"
+        ],
+        [
+          "10",
+          "300",
+          "0.750"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "分别计算Olive Young新增评价监测与正文导出费用",
+      "summary": "将每日商品检查与评价正文行数分别预算。",
+      "steps": [
+        "分别规划30天成功商品检查次数和所需正文行数。",
+        "依据公开计费：监测器每次成功检查0.0025美元；另一个评价采集器Free档每条保存评价0.0005美元，另计启动费。",
+        "根据星级与购买规格筛选需调查的商品，仅对必要商品另行导出正文。"
+      ],
+      "caution": "虚构费用，功能并不等同。监测器不输出正文和图片链接；首次及无变化的成功检查均收费。",
+      "headers": [
+        "商品数",
+        "成功检查次数",
+        "检查费用美元"
+      ],
+      "rows": [
+        [
+          "1",
+          "30",
+          "0.075"
+        ],
+        [
+          "5",
+          "150",
+          "0.375"
+        ],
+        [
+          "10",
+          "300",
+          "0.750"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-new-review-monitor-filter-cohort-reset",
+    "actor": "oliveyoung-new-review-monitor",
+    "source": "https://apify.com/magenta_courser/oliveyoung-new-review-monitor/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "신규 리뷰 알림에서 별점 필터 변경일을 별도 기준점으로 남기기",
+      "summary": "전체 리뷰 알림과 저평점 전용 알림 사이의 이력 단절을 숨기지 않는다.",
+      "steps": [
+        "같은 계정·monitorId·필터 조합을 기존 알림의 식별자로 기록한다.",
+        "별점 필터를 바꿀 때 새 기준점이 시작됨을 운영표에 표시하고 최초 결과를 증가량으로 합산하지 않는다.",
+        "새 조건의 후속 정상 확인부터 이전 조건과 분리해 옵션별 추이를 계산한다."
+      ],
+      "caution": "기준점 전환 직후 비어 있는 데이터셋은 전체 리뷰가 0건이라는 증거가 아니다.",
+      "headers": [
+        "날짜",
+        "필터",
+        "비교 처리"
+      ],
+      "rows": [
+        [
+          "12/01",
+          "전체",
+          "기존 기준"
+        ],
+        [
+          "12/02",
+          "1~2점",
+          "새 기준, 합산 안 함"
+        ],
+        [
+          "12/03",
+          "1~2점",
+          "새 조건 추이"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Record a new baseline when changing Olive Young alert rating filters",
+      "summary": "Keep an all-ratings stream separate from a low-rating-only stream.",
+      "steps": [
+        "Log the account, monitorId and filter combination as the existing alert identity.",
+        "When changing the rating filter, mark a new baseline in the operations table; do not sum the first result as a delta.",
+        "Compare subsequent successful checks only within the new filter cohort."
+      ],
+      "caution": "An empty dataset after a baseline change does not prove there are no reviews.",
+      "headers": [
+        "Date",
+        "Filter",
+        "Comparison treatment"
+      ],
+      "rows": [
+        [
+          "12/01",
+          "All",
+          "Old baseline"
+        ],
+        [
+          "12/02",
+          "1–2 stars",
+          "New baseline, no sum"
+        ],
+        [
+          "12/03",
+          "1–2 stars",
+          "New cohort trend"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "切换Olive Young评价星级过滤器时保留新基线",
+      "summary": "区分全星级与仅低星级的告警流。",
+      "steps": [
+        "记录现有账号、monitorId和筛选条件组合。",
+        "变更星级过滤时在运营表中标记新基线，不把首次结果算作新增量。",
+        "仅在新条件下比较后续成功检查和规格趋势。"
+      ],
+      "caution": "切换基线后空数据集不代表没有评价。",
+      "headers": [
+        "日期",
+        "筛选",
+        "比较处理"
+      ],
+      "rows": [
+        [
+          "12/01",
+          "全部",
+          "旧基线"
+        ],
+        [
+          "12/02",
+          "1至2星",
+          "新基线，不汇总"
+        ],
+        [
+          "12/03",
+          "1至2星",
+          "新条件趋势"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-new-review-monitor-pending-coverage-escalation",
+    "actor": "oliveyoung-new-review-monitor",
+    "source": "https://apify.com/magenta_courser/oliveyoung-new-review-monitor",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "신규 리뷰가 몰린 날 미전달 알림을 확인하는 절차",
+      "summary": "한도에 걸린 날을 정상 0건과 구분하고 후속 처리를 남긴다.",
+      "steps": [
+        "상품별 SUMMARY의 모니터 상태와 저장 행 수를 확인한다.",
+        "대기 항목이 있으면 같은 조건에서 저장 한도를 검토하고, 미확인 구간은 완료로 표시하지 않는다.",
+        "정상 변화 없음과 확인 실패를 분리해 보고하고 청구 불확실 상태면 실제 청구 내역을 먼저 확인한다."
+      ],
+      "caution": "10페이지 또는 1,000개 고유 리뷰 스캔 상한이 있다. 새 ID는 누락 구간을 소급 복구하지 않는다.",
+      "headers": [
+        "가상 상황",
+        "상태 표시",
+        "조치"
+      ],
+      "rows": [
+        [
+          "신규 리뷰 저장 완료",
+          "정상",
+          "보고"
+        ],
+        [
+          "신규 리뷰 없음, 정상 확인",
+          "확인된 0",
+          "보고"
+        ],
+        [
+          "한도 내 미전달 항목",
+          "대기",
+          "후속 확인"
+        ],
+        [
+          "이전 구간 겹침 상실",
+          "미확인",
+          "누락 구간 기록"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Escalate pending Olive Young review coverage after a busy day",
+      "summary": "Treat pending delivery differently from a confirmed zero.",
+      "steps": [
+        "Inspect each product monitoring status in SUMMARY alongside saved rows.",
+        "For pending items, review the row cap under the same settings; do not mark an unverified interval complete.",
+        "Report confirmed unchanged separately from failure; verify actual billing before retrying an uncertain charge."
+      ],
+      "caution": "The scan limit is ten pages or 1,000 unique reviews. A fresh ID does not backfill a missing interval.",
+      "headers": [
+        "Fictional case",
+        "Status label",
+        "Action"
+      ],
+      "rows": [
+        [
+          "New rows saved",
+          "Normal",
+          "Report"
+        ],
+        [
+          "No new reviews, successful check",
+          "Confirmed zero",
+          "Report"
+        ],
+        [
+          "Undelivered items",
+          "Pending",
+          "Follow up"
+        ],
+        [
+          "Lost overlap",
+          "Unverified",
+          "Record gap"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "Olive Young评价激增时检查待交付覆盖范围",
+      "summary": "区分待交付、新增为零和采集未完成。",
+      "steps": [
+        "检查SUMMARY中各商品监测状态与已保存行数。",
+        "若仍有待交付项，在相同条件下检查行数上限，不将未经确认的区间标为完成。",
+        "区分成功无变化与失败；扣费不确定时先核查账单。"
+      ],
+      "caution": "扫描上限为10页或1000条唯一评价。新ID不能追溯补齐缺口。",
+      "headers": [
+        "虚构情形",
+        "状态",
+        "处理"
+      ],
+      "rows": [
+        [
+          "新行已保存",
+          "正常",
+          "报告"
+        ],
+        [
+          "成功检查无新增",
+          "确认零",
+          "报告"
+        ],
+        [
+          "存在待交付项",
+          "待定",
+          "后续检查"
+        ],
+        [
+          "无法与历史重叠",
+          "未确认",
+          "记录缺口"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-optional-ad-check-budget-transition",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker/pricing",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "플레이스 순위 예약 작업의 광고 확인 요금 전환표 만들기",
+      "summary": "예정된 선택 광고 이벤트와 기본 자연검색 비용을 구분한다.",
+      "steps": [
+        "기존 작업의 includeAds 설정과 키워드별 자연검색 페이지 수를 확인한다.",
+        "2027년 1월 11일 0시 KST 적용 예정인 ads-scanned 요금이 실제 활성화됐는지 공식 가격표로 확인한다.",
+        "정상 완료 광고 확인 1키워드에 $0.02를 추가하고 실패·건너뜀은 별도로 기록한다."
+      ],
+      "caution": "공개 예정 요금 기준 가상 예시. Free 자연검색 50위 이내 한 페이지, 시작 이벤트 1회, 전체 목록 꺼짐 가정이며 실제 청구는 달라질 수 있다.",
+      "headers": [
+        "광고 설정 및 상태",
+        "자연검색+시작 USD",
+        "광고 USD",
+        "합계 USD"
+      ],
+      "rows": [
+        [
+          "꺼짐",
+          "0.00205",
+          "0",
+          "0.00205"
+        ],
+        [
+          "적용 후 정상, 광고 0개",
+          "0.00205",
+          "0.02",
+          "0.02205"
+        ],
+        [
+          "적용 후 광고 확인 실패",
+          "0.00205",
+          "0",
+          "0.00205"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Budget the scheduled Naver Place optional ad-check transition",
+      "summary": "Separate the upcoming optional ad event from ordinary organic rank costs.",
+      "steps": [
+        "Check includeAds and organic pages per keyword in saved tasks.",
+        "Confirm that the published ads-scanned event scheduled for Jan 11, 2027 at 00:00 KST actually activates.",
+        "Add $0.02 per distinct keyword with a completed ad check; track failed and skipped checks separately."
+      ],
+      "caution": "Illustrative future pricing: Free rate, one organic page within 50 ranks, one start event, full list off. Actual charges may differ.",
+      "headers": [
+        "Ad setting and status",
+        "Organic + start USD",
+        "Ad USD",
+        "Total USD"
+      ],
+      "rows": [
+        [
+          "Off",
+          "0.00205",
+          "0",
+          "0.00205"
+        ],
+        [
+          "Active, complete, zero ads",
+          "0.00205",
+          "0.02",
+          "0.02205"
+        ],
+        [
+          "Active, ad check failed",
+          "0.00205",
+          "0",
+          "0.00205"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "为Naver Place预约任务制作可选广告检查费用转换表",
+      "summary": "区分即将生效的广告事件与自然排名费用。",
+      "steps": [
+        "核对任务的includeAds和每个关键词的自然搜索页数。",
+        "确认官方价格表中计划于2027年1月11日韩国时间0点生效的ads-scanned是否真的激活。",
+        "每个完成广告检查的不同关键词加0.02美元；失败和跳过单独记录。"
+      ],
+      "caution": "虚构的计划价格：Free档，自然排名50名以内一页、启动一次、关闭完整列表。实际费用可能不同。",
+      "headers": [
+        "广告设置与状态",
+        "自然及启动美元",
+        "广告美元",
+        "合计美元"
+      ],
+      "rows": [
+        [
+          "关闭",
+          "0.00205",
+          "0",
+          "0.00205"
+        ],
+        [
+          "已生效，完成，广告零",
+          "0.00205",
+          "0.02",
+          "0.02205"
+        ],
+        [
+          "已生效，广告检查失败",
+          "0.00205",
+          "0",
+          "0.00205"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-rank-ad-coordinate-scope-report",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker/input-schema",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "지도 좌표별 순위 보고서와 PC 광고 관측을 별도 열에 두기",
+      "summary": "지도 위치를 바꿔 실험할 때 PC 통합검색 광고가 같은 위치 관측인 것처럼 보고하지 않는다.",
+      "steps": [
+        "같은 키워드와 매장 ID, 두 지도 좌표를 설정하여 각 자연검색 관측을 따로 기록한다.",
+        "includeAds 옵션이 활성화된 경우 별도 PC 통합검색 광고 확인 상태를 구분하고 지도 좌표 적용 결과로 표기하지 않는다.",
+        "광고를 못 찾음과 확인 미완료를 다른 값으로 남기고 광고 노출량·실제 집행 여부를 판단하지 않는다."
+      ],
+      "caution": "PC 광고 확인 기능은 예정 요금 활성화 후 가능하며 지도 좌표와 독립적이다. 가상의 관측값이다.",
+      "headers": [
+        "관측 위치",
+        "자연 순위",
+        "PC 광고 확인"
+      ],
+      "rows": [
+        [
+          "지도 A",
+          "8",
+          "별도 PC 관측"
+        ],
+        [
+          "지도 B",
+          "15",
+          "별도 PC 관측"
+        ],
+        [
+          "지도 C",
+          "미확인",
+          "미완료"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Keep map-coordinate rank separate from PC ad observation",
+      "summary": "Do not present the integrated-search ad surface as the same coordinate-based observation.",
+      "steps": [
+        "Record organic observations for the same keyword and store ID at two map coordinates.",
+        "When includeAds is active, describe its separate PC integrated-search check without attributing it to map coordinates.",
+        "Distinguish ad not found from an incomplete check; do not infer impressions or active ad buying."
+      ],
+      "caution": "PC ad checks depend on future pricing activation and are independent of map coordinates. Values are fictional.",
+      "headers": [
+        "Observation location",
+        "Organic rank",
+        "PC ad check"
+      ],
+      "rows": [
+        [
+          "Map A",
+          "8",
+          "Separate PC observation"
+        ],
+        [
+          "Map B",
+          "15",
+          "Separate PC observation"
+        ],
+        [
+          "Map C",
+          "Unverified",
+          "Incomplete"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "地图坐标排名与PC广告观测分列",
+      "summary": "不要把综合搜索广告当成同一地图坐标的观测。",
+      "steps": [
+        "固定关键词和店铺ID，分别记录两个地图坐标的自然排名。",
+        "includeAds激活时，将另行进行的PC综合搜索广告检查单列，不归因于地图坐标。",
+        "区分未发现广告与检查未完成，不推断曝光量或实际投放。"
+      ],
+      "caution": "PC广告检查须待计划价格激活，与地图坐标独立。数据为虚构。",
+      "headers": [
+        "观测地点",
+        "自然排名",
+        "PC广告检查"
+      ],
+      "rows": [
+        [
+          "地图A",
+          "8",
+          "独立PC观测"
+        ],
+        [
+          "地图B",
+          "15",
+          "独立PC观测"
+        ],
+        [
+          "地图C",
+          "未确认",
+          "未完成"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-pr-agency-row-allowance",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/pricing",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "PR 대행사의 고객별 검색 행 예산 배정표",
+      "summary": "매일 발행하는 보고서의 고객별 최대 저장 행과 실제 청구를 분리한다.",
+      "steps": [
+        "고객별 키워드·날짜·검색 유형을 정리하고 별도 허용 행 수를 설정한다.",
+        "저장된 blog/cafe/news 행 수에 Free $0.001을 곱하고 실행 시작 이벤트를 별도로 합산한다.",
+        "월간 허용 행 대비 실제 저장 행을 집계해 추가 검색 전 고객별 범위를 검토한다."
+      ],
+      "caution": "가상 예산표이며 결과 행은 고유 기사 수나 구매자 수가 아니다. 입력 중복·부분 수집과 실제 청구를 확인해야 한다.",
+      "headers": [
+        "고객 코드",
+        "월 저장 행 상한",
+        "Free 행 요금 USD"
+      ],
+      "rows": [
+        [
+          "C01",
+          "10000",
+          "10"
+        ],
+        [
+          "C02",
+          "25000",
+          "25"
+        ],
+        [
+          "C03",
+          "40000",
+          "40"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Allocate PR-agency search-row budgets by client",
+      "summary": "Separate each reporting client’s planned saved-row allowance from actual charges.",
+      "steps": [
+        "Define keywords, date windows and search types separately for each client and assign a row allowance.",
+        "Multiply saved blog/cafe/news rows by the Free $0.001 event rate and account for start events separately.",
+        "Compare monthly saved rows against each allowance before expanding search scope."
+      ],
+      "caution": "Fictional budget; search rows are not unique news articles or buyers. Check duplicate inputs, incomplete data and actual billing.",
+      "headers": [
+        "Client code",
+        "Monthly saved-row allowance",
+        "Free row fees USD"
+      ],
+      "rows": [
+        [
+          "C01",
+          "10000",
+          "10"
+        ],
+        [
+          "C02",
+          "25000",
+          "25"
+        ],
+        [
+          "C03",
+          "40000",
+          "40"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "为PR代理商按客户分配搜索行数预算",
+      "summary": "把每个客户的报告行数额度与实际费用分开。",
+      "steps": [
+        "分别设定客户关键词、日期和搜索类型，并分配行数额度。",
+        "按已保存的博客、Cafe和新闻条目乘以Free档0.001美元，另计启动费。",
+        "扩大检索范围前，逐个客户比较月度保存行数与额度。"
+      ],
+      "caution": "虚构预算；搜索结果行不等于独立新闻或购买者。核对重复输入、采集不完整及实际账单。",
+      "headers": [
+        "客户代码",
+        "月保存行额度",
+        "Free行费美元"
+      ],
+      "rows": [
+        [
+          "C01",
+          "10000",
+          "10"
+        ],
+        [
+          "C02",
+          "25000",
+          "25"
+        ],
+        [
+          "C03",
+          "40000",
+          "40"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "instagram-reel-transcription-minute-rounding-budget",
+    "actor": "instagram-reel-tracker",
+    "source": "https://apify.com/magenta_courser/instagram-reel-tracker/pricing",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "인스타 릴스 영상별 전사 분 올림으로 비용 상한 세우기",
+      "summary": "총 영상 길이가 같더라도 영상별 분 올림 때문에 비용이 달라질 수 있다.",
+      "steps": [
+        "전사가 필요한 영상 목록을 권한 있는 공개 링크로 선정하고 영상별 길이를 확인한다.",
+        "성공 CPU 전사마다 시작 분 단위로 올림하여 분당 $0.05를 곱한다.",
+        "원본 자막 다운로드·전사 실패는 전사 이벤트를 제외하고 메타데이터와 시작 요금을 따로 확인한다."
+      ],
+      "caution": "가상 요금 비교이며 현재 가격표 조건을 확인한다. 영상 길이가 미확인이면 최종 비용을 보장하지 않는다.",
+      "headers": [
+        "영상 길이 초",
+        "성공 전사 이벤트 분",
+        "전사 요금 USD"
+      ],
+      "rows": [
+        [
+          "20",
+          "1",
+          "0.05"
+        ],
+        [
+          "60",
+          "1",
+          "0.05"
+        ],
+        [
+          "61",
+          "2",
+          "0.10"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Budget Instagram Reel transcription with per-video rounding",
+      "summary": "Equal total footage can cost differently when billing rounds each successful video.",
+      "steps": [
+        "Select authorized public links that actually need transcription and record each duration.",
+        "Round each successful CPU transcription up to a started minute, at $0.05 per minute.",
+        "Exclude source-subtitle downloads and failed recognition from transcription events; check metadata and start fees separately."
+      ],
+      "caution": "Fictional charge arithmetic; verify the active pricing table. Unknown durations prevent a guaranteed final cost.",
+      "headers": [
+        "Video seconds",
+        "Successful billed minutes",
+        "Transcription fee USD"
+      ],
+      "rows": [
+        [
+          "20",
+          "1",
+          "0.05"
+        ],
+        [
+          "60",
+          "1",
+          "0.05"
+        ],
+        [
+          "61",
+          "2",
+          "0.10"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "按单个Instagram Reel视频进位估算转写费",
+      "summary": "视频总时长相同，逐条成功转写进位可能导致费用不同。",
+      "steps": [
+        "选择有权使用且确实需要转写的公开链接，记录每条时长。",
+        "每条成功CPU转写按开始分钟向上取整，每分钟0.05美元。",
+        "源字幕下载和识别失败不触发转写计费；元数据及启动费另查。"
+      ],
+      "caution": "虚构费用计算，请核对现价。时长未知时不能保证最终费用。",
+      "headers": [
+        "视频秒数",
+        "成功计费分钟",
+        "转写费美元"
+      ],
+      "rows": [
+        [
+          "20",
+          "1",
+          "0.05"
+        ],
+        [
+          "60",
+          "1",
+          "0.05"
+        ],
+        [
+          "61",
+          "2",
+          "0.10"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "facebook-reel-play-count-invoice-exclusion",
+    "actor": "facebook-reel-tracker",
+    "source": "https://apify.com/magenta_courser/facebook-reel-tracker/pricing",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "페이스북 릴스 청구서에서 재생수 미확인 행 제외하기",
+      "summary": "일괄 링크 점검 결과의 성공 기준과 행 요금 기준을 확인한다.",
+      "steps": [
+        "승인된 링크 목록과 결과의 status 및 재생수 존재 여부를 대조한다.",
+        "status ok이고 재생수가 있는 행만 Free $0.003 이벤트로 계산한다.",
+        "실패 또는 재생수 없는 행을 별도 검토하고 시작 이벤트와 실제 청구를 대조한다."
+      ],
+      "caution": "재생수 값 없음은 실제 재생 0회가 아니다. 정상 0과 미관측을 구분한다.",
+      "headers": [
+        "가상 링크",
+        "상태",
+        "재생수",
+        "행 요금 USD"
+      ],
+      "rows": [
+        [
+          "R01",
+          "ok",
+          "1234",
+          "0.003"
+        ],
+        [
+          "R02",
+          "ok",
+          "미확인",
+          "0"
+        ],
+        [
+          "R03",
+          "failed",
+          "미확인",
+          "0"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Exclude missing-play observations from a Facebook Reel billing audit",
+      "summary": "Check which rows qualify for billing after a batch link check.",
+      "steps": [
+        "Join the authorized link roster to status and the availability of a play count.",
+        "Calculate the Free $0.003 event only for status ok with a play count.",
+        "Review failures or missing play counts separately and reconcile start events and actual charges."
+      ],
+      "caution": "Missing play count does not mean zero plays. Distinguish observed zero from unobserved.",
+      "headers": [
+        "Fictional link",
+        "Status",
+        "Play count",
+        "Row fee USD"
+      ],
+      "rows": [
+        [
+          "R01",
+          "ok",
+          "1234",
+          "0.003"
+        ],
+        [
+          "R02",
+          "ok",
+          "Unknown",
+          "0"
+        ],
+        [
+          "R03",
+          "failed",
+          "Unknown",
+          "0"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "Facebook Reel账单核对时排除播放量未确认的行",
+      "summary": "批量检查后核对合格计费行。",
+      "steps": [
+        "将获授权的链接清单与状态和播放数可用性对应。",
+        "只对status ok且有播放数的结果按Free档0.003美元计费。",
+        "单独检查失败或播放量缺失行，并核查启动事件和实际费用。"
+      ],
+      "caution": "没有播放数字段不等于零播放。区分观测零值和未观测。",
+      "headers": [
+        "虚构链接",
+        "状态",
+        "播放数",
+        "行费美元"
+      ],
+      "rows": [
+        [
+          "R01",
+          "ok",
+          "1234",
+          "0.003"
+        ],
+        [
+          "R02",
+          "ok",
+          "未知",
+          "0"
+        ],
+        [
+          "R03",
+          "failed",
+          "未知",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "kakaomap-place-detail-loaded-budget-audit",
+    "actor": "kakaomap-place-search-scraper",
+    "source": "https://apify.com/magenta_courser/kakaomap-place-search-scraper/pricing",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "카카오맵 매장 목록과 상세 페이지 로딩별 청구 예산 검토",
+      "summary": "영업시간이나 메뉴가 빈 행을 상세 페이지 실패로 단정하지 않는다.",
+      "steps": [
+        "키워드 목록의 저장 매장 수와 includeDetails 사용 여부를 확인한다.",
+        "상세 페이지 로딩 이벤트 수를 확인할 수 있을 때만 Free $0.001 기본 저장 요금과 상세 $0.001을 구분해 계산한다.",
+        "영업시간·메뉴 누락은 별도 확인 대상으로 표시하고 실제 상세 이벤트와 시작 비용을 대조한다."
+      ],
+      "caution": "가상 예시. 실제 상세 로딩 여부는 빈 필드만으로 판단할 수 없으며 고객 청구 내역을 확인해야 한다.",
+      "headers": [
+        "저장 매장 수",
+        "상세 로딩 이벤트",
+        "행+상세 요금 USD"
+      ],
+      "rows": [
+        [
+          "100",
+          "0",
+          "0.100"
+        ],
+        [
+          "100",
+          "70",
+          "0.170"
+        ],
+        [
+          "100",
+          "100",
+          "0.200"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Audit KakaoMap listing and loaded-detail fees independently",
+      "summary": "Do not infer detail-page failure from blank hours or menu fields.",
+      "steps": [
+        "Check saved place count and whether includeDetails was enabled for the keyword search.",
+        "When the detail-load event count is known, separate the Free $0.001 saved-place fee and $0.001 detail fee.",
+        "Flag missing hours and menus for verification; reconcile actual detail events and start fees."
+      ],
+      "caution": "Fictional arithmetic. Empty fields are not evidence of a detail-load failure; verify actual charges.",
+      "headers": [
+        "Saved places",
+        "Detail-load events",
+        "Row + detail fee USD"
+      ],
+      "rows": [
+        [
+          "100",
+          "0",
+          "0.100"
+        ],
+        [
+          "100",
+          "70",
+          "0.170"
+        ],
+        [
+          "100",
+          "100",
+          "0.200"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "分别核对KakaoMap店铺列表费与详情加载费",
+      "summary": "不要因营业时间或菜单为空就判断详情加载失败。",
+      "steps": [
+        "检查关键词检索保存的店铺数及includeDetails设置。",
+        "只有详情加载事件数已知时，分别计算Free档每店0.001美元及详情0.001美元。",
+        "将缺失营业时间和菜单标为待核验，核对实际详情事件及启动费。"
+      ],
+      "caution": "虚构费用。空字段不能证明详情加载失败，须核对实际账单。",
+      "headers": [
+        "保存店铺数",
+        "详情加载次数",
+        "行与详情费美元"
+      ],
+      "rows": [
+        [
+          "100",
+          "0",
+          "0.100"
+        ],
+        [
+          "100",
+          "70",
+          "0.170"
+        ],
+        [
+          "100",
+          "100",
+          "0.200"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-post-reaction-unchanged-check-budget",
+    "actor": "naver-post-reaction-tracker",
+    "source": "https://apify.com/magenta_courser/naver-post-reaction-tracker/pricing",
+    "ko": {
+      "topic": "실무 판단",
+      "title": "네이버 게시물 반응 모니터에서 변화 없는 확인도 예산에 반영하기",
+      "summary": "게시물 반응 증가가 없어도 확인 작업의 성공 스냅샷을 비용에 포함한다.",
+      "steps": [
+        "승인된 공개 블로그·카페 게시물 링크 목록을 만들고 동일 monitor ID로 확인을 예약한다.",
+        "변경량과 저장된 고유 게시물 스냅샷 수를 구분하고 저장 스냅샷당 $0.001을 계산한다.",
+        "블로그 댓글·반응과 카페 댓글·조회수를 별도 지표로 보며 미확인 행을 0으로 처리하지 않는다."
+      ],
+      "caution": "가상 요금 예시. 변화 없음도 성공 저장이면 요금 대상이며 반응 수는 구매나 유입 증명이 아니다.",
+      "headers": [
+        "일일 저장 스냅샷",
+        "30일 성공 저장",
+        "예상 요금 USD"
+      ],
+      "rows": [
+        [
+          "10",
+          "300",
+          "0.30"
+        ],
+        [
+          "25",
+          "750",
+          "0.75"
+        ],
+        [
+          "50",
+          "1500",
+          "1.50"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Workflow decision",
+      "title": "Budget unchanged Naver post reaction observations",
+      "summary": "A successful saved snapshot can be charged even when the engagement delta is zero.",
+      "steps": [
+        "Create an authorized public blog/cafe link roster and schedule checks under the same monitor ID.",
+        "Separate changes from the number of unique saved snapshots; calculate $0.001 per saved snapshot.",
+        "Keep blog comment/reaction metrics separate from cafe comment/view metrics; do not treat unverified rows as zero."
+      ],
+      "caution": "Illustrative charges. Unchanged successful saved observations count; engagement is not proof of purchases or traffic.",
+      "headers": [
+        "Daily saved snapshots",
+        "30-day successful snapshots",
+        "Estimated USD"
+      ],
+      "rows": [
+        [
+          "10",
+          "300",
+          "0.30"
+        ],
+        [
+          "25",
+          "750",
+          "0.75"
+        ],
+        [
+          "50",
+          "1500",
+          "1.50"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务判断",
+      "title": "Naver帖子反应监测也需预算无变化的检查",
+      "summary": "互动增量为零时，成功保存的快照仍可能收费。",
+      "steps": [
+        "整理获授权的公开博客与Cafe链接，并用同一monitor ID安排检查。",
+        "将互动变化与唯一已保存快照数分开，按每个快照0.001美元计算。",
+        "博客评论与反应、Cafe评论与浏览量分列；未确认行不计为零。"
+      ],
+      "caution": "虚构费用。无变化的成功保存也计费；互动不能证明购买或流量。",
+      "headers": [
+        "每日保存快照",
+        "30日成功快照",
+        "预计美元"
+      ],
+      "rows": [
+        [
+          "10",
+          "300",
+          "0.30"
+        ],
+        [
+          "25",
+          "750",
+          "0.75"
+        ],
+        [
+          "50",
+          "1500",
+          "1.50"
+        ]
+      ]
+    }
+  }
+]
