@@ -1,0 +1,4 @@
+﻿Candidate,Form,Match confirmed,Register
+A,canonical slug,yes,use
+B,equivalent mobile,yes,retain A
+C,numeric club,unknown,hold

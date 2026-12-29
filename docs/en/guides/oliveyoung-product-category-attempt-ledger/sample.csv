@@ -1,0 +1,4 @@
+﻿Candidate,Attempts,Rows,Decision
+P1,1,1,match
+P2,1,0,filtered
+P3,1,0,failed

@@ -1,0 +1,1177 @@
+[
+  {
+    "slug": "oliveyoung-product-category-attempt-ledger",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "올리브영 카테고리 필터의 상세 조회 시도 장부 만들기",
+      "summary": "상품 행이 적어도 상세 조회 시도 한도가 소진될 수 있다.",
+      "steps": [
+        "승인받은 자료의 검색 범위, categoryIds, maxDetailAttempts와 maxTotalItems를 별도 기록한다.",
+        "SUMMARY.jobs[].observations를 확인하고 일치, 제외, 미확인과 실패를 나눈다.",
+        "다음 조회 대상을 승인하기 전에 필요한 행과 남은 시도 예산을 비교한다."
+      ],
+      "caution": "가상 검산. 실패 조회도 시도 한도에 포함된다. 시도 횟수와 과금 행은 동일하지 않다.",
+      "headers": [
+        "가상 후보",
+        "상세 시도",
+        "결과 행",
+        "판정"
+      ],
+      "rows": [
+        [
+          "P1",
+          "1",
+          "1",
+          "일치"
+        ],
+        [
+          "P2",
+          "1",
+          "0",
+          "필터 제외"
+        ],
+        [
+          "P3",
+          "1",
+          "0",
+          "실패"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Keep a detail-attempt ledger for Olive Young category filters",
+      "summary": "A low saved-row count can still exhaust the detail-attempt cap.",
+      "steps": [
+        "Record the authorized search scope, categoryIds, maxDetailAttempts and maxTotalItems separately.",
+        "Inspect SUMMARY.jobs[].observations and separate matches, exclusions, unknowns and failures.",
+        "Compare required rows with the remaining attempt allowance before approving another lookup."
+      ],
+      "caution": "Fictional illustration. Failed lookups consume an attempt; attempts are not the same as billed rows.",
+      "headers": [
+        "Candidate",
+        "Attempts",
+        "Rows",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "P1",
+          "1",
+          "1",
+          "match"
+        ],
+        [
+          "P2",
+          "1",
+          "0",
+          "filtered"
+        ],
+        [
+          "P3",
+          "1",
+          "0",
+          "failed"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "为Olive Young类别筛选建立详情尝试台账",
+      "summary": "保存行数很少也可能耗尽详情尝试上限。",
+      "steps": [
+        "分别记录获准的搜索范围、categoryIds、maxDetailAttempts和maxTotalItems。",
+        "查看SUMMARY.jobs[].observations，区分匹配、排除、未知及失败。",
+        "批准后续查询前，比较所需行数和剩余尝试额度。"
+      ],
+      "caution": "虚构示例。失败查询也占用尝试额度；尝试数并不等于计费行数。",
+      "headers": [
+        "候选",
+        "尝试数",
+        "保存行",
+        "判断"
+      ],
+      "rows": [
+        [
+          "P1",
+          "1",
+          "1",
+          "匹配"
+        ],
+        [
+          "P2",
+          "1",
+          "0",
+          "筛除"
+        ],
+        [
+          "P3",
+          "1",
+          "0",
+          "失败"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-new-review-monitor-option-weighted-rate",
+    "actor": "oliveyoung-new-review-monitor",
+    "source": "https://apify.com/magenta_courser/oliveyoung-new-review-monitor",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "올리브영 옵션별 저평점 비율을 합산할 때 분모부터 확인하기",
+      "summary": "옵션별 비율의 단순 평균 대신 유효 별점 수를 사용한다.",
+      "steps": [
+        "같은 상품, 필터, 관측 구간의 완결된 monitoring.byOption 집계만 선택한다.",
+        "유효 평점 수와 1~2점 건수를 옵션별로 합산하고 전체 비율을 계산한다.",
+        "유효 평점이 없는 옵션은 별도로 표시하며 표본이 적은 옵션은 조사 우선순위로만 쓴다."
+      ],
+      "caution": "가상 예시. A와 B의 합계는 5/50=10%이며 17.5% 단순 평균이 아니다. 누락 별점은 0점이 아니다.",
+      "headers": [
+        "옵션",
+        "유효 평점",
+        "1~2점",
+        "비중"
+      ],
+      "rows": [
+        [
+          "A",
+          "40",
+          "2",
+          "5%"
+        ],
+        [
+          "B",
+          "10",
+          "3",
+          "30%"
+        ],
+        [
+          "C",
+          "0",
+          "0",
+          "미확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Pool new Olive Young low-rating rates using valid rating counts",
+      "summary": "Use the denominator rather than averaging percentages across options.",
+      "steps": [
+        "Select complete monitoring.byOption results for the same product, filters and observation period.",
+        "Sum valid rating counts and one- or two-star counts, then calculate the pooled rate.",
+        "Show options without valid ratings separately; use small samples only to prioritize investigation."
+      ],
+      "caution": "Fictional: A and B total 5/50=10%, not an unweighted 17.5%. A missing rating is not zero stars.",
+      "headers": [
+        "Option",
+        "Valid ratings",
+        "1–2 stars",
+        "Rate"
+      ],
+      "rows": [
+        [
+          "A",
+          "40",
+          "2",
+          "5%"
+        ],
+        [
+          "B",
+          "10",
+          "3",
+          "30%"
+        ],
+        [
+          "C",
+          "0",
+          "0",
+          "unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "按有效星级数汇总Olive Young新增低分率",
+      "summary": "不要直接平均各规格的百分比，应使用有效评价分母。",
+      "steps": [
+        "只选同商品、筛选及观察期内完整的monitoring.byOption结果。",
+        "分别相加有效星级数和一至二星数，计算合并比例。",
+        "将无有效星级的规格单列；小样本仅用于决定调查优先级。"
+      ],
+      "caution": "虚构：A与B合计5/50=10%，不是简单平均17.5%。缺失星级并非零星。",
+      "headers": [
+        "规格",
+        "有效星级数",
+        "1–2星",
+        "比例"
+      ],
+      "rows": [
+        [
+          "A",
+          "40",
+          "2",
+          "5%"
+        ],
+        [
+          "B",
+          "10",
+          "3",
+          "30%"
+        ],
+        [
+          "C",
+          "0",
+          "0",
+          "未知"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-quotation-clearance-queue",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 블로그·카페 기사 인용 후보의 원문 확인 대기열",
+      "summary": "검색 요약만 있는 글을 인용 가능한 원문처럼 다루지 않는다.",
+      "steps": [
+        "type, url, title, summary를 보존하고 인용이 필요한 후보만 고른다.",
+        "contentStatus를 확인해 지원되는 공개 본문과 제한·실패·미요청을 분리한다.",
+        "원문 확인과 사용 허락이 모두 확보된 후보만 인용 검토로 넘기고 나머지는 링크 후보로 유지한다."
+      ],
+      "caution": "검색 결과나 본문 조회 성공은 인용·재배포 권한을 부여하지 않는다. 가상 판단 사례다.",
+      "headers": [
+        "후보",
+        "본문 확인",
+        "권한 확인",
+        "조치"
+      ],
+      "rows": [
+        [
+          "A",
+          "확인",
+          "확인",
+          "편집 검토"
+        ],
+        [
+          "B",
+          "접근 제한",
+          "미확인",
+          "보류"
+        ],
+        [
+          "C",
+          "검색 요약만",
+          "미확인",
+          "링크만 검토"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Build an editorial clearance queue for Naver post quotations",
+      "summary": "Do not treat a search snippet as a cleared source quotation.",
+      "steps": [
+        "Retain type, url, title and summary; shortlist only candidates requiring a quotation.",
+        "Read contentStatus and separate supported public bodies from restricted, failed or unrequested bodies.",
+        "Send candidates to editorial review only when the original and permission are confirmed; keep the rest as link candidates."
+      ],
+      "caution": "Search results and successful retrieval do not grant quotation or redistribution rights. Fictional decisions.",
+      "headers": [
+        "Candidate",
+        "Original",
+        "Permission",
+        "Action"
+      ],
+      "rows": [
+        [
+          "A",
+          "verified",
+          "verified",
+          "editorial review"
+        ],
+        [
+          "B",
+          "restricted",
+          "unknown",
+          "hold"
+        ],
+        [
+          "C",
+          "snippet only",
+          "unknown",
+          "link review only"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "建立Naver文章引用的原文和权限审核队列",
+      "summary": "不要将搜索摘要当作获准引用的原文。",
+      "steps": [
+        "保留type、url、title和summary，只筛选需要引用的候选。",
+        "查看contentStatus，将可读公开正文与受限、失败和未请求的正文分开。",
+        "仅将原文和使用权限均已确认的候选交编辑审核，其余保留为链接候选。"
+      ],
+      "caution": "查询成功不代表取得引用或再分发权。表格为虚构判断。",
+      "headers": [
+        "候选",
+        "原文",
+        "权限",
+        "处理"
+      ],
+      "rows": [
+        [
+          "A",
+          "已确认",
+          "已确认",
+          "编辑审核"
+        ],
+        [
+          "B",
+          "受限",
+          "未知",
+          "暂停"
+        ],
+        [
+          "C",
+          "仅摘要",
+          "未知",
+          "只审核链接"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-place-reviews-fixed-roster-discovery-handoff",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 플레이스 리뷰 검색 발견 목록을 고정 지점 목록으로 전환하기",
+      "summary": "키워드 발견과 기존 지점 모니터링의 대상 혼입을 방지한다.",
+      "steps": [
+        "처음에는 places를 비우고 searchKeywords로 후보를 찾아 placeId와 주소를 검토한다.",
+        "승인된 ID만 places에 넣고 searchKeywords는 비운 고정 입력으로 전환한다.",
+        "새 후보는 별도 발견 목록에서 검토하고 기존 지점 보고서에는 승인 전 합산하지 않는다."
+      ],
+      "caution": "키워드와 명시 지점을 같이 넣으면 합쳐질 수 있다. 검색 첫 페이지는 전체 점포 명부가 아니다. 가상 ID.",
+      "headers": [
+        "지점",
+        "발견 경로",
+        "승인",
+        "고정 대상"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "검색",
+          "예",
+          "예"
+        ],
+        [
+          "DEMO-B",
+          "검색",
+          "아니오",
+          "아니오"
+        ],
+        [
+          "DEMO-C",
+          "기존 목록",
+          "예",
+          "예"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Convert Naver Place review discovery into a fixed branch roster",
+      "summary": "Prevent keyword discoveries from silently entering the monitored branch list.",
+      "steps": [
+        "Initially clear places and use searchKeywords to discover candidates; verify placeId and address.",
+        "Move approved IDs into places and clear searchKeywords for the fixed input.",
+        "Review new candidates in a separate discovery list before adding them to recurring reports."
+      ],
+      "caution": "Explicit places and keyword results can be combined. First-page discovery is not a full business directory. Fictional IDs.",
+      "headers": [
+        "Branch",
+        "Source",
+        "Approved",
+        "Fixed roster"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "search",
+          "yes",
+          "yes"
+        ],
+        [
+          "DEMO-B",
+          "search",
+          "no",
+          "no"
+        ],
+        [
+          "DEMO-C",
+          "existing list",
+          "yes",
+          "yes"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "将Naver地点评价的关键词发现列表切换为固定门店名册",
+      "summary": "避免关键词发现的门店未经审核进入日常监测。",
+      "steps": [
+        "首次清空places，使用searchKeywords发现候选并核验placeId和地址。",
+        "将获准ID放入places，同时清空searchKeywords形成固定输入。",
+        "新候选在单独的发现列表中审核，通过后再进入定期报告。"
+      ],
+      "caution": "明确地点和关键词结果可能合并；搜索首页不是完整门店名录。ID为虚构。",
+      "headers": [
+        "门店",
+        "来源",
+        "已批准",
+        "固定名单"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "搜索",
+          "是",
+          "是"
+        ],
+        [
+          "DEMO-B",
+          "搜索",
+          "否",
+          "否"
+        ],
+        [
+          "DEMO-C",
+          "已有名单",
+          "是",
+          "是"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-post-reaction-cafe-url-identity-register",
+    "actor": "naver-post-reaction-tracker",
+    "source": "https://apify.com/magenta_courser/naver-post-reaction-tracker",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 카페 모니터링 주소 표현을 한 가지로 고정하기",
+      "summary": "카페 이름형 주소와 숫자 클럽 ID가 섞여 생기는 중복 후보를 검토한다.",
+      "steps": [
+        "게시물별 검증된 공개 URL 한 가지를 내부 등록부에 보관한다.",
+        "같은 게시물의 모바일·데스크톱 표현은 일치 여부를 확인하고 이름형과 숫자형 클럽 주소는 별도 확인한다.",
+        "검증된 주소로 같은 monitorId와 계정을 유지하고 미확인 별칭은 다음 입력에서 보류한다."
+      ],
+      "caution": "Actor는 일부 동일 링크를 합치지만 카페 slug와 숫자 클럽 ID를 오프라인에서 매칭할 수 없다. 가상 주소 유형이다.",
+      "headers": [
+        "후보",
+        "형식",
+        "동일 확인",
+        "등록"
+      ],
+      "rows": [
+        [
+          "A",
+          "기준 이름형",
+          "예",
+          "사용"
+        ],
+        [
+          "B",
+          "동일 모바일",
+          "예",
+          "A 유지"
+        ],
+        [
+          "C",
+          "숫자형",
+          "미확인",
+          "보류"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Keep one verified Naver Cafe post URL representation",
+      "summary": "Review alias candidates before mixed slug and numeric club IDs inflate a monitoring roster.",
+      "steps": [
+        "Keep one verified public URL per post in an internal register.",
+        "Verify mobile/desktop equivalents and separately validate slug versus numeric club-address forms.",
+        "Reuse the verified URL, monitorId and account; hold unverified aliases from the next input."
+      ],
+      "caution": "The Actor can deduplicate some equivalent links but cannot match a Cafe slug to a numeric club ID offline. Fictional URL classes.",
+      "headers": [
+        "Candidate",
+        "Form",
+        "Match confirmed",
+        "Register"
+      ],
+      "rows": [
+        [
+          "A",
+          "canonical slug",
+          "yes",
+          "use"
+        ],
+        [
+          "B",
+          "equivalent mobile",
+          "yes",
+          "retain A"
+        ],
+        [
+          "C",
+          "numeric club",
+          "unknown",
+          "hold"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "为Naver Cafe帖子固定一种已核验的地址形式",
+      "summary": "检查名称型及数字俱乐部ID混用造成的重复候选。",
+      "steps": [
+        "每篇帖子在内部台账保留一个已验证的公开URL。",
+        "核验移动端与桌面端的等价形式，再单独核验slug与数字俱乐部地址。",
+        "沿用已确认的URL、monitorId及账号，未确认的别名暂不进入下次输入。"
+      ],
+      "caution": "采集器能合并部分等价链接，但无法离线匹配Cafe slug和数字俱乐部ID。地址类型为虚构。",
+      "headers": [
+        "候选",
+        "形式",
+        "已确认一致",
+        "登记"
+      ],
+      "rows": [
+        [
+          "A",
+          "标准slug",
+          "是",
+          "采用"
+        ],
+        [
+          "B",
+          "等价移动端",
+          "是",
+          "保留A"
+        ],
+        [
+          "C",
+          "数字俱乐部",
+          "未知",
+          "暂缓"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-shopping-extras-workbook-reconciliation",
+    "actor": "naver-shopping-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-shopping-rank-tracker",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 쇼핑 통합 CSV에서 상품과 부가 데이터 시트 분리하기",
+      "summary": "상품 순위표의 행 수와 리뷰·판매자·문의 행 수를 분리해 납품 검수한다.",
+      "steps": [
+        "type=product인 행만 상품 순위 시트로 가져오고 keyword, sort, rank를 보존한다.",
+        "review, sellerOffer, reviewStats, qna는 별도 시트로 분리하며 상품 식별자가 있는 경우만 연결한다.",
+        "원본 행 수를 시트별 합계와 대조하고 RUN_SUMMARY에서 순위 범위와 상태를 검토한다."
+      ],
+      "caution": "가상 파일 13행 중 상품은 3행이다. 부가 데이터는 순위 범위를 늘리지 않으며 실제 과금은 이벤트를 확인한다.",
+      "headers": [
+        "행 유형",
+        "행 수",
+        "시트"
+      ],
+      "rows": [
+        [
+          "product",
+          "3",
+          "순위"
+        ],
+        [
+          "sellerOffer",
+          "5",
+          "판매자"
+        ],
+        [
+          "review",
+          "4",
+          "리뷰"
+        ],
+        [
+          "qna",
+          "1",
+          "문의"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Reconcile Naver Shopping products and extras in separate workbook sheets",
+      "summary": "Validate the delivered worksheet without inflating the rank list using auxiliary rows.",
+      "steps": [
+        "Import only type=product into the rank sheet, retaining keyword, sort and rank.",
+        "Split review, sellerOffer, reviewStats and qna into other sheets; join only when a product identifier is available.",
+        "Reconcile total input rows with sheet counts and inspect rank coverage and status in RUN_SUMMARY."
+      ],
+      "caution": "Fictional file: 3 of 13 rows are products. Extras do not extend rank coverage; check charge events separately.",
+      "headers": [
+        "Row type",
+        "Rows",
+        "Sheet"
+      ],
+      "rows": [
+        [
+          "product",
+          "3",
+          "rank"
+        ],
+        [
+          "sellerOffer",
+          "5",
+          "offers"
+        ],
+        [
+          "review",
+          "4",
+          "reviews"
+        ],
+        [
+          "qna",
+          "1",
+          "Q&A"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "将Naver购物商品行和附加数据拆分至不同工作表",
+      "summary": "交付验收时避免用评价及卖家行夸大商品排名。",
+      "steps": [
+        "仅将type=product导入排名表并保留keyword、sort和rank。",
+        "将review、sellerOffer、reviewStats及qna分别导入其他表，有商品标识时才关联。",
+        "核对原始行数与各表合计，并在RUN_SUMMARY检查排名范围和状态。"
+      ],
+      "caution": "虚构文件13行中仅3行为商品。附加行不扩大排名覆盖；计费需另查事件。",
+      "headers": [
+        "行类型",
+        "数量",
+        "工作表"
+      ],
+      "rows": [
+        [
+          "product",
+          "3",
+          "排名"
+        ],
+        [
+          "sellerOffer",
+          "5",
+          "卖家"
+        ],
+        [
+          "review",
+          "4",
+          "评价"
+        ],
+        [
+          "qna",
+          "1",
+          "问答"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "daiso-cumulative-orders-period-difference-audit",
+    "actor": "daiso-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/daiso-ranking-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "다이소 누적 주문수와 주간 판매량을 구분해 보고하기",
+      "summary": "동일 상품의 누적 주문수 차이를 기간 판매량으로 단정하지 않는다.",
+      "steps": [
+        "같은 상품 ID, 관측 시각, totalSold 값을 저장한다.",
+        "두 유효 누적값의 차이만 계산하고 누락값이나 역전은 확인 대상으로 둔다.",
+        "주간 랭킹과 누적 주문수 변화는 별도 열에 표시하고 실제 주문 기간은 원천 자료로 검증한다."
+      ],
+      "caution": "totalSold는 누적 주문량이지 기간 판매량이 아니다. 가상 차이는 취소나 수치 수정 가능성을 설명하지 못한다.",
+      "headers": [
+        "상품",
+        "이전 누적",
+        "현재 누적",
+        "차이"
+      ],
+      "rows": [
+        [
+          "A",
+          "100",
+          "120",
+          "20"
+        ],
+        [
+          "B",
+          "80",
+          "75",
+          "검토"
+        ],
+        [
+          "C",
+          "",
+          "42",
+          "미확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Audit Daiso cumulative orders before reporting a weekly sales change",
+      "summary": "Do not relabel a difference in cumulative order counts as weekly sales.",
+      "steps": [
+        "Store product ID, observation time and totalSold for matching products.",
+        "Calculate only differences between valid cumulative readings; flag missing or falling values for checking.",
+        "Show weekly rank and cumulative-count differences separately; validate actual order periods from authorized source records."
+      ],
+      "caution": "totalSold is cumulative order quantity, not sales in a reporting period. Fictional differences cannot explain cancellations or corrections.",
+      "headers": [
+        "Product",
+        "Previous total",
+        "Current total",
+        "Difference"
+      ],
+      "rows": [
+        [
+          "A",
+          "100",
+          "120",
+          "20"
+        ],
+        [
+          "B",
+          "80",
+          "75",
+          "review"
+        ],
+        [
+          "C",
+          "",
+          "42",
+          "unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "区分Daiso累计订单数量与周销量",
+      "summary": "不能将累计订单数之差直接标为周销量。",
+      "steps": [
+        "保存同一商品ID、观察时刻及totalSold。",
+        "只计算两次有效累计值之差，缺失或下降值单独审核。",
+        "将周排名和累计量变化分列，真实订单期间需由获准原始记录验证。"
+      ],
+      "caution": "totalSold为累计订单数量而非周期销量。虚构差值无法解释取消或更正。",
+      "headers": [
+        "商品",
+        "上次累计",
+        "当前累计",
+        "差值"
+      ],
+      "rows": [
+        [
+          "A",
+          "100",
+          "120",
+          "20"
+        ],
+        [
+          "B",
+          "80",
+          "75",
+          "审核"
+        ],
+        [
+          "C",
+          "",
+          "42",
+          "未知"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "naver-monitor-oldest-backlog-shift-routing",
+    "actor": "multi-location-review-monitor",
+    "source": "https://apify.com/magenta_courser/multi-location-review-monitor",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "네이버 다지점 모니터에서 가장 오래된 미답변 지점부터 교대 배정하기",
+      "summary": "미답변 수가 같아도 오래 밀린 리뷰의 확인 우선순위가 다를 수 있다.",
+      "steps": [
+        "같은 windowDays와 비교 가능한 windowFullyScanned를 확인한 locationSummary만 고른다.",
+        "oldestUnansweredDaysInSample과 unansweredCountInSample을 함께 정렬하고 누락은 별도 검토한다.",
+        "다음 교대에 오래 밀린 지점을 우선 배정하고 담당자가 원문과 답변 상황을 확인한다."
+      ],
+      "caution": "숫자는 방문일 기준 표본이다. 실제 답변 SLA 위반이나 전체 누적 미답변 수를 의미하지 않는다. 가상 사례.",
+      "headers": [
+        "지점",
+        "미답변 표본",
+        "최장 일수",
+        "순서"
+      ],
+      "rows": [
+        [
+          "A",
+          "3",
+          "14",
+          "1"
+        ],
+        [
+          "B",
+          "6",
+          "2",
+          "2"
+        ],
+        [
+          "C",
+          "4",
+          "",
+          "확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Route a shift to the oldest sampled unanswered Naver branch",
+      "summary": "Similar backlog counts can hide different ages of the oldest unanswered review.",
+      "steps": [
+        "Choose locationSummary rows with matching windowDays and comparable windowFullyScanned coverage.",
+        "Sort oldestUnansweredDaysInSample with unansweredCountInSample; set missing values aside.",
+        "Assign the oldest sampled backlog for human review on the next shift and verify the original and reply status."
+      ],
+      "caution": "Counts use a visit-date sample. They do not establish an SLA violation or the whole historical backlog. Fictional cases.",
+      "headers": [
+        "Branch",
+        "Unanswered sample",
+        "Oldest days",
+        "Queue"
+      ],
+      "rows": [
+        [
+          "A",
+          "3",
+          "14",
+          "1"
+        ],
+        [
+          "B",
+          "6",
+          "2",
+          "2"
+        ],
+        [
+          "C",
+          "4",
+          "",
+          "check"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "按最久未回复评价为Naver多门店分配下一班次任务",
+      "summary": "类似积压数量可能掩盖最久未回复评价的不同时间。",
+      "steps": [
+        "选择windowDays一致且windowFullyScanned覆盖可比的locationSummary。",
+        "结合oldestUnansweredDaysInSample和unansweredCountInSample排序，缺值单独审核。",
+        "下一班次先处理最久的样本积压门店，人工核验原文及回复状态。"
+      ],
+      "caution": "指标来自按访问日期的样本，不能证明SLA违约或全部历史积压。虚构案例。",
+      "headers": [
+        "门店",
+        "未回复样本",
+        "最久天数",
+        "顺序"
+      ],
+      "rows": [
+        [
+          "A",
+          "3",
+          "14",
+          "1"
+        ],
+        [
+          "B",
+          "6",
+          "2",
+          "2"
+        ],
+        [
+          "C",
+          "4",
+          "",
+          "审核"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "oliveyoung-global-price-range-filter-exclusion",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "올리브영 글로벌 가격 범위 표시 상품을 예산 후보에서 어떻게 처리할까",
+      "summary": "단일 확인 가격과 가격 범위 상품을 같은 달러 상한으로 승인하지 않는다.",
+      "steps": [
+        "Global 시장과 가격 범위를 고정하고 minPriceUsd 또는 maxPriceUsd 조건을 기록한다.",
+        "단일 표시 가격이 확인된 상품만 상한과 비교하고 범위 또는 모호한 값은 미확인으로 기록한다.",
+        "옵션별 가격 확인이 필요한 상품은 별도 검토 대기열로 넘겨 최저값만으로 구매 승인하지 않는다."
+      ],
+      "caution": "공개 설명상 글로벌 가격 필터는 단일 표시 가격에 적용된다. 범위·모호한 값은 미확인이다. 가상 USD 가격.",
+      "headers": [
+        "상품",
+        "표시 가격",
+        "상한",
+        "판정"
+      ],
+      "rows": [
+        [
+          "A",
+          "24",
+          "30",
+          "검토 가능"
+        ],
+        [
+          "B",
+          "18–35",
+          "30",
+          "옵션 확인"
+        ],
+        [
+          "C",
+          "",
+          "30",
+          "미확인"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Handle price-range listings in an Olive Young Global budget shortlist",
+      "summary": "Do not clear a range-priced product using the same rule as a verified single price.",
+      "steps": [
+        "Fix the Global market and record minPriceUsd or maxPriceUsd for the intended budget.",
+        "Compare only known single displayed prices with the ceiling; label ranges and ambiguous values unknown.",
+        "Send range-priced products for option-price verification instead of approving them at the low endpoint."
+      ],
+      "caution": "The documented Global filter applies to a single displayed price; ranges or ambiguous prices remain unknown. Fictional USD amounts.",
+      "headers": [
+        "Product",
+        "Displayed price",
+        "Ceiling",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "A",
+          "24",
+          "30",
+          "eligible for review"
+        ],
+        [
+          "B",
+          "18–35",
+          "30",
+          "verify options"
+        ],
+        [
+          "C",
+          "",
+          "30",
+          "unknown"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "处理Olive Young全球站预算名单中的区间价格",
+      "summary": "不能按单一已核验价格的规则直接批准区间价格商品。",
+      "steps": [
+        "固定Global市场并记录预算minPriceUsd或maxPriceUsd条件。",
+        "仅将已知单一显示价格与上限比较；区间或含糊值标为未知。",
+        "将区间价格商品转入规格价格核验队列，不用最低端价格直接批准。"
+      ],
+      "caution": "文档说明全球价格筛选用于单一显示价格；区间或含糊值为未知。美元金额为虚构。",
+      "headers": [
+        "商品",
+        "显示价格",
+        "预算上限",
+        "判断"
+      ],
+      "rows": [
+        [
+          "A",
+          "24",
+          "30",
+          "可审核"
+        ],
+        [
+          "B",
+          "18–35",
+          "30",
+          "核验规格"
+        ],
+        [
+          "C",
+          "",
+          "30",
+          "未知"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "daiso-fulfillment-channel-fallback-board",
+    "actor": "daiso-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/daiso-ranking-scraper",
+    "ko": {
+      "topic": "실무 가이드",
+      "title": "다이소 픽업·배송 표시로 구매 대체 경로를 정리하기",
+      "summary": "배송 불가 상품을 무조건 제외하지 않고 픽업 확인 후보로 분리한다.",
+      "steps": [
+        "같은 상품 ID와 관측 시각의 pickupAvailable, deliveryAvailable, todayDeliveryAvailable 값을 보존한다.",
+        "배송, 픽업 확인, 당일 배송 확인을 서로 다른 경로로 표시하고 미확인 값을 불가로 바꾸지 않는다.",
+        "필요 날짜와 실제 매장·주소의 이용 가능 여부를 판매처에서 확인한 뒤 구매 경로를 확정한다."
+      ],
+      "caution": "상품 카드의 표시 여부는 특정 점포 재고, 결제 성공 또는 당일 배송 보장이 아니다. 가상 사례.",
+      "headers": [
+        "상품",
+        "픽업",
+        "배송",
+        "당일",
+        "검토"
+      ],
+      "rows": [
+        [
+          "A",
+          "예",
+          "아니오",
+          "아니오",
+          "픽업"
+        ],
+        [
+          "B",
+          "아니오",
+          "예",
+          "미확인",
+          "배송"
+        ],
+        [
+          "C",
+          "미확인",
+          "미확인",
+          "미확인",
+          "확인 필요"
+        ]
+      ]
+    },
+    "en": {
+      "topic": "Field guide",
+      "title": "Build a Daiso fulfillment fallback board from card flags",
+      "summary": "Keep pickup candidates when delivery is unavailable rather than dropping them outright.",
+      "steps": [
+        "Retain pickupAvailable, deliveryAvailable and todayDeliveryAvailable for the same product ID and observation time.",
+        "Separate delivery, pickup and same-day verification paths; never convert missing flags to false.",
+        "Confirm the required date and actual store or address eligibility with the retailer before choosing a purchase route."
+      ],
+      "caution": "Product-card flags do not guarantee branch stock, checkout success or same-day delivery. Fictional cases.",
+      "headers": [
+        "Product",
+        "Pickup",
+        "Delivery",
+        "Same day",
+        "Review"
+      ],
+      "rows": [
+        [
+          "A",
+          "yes",
+          "no",
+          "no",
+          "pickup"
+        ],
+        [
+          "B",
+          "no",
+          "yes",
+          "unknown",
+          "delivery"
+        ],
+        [
+          "C",
+          "unknown",
+          "unknown",
+          "unknown",
+          "verify"
+        ]
+      ]
+    },
+    "zh": {
+      "topic": "实务指南",
+      "title": "依据Daiso商品卡标记建立履约备选清单",
+      "summary": "无法配送时不要直接丢弃商品，可保留自提核验候选。",
+      "steps": [
+        "保留同一商品ID及观察时刻的pickupAvailable、deliveryAvailable和todayDeliveryAvailable。",
+        "分别列出配送、自提及当日配送核验路径，不将缺失标记转为否。",
+        "确定购买路径前向零售商核验所需日期及实际门店或地址资格。"
+      ],
+      "caution": "商品卡标记不保证具体门店库存、结账成功或当日送达。虚构案例。",
+      "headers": [
+        "商品",
+        "自提",
+        "配送",
+        "当日",
+        "审核"
+      ],
+      "rows": [
+        [
+          "A",
+          "是",
+          "否",
+          "否",
+          "自提"
+        ],
+        [
+          "B",
+          "否",
+          "是",
+          "未知",
+          "配送"
+        ],
+        [
+          "C",
+          "未知",
+          "未知",
+          "未知",
+          "核验"
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,4 @@
+﻿Product,Pickup,Delivery,Same day,Review
+A,yes,no,no,pickup
+B,no,yes,unknown,delivery
+C,unknown,unknown,unknown,verify
