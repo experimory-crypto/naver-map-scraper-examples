@@ -1,0 +1,4 @@
+﻿Mock job,Date,Saved products,Target depth,Action
+DEMO-A,2026-12-29,10,10,REVIEW
+DEMO-A,2026-12-30,0,,HOLD
+DEMO-B,future,10,10,REVIEW

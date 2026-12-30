@@ -1,0 +1,4 @@
+﻿Mock store,Search area,Address district,Team district,Decision
+DEMO-A,A동,A구,A구,MATCH
+DEMO-B,A동,B구,B구,REASSIGN
+DEMO-C,A동,,,UNKNOWN

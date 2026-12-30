@@ -1,0 +1,4 @@
+﻿가상 매장,검색 상권,주소 자치구,확인 담당 구,판정
+DEMO-A,A동,A구,A구,MATCH
+DEMO-B,A동,B구,B구,REASSIGN
+DEMO-C,A동,,,UNKNOWN

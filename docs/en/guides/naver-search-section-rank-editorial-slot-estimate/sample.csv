@@ -1,0 +1,5 @@
+﻿Query,Section,Observed rank,Row ID,Interpretation
+DEMO-Q,WEB,1,A,WEB_ONLY
+DEMO-Q,BLOG,1,B,BLOG_ONLY
+DEMO-Q,AD,1,C,EXCLUDE
+DEMO-Q,RELATED,,D,QUERY_IDEA

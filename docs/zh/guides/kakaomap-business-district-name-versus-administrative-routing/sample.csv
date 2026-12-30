@@ -1,0 +1,4 @@
+﻿虚构门店,搜索商圈,地址行政区,团队行政区,判定
+DEMO-A,A동,A구,A구,MATCH
+DEMO-B,A동,B구,B구,REASSIGN
+DEMO-C,A동,,,UNKNOWN
