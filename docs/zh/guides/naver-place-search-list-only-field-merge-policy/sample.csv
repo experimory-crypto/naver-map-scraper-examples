@@ -1,0 +1,4 @@
+﻿地点,模式,收藏数示例,观测日,状态
+DEMO-1,keyword,12,2026-12-20,OBSERVED
+DEMO-1,direct-url,,2026-12-21,NOT_IN_MODE
+DEMO-2,keyword,0,2026-12-20,OBSERVED

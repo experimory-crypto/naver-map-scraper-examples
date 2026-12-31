@@ -1,0 +1,4 @@
+﻿Week,Observation scope,Rank 1 ID,Rank 2 ID,Rank 3 ID,Coverage
+W1,QUERY-A,A,B,C,COMPLETE
+W2,QUERY-A,B,A,D,COMPLETE
+W3,QUERY-A,A,,,PARTIAL

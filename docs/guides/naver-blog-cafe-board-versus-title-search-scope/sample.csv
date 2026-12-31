@@ -1,0 +1,4 @@
+﻿가상 게시판,수집 모드,검색어,반환 행,구분
+DEMO-BOARD,listing,,40,BOARD_SAMPLE
+DEMO-BOARD,title-search,DEMO-ALIAS,8,TITLE_MATCH
+DEMO-BOARD,title-search,DEMO-OTHER,0,CHECK_SUMMARY

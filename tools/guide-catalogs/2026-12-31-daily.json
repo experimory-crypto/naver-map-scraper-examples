@@ -1,0 +1,1285 @@
+[
+  {
+    "slug": "oliveyoung-review-unknown-option-sensitivity-bound",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "리뷰 분석",
+      "title": "올리브영 옵션 미확인 리뷰가 색상별 저평점 비교를 뒤집는지 검토",
+      "summary": "옵션 누락을 임의 배정하지 않고 가능한 비율 범위로 상품 개선 우선순위를 점검합니다.",
+      "headers": [
+        "상품",
+        "색상",
+        "확인 총수",
+        "확인 저평점",
+        "미확인 총수",
+        "미확인 저평점",
+        "하한",
+        "상한"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "21C",
+          "8",
+          "2",
+          "3",
+          "1",
+          "20.0%",
+          "33.3%"
+        ],
+        [
+          "DEMO-A",
+          "23N",
+          "10",
+          "1",
+          "3",
+          "1",
+          "8.3%",
+          "18.2%"
+        ],
+        [
+          "DEMO-B",
+          "21C",
+          "0",
+          "0",
+          "0",
+          "0",
+          "",
+          ""
+        ]
+      ],
+      "steps": [
+        "사용 권한이 있는 동일 상품·시장·기간의 리뷰를 별점 전체(reviewType=all, starRatings 빈 배열)로 확보한 저장표에서 실제 리뷰 상품 일치 여부와 리뷰 ID 중복을 먼저 검사합니다.",
+        "색상별 확인 리뷰 N, 저평점 L, 같은 상품의 옵션 미확인 리뷰 U, 그중 저평점 B를 셉니다. 미확인 중 저평점 아닌 U-B건만 해당 색상일 수 있다고 가정한 하한 L/(N+U-B), 저평점 B건만 해당할 수 있다고 가정한 상한 (L+B)/(N+B)를 계산합니다.",
+        "DEMO-A의 21C 20.0~33.3%와 23N 8.3~18.2% 범위는 이 가상 표 안에서는 겹치지 않습니다. 분모가 없는 색상 또는 범위가 겹치는 경우에는 추가 옵션 확인을 먼저 요청합니다."
+      ],
+      "caution": "가상 표입니다. 가능한 배정에 대한 민감도이지 신뢰구간·결함·판매량 증거가 아닙니다. 모호한 상품 구성은 제외하고 상업적 활용 권한을 확인하세요."
+    },
+    "en": {
+      "topic": "Review analytics",
+      "title": "Can missing Olive Young options reverse a shade's low-rating comparison?",
+      "summary": "Use possible assignment bounds rather than guessing which shade an unknown review belongs to.",
+      "headers": [
+        "Product",
+        "Shade",
+        "Known total",
+        "Known low",
+        "Unknown total",
+        "Unknown low",
+        "Lower",
+        "Upper"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "21C",
+          "8",
+          "2",
+          "3",
+          "1",
+          "20.0%",
+          "33.3%"
+        ],
+        [
+          "DEMO-A",
+          "23N",
+          "10",
+          "1",
+          "3",
+          "1",
+          "8.3%",
+          "18.2%"
+        ],
+        [
+          "DEMO-B",
+          "21C",
+          "0",
+          "0",
+          "0",
+          "0",
+          "",
+          ""
+        ]
+      ],
+      "steps": [
+        "From an authorized all-star export (reviewType=all and empty starRatings), match the actual reviewed product in the same market and period and deduplicate review IDs.",
+        "For a shade count known N and low L; count product-level unknown-option U and low B. Lower bound L/(N+U−B) assigns only other ratings to the shade; upper (L+B)/(N+B) assigns only low ratings.",
+        "In the fictional table, 21C at 20.0–33.3% and 23N at 8.3–18.2% do not overlap. Where intervals overlap or denominators are absent, request option clarification before prioritizing a change."
+      ],
+      "caution": "Fictional assignment sensitivity, not a confidence interval, proof of defects or sales. Exclude mismatched packs and verify commercial rights."
+    },
+    "zh": {
+      "topic": "评论分析",
+      "title": "Olive Young 未知选项会不会改变色号低分比较",
+      "summary": "用可能分配的上下界，而不是猜测未知选项所属色号。",
+      "headers": [
+        "商品",
+        "色号",
+        "已知总数",
+        "已知低分",
+        "未知总数",
+        "未知低分",
+        "下界",
+        "上界"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "21C",
+          "8",
+          "2",
+          "3",
+          "1",
+          "20.0%",
+          "33.3%"
+        ],
+        [
+          "DEMO-A",
+          "23N",
+          "10",
+          "1",
+          "3",
+          "1",
+          "8.3%",
+          "18.2%"
+        ],
+        [
+          "DEMO-B",
+          "21C",
+          "0",
+          "0",
+          "0",
+          "0",
+          "",
+          ""
+        ]
+      ],
+      "steps": [
+        "使用获准的全星级导出（reviewType=all，starRatings 为空），确认同市场、同周期、实际评价商品匹配并按评论 ID 去重。",
+        "统计该色号已知 N 与低分 L，商品未知选项 U 与其中低分 B。下界 L/(N+U−B) 仅分配非低分，上界 (L+B)/(N+B) 仅分配低分。",
+        "虚构表中 21C 的 20.0–33.3% 与 23N 的 8.3–18.2% 不重叠。区间重叠或无分母时先核实选项再安排改进。"
+      ],
+      "caution": "虚构分配敏感度，不是置信区间、缺陷或销量证据。排除不匹配套装并核实商业使用权限。"
+    }
+  },
+  {
+    "slug": "oliveyoung-review-row-versus-unique-customer-report",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "리뷰 리포트",
+      "title": "올리브영 리뷰 행을 고유 구매자 수로 보고하지 않는 방법",
+      "summary": "샘플 리포트에서 중복 리뷰는 제거하되 사람 수는 별도의 검증 항목으로 둡니다.",
+      "headers": [
+        "상품",
+        "저장 행",
+        "유일 리뷰 ID 수",
+        "고유 구매자"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "120",
+          "110",
+          "UNKNOWN"
+        ],
+        [
+          "DEMO-B",
+          "50",
+          "50",
+          "UNKNOWN"
+        ],
+        [
+          "DEMO-C",
+          "0",
+          "0",
+          "UNKNOWN"
+        ]
+      ],
+      "steps": [
+        "동일 시장과 실제 리뷰 상품이 맞는 저장 행만 남기고 리뷰 ID를 기준으로 중복 제거합니다.",
+        "상품별 저장 행 수와 유일 리뷰 ID 수를 분리합니다. 소스에서 리뷰어 식별자가 제공되지 않는다면 서로 다른 리뷰 ID가 서로 다른 구매자라는 결론을 내리지 않습니다.",
+        "리포트에 리뷰 110건이라는 문구를 쓰고 고유 구매자 수는 미확인으로 둡니다. 구매자 지표가 필요한 고객에게는 승인된 브랜드 자체 거래 집계를 별도 요청합니다."
+      ],
+      "caution": "가상 행. 여러 리뷰의 작성자나 구매 금액은 확인되지 않으며 개인정보를 추가 수집하지 않습니다. 상업적 사용 권한을 확인하세요."
+    },
+    "en": {
+      "topic": "Review reporting",
+      "title": "Do not report Olive Young review rows as unique buyers",
+      "summary": "Separate review deduplication from buyer measurement in a client deliverable.",
+      "headers": [
+        "Product",
+        "Saved rows",
+        "Unique review IDs",
+        "Unique buyers"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "120",
+          "110",
+          "UNKNOWN"
+        ],
+        [
+          "DEMO-B",
+          "50",
+          "50",
+          "UNKNOWN"
+        ],
+        [
+          "DEMO-C",
+          "0",
+          "0",
+          "UNKNOWN"
+        ]
+      ],
+      "steps": [
+        "Filter the authorized export to matching reviewed products and markets; deduplicate review IDs.",
+        "Count saved rows separately from distinct reviews. Without reviewer identifiers, distinct review IDs cannot establish distinct purchasers.",
+        "Report 110 reviews, not 110 buyers, and leave buyer count unknown. Ask for authorized brand-side transaction aggregates if buyer counts are necessary."
+      ],
+      "caution": "Fictional rows. No identity or spend is established; do not collect extra personal identifiers. Verify commercial use rights."
+    },
+    "zh": {
+      "topic": "评论报告",
+      "title": "不要把 Olive Young 评论条数当作独立买家数",
+      "summary": "将评论去重和买家测量分开。",
+      "headers": [
+        "商品",
+        "保存行",
+        "唯一评论 ID",
+        "独立买家"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "120",
+          "110",
+          "UNKNOWN"
+        ],
+        [
+          "DEMO-B",
+          "50",
+          "50",
+          "UNKNOWN"
+        ],
+        [
+          "DEMO-C",
+          "0",
+          "0",
+          "UNKNOWN"
+        ]
+      ],
+      "steps": [
+        "仅保留获准导出中实际评价商品与市场匹配的行，并按评论 ID 去重。",
+        "分别统计保存行和不同评论；没有评价者标识时，不同评论 ID 不能证明不同买家。",
+        "写为 110 条评论，不是 110 名买家，买家数量标为未知。确有需要时请求获准的品牌交易汇总。"
+      ],
+      "caution": "虚构行，不能确定身份和消费额。不要额外采集个人标识；确认商业使用权限。"
+    }
+  },
+  {
+    "slug": "oliveyoung-ranking-cross-category-assortment-overlap",
+    "actor": "oliveyoung-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-ranking-scraper/input-schema",
+    "ko": {
+      "topic": "상품 기획",
+      "title": "올리브영 전체·카테고리 랭킹의 공동 진열 상품을 한 번만 조사",
+      "summary": "랭킹 행은 유형별로 보존하고 상품 상세 조사 목록에서만 중복을 제거합니다.",
+      "headers": [
+        "상품 ID 예시",
+        "카테고리",
+        "관측 순위"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "skincare",
+          "1"
+        ],
+        [
+          "DEMO-B",
+          "skincare",
+          "2"
+        ],
+        [
+          "DEMO-A",
+          "all",
+          "3"
+        ],
+        [
+          "DEMO-C",
+          "all",
+          "4"
+        ]
+      ],
+      "steps": [
+        "허가된 같은 시장·기간의 랭킹에서 categories로 전체와 필요한 분류를 선택한 기존 저장표의 SUMMARY와 비교 가능 범위를 검사합니다.",
+        "상품 ID별로 카테고리와 순위를 모두 보존한 관계표를 만듭니다. DEMO-A는 전체 및 스킨케어에 각각 존재하며 순위 두 건을 유지합니다.",
+        "상세 성분이나 가격 조사할 상품 목록은 시장과 상품 ID를 기준으로 한 번만 만들고 결과를 원래 두 랭킹 행에 연결합니다. 예시 4개 랭킹 행에서 3개 상품을 조사합니다."
+      ],
+      "caution": "가상 행이며 랭킹은 판매량이 아닙니다. 시장·기간·순위 범위가 다르면 동일 차트로 비교하지 말고 접근 제한 시 중단하세요."
+    },
+    "en": {
+      "topic": "Assortment planning",
+      "title": "Deduplicate Olive Young product research across overlapping ranking categories",
+      "summary": "Keep each chart position but create one detail-research task per product.",
+      "headers": [
+        "Product ID example",
+        "Category",
+        "Observed rank"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "skincare",
+          "1"
+        ],
+        [
+          "DEMO-B",
+          "skincare",
+          "2"
+        ],
+        [
+          "DEMO-A",
+          "all",
+          "3"
+        ],
+        [
+          "DEMO-C",
+          "all",
+          "4"
+        ]
+      ],
+      "steps": [
+        "Use authorized saved rankings with the same market and period; check SUMMARY and comparable coverage for the overall and requested category lists.",
+        "Create a product-to-category map retaining every rank. DEMO-A has two chart appearances, not one universal rank.",
+        "Create a separate detail shortlist keyed by market and product ID; attach the researched result to both chart rows. Four fictional ranking rows yield three products to investigate."
+      ],
+      "caution": "Fictional rows. Rank is not sales. Do not compare unlike markets or time windows; stop if access is restricted."
+    },
+    "zh": {
+      "topic": "选品规划",
+      "title": "Olive Young 总榜与分类榜重复商品只做一次详情研究",
+      "summary": "保留每个榜单位置，把详情任务按商品去重。",
+      "headers": [
+        "商品 ID 示例",
+        "类别",
+        "观测排名"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "skincare",
+          "1"
+        ],
+        [
+          "DEMO-B",
+          "skincare",
+          "2"
+        ],
+        [
+          "DEMO-A",
+          "all",
+          "3"
+        ],
+        [
+          "DEMO-C",
+          "all",
+          "4"
+        ]
+      ],
+      "steps": [
+        "在获准的同市场同周期榜单中核查 SUMMARY 与整体榜、分类榜的覆盖范围。",
+        "按商品建立类别与排名关系表；DEMO-A 出现在两张榜单，保留两条排名。",
+        "单独按市场和商品 ID 生成详情研究清单，并将结果连接回原榜单。虚构的四条榜单记录只有三个待研究商品。"
+      ],
+      "caution": "虚构行，排名不是销量。不同市场或周期不可混为一榜；访问受限时停止。"
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-stratified-label-audit",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "브랜드 모니터링",
+      "title": "네이버 블로그·카페 언급 분류의 출처별 검수 표본 설계",
+      "summary": "한 출처의 검수 결과를 다른 출처의 정확도로 오인하지 않도록 사람 검토를 배분합니다.",
+      "headers": [
+        "출처",
+        "저장 표본",
+        "검수 수",
+        "관련 언급",
+        "검수 내 비율"
+      ],
+      "rows": [
+        [
+          "blog",
+          "80",
+          "20",
+          "12",
+          "60%"
+        ],
+        [
+          "cafe",
+          "20",
+          "10",
+          "8",
+          "80%"
+        ],
+        [
+          "news",
+          "10",
+          "0",
+          "0",
+          ""
+        ]
+      ],
+      "steps": [
+        "sources와 maxResultsPerKeyword, dateFrom/dateTo를 고정한 허가된 저장표에서 URL 중복을 제거하고 RUN_SUMMARY의 완료 범위를 점검합니다.",
+        "blog/cafe/news별로 검수를 나누고 검수 대상은 사전에 정한 무작위 또는 균등 간격 기준으로 선택합니다. 제목과 스니펫만으로 판단 불가한 행은 별도 표시합니다.",
+        "검수된 행 내 관련 비율을 출처별로 보고하고 미검수 뉴스는 비율 공란으로 둡니다. 비교 목적이 전체 저장표의 관련 건수 추정이라면 각 출처의 표본 추출과 충분한 검수를 먼저 확보합니다."
+      ],
+      "caution": "가상 표본으로 실제 정확도나 전체 네이버 언급 수를 추정하지 않습니다. 원문 이용·저장 권한을 확인하세요."
+    },
+    "en": {
+      "topic": "Brand monitoring",
+      "title": "Audit Naver Blog and Cafe mention labels with source-stratified review samples",
+      "summary": "Allocate human review by search surface rather than applying a single accuracy number.",
+      "headers": [
+        "Source",
+        "Saved sample",
+        "Reviewed",
+        "Relevant mentions",
+        "Within-review share"
+      ],
+      "rows": [
+        [
+          "blog",
+          "80",
+          "20",
+          "12",
+          "60%"
+        ],
+        [
+          "cafe",
+          "20",
+          "10",
+          "8",
+          "80%"
+        ],
+        [
+          "news",
+          "10",
+          "0",
+          "0",
+          ""
+        ]
+      ],
+      "steps": [
+        "Hold sources, maxResultsPerKeyword and date filters fixed in an authorized saved export. Deduplicate URLs and inspect completed coverage in RUN_SUMMARY.",
+        "Split review by blog, cafe and news; predefine a random or systematic selection rule. Keep uncertain title/snippet classifications separate.",
+        "Report within-reviewed shares separately (60% and 80%). Leave unreviewed news blank. Only estimate the wider saved set after adequate, defensible sampling within each surface."
+      ],
+      "caution": "Fictional sample, not observed accuracy or total Naver mentions. Verify rights for storing or using source text."
+    },
+    "zh": {
+      "topic": "品牌监测",
+      "title": "按来源分层抽查 Naver 博客和 Cafe 提及标签",
+      "summary": "避免把一个来源的人工核查结果当作另一个来源的准确率。",
+      "headers": [
+        "来源",
+        "保存样本",
+        "已核查",
+        "相关提及",
+        "核查内比例"
+      ],
+      "rows": [
+        [
+          "blog",
+          "80",
+          "20",
+          "12",
+          "60%"
+        ],
+        [
+          "cafe",
+          "20",
+          "10",
+          "8",
+          "80%"
+        ],
+        [
+          "news",
+          "10",
+          "0",
+          "0",
+          ""
+        ]
+      ],
+      "steps": [
+        "基于获准导出固定 sources、maxResultsPerKeyword 和日期范围，URL 去重并查看 RUN_SUMMARY 完成范围。",
+        "分博客、Cafe、新闻抽查；提前选择随机或等间隔规则。标题摘要无法判断的记录单列。",
+        "分别报告已核查比例 60% 与 80%，未核查新闻留空。只有各来源抽样充分且可辩护时才估计保存集合。"
+      ],
+      "caution": "虚构样本，不代表实际准确率或 Naver 全量提及。确认原文存储和使用权限。"
+    }
+  },
+  {
+    "slug": "naver-blog-cafe-board-versus-title-search-scope",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "커뮤니티 리서치",
+      "title": "네이버 카페 게시판 전체 목록과 제목 검색 표본 구분",
+      "summary": "카페 리서치에서 제목 일치 건수를 게시판 전체 게시물 수로 오해하지 않습니다.",
+      "headers": [
+        "가상 게시판",
+        "수집 모드",
+        "검색어",
+        "반환 행",
+        "구분"
+      ],
+      "rows": [
+        [
+          "DEMO-BOARD",
+          "listing",
+          "",
+          "40",
+          "BOARD_SAMPLE"
+        ],
+        [
+          "DEMO-BOARD",
+          "title-search",
+          "DEMO-ALIAS",
+          "8",
+          "TITLE_MATCH"
+        ],
+        [
+          "DEMO-BOARD",
+          "title-search",
+          "DEMO-OTHER",
+          "0",
+          "CHECK_SUMMARY"
+        ]
+      ],
+      "steps": [
+        "공개 게시판에 대한 사용 권한을 확인한 뒤 cafeUrls 목록 모드와 searchInsideCafes=true 제목 검색 모드의 입력 차이를 확인합니다. 로그인·가입 제한이 있으면 중단합니다.",
+        "허가된 기존 출력에서 게시판 식별자, 날짜, 정렬, 검색어나 목록 모드와 반환 수를 각각 저장합니다. 제목 검색은 전체 본문의 일치 건수가 아닙니다.",
+        "DEMO-BOARD의 목록 40행과 제목 검색 8행을 별도 표로 보고하고 0행은 RUN_SUMMARY 완료 여부와 검색 범위 확인 후 해석합니다. 제목 검색 수로 전체 게시판 비율을 계산하지 않습니다."
+      ],
+      "caution": "가상 표입니다. 검색 결과의 제한과 비공개 글 때문에 전체 커뮤니티 규모나 실제 모든 언급을 증명하지 못합니다."
+    },
+    "en": {
+      "topic": "Community research",
+      "title": "Separate a Naver Cafe board listing from within-board title search",
+      "summary": "Avoid treating matching titles as the total number of community posts.",
+      "headers": [
+        "Mock board",
+        "Mode",
+        "Keyword",
+        "Returned rows",
+        "Interpretation"
+      ],
+      "rows": [
+        [
+          "DEMO-BOARD",
+          "listing",
+          "",
+          "40",
+          "BOARD_SAMPLE"
+        ],
+        [
+          "DEMO-BOARD",
+          "title-search",
+          "DEMO-ALIAS",
+          "8",
+          "TITLE_MATCH"
+        ],
+        [
+          "DEMO-BOARD",
+          "title-search",
+          "DEMO-OTHER",
+          "0",
+          "CHECK_SUMMARY"
+        ]
+      ],
+      "steps": [
+        "Verify authorization and compare cafeUrls listing mode with searchInsideCafes=true title search. Stop where login or membership is required.",
+        "From authorized saved outputs retain the board ID, date, sort, keyword or list mode, and returned rows. Title matches are not matches across complete post bodies.",
+        "Report 40 listed rows and 8 title matches separately. Check RUN_SUMMARY for the zero-row query before interpreting it. Do not divide title results by the list sample to infer whole-board prevalence."
+      ],
+      "caution": "Fictional rows; search limits and inaccessible posts prevent asserting community-wide counts."
+    },
+    "zh": {
+      "topic": "社区研究",
+      "title": "区分 Naver Cafe 板块列表和板块内标题搜索",
+      "summary": "不要把标题匹配行数理解为社区帖子总量。",
+      "headers": [
+        "虚构板块",
+        "模式",
+        "关键词",
+        "返回行",
+        "解释"
+      ],
+      "rows": [
+        [
+          "DEMO-BOARD",
+          "listing",
+          "",
+          "40",
+          "BOARD_SAMPLE"
+        ],
+        [
+          "DEMO-BOARD",
+          "title-search",
+          "DEMO-ALIAS",
+          "8",
+          "TITLE_MATCH"
+        ],
+        [
+          "DEMO-BOARD",
+          "title-search",
+          "DEMO-OTHER",
+          "0",
+          "CHECK_SUMMARY"
+        ]
+      ],
+      "steps": [
+        "确认公开板块使用授权，比较 cafeUrls 列表模式与 searchInsideCafes=true 标题搜索。遇登录或会员限制即停止。",
+        "在获准历史输出中记录板块 ID、日期、排序、关键词或列表模式及返回行数。标题匹配不是正文全量匹配。",
+        "40 条列表记录和 8 条标题匹配分开报告。零行先检查 RUN_SUMMARY。不要据此计算全板块提及比例。"
+      ],
+      "caution": "虚构行。搜索限制和无法访问的帖子使全社区数量无法确认。"
+    }
+  },
+  {
+    "slug": "naver-blog-official-channel-publication-gap-audit",
+    "actor": "naver-blog-cafe-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-blog-cafe-search-scraper/input-schema",
+    "ko": {
+      "topic": "콘텐츠 운영",
+      "title": "공식 네이버 블로그의 발행 공백을 키워드 검색과 분리해 검수",
+      "summary": "자사 채널의 주간 게시 빈도 점검에서 검색 노출과 발행 기록을 섞지 않습니다.",
+      "headers": [
+        "공식 채널 예시",
+        "시작",
+        "종료",
+        "저장 글",
+        "검수"
+      ],
+      "rows": [
+        [
+          "DEMO-OFFICIAL",
+          "2026-12-01",
+          "2026-12-07",
+          "7",
+          "COMPLETE"
+        ],
+        [
+          "DEMO-OFFICIAL",
+          "2026-12-08",
+          "2026-12-14",
+          "0",
+          "CHECK"
+        ],
+        [
+          "DEMO-OFFICIAL",
+          "2026-12-15",
+          "2026-12-21",
+          "2",
+          "PARTIAL"
+        ]
+      ],
+      "steps": [
+        "자사 또는 권한이 확인된 공식 블로그 ID를 blogIds에 사용하는 방식과 keyword 검색 방식을 구분합니다. 날짜 범위와 글 상한을 기록합니다.",
+        "권한이 있는 저장 글의 원 URL과 날짜를 주별로 모아 중복을 제거하고 RUN_SUMMARY의 완료·상한·실패 여부를 비교합니다.",
+        "0행이 나온 주는 실제 완전한 목록으로 확인되기 전까지 발행 공백이라고 확정하지 않습니다. 부분 주도 횟수 미확인으로 보류하고 자사 편집 일정과 대조합니다."
+      ],
+      "caution": "가상 표입니다. 검색 노출·구독자·도달률 측정이 아니며 소스가 중단되면 재시도 강행하지 않습니다."
+    },
+    "en": {
+      "topic": "Content operations",
+      "title": "Audit publication gaps on a known official Naver blog separately from keyword discovery",
+      "summary": "Check a channel's publishing cadence without equating search visibility with publication.",
+      "headers": [
+        "Mock official channel",
+        "From",
+        "To",
+        "Saved posts",
+        "Review"
+      ],
+      "rows": [
+        [
+          "DEMO-OFFICIAL",
+          "2026-12-01",
+          "2026-12-07",
+          "7",
+          "COMPLETE"
+        ],
+        [
+          "DEMO-OFFICIAL",
+          "2026-12-08",
+          "2026-12-14",
+          "0",
+          "CHECK"
+        ],
+        [
+          "DEMO-OFFICIAL",
+          "2026-12-15",
+          "2026-12-21",
+          "2",
+          "PARTIAL"
+        ]
+      ],
+      "steps": [
+        "Distinguish blogIds for an owned or authorized channel from keyword search. Retain date ranges and the post limit.",
+        "Aggregate authorized stored post URLs and publication dates by week, remove duplicates, and compare complete, capped and failed scopes in RUN_SUMMARY.",
+        "Do not call a zero-row week a proven publication gap without confirming full coverage. Hold partial weeks and reconcile against the channel's own editorial calendar."
+      ],
+      "caution": "Fictional rows. Not search exposure, subscriber count or reach. Do not force retry when access is restricted."
+    },
+    "zh": {
+      "topic": "内容运营",
+      "title": "将官方 Naver 博客的发文空档与关键词发现分开核查",
+      "summary": "检查频道发文节奏，而不是把搜索曝光当作发文。",
+      "headers": [
+        "虚构官方频道",
+        "起始",
+        "结束",
+        "保存帖数",
+        "核查"
+      ],
+      "rows": [
+        [
+          "DEMO-OFFICIAL",
+          "2026-12-01",
+          "2026-12-07",
+          "7",
+          "COMPLETE"
+        ],
+        [
+          "DEMO-OFFICIAL",
+          "2026-12-08",
+          "2026-12-14",
+          "0",
+          "CHECK"
+        ],
+        [
+          "DEMO-OFFICIAL",
+          "2026-12-15",
+          "2026-12-21",
+          "2",
+          "PARTIAL"
+        ]
+      ],
+      "steps": [
+        "将自有或获准官方频道的 blogIds 方式与关键词搜索区分，记录日期范围和上限。",
+        "对获准保存的原始 URL 和发布日期按周去重汇总，并查看 RUN_SUMMARY 的完整、截断、失败状态。",
+        "未证明完整覆盖前，零行不能确认为停更；部分周暂缓判断，再与自有编辑日历核对。"
+      ],
+      "caution": "虚构行，不是搜索曝光、订阅人数或触达量。访问受限时不得强行重试。"
+    }
+  },
+  {
+    "slug": "naver-place-rank-top-three-competitor-turnover",
+    "actor": "naver-place-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-place-rank-tracker/api/openapi",
+    "ko": {
+      "topic": "로컬 SEO",
+      "title": "네이버 플레이스 상위 3곳의 교체율과 순서 변동 분리",
+      "summary": "순위 보고서에서 같은 경쟁업체의 자리 바꿈과 신규 진입을 구별합니다.",
+      "headers": [
+        "주",
+        "관측 조건",
+        "1위 ID",
+        "2위 ID",
+        "3위 ID",
+        "범위"
+      ],
+      "rows": [
+        [
+          "W1",
+          "QUERY-A",
+          "A",
+          "B",
+          "C",
+          "COMPLETE"
+        ],
+        [
+          "W2",
+          "QUERY-A",
+          "B",
+          "A",
+          "D",
+          "COMPLETE"
+        ],
+        [
+          "W3",
+          "QUERY-A",
+          "A",
+          "",
+          "",
+          "PARTIAL"
+        ]
+      ],
+      "steps": [
+        "승인된 동일 키워드·위치·검색 표면의 저장 관측에서 includeTopList로 rankedPlace 행을 얻는 문서 정의와 실제 상위 3개 유기 결과가 모두 있는지 확인합니다.",
+        "각 완전 관측의 placeId 집합을 비교해 W1 A,B,C와 W2 B,A,D에서 공통 2, 신규 1, 이탈 1을 셉니다. A와 B는 순서만 바뀌었습니다.",
+        "완전한 3개 기준 신규 진입 비율은 1/3로 표시하고 W3은 비교하지 않습니다. 대상 순위가 일찍 발견되었거나 광고/순위표 범위가 충분치 않으면 전체 상위 3개라고 표시하지 않습니다."
+      ],
+      "caution": "가상 관측이며 실제 순위나 경쟁사의 성과가 아닙니다. 동일 관측 조건과 데이터 이용권한이 필요합니다."
+    },
+    "en": {
+      "topic": "Local SEO",
+      "title": "Separate Naver Place top-three competitor turnover from order changes",
+      "summary": "Distinguish a change of competitors from reshuffling the same listings.",
+      "headers": [
+        "Week",
+        "Observation scope",
+        "Rank 1 ID",
+        "Rank 2 ID",
+        "Rank 3 ID",
+        "Coverage"
+      ],
+      "rows": [
+        [
+          "W1",
+          "QUERY-A",
+          "A",
+          "B",
+          "C",
+          "COMPLETE"
+        ],
+        [
+          "W2",
+          "QUERY-A",
+          "B",
+          "A",
+          "D",
+          "COMPLETE"
+        ],
+        [
+          "W3",
+          "QUERY-A",
+          "A",
+          "",
+          "",
+          "PARTIAL"
+        ]
+      ],
+      "steps": [
+        "Using authorized stored observations with identical keyword, location and search surface, verify includeTopList's rankedPlace contract and actual coverage of all three organic ranks.",
+        "Compare placeId sets. W1 A,B,C and W2 B,A,D share two IDs, gain D and lose C; A and B only swap positions.",
+        "Report new entrants at 1/3 for a complete top three; exclude W3. Do not label early-stopped target scans or incomplete/ad-ambiguous lists as a full organic top three."
+      ],
+      "caution": "Fictional observations, not live ranks or rival performance. Verify comparable scope and data use rights."
+    },
+    "zh": {
+      "topic": "本地 SEO",
+      "title": "区分 Naver Place 前三竞争者更替和顺序变化",
+      "summary": "识别竞争名单变更，而不是把同一商家换位当作新进入。",
+      "headers": [
+        "周",
+        "观测范围",
+        "第 1 ID",
+        "第 2 ID",
+        "第 3 ID",
+        "覆盖"
+      ],
+      "rows": [
+        [
+          "W1",
+          "QUERY-A",
+          "A",
+          "B",
+          "C",
+          "COMPLETE"
+        ],
+        [
+          "W2",
+          "QUERY-A",
+          "B",
+          "A",
+          "D",
+          "COMPLETE"
+        ],
+        [
+          "W3",
+          "QUERY-A",
+          "A",
+          "",
+          "",
+          "PARTIAL"
+        ]
+      ],
+      "steps": [
+        "在获准且同关键词、地点、搜索面的保存观测中，核实 includeTopList 的 rankedPlace 定义及三个自然位实际覆盖。",
+        "比较 placeId 集合：W1 A,B,C 与 W2 B,A,D 有两个相同，新进 D、退出 C；A 与 B 只是换位。",
+        "完整前三的新进比例为 1/3，W3 不比较。提前找到目标、列表不全或广告范围不明时不能称完整自然前三。"
+      ],
+      "caution": "虚构观测，不是真实排名或竞争者表现。须确认相同范围和数据使用权。"
+    }
+  },
+  {
+    "slug": "naver-place-review-independent-history-store-collision",
+    "actor": "naver-place-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-reviews-scraper/input-schema",
+    "ko": {
+      "topic": "리뷰 운영",
+      "title": "네이버 플레이스 리뷰 독립 일정의 중복 확인 상태 충돌 방지",
+      "summary": "같은 매장을 모니터링하는 두 팀이 한쪽의 신규 리뷰를 가리는 문제를 예방합니다.",
+      "headers": [
+        "일정 예시",
+        "플레이스",
+        "기록 이름",
+        "검수"
+      ],
+      "rows": [
+        [
+          "OPS-DAILY",
+          "DEMO-1",
+          "shared-history",
+          "COLLISION"
+        ],
+        [
+          "AGENCY-WEEKLY",
+          "DEMO-1",
+          "shared-history",
+          "COLLISION"
+        ],
+        [
+          "AGENCY-WEEKLY",
+          "DEMO-1",
+          "agency-weekly",
+          "SEPARATE"
+        ]
+      ],
+      "steps": [
+        "신규 리뷰만 모으는 승인된 일정 목록에서 담당팀, 대상 place ID, historyStoreName을 정리합니다. 현재 설정을 읽는 것과 변경하는 것은 별도 승인입니다.",
+        "같은 매장을 조회하는 독립 일정이 같은 historyStoreName을 쓰는지 확인합니다. 문서상 한 일정에서 저장한 ID가 다른 일정에서 이미 본 리뷰로 처리될 수 있습니다.",
+        "독립 목적에는 별도 기록 이름을 계획하고, 신규 기록 생성 시 초기 표본량과 별도 비용을 검토합니다. 기존 기록 삭제나 즉시 재실행 없이 담당자가 승인한 전환일을 정합니다."
+      ],
+      "caution": "가상 설정 예시입니다. 다른 이름은 중복 과금 가능성이 있으며 전환 전 이용권한과 비용을 확인해야 합니다."
+    },
+    "en": {
+      "topic": "Review operations",
+      "title": "Avoid shared-history collisions between independent Naver Place review schedules",
+      "summary": "Keep one monitoring team's saved IDs from hiding new reviews for another.",
+      "headers": [
+        "Schedule example",
+        "Place",
+        "History name",
+        "Review"
+      ],
+      "rows": [
+        [
+          "OPS-DAILY",
+          "DEMO-1",
+          "shared-history",
+          "COLLISION"
+        ],
+        [
+          "AGENCY-WEEKLY",
+          "DEMO-1",
+          "shared-history",
+          "COLLISION"
+        ],
+        [
+          "AGENCY-WEEKLY",
+          "DEMO-1",
+          "agency-weekly",
+          "SEPARATE"
+        ]
+      ],
+      "steps": [
+        "For approved only-new-review schedules list team, place IDs and historyStoreName. Reading settings is separate from authorization to change them.",
+        "Identify two independent schedules with overlapping places and the same history name. The documented stored-review IDs can mark the other schedule's reviews as seen.",
+        "Plan a distinct history name per independent purpose; assess initial sample and separate charges. Set an approved transition date without deleting older history or immediately rerunning."
+      ],
+      "caution": "Fictional settings. Separate histories can produce overlapping paid rows; verify rights and costs before changing."
+    },
+    "zh": {
+      "topic": "评论运营",
+      "title": "防止 Naver Place 独立评论计划共用历史记录造成冲突",
+      "summary": "避免一个监测团队的已保存 ID 隐藏另一个团队的新增评论。",
+      "headers": [
+        "计划示例",
+        "地点",
+        "历史名称",
+        "核查"
+      ],
+      "rows": [
+        [
+          "OPS-DAILY",
+          "DEMO-1",
+          "shared-history",
+          "COLLISION"
+        ],
+        [
+          "AGENCY-WEEKLY",
+          "DEMO-1",
+          "shared-history",
+          "COLLISION"
+        ],
+        [
+          "AGENCY-WEEKLY",
+          "DEMO-1",
+          "agency-weekly",
+          "SEPARATE"
+        ]
+      ],
+      "steps": [
+        "整理获准的仅新增评论计划：团队、地点 ID、historyStoreName。读取设置不等于同意修改。",
+        "检查独立计划是否覆盖同一地点且共用历史名；文档说明一个计划保存的 ID 可能被另一个标为已见。",
+        "为独立用途规划独立名称，并评估首次样本及额外费用。保留旧历史，不立即重跑，确定获准的切换日期。"
+      ],
+      "caution": "虚构设置。独立历史可能重复计费；变更前确认授权与成本。"
+    }
+  },
+  {
+    "slug": "naver-place-search-list-only-field-merge-policy",
+    "actor": "naver-place-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-place-search-scraper/api/openapi",
+    "ko": {
+      "topic": "데이터 연동",
+      "title": "네이버 플레이스 직접 URL 상세 갱신이 검색 목록 전용 값을 지우지 않게 설계",
+      "summary": "검색 목록 출처에서만 반환되는 값을 직접 URL 모드의 null로 덮어쓰지 않습니다.",
+      "headers": [
+        "플레이스",
+        "수집 모드",
+        "저장 수 예시",
+        "관측일",
+        "상태"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "keyword",
+          "12",
+          "2026-12-20",
+          "OBSERVED"
+        ],
+        [
+          "DEMO-1",
+          "direct-url",
+          "",
+          "2026-12-21",
+          "NOT_IN_MODE"
+        ],
+        [
+          "DEMO-2",
+          "keyword",
+          "0",
+          "2026-12-20",
+          "OBSERVED"
+        ]
+      ],
+      "steps": [
+        "승인된 키워드 검색과 placeUrls 직접 상세 결과를 id 기준으로 대조하되 두 관측 시각과 모드를 남깁니다. 문서에서 직접 URL 모드의 saveCount 같은 목록 전용 필드가 null임을 확인합니다.",
+        "DEMO-1처럼 직접 상세에서 필드가 null이면 목록의 마지막 관측값 12와 관측일을 보존합니다. 값이 관측된 0은 데이터로 저장하되 다른 모드의 null은 0으로 변환하지 않습니다.",
+        "리포트에 세부 필드별 출처·관측 시각·현재 확인 여부를 표시하고 지난 목록 값은 최신 상태라고 단정하지 않습니다. 직접 URL에서 제공된 상세 필드만 별도 갱신합니다."
+      ],
+      "caution": "가상 행입니다. 목록 값의 신선도 또는 상점 실제 상태를 증명하지 않고 데이터 재제공 권한을 확인해야 합니다."
+    },
+    "en": {
+      "topic": "Data integration",
+      "title": "Prevent Naver Place direct-URL refreshes from overwriting list-only fields",
+      "summary": "Preserve known list observations when detailed refresh mode does not supply those fields.",
+      "headers": [
+        "Place",
+        "Mode",
+        "Example save count",
+        "Observed date",
+        "Status"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "keyword",
+          "12",
+          "2026-12-20",
+          "OBSERVED"
+        ],
+        [
+          "DEMO-1",
+          "direct-url",
+          "",
+          "2026-12-21",
+          "NOT_IN_MODE"
+        ],
+        [
+          "DEMO-2",
+          "keyword",
+          "0",
+          "2026-12-20",
+          "OBSERVED"
+        ]
+      ],
+      "steps": [
+        "Join authorized saved keyword and direct placeUrls results by id, retaining both observation timestamps and modes. Confirm list-only fields such as saveCount are null for direct URLs in the listing documentation.",
+        "If a direct refresh lacks the field, preserve DEMO-1's last observed 12 and its date separately. A real observed zero remains zero; a mode-specific null is not zero.",
+        "Expose field-level source, timestamp and whether it was checked. Refresh only details actually supplied; never represent an older list value as a current observation."
+      ],
+      "caution": "Fictional rows. No guarantee of freshness or actual business status. Confirm redistribution rights."
+    },
+    "zh": {
+      "topic": "数据集成",
+      "title": "避免 Naver Place 直接 URL 刷新覆盖列表专有字段",
+      "summary": "详情模式不提供字段时，保留已有列表观测。",
+      "headers": [
+        "地点",
+        "模式",
+        "收藏数示例",
+        "观测日",
+        "状态"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "keyword",
+          "12",
+          "2026-12-20",
+          "OBSERVED"
+        ],
+        [
+          "DEMO-1",
+          "direct-url",
+          "",
+          "2026-12-21",
+          "NOT_IN_MODE"
+        ],
+        [
+          "DEMO-2",
+          "keyword",
+          "0",
+          "2026-12-20",
+          "OBSERVED"
+        ]
+      ],
+      "steps": [
+        "按 id 连接获准的关键词及 placeUrls 历史结果，保留各自观测时间和模式。核实文档中 saveCount 等列表专有字段在直接 URL 模式为空。",
+        "详情字段为空时保留 DEMO-1 上次观测值 12 与日期。真实观测的 0 仍为 0，模式不提供的空值不能转成零。",
+        "报告字段级来源、时间、是否检查；只更新实际获得的详情字段，不能将旧值当作当前观测。"
+      ],
+      "caution": "虚构行，不能保证新鲜度或真实商家状态，需确认再提供权限。"
+    }
+  },
+  {
+    "slug": "oliveyoung-product-facet-taxonomy-supplier-approval",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper/input-schema",
+    "ko": {
+      "topic": "상품 데이터",
+      "title": "올리브영 글로벌 후보와 내부 상품 분류의 승인 매핑표 만들기",
+      "summary": "글로벌 검색 후보의 카테고리 ID를 내부 상품 분류에 자동 고정하기 전 확인합니다.",
+      "headers": [
+        "가상 상품",
+        "관측 브랜드 ID",
+        "관측 카테고리 ID",
+        "조치"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "B01",
+          "CAT01",
+          "ACCEPT"
+        ],
+        [
+          "DEMO-B",
+          "B01",
+          "",
+          "REVIEW_UNCLASSIFIED"
+        ],
+        [
+          "DEMO-C",
+          "B02",
+          "CAT02",
+          "OTHER"
+        ]
+      ],
+      "steps": [
+        "허가된 기존 Global 검색 결과에서 includeGlobalFacets로 관측한 후보 브랜드 ID를 검토하고, 카테고리 ID는 상세 확인 범위 안에서만 제공될 수 있다는 문서 조건을 읽습니다.",
+        "관측된 ID를 내부 분류 사전에 연결하기 전에 상품 담당자가 확인한 이름·분류를 대조합니다. 상세 미확인 DEMO-B는 분류 공란과 검토 상태를 유지합니다.",
+        "확인된 항목만 매핑 버전을 승인하고 후속 데이터 내 미매핑·분류 변경을 검수 큐에 둡니다. 실제 상품 분류에 대한 권한 있는 확인 없이 카테고리를 새로 만들지 않습니다."
+      ],
+      "caution": "가상 행. 검색 창에서 관측된 후보 분류만 다루며 전체 사이트 분류나 소스 접근 권한을 의미하지 않습니다. 제한 시 중단하세요."
+    },
+    "en": {
+      "topic": "Product data",
+      "title": "Approve a supplier taxonomy mapping from observed Olive Young Global category IDs",
+      "summary": "Build a reviewed crosswalk before importing observed categories into an internal product taxonomy.",
+      "headers": [
+        "Mock product",
+        "Observed brand ID",
+        "Observed category ID",
+        "Action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "B01",
+          "CAT01",
+          "ACCEPT"
+        ],
+        [
+          "DEMO-B",
+          "B01",
+          "",
+          "REVIEW_UNCLASSIFIED"
+        ],
+        [
+          "DEMO-C",
+          "B02",
+          "CAT02",
+          "OTHER"
+        ]
+      ],
+      "steps": [
+        "Inspect an authorized saved Global candidate export and the includeGlobalFacets contract. Observed category IDs can require detail reads; the window is not the full storefront taxonomy.",
+        "Compare observed IDs against a product owner's approved internal categories and labels. Keep DEMO-B missing category as unclassified pending review.",
+        "Approve versions for verified mappings only and route unmapped or changed categories into a review queue. Do not create a category solely because an unverified source value appeared."
+      ],
+      "caution": "Fictional rows; observed candidate coverage is not the complete taxonomy or source authorization. Stop if restricted."
+    },
+    "zh": {
+      "topic": "商品数据",
+      "title": "核准 Olive Young Global 观测类别 ID 与内部分类的映射",
+      "summary": "先审核映射表，再将外部类别导入内部商品分类。",
+      "headers": [
+        "虚构商品",
+        "观测品牌 ID",
+        "观测类别 ID",
+        "操作"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "B01",
+          "CAT01",
+          "ACCEPT"
+        ],
+        [
+          "DEMO-B",
+          "B01",
+          "",
+          "REVIEW_UNCLASSIFIED"
+        ],
+        [
+          "DEMO-C",
+          "B02",
+          "CAT02",
+          "OTHER"
+        ]
+      ],
+      "steps": [
+        "检查获准的 Global 候选导出及 includeGlobalFacets 文档。类别 ID 可能需详情读取，观测窗口不是全站分类。",
+        "将观测 ID 与商品负责人确认的内部类别和名称核对。DEMO-B 无类别时保持未分类待审核。",
+        "仅批准已验证的映射版本，未匹配或变更类别进入审核队列。不能仅凭未核实的来源值新建类别。"
+      ],
+      "caution": "虚构行。候选覆盖不代表完整分类，也不代表来源授权。访问受限时停止。"
+    }
+  }
+]
