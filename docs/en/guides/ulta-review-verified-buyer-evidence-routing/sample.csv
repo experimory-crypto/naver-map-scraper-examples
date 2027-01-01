@@ -1,0 +1,4 @@
+﻿Review,Verified buyer,Rating,Routing
+DEMO-R1,true,2,read first
+DEMO-R2,false,1,separate
+DEMO-R3,null,1,unknown

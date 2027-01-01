@@ -1,0 +1,4 @@
+﻿Headline,Automatic tag,Human relevance,Outcome
+DEMO-1,distribution,yes,included
+DEMO-2,other,yes,missed
+DEMO-3,launch,no,false lead

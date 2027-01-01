@@ -1,0 +1,4 @@
+﻿상품,비교 색상,한국 근거,울타 근거,판정
+DEMO-X,21C,exact,product only,exclude shade
+DEMO-X,23N,exact,product only,exclude shade
+DEMO-Y,all,product only,product only,product comparison

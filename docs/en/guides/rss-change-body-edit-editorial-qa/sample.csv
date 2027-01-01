@@ -1,0 +1,4 @@
+﻿Entry,Title,URL,Body check,Routing
+DEMO-F1,same,same,body revised,manual check
+DEMO-F2,changed,same,unknown,review feed change
+DEMO-F3,same,changed,unknown,review link

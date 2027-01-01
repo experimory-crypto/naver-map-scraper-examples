@@ -1,0 +1,4 @@
+﻿Product,Incentive flag,Reviews,1–2 stars,Sample rate
+DEMO-A,true,10,2,20%
+DEMO-A,false,20,2,10%
+DEMO-A,null,8,3,37.5%

@@ -1,0 +1,1243 @@
+[
+  {
+    "slug": "sephora-review-source-variant-evidence",
+    "actor": "sephora-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/sephora-reviews-scraper",
+    "ko": {
+      "topic": "리뷰 상품 검증",
+      "title": "세포라 리뷰의 요청 상품과 실제 리뷰 옵션을 분리하는 방법",
+      "summary": "상품 링크의 SKU와 리뷰가 연결된 옵션을 구분해 색상 분석에 사용할 수 있는 행만 선별합니다.",
+      "headers": [
+        "요청 상품",
+        "원본 상품",
+        "표시 옵션",
+        "판정"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "DEMO-S1",
+          "Rose",
+          "exact"
+        ],
+        [
+          "DEMO-P1",
+          "DEMO-P1",
+          "parent",
+          "product only"
+        ],
+        [
+          "DEMO-P1",
+          "",
+          "",
+          "unknown"
+        ]
+      ],
+      "steps": [
+        "권한 있는 US 상품 링크의 저장 결과에서 productId와 sourceProductId, sourceProductName을 보존합니다. skuId가 있는 입력 링크도 해당 색상으로 제한되지 않습니다.",
+        "브랜드의 확인된 옵션표와 실제 리뷰 원본 ID를 대조합니다. 부모 상품만 식별되거나 이름이 불명확하면 상품 수준 또는 옵션 미확인으로 표시합니다.",
+        "DEMO-S1처럼 근거가 확인된 행만 옵션별 표에 포함하고 상품 수준 표에는 전체의 분모와 제외 건수를 함께 작성합니다."
+      ],
+      "caution": "가상 예시입니다. sourceProductName만으로 동일 색이나 제형을 단정하지 않습니다. 샘플 범위와 상업적 사용 권한을 확인하세요."
+    },
+    "en": {
+      "topic": "Review identity",
+      "title": "Separate the requested Sephora product from the reviewed variant",
+      "summary": "Keep only evidence-backed rows in a shade analysis, rather than assuming the URL SKU is the reviewed shade.",
+      "headers": [
+        "Requested product",
+        "Source product",
+        "Variant label",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "DEMO-S1",
+          "Rose",
+          "exact"
+        ],
+        [
+          "DEMO-P1",
+          "DEMO-P1",
+          "parent",
+          "product only"
+        ],
+        [
+          "DEMO-P1",
+          "",
+          "",
+          "unknown"
+        ]
+      ],
+      "steps": [
+        "In an authorized US product export, retain productId, sourceProductId and sourceProductName; a skuId in the input URL does not constrain reviews to that shade.",
+        "Match the actual source ID to a brand-confirmed variant map. A parent-only or ambiguous label stays at product level or unknown.",
+        "Include evidence-backed rows such as DEMO-S1 in the variant table; disclose total and excluded counts in the product-level table."
+      ],
+      "caution": "Fictional. A name alone does not establish equivalent shade or formula. Check sample coverage and reuse rights."
+    },
+    "zh": {
+      "topic": "评论商品识别",
+      "title": "区分 Sephora 请求商品与评论对应的实际选项",
+      "summary": "只有具有选项证据的行才用于色号分析，不把链接 SKU 当作评论色号。",
+      "headers": [
+        "请求商品",
+        "来源商品",
+        "选项名称",
+        "判定"
+      ],
+      "rows": [
+        [
+          "DEMO-P1",
+          "DEMO-S1",
+          "Rose",
+          "exact"
+        ],
+        [
+          "DEMO-P1",
+          "DEMO-P1",
+          "parent",
+          "product only"
+        ],
+        [
+          "DEMO-P1",
+          "",
+          "",
+          "unknown"
+        ]
+      ],
+      "steps": [
+        "获准的美国站导出保留 productId、sourceProductId 和 sourceProductName；输入链接中的 skuId 不限制评论属于该色号。",
+        "用品牌确认的选项表匹配来源 ID；仅父商品或模糊名称保留在商品层或未知组。",
+        "DEMO-S1 等已确认行纳入选项表，同时在商品层记录总数及排除数。"
+      ],
+      "caution": "虚构示例。仅名称不能证明色号或配方相同；核实样本范围及再利用权限。"
+    }
+  },
+  {
+    "slug": "sephora-review-incentive-cohort-audit",
+    "actor": "sephora-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/sephora-reviews-scraper",
+    "ko": {
+      "topic": "리뷰 표본 점검",
+      "title": "세포라 인센티브 표시별 저평점 표본을 비교하는 법",
+      "summary": "보상 여부가 확인되지 않은 리뷰를 비보상으로 합치지 않고 읽을 표본을 나눕니다.",
+      "headers": [
+        "상품",
+        "인센티브",
+        "리뷰 수",
+        "1–2점",
+        "표본 비율"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "true",
+          "10",
+          "2",
+          "20%"
+        ],
+        [
+          "DEMO-A",
+          "false",
+          "20",
+          "2",
+          "10%"
+        ],
+        [
+          "DEMO-A",
+          "null",
+          "8",
+          "3",
+          "37.5%"
+        ]
+      ],
+      "steps": [
+        "권한 있는 같은 상품·기간 전체 별점 저장표에서 reviewId를 중복 제거합니다.",
+        "isIncentivized의 true, false, null을 세 그룹으로 유지하고 각 그룹의 1–2점 건수를 그룹 총수로 나눕니다.",
+        "가상 예시의 20%, 10%, 37.5%를 읽을 리뷰 우선순위로만 사용하고, 서로 다른 분모와 미확인 비중을 표시합니다."
+      ],
+      "caution": "보상 표시와 평점의 관계는 인과성·허위 후기·판매량의 증거가 아닙니다. 표본과 사용권을 확인하세요."
+    },
+    "en": {
+      "topic": "Review evidence",
+      "title": "Compare Sephora low-star samples by incentive flag",
+      "summary": "Keep unknown incentive flags separate instead of treating them as non-incentivized.",
+      "headers": [
+        "Product",
+        "Incentive flag",
+        "Reviews",
+        "1–2 stars",
+        "Sample rate"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "true",
+          "10",
+          "2",
+          "20%"
+        ],
+        [
+          "DEMO-A",
+          "false",
+          "20",
+          "2",
+          "10%"
+        ],
+        [
+          "DEMO-A",
+          "null",
+          "8",
+          "3",
+          "37.5%"
+        ]
+      ],
+      "steps": [
+        "Deduplicate reviewId in an authorized all-star export for the same product and period.",
+        "Separate true, false and null isIncentivized; divide 1–2 star counts by each group total.",
+        "Use the fictional 20%, 10% and 37.5% solely to choose which comments to inspect; show denominators and unknown share."
+      ],
+      "caution": "An incentive flag is not proof of causality, fraud or sales. Check sample coverage and reuse rights."
+    },
+    "zh": {
+      "topic": "评论证据",
+      "title": "按激励标记比较 Sephora 低星评论样本",
+      "summary": "未知激励标记应单列，不归入非激励评论。",
+      "headers": [
+        "商品",
+        "激励标记",
+        "评论数",
+        "1–2 星",
+        "样本比例"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "true",
+          "10",
+          "2",
+          "20%"
+        ],
+        [
+          "DEMO-A",
+          "false",
+          "20",
+          "2",
+          "10%"
+        ],
+        [
+          "DEMO-A",
+          "null",
+          "8",
+          "3",
+          "37.5%"
+        ]
+      ],
+      "steps": [
+        "在获准的同商品同周期全星级导出中按 reviewId 去重。",
+        "将 isIncentivized 的 true、false、null 分组，低星数除以组内总数。",
+        "虚构的 20%、10%、37.5% 仅用于确定需阅读的评论；显示各分母和未知比例。"
+      ],
+      "caution": "激励标记与评分的关系不证明因果、造假或销量；核实样本及使用权。"
+    }
+  },
+  {
+    "slug": "ulta-review-shade-join-exclusion-gate",
+    "actor": "ulta-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/ulta-reviews-scraper",
+    "ko": {
+      "topic": "한미 상품 비교",
+      "title": "울타 리뷰를 색상별 해외 비교에 넣기 전에 확인할 쇼핑몰 범위",
+      "summary": "옵션 데이터가 없는 미국 리뷰를 한국 색상 표본에 잘못 섞지 않도록 비교 단위를 결정합니다.",
+      "headers": [
+        "상품",
+        "비교 색상",
+        "한국 근거",
+        "울타 근거",
+        "판정"
+      ],
+      "rows": [
+        [
+          "DEMO-X",
+          "21C",
+          "exact",
+          "product only",
+          "exclude shade"
+        ],
+        [
+          "DEMO-X",
+          "23N",
+          "exact",
+          "product only",
+          "exclude shade"
+        ],
+        [
+          "DEMO-Y",
+          "all",
+          "product only",
+          "product only",
+          "product comparison"
+        ]
+      ],
+      "steps": [
+        "브랜드가 승인한 상품 식별표로 같은 제품·제형·시장 구성을 먼저 확인합니다.",
+        "울타 링크의 SKU 파라미터는 제거되며 같은 productId의 리뷰 풀이 공유됩니다. productId와 reviewId를 보존하고 리뷰에 옵션 근거가 없으면 색상 매칭에서 제외합니다.",
+        "가상 DEMO-X의 두 색상 비교는 보류하고 DEMO-Y처럼 상품 수준만 일치하는 경우 별도 상품 비교표로 이동합니다."
+      ],
+      "caution": "색상별 비교가 가능한 액터라는 뜻이 아닙니다. 실제 옵션 근거·시장별 구성·출처 권한을 모두 검증해야 합니다."
+    },
+    "en": {
+      "topic": "Cross-market research",
+      "title": "Gate an Ulta shade join before comparing markets",
+      "summary": "Do not mix product-level US review pools into a Korean shade sample.",
+      "headers": [
+        "Product",
+        "Target shade",
+        "Korea evidence",
+        "Ulta evidence",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "DEMO-X",
+          "21C",
+          "exact",
+          "product only",
+          "exclude shade"
+        ],
+        [
+          "DEMO-X",
+          "23N",
+          "exact",
+          "product only",
+          "exclude shade"
+        ],
+        [
+          "DEMO-Y",
+          "all",
+          "product only",
+          "product only",
+          "product comparison"
+        ]
+      ],
+      "steps": [
+        "Confirm the same product, formula and market pack using a brand-authorized crosswalk.",
+        "Ulta SKU parameters are removed and matching productId links share a review pool. Retain productId and reviewId; exclude rows lacking actual variant evidence from shade joins.",
+        "Hold both DEMO-X shades; move a product-only match such as DEMO-Y to a separate product-level comparison."
+      ],
+      "caution": "This is an exclusion gate, not a claim of shade-level Ulta coverage. Confirm exact option evidence and reuse rights."
+    },
+    "zh": {
+      "topic": "跨市场研究",
+      "title": "跨市场比较之前审核 Ulta 色号连接资格",
+      "summary": "不要把美国商品级评论池混入韩国色号样本。",
+      "headers": [
+        "商品",
+        "目标色号",
+        "韩国证据",
+        "Ulta 证据",
+        "判定"
+      ],
+      "rows": [
+        [
+          "DEMO-X",
+          "21C",
+          "exact",
+          "product only",
+          "exclude shade"
+        ],
+        [
+          "DEMO-X",
+          "23N",
+          "exact",
+          "product only",
+          "exclude shade"
+        ],
+        [
+          "DEMO-Y",
+          "all",
+          "product only",
+          "product only",
+          "product comparison"
+        ]
+      ],
+      "steps": [
+        "通过品牌授权对照表核实同商品、配方及市场包装。",
+        "Ulta 会去掉 SKU 参数，同 productId 链接共享评论池；保留 productId 与 reviewId，没有实际选项证据则排除色号连接。",
+        "DEMO-X 两色号暂缓，DEMO-Y 仅商品级匹配则移至独立商品比较表。"
+      ],
+      "caution": "这是排除规则，不代表 Ulta 可完整采集色号评论；确认选项证据与再利用权。"
+    }
+  },
+  {
+    "slug": "ulta-review-verified-buyer-evidence-routing",
+    "actor": "ulta-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/ulta-reviews-scraper",
+    "ko": {
+      "topic": "고객지원 조사",
+      "title": "울타 구매 인증 상태로 불만 검토 순서를 정하는 법",
+      "summary": "구매 인증과 별점을 따로 보존해서 고객지원 담당자가 먼저 읽을 리뷰를 고릅니다.",
+      "headers": [
+        "리뷰",
+        "구매 인증",
+        "별점",
+        "검토"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "true",
+          "2",
+          "read first"
+        ],
+        [
+          "DEMO-R2",
+          "false",
+          "1",
+          "separate"
+        ],
+        [
+          "DEMO-R3",
+          "null",
+          "1",
+          "unknown"
+        ]
+      ],
+      "steps": [
+        "권한 있는 상품 리뷰의 reviewId, rating, verifiedBuyer를 보존하고 1–2점 행을 추립니다.",
+        "verifiedBuyer true, false, null을 구분합니다. 같은 별점에서는 구매 인증 표시가 있는 행을 먼저 읽되 다른 불만을 삭제하지 않습니다.",
+        "가상 DEMO-R1을 먼저 검토하고 R2는 별도 확인, R3는 미확인으로 기록한 뒤 제품 담당자가 필요한 근거를 확인합니다."
+      ],
+      "caution": "구매 표시가 품질이나 진실성을 보증하지 않으며 인증 없음이 미구매 증거도 아닙니다. 개인 식별 정보와 사용권에 주의하세요."
+    },
+    "en": {
+      "topic": "Support research",
+      "title": "Route Ulta complaint review by verified-buyer evidence",
+      "summary": "Keep verification status and rating distinct when choosing comments for human review.",
+      "headers": [
+        "Review",
+        "Verified buyer",
+        "Rating",
+        "Routing"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "true",
+          "2",
+          "read first"
+        ],
+        [
+          "DEMO-R2",
+          "false",
+          "1",
+          "separate"
+        ],
+        [
+          "DEMO-R3",
+          "null",
+          "1",
+          "unknown"
+        ]
+      ],
+      "steps": [
+        "Retain reviewId, rating and verifiedBuyer in an authorized export, then select 1–2 star rows.",
+        "Separate true, false and null. At the same rating prioritize labeled verified purchases without deleting other complaints.",
+        "Review fictional DEMO-R1 first; route R2 separately and retain R3 as unknown for product-team evidence checks."
+      ],
+      "caution": "A badge does not guarantee truth or quality; missing verification does not prove non-purchase. Check privacy and reuse rights."
+    },
+    "zh": {
+      "topic": "客服研究",
+      "title": "用 Ulta 购买认证证据排列投诉阅读顺序",
+      "summary": "认证与评分分开保存，帮助客服选择先阅读的评论。",
+      "headers": [
+        "评论",
+        "购买认证",
+        "评分",
+        "处理"
+      ],
+      "rows": [
+        [
+          "DEMO-R1",
+          "true",
+          "2",
+          "read first"
+        ],
+        [
+          "DEMO-R2",
+          "false",
+          "1",
+          "separate"
+        ],
+        [
+          "DEMO-R3",
+          "null",
+          "1",
+          "unknown"
+        ]
+      ],
+      "steps": [
+        "获准导出保留 reviewId、rating、verifiedBuyer，筛选 1–2 星。",
+        "分开 true、false、null；同评分先阅读已认证行但不删除其他投诉。",
+        "虚构 DEMO-R1 优先，R2 单列确认，R3 保持未知，由产品团队核实证据。"
+      ],
+      "caution": "认证不保证真实性或质量，缺失不证明未购买；注意隐私和再利用权。"
+    }
+  },
+  {
+    "slug": "global-news-edition-versus-event-country",
+    "actor": "global-brand-news-monitor",
+    "source": "https://apify.com/magenta_courser/global-brand-news-monitor",
+    "ko": {
+      "topic": "글로벌 영업",
+      "title": "구글 뉴스 검색 시장과 실제 입점 국가를 분리하기",
+      "summary": "국가별 뉴스판을 해당 국가의 실제 사업 활동으로 오인하지 않고 영업 후보를 배정합니다.",
+      "headers": [
+        "기사",
+        "검색판",
+        "확인된 행사·입점 국가",
+        "배정"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "US",
+          "KR",
+          "KR review"
+        ],
+        [
+          "DEMO-2",
+          "JP",
+          "JP",
+          "JP review"
+        ],
+        [
+          "DEMO-3",
+          "KR",
+          "",
+          "unknown"
+        ]
+      ],
+      "steps": [
+        "query, markets, localizedQueries를 기록하고 권한 있는 제목·출처·게시일·링크를 저장합니다.",
+        "market은 검색 뉴스판입니다. 원문 또는 회사 공식 발표에서 실제 지역과 행사 종류를 확인한 경우만 별도 열에 기록합니다.",
+        "가상 DEMO-1은 미국판에서 한국 행사로 확인되므로 한국 담당자에게 배정하고 DEMO-3은 위치 확인 대기로 둡니다."
+      ],
+      "caution": "뉴스판은 사업 위치가 아니며 제목 패턴은 거래 성립을 증명하지 않습니다. 원문 권리를 확인하고 링크로 연결하세요."
+    },
+    "en": {
+      "topic": "Regional sales",
+      "title": "Separate Google News edition from the actual event country",
+      "summary": "Route expansion leads by verified event location, not by the news market where they were found.",
+      "headers": [
+        "Headline",
+        "News edition",
+        "Verified event country",
+        "Routing"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "US",
+          "KR",
+          "KR review"
+        ],
+        [
+          "DEMO-2",
+          "JP",
+          "JP",
+          "JP review"
+        ],
+        [
+          "DEMO-3",
+          "KR",
+          "",
+          "unknown"
+        ]
+      ],
+      "steps": [
+        "Retain query, markets and localizedQueries along with authorized headlines, dates, publishers and links.",
+        "market selects a news edition. Record the actual location and event type only when confirmed in the source or company announcement.",
+        "Fictional DEMO-1 appears in US news but concerns Korea: route to Korea; leave DEMO-3 pending location verification."
+      ],
+      "caution": "A news edition is not event geography; title signals do not prove a transaction. Verify source rights and link to originals."
+    },
+    "zh": {
+      "topic": "区域销售",
+      "title": "区分 Google 新闻版区与真实事件发生国家",
+      "summary": "按已核实的事件地点分配商机，而非按新闻检索市场。",
+      "headers": [
+        "标题",
+        "新闻版区",
+        "已核实国家",
+        "分配"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "US",
+          "KR",
+          "KR review"
+        ],
+        [
+          "DEMO-2",
+          "JP",
+          "JP",
+          "JP review"
+        ],
+        [
+          "DEMO-3",
+          "KR",
+          "",
+          "unknown"
+        ]
+      ],
+      "steps": [
+        "记录 query、markets、localizedQueries 和获准保存的标题、日期、媒体及链接。",
+        "market 表示新闻版区；仅当原文或公司公告确认时记录实际地点及事件类型。",
+        "虚构 DEMO-1 在美国版出现但事件位于韩国，交韩国负责人；DEMO-3 等待地点核实。"
+      ],
+      "caution": "新闻版区不等于事件地区，标题标签不证明交易；确认来源权利并链接原文。"
+    }
+  },
+  {
+    "slug": "global-news-signal-filter-recall-audit",
+    "actor": "global-brand-news-monitor",
+    "source": "https://apify.com/magenta_courser/global-brand-news-monitor",
+    "ko": {
+      "topic": "뉴스 분류 품질",
+      "title": "글로벌 뉴스 제목 필터의 놓친 사업 신호를 확인하는 방법",
+      "summary": "자동 태그만 보기 전에 전체 제목의 작은 검토 표본으로 놓친 건과 오탐을 구분합니다.",
+      "headers": [
+        "제목",
+        "자동 태그",
+        "사람 판정",
+        "결과"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "distribution",
+          "yes",
+          "included"
+        ],
+        [
+          "DEMO-2",
+          "other",
+          "yes",
+          "missed"
+        ],
+        [
+          "DEMO-3",
+          "launch",
+          "no",
+          "false lead"
+        ]
+      ],
+      "steps": [
+        "권한 있는 한 기간·시장 고정 표본에서 signalsOnly=false로 전체 제목을 사용합니다. 신호 전용 수집과 비교할 경우 별도 실행 비용을 확인합니다.",
+        "eventType과 사람의 원문 근거 판정을 분리합니다. other 중 사업 신호인 건과 자동 태그지만 무관한 건을 각각 표시합니다.",
+        "가상 DEMO-2처럼 놓친 행이 있으면 특히 영어·한국어·일본어 외 언어에서 제목 필터를 좁히기 전에 사람이 확인할 범위를 정합니다."
+      ],
+      "caution": "가상 검토 예시로, 전체 누락률을 추정하지 않습니다. 제목 분류는 실제 거래의 증거가 아니며 원문을 재게시하지 않습니다."
+    },
+    "en": {
+      "topic": "Signal quality",
+      "title": "Audit missed business signals in a global-news title filter",
+      "summary": "Review a small broad headline sample before trusting the automatic signal-only queue.",
+      "headers": [
+        "Headline",
+        "Automatic tag",
+        "Human relevance",
+        "Outcome"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "distribution",
+          "yes",
+          "included"
+        ],
+        [
+          "DEMO-2",
+          "other",
+          "yes",
+          "missed"
+        ],
+        [
+          "DEMO-3",
+          "launch",
+          "no",
+          "false lead"
+        ]
+      ],
+      "steps": [
+        "Use an authorized fixed time/market sample with signalsOnly=false; check separate run charges before comparing collections.",
+        "Keep eventType and human source-backed relevance separate. Flag relevant other rows and irrelevant tagged rows.",
+        "If fictional DEMO-2 is missed, define the human review scope before narrowing to signals, especially outside English, Korean and Japanese."
+      ],
+      "caution": "Fictional audit, not an estimate of overall recall. A title label does not establish a deal; do not republish articles."
+    },
+    "zh": {
+      "topic": "信号质量",
+      "title": "核查全球新闻标题过滤遗漏的商业信号",
+      "summary": "先人工核对小型全量标题样本，再决定是否仅看自动信号。",
+      "headers": [
+        "标题",
+        "自动标签",
+        "人工相关性",
+        "结果"
+      ],
+      "rows": [
+        [
+          "DEMO-1",
+          "distribution",
+          "yes",
+          "included"
+        ],
+        [
+          "DEMO-2",
+          "other",
+          "yes",
+          "missed"
+        ],
+        [
+          "DEMO-3",
+          "launch",
+          "no",
+          "false lead"
+        ]
+      ],
+      "steps": [
+        "在获准的固定时间与市场样本使用 signalsOnly=false；若另行比较采集，先核实费用。",
+        "将 eventType 与基于原文的人工相关性分开，标记相关的 other 和无关的标签项。",
+        "若像虚构 DEMO-2 出现遗漏，尤其在英韩日语之外，先划定人工检查范围再收窄过滤。"
+      ],
+      "caution": "虚构审核，不是整体召回率估计；标题标签不证明交易，不转载文章。"
+    }
+  },
+  {
+    "slug": "rss-change-body-edit-editorial-qa",
+    "actor": "rss-new-content-monitor",
+    "source": "https://apify.com/magenta_courser/rss-new-content-monitor",
+    "ko": {
+      "topic": "피드 편집 점검",
+      "title": "RSS 변경 감지로 기사 본문 수정까지 확인했다고 말하지 않는 법",
+      "summary": "피드 메타데이터 변경과 웹페이지 본문 정정을 별도 확인 절차로 구분합니다.",
+      "headers": [
+        "항목",
+        "제목",
+        "링크",
+        "본문 확인",
+        "검토"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "same",
+          "same",
+          "body revised",
+          "manual check"
+        ],
+        [
+          "DEMO-F2",
+          "changed",
+          "same",
+          "unknown",
+          "review feed change"
+        ],
+        [
+          "DEMO-F3",
+          "same",
+          "changed",
+          "unknown",
+          "review link"
+        ]
+      ],
+      "steps": [
+        "허용된 공개 피드에서 같은 tracker와 feedUrls를 유지하고 changesOnly를 사용하면 첫 체크에 저장·과금되는 기준선을 확인합니다.",
+        "uid 기준으로 title, URL, publisher가 달라진 행을 검토합니다. 본문만 바뀌면 변경 감지가 발생하지 않는다는 제한을 기록합니다.",
+        "가상 DEMO-F1처럼 중요한 본문 정정은 원문 또는 공식 정정 공지를 사람이 확인해 별도 결정을 기록합니다."
+      ],
+      "caution": "RSS 행은 전체 본문을 재수집하는 것이 아닙니다. 변경 건수 0은 본문 변경 없음의 증거가 아닙니다."
+    },
+    "en": {
+      "topic": "Editorial QA",
+      "title": "Do not treat RSS metadata changes as proof of article-body edits",
+      "summary": "Separate feed changes from verification of a publisher correction.",
+      "headers": [
+        "Entry",
+        "Title",
+        "URL",
+        "Body check",
+        "Routing"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "same",
+          "same",
+          "body revised",
+          "manual check"
+        ],
+        [
+          "DEMO-F2",
+          "changed",
+          "same",
+          "unknown",
+          "review feed change"
+        ],
+        [
+          "DEMO-F3",
+          "same",
+          "changed",
+          "unknown",
+          "review link"
+        ]
+      ],
+      "steps": [
+        "On permitted public feeds keep tracker and feedUrls stable; with changesOnly confirm first baseline saves and bills rows.",
+        "Review uid-matched title, URL or publisher changes, and note that a body-only edit does not trigger a change.",
+        "For a material correction such as fictional DEMO-F1, have a human verify the permitted original or official correction and record it separately."
+      ],
+      "caution": "Feed rows are not full article fetches. Zero changed entries does not prove unchanged article bodies."
+    },
+    "zh": {
+      "topic": "编辑质检",
+      "title": "RSS 元数据变动不能证明文章正文已核查",
+      "summary": "区分订阅源变动和出版方正文更正。",
+      "headers": [
+        "条目",
+        "标题",
+        "链接",
+        "正文核查",
+        "处理"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "same",
+          "same",
+          "body revised",
+          "manual check"
+        ],
+        [
+          "DEMO-F2",
+          "changed",
+          "same",
+          "unknown",
+          "review feed change"
+        ],
+        [
+          "DEMO-F3",
+          "same",
+          "changed",
+          "unknown",
+          "review link"
+        ]
+      ],
+      "steps": [
+        "在获准公开源保持 tracker 与 feedUrls 不变，使用 changesOnly 时确认首轮基线保存并计费。",
+        "按 uid 检查标题、链接、发布者变化；正文独立修改不会触发变动。",
+        "对虚构 DEMO-F1 等重要更正，人工核验有权访问的原文或官方更正并另行记录。"
+      ],
+      "caution": "RSS 不抓取完整正文；变动条数为零不证明正文未改。"
+    }
+  },
+  {
+    "slug": "rss-rolling-window-disappearance-status",
+    "actor": "rss-new-content-monitor",
+    "source": "https://apify.com/magenta_courser/rss-new-content-monitor",
+    "ko": {
+      "topic": "피드 운영",
+      "title": "RSS 목록에서 사라진 링크를 삭제로 오인하지 않는 방법",
+      "summary": "피드의 순환 노출 범위와 실패를 분리해 보관 목록을 정리합니다.",
+      "headers": [
+        "항목",
+        "이전",
+        "현재",
+        "피드 상태",
+        "판정"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "seen",
+          "not seen",
+          "ok",
+          "outside current feed"
+        ],
+        [
+          "DEMO-F2",
+          "seen",
+          "",
+          "failed",
+          "unknown"
+        ],
+        [
+          "DEMO-F3",
+          "seen",
+          "seen",
+          "ok",
+          "observed"
+        ]
+      ],
+      "steps": [
+        "고정 피드의 권한 있는 두 시점 스냅샷에 checkedAt, uid, source를 남깁니다. 전체 재저장 시 changesOnly=false의 비용을 확인합니다.",
+        "OUTPUT의 피드 성공 여부를 먼저 확인합니다. 성공했지만 현재 스냅샷에 없는 기존 링크는 미노출로, 실패 피드는 미확인으로 표시합니다.",
+        "DEMO-F1은 보관 목록을 유지하고 실제 삭제가 중요한 경우 해당 원문 상태를 허용 범위에서 따로 확인합니다."
+      ],
+      "caution": "피드의 최근 항목 창 및 3,000개 이력 제한 때문에 누락은 삭제 증거가 아닙니다. 재시도를 겹치지 않게 합니다."
+    },
+    "en": {
+      "topic": "Feed operations",
+      "title": "Do not treat an RSS item disappearing from a feed as deletion",
+      "summary": "Keep rolling feed visibility and source failure separate from the archive decision.",
+      "headers": [
+        "Entry",
+        "Previous",
+        "Current",
+        "Feed status",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "seen",
+          "not seen",
+          "ok",
+          "outside current feed"
+        ],
+        [
+          "DEMO-F2",
+          "seen",
+          "",
+          "failed",
+          "unknown"
+        ],
+        [
+          "DEMO-F3",
+          "seen",
+          "seen",
+          "ok",
+          "observed"
+        ]
+      ],
+      "steps": [
+        "Retain checkedAt, uid and source in two authorized snapshots; check charges when changesOnly=false re-saves unchanged entries.",
+        "Inspect OUTPUT feed success first. Mark an absent item in a successful snapshot as not seen; a failing feed is unknown.",
+        "Retain fictional DEMO-F1 in the archive; verify original availability separately under authorized access if deletion matters."
+      ],
+      "caution": "Rolling feeds and 3,000-item history can omit old entries. Absence is not deletion; avoid overlapping runs."
+    },
+    "zh": {
+      "topic": "订阅运营",
+      "title": "不要把 RSS 条目从列表消失当作删除",
+      "summary": "区分滚动订阅窗口、来源失败和归档决策。",
+      "headers": [
+        "条目",
+        "此前",
+        "当前",
+        "源状态",
+        "判定"
+      ],
+      "rows": [
+        [
+          "DEMO-F1",
+          "seen",
+          "not seen",
+          "ok",
+          "outside current feed"
+        ],
+        [
+          "DEMO-F2",
+          "seen",
+          "",
+          "failed",
+          "unknown"
+        ],
+        [
+          "DEMO-F3",
+          "seen",
+          "seen",
+          "ok",
+          "observed"
+        ]
+      ],
+      "steps": [
+        "对两个获准快照保留 checkedAt、uid、source；changesOnly=false 重存未变条目前先核实费用。",
+        "先检查 OUTPUT 的源成功状态；成功快照未见旧条目标为未见，源失败标为未知。",
+        "虚构 DEMO-F1 仍保留在归档；若删除重要，在授权范围单独核验原文。"
+      ],
+      "caution": "滚动窗口与 3,000 条历史限制可能遗漏旧条目，不代表删除；避免重叠运行。"
+    }
+  },
+  {
+    "slug": "product-hunt-show-hn-crosspost-product-roster",
+    "actor": "product-hunt-show-hn-monitor",
+    "source": "https://apify.com/magenta_courser/product-hunt-show-hn-monitor",
+    "ko": {
+      "topic": "신제품 조사",
+      "title": "Product Hunt와 Show HN의 교차 게시를 제품별 검토표로 묶기",
+      "summary": "플랫폼 출시 글 두 건을 독립 제품 두 개로 세지 않고 후보 제품 목록을 관리합니다.",
+      "headers": [
+        "글 ID",
+        "플랫폼",
+        "확인 제품 키",
+        "판정"
+      ],
+      "rows": [
+        [
+          "DEMO-PH1",
+          "PH",
+          "DEMO-A",
+          "same product"
+        ],
+        [
+          "DEMO-HN1",
+          "HN",
+          "DEMO-A",
+          "same product"
+        ],
+        [
+          "DEMO-HN2",
+          "HN",
+          "DEMO-B",
+          "review separately"
+        ]
+      ],
+      "steps": [
+        "권한 있는 두 공개 피드 결과에서 uid, source, title, link, checkedAt을 보존하고 OUTPUT.details로 두 피드 상태를 확인합니다.",
+        "PH는 보통 게시물 링크, HN은 프로젝트 링크일 수 있으므로 원문에서 확인 가능한 제품 URL·명칭을 대조해 제품 키를 부여합니다.",
+        "가상 DEMO-A의 두 게시물은 링크를 별도로 유지하고 제품 기준으로 한 번만 검토합니다. DEMO-B는 별도 후보로 남깁니다."
+      ],
+      "caution": "플랫폼별 별도 행은 과금될 수 있습니다. 이 액터는 투표·댓글·메이커 연락처를 제공하지 않으며 목록은 모든 출시를 보장하지 않습니다."
+    },
+    "en": {
+      "topic": "Launch research",
+      "title": "Group Product Hunt and Show HN cross-posts into a product review roster",
+      "summary": "Preserve both listings without counting them as two independent products.",
+      "headers": [
+        "Entry ID",
+        "Platform",
+        "Verified product key",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "DEMO-PH1",
+          "PH",
+          "DEMO-A",
+          "same product"
+        ],
+        [
+          "DEMO-HN1",
+          "HN",
+          "DEMO-A",
+          "same product"
+        ],
+        [
+          "DEMO-HN2",
+          "HN",
+          "DEMO-B",
+          "review separately"
+        ]
+      ],
+      "steps": [
+        "Retain uid, source, title, link and checkedAt in authorized public feed exports; verify both feed statuses in OUTPUT.details.",
+        "PH usually links to a listing and HN may link to the project. Reconcile documented product URL and name to a product key.",
+        "Keep the two fictional DEMO-A source links but review the product once; leave DEMO-B separate."
+      ],
+      "caution": "Separate saved listings may be charged individually. No votes, comments or maker contacts; rolling feeds do not cover every launch."
+    },
+    "zh": {
+      "topic": "新品研究",
+      "title": "将 Product Hunt 与 Show HN 跨平台帖子归入产品审核清单",
+      "summary": "保留两个帖子而不将同一产品统计为两个独立项目。",
+      "headers": [
+        "条目 ID",
+        "平台",
+        "已核实产品键",
+        "判定"
+      ],
+      "rows": [
+        [
+          "DEMO-PH1",
+          "PH",
+          "DEMO-A",
+          "same product"
+        ],
+        [
+          "DEMO-HN1",
+          "HN",
+          "DEMO-A",
+          "same product"
+        ],
+        [
+          "DEMO-HN2",
+          "HN",
+          "DEMO-B",
+          "review separately"
+        ]
+      ],
+      "steps": [
+        "对获准公开源保留 uid、source、title、link、checkedAt，并用 OUTPUT.details 核查两源状态。",
+        "PH 通常是平台条目链接，HN 可能为项目链接；核实项目地址与名称后赋产品键。",
+        "虚构 DEMO-A 的两个链接均保留，产品只审核一次；DEMO-B 单列。"
+      ],
+      "caution": "平台独立保存行可能分别计费；无票数、评论或作者联系方式，滚动源不保证完整上市清单。"
+    }
+  },
+  {
+    "slug": "naver-ai-briefing-demand-weighted-editorial-queue",
+    "actor": "naver-ai-briefing-scraper",
+    "source": "https://apify.com/magenta_courser/naver-ai-briefing-scraper",
+    "ko": {
+      "topic": "편집 우선순위",
+      "title": "네이버 AI 브리핑 인용 감소와 데이터랩 관심도를 함께 검토하는 법",
+      "summary": "같은 기간의 비교 가능한 인용과 상대 검색 관심도만 함께 보며 다음 편집 작업을 고릅니다.",
+      "headers": [
+        "주제",
+        "지난주 인용/브리핑",
+        "이번주 인용/브리핑",
+        "상대 관심도",
+        "조치"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "4/5",
+          "1/5",
+          "40→64",
+          "review next"
+        ],
+        [
+          "DEMO-B",
+          "3/5",
+          "0/1",
+          "32→58",
+          "4 failures"
+        ],
+        [
+          "DEMO-C",
+          "3/5",
+          "",
+          "44→42",
+          "no briefing"
+        ],
+        [
+          "DEMO-D",
+          "2/5",
+          "2/5",
+          "incompatible",
+          "hold trend"
+        ]
+      ],
+      "steps": [
+        "같은 queries·targetDomains의 권한 있는 관측에서 hasBriefing과 isTargetCited, RUN_SUMMARY를 확인합니다. 실패와 정상 브리핑 없음은 따로 셉니다.",
+        "필요하면 별도 Naver DataLab Trends Actor의 동일 관측 창·키워드 그룹·기기·기간 조건에서 완료된 두 주를 비교합니다. 별도 실행 요금을 확인하고 서로 다른 정규화 값은 연결하지 않습니다.",
+        "DEMO-A처럼 유효 인용 비율이 4/5에서 1/5로 줄고 같은 비교 창의 관심도가 상승한 경우 우선 검토합니다. B의 실패, C의 정상 브리핑 없음, D의 비교 불가 지표는 인용 손실 근거로 쓰지 않습니다."
+      ],
+      "caution": "가상 값입니다. 상대 관심도는 검색 건수·AI 질문 수·매출이 아니며 인용 관측도 유입의 증거가 아닙니다. 출처 및 이용 권한 확인이 필요합니다."
+    },
+    "en": {
+      "topic": "Editorial priority",
+      "title": "Triage Naver AI Briefing citation changes alongside comparable search interest",
+      "summary": "Use comparable citation observations and relative demand to select the next editorial review.",
+      "headers": [
+        "Topic",
+        "Prior cited/briefings",
+        "Current cited/briefings",
+        "Relative interest",
+        "Action"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "4/5",
+          "1/5",
+          "40→64",
+          "review next"
+        ],
+        [
+          "DEMO-B",
+          "3/5",
+          "0/1",
+          "32→58",
+          "4 failures"
+        ],
+        [
+          "DEMO-C",
+          "3/5",
+          "",
+          "44→42",
+          "no briefing"
+        ],
+        [
+          "DEMO-D",
+          "2/5",
+          "2/5",
+          "incompatible",
+          "hold trend"
+        ]
+      ],
+      "steps": [
+        "For authorized observations with identical queries and targetDomains, consult hasBriefing, isTargetCited and RUN_SUMMARY; separate failures and valid absence.",
+        "If useful, use the separate Naver DataLab Trends Actor for two completed weeks in one fixed comparison window, groups and device; check its separate charge and never splice differently normalized extracts.",
+        "Fictional DEMO-A falls from 4/5 to 1/5 with rising comparable interest: review first. B failures, C valid no briefing and D incomparable index are not citation-loss evidence."
+      ],
+      "caution": "Fictional values. Relative interest is not absolute searches, prompts or sales; citations do not prove traffic. Verify source and reuse rights."
+    },
+    "zh": {
+      "topic": "编辑优先级",
+      "title": "结合可比搜索兴趣审核 Naver AI Briefing 引用变化",
+      "summary": "仅使用可比引用观测和相对兴趣选择下一项编辑审核。",
+      "headers": [
+        "主题",
+        "上周引用/简报",
+        "本周引用/简报",
+        "相对兴趣",
+        "行动"
+      ],
+      "rows": [
+        [
+          "DEMO-A",
+          "4/5",
+          "1/5",
+          "40→64",
+          "review next"
+        ],
+        [
+          "DEMO-B",
+          "3/5",
+          "0/1",
+          "32→58",
+          "4 failures"
+        ],
+        [
+          "DEMO-C",
+          "3/5",
+          "",
+          "44→42",
+          "no briefing"
+        ],
+        [
+          "DEMO-D",
+          "2/5",
+          "2/5",
+          "incompatible",
+          "hold trend"
+        ]
+      ],
+      "steps": [
+        "对相同 queries 与 targetDomains 的获准观测检查 hasBriefing、isTargetCited、RUN_SUMMARY，并区分失败与正常无简报。",
+        "如需比较，单独使用 Naver DataLab Trends Actor 在同一个固定窗口、主题组及设备中比较两个完整周；核实单独费用，不拼接不同归一化提取值。",
+        "虚构 DEMO-A 的有效引用从 4/5 降为 1/5且可比兴趣上升，优先检查；B 失败、C 正常无简报、D 指数不可比，均不作为引用丢失证据。"
+      ],
+      "caution": "虚构值；相对兴趣不是绝对搜索量、AI 提问次数或销售，引用不证明流量。核实来源和使用权限。"
+    }
+  }
+]

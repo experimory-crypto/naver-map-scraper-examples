@@ -1,0 +1,4 @@
+﻿商品,目标色号,韩国证据,Ulta 证据,判定
+DEMO-X,21C,exact,product only,exclude shade
+DEMO-X,23N,exact,product only,exclude shade
+DEMO-Y,all,product only,product only,product comparison

@@ -1,0 +1,4 @@
+﻿항목,이전,현재,피드 상태,판정
+DEMO-F1,seen,not seen,ok,outside current feed
+DEMO-F2,seen,,failed,unknown
+DEMO-F3,seen,seen,ok,observed

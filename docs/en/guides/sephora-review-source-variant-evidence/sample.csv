@@ -1,0 +1,4 @@
+﻿Requested product,Source product,Variant label,Decision
+DEMO-P1,DEMO-S1,Rose,exact
+DEMO-P1,DEMO-P1,parent,product only
+DEMO-P1,,,unknown

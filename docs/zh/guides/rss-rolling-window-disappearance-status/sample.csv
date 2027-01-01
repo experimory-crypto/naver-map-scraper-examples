@@ -1,0 +1,4 @@
+﻿条目,此前,当前,源状态,判定
+DEMO-F1,seen,not seen,ok,outside current feed
+DEMO-F2,seen,,failed,unknown
+DEMO-F3,seen,seen,ok,observed

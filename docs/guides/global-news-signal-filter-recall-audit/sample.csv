@@ -1,0 +1,4 @@
+﻿제목,자동 태그,사람 판정,결과
+DEMO-1,distribution,yes,included
+DEMO-2,other,yes,missed
+DEMO-3,launch,no,false lead

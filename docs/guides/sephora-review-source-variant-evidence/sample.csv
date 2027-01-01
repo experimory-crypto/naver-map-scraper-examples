@@ -1,0 +1,4 @@
+﻿요청 상품,원본 상품,표시 옵션,판정
+DEMO-P1,DEMO-S1,Rose,exact
+DEMO-P1,DEMO-P1,parent,product only
+DEMO-P1,,,unknown
