@@ -1,0 +1,4 @@
+﻿获准SKU,发现状态,保存评论,处理
+P-A,matched,10,review
+P-B,not included,,verify ID
+P-C,failure,,recheck

@@ -1,0 +1,4 @@
+﻿SKU,registeredAt,shelfLife wording,Physical expiry,Action
+P1,2025-08-01,36 months after manufacture,,check lot
+P2,2025-09-01,12 months after opening,2027-06-01,check label
+P3,,,,review hold

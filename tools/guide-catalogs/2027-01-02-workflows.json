@@ -1,0 +1,1234 @@
+[
+  {
+    "slug": "naver-blog-rank-enrolled-pair-export",
+    "actor": "naver-blog-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-blog-rank-tracker",
+    "ko": {
+      "topic": "검색 보고서",
+      "title": "네이버 블로그 대행사 순위표에서 등록한 키워드·게시글 쌍만 내보내기",
+      "summary": "100개 글과 100개 키워드의 1만 조합이 아니라 약정한 쌍만 보고합니다.",
+      "headers": [
+        "고객",
+        "키워드",
+        "글 키",
+        "관측 상태",
+        "순위"
+      ],
+      "rows": [
+        [
+          "A",
+          "Q1",
+          "P1",
+          "complete",
+          "4"
+        ],
+        [
+          "A",
+          "Q2",
+          "P2",
+          "partial",
+          ""
+        ],
+        [
+          "B",
+          "Q1",
+          "P1",
+          "missing",
+          ""
+        ]
+      ],
+      "steps": [
+        "고객·정확한 URL·키워드·목표 순위와 검색 표면을 한 명단에 등록합니다.",
+        "myBlogs와 keywords는 별도 배열입니다. targetOnly 정확한 URL, includeTopList false로 설정하고 고객별 동일 키워드의 대상만 함께 넣습니다. 전용 historyStoreName을 분리합니다.",
+        "RUN_SUMMARY와 실제 깊이를 확인하고 고객·키워드·대상 모두를 맞춰 내보냅니다. 미완료·누락·충돌은 재확인으로 분리합니다."
+      ],
+      "caution": "가상 행입니다. 별도 저장소는 공유 권한을 대신하지 않습니다. 자동 검색·보관 권한을 확인하고 접근 제한 시 중단하세요."
+    },
+    "en": {
+      "topic": "Search reporting",
+      "title": "Export only enrolled Naver blog post–keyword pairs",
+      "summary": "Report the approved pairs instead of 10,000 combinations from 100 URLs and 100 keywords.",
+      "headers": [
+        "Client",
+        "Keyword",
+        "Post key",
+        "Observation",
+        "Rank"
+      ],
+      "rows": [
+        [
+          "A",
+          "Q1",
+          "P1",
+          "complete",
+          "4"
+        ],
+        [
+          "A",
+          "Q2",
+          "P2",
+          "partial",
+          ""
+        ],
+        [
+          "B",
+          "Q1",
+          "P1",
+          "missing",
+          ""
+        ]
+      ],
+      "steps": [
+        "Make a roster of client, exact URL, keyword, target rank and search surface.",
+        "myBlogs and keywords are separate arrays. Use exact targetOnly URLs, includeTopList false, grouping only targets of the same client and keyword. Isolate history stores.",
+        "Check RUN_SUMMARY and scanned depth, then join all three roster keys. Route partial, missing and conflicting rows to recheck."
+      ],
+      "caution": "Fictional rows. Separate stores do not grant data sharing permission. Verify search and retention rights and stop at access restrictions."
+    },
+    "zh": {
+      "topic": "搜索报告",
+      "title": "只导出 Naver 博文排名中已登记的关键词组合",
+      "summary": "报告已批准组合，而不是100个网址和100个词的一万个组合。",
+      "headers": [
+        "客户",
+        "关键词",
+        "博文键",
+        "观测状态",
+        "名次"
+      ],
+      "rows": [
+        [
+          "A",
+          "Q1",
+          "P1",
+          "complete",
+          "4"
+        ],
+        [
+          "A",
+          "Q2",
+          "P2",
+          "partial",
+          ""
+        ],
+        [
+          "B",
+          "Q1",
+          "P1",
+          "missing",
+          ""
+        ]
+      ],
+      "steps": [
+        "名册记录客户、确切网址、关键词、目标名次及搜索页面。",
+        "myBlogs 和 keywords 是独立数组。用精确 targetOnly 网址并关闭 includeTopList，仅合并同客户同词目标，分离历史存储。",
+        "检查 RUN_SUMMARY 及实际深度，再匹配全部三个名册键；部分、缺失或冲突先复核。"
+      ],
+      "caution": "虚构行。独立存储不等于共享授权；确认查询和留存权限，遇限制停止。"
+    }
+  },
+  {
+    "slug": "naver-blog-rank-weekly-revision-cutoff",
+    "actor": "naver-blog-rank-tracker",
+    "source": "https://apify.com/magenta_courser/naver-blog-rank-tracker",
+    "ko": {
+      "topic": "검색 보고서",
+      "title": "네이버 블로그 주간 순위표의 같은 주 재실행을 정정본으로 관리하기",
+      "summary": "요일이 다른 성공 관측과 실패 관측을 분리해 고객 보고서 수정 이력을 관리합니다.",
+      "headers": [
+        "주",
+        "요일",
+        "관측 상태",
+        "순위"
+      ],
+      "rows": [
+        [
+          "W1",
+          "Mon",
+          "complete",
+          "8"
+        ],
+        [
+          "W1",
+          "Thu",
+          "complete",
+          "5"
+        ],
+        [
+          "W1",
+          "Fri",
+          "failed",
+          ""
+        ],
+        [
+          "W2",
+          "",
+          "no observation",
+          ""
+        ]
+      ],
+      "steps": [
+        "weeklyReport와 compareWithLastRun, targetOnly 정밀 URL과 전용 historyStoreName을 유지합니다. 월~일 한국시간 주차를 사용합니다.",
+        "같은 주의 최신 성공 관측을 기록합니다. 금요일 실패는 목요일 성공을 지우지 않습니다. 이미 납품한 표는 수정판 번호와 관측 시각을 붙입니다.",
+        "CSV·XLSX의 weekChange는 인접 주 비교입니다. 다음 주 관측이 없으면 공란으로 남기고 run 간 rankChange와 섞지 않습니다."
+      ],
+      "caution": "입력 범위 변경은 새 이력 시리즈가 될 수 있습니다. 검색·보관 권한을 확인하고 과거 파일의 자동 삭제를 가정하지 마세요."
+    },
+    "en": {
+      "topic": "Search reporting",
+      "title": "Manage same-week Naver blog rank reruns as report revisions",
+      "summary": "Preserve revision history when one week contains both successful and failed observations.",
+      "headers": [
+        "Week",
+        "Day",
+        "Observation",
+        "Rank"
+      ],
+      "rows": [
+        [
+          "W1",
+          "Mon",
+          "complete",
+          "8"
+        ],
+        [
+          "W1",
+          "Thu",
+          "complete",
+          "5"
+        ],
+        [
+          "W1",
+          "Fri",
+          "failed",
+          ""
+        ],
+        [
+          "W2",
+          "",
+          "no observation",
+          ""
+        ]
+      ],
+      "steps": [
+        "Keep weeklyReport, compareWithLastRun, exact targetOnly URLs and dedicated historyStoreName stable; use Korean Monday–Sunday weeks.",
+        "Use the latest success in the same week. Friday failure does not erase Thursday success. Version any already-delivered report with the observation timestamp.",
+        "CSV/XLSX weekChange compares adjacent weeks. Leave a missing next week blank rather than substituting run-to-run rankChange."
+      ],
+      "caution": "A changed scope may create another history series. Verify search and retention rights; earlier files are not automatically removed."
+    },
+    "zh": {
+      "topic": "搜索报告",
+      "title": "将同一周的 Naver 博客排名重跑作为报告修订",
+      "summary": "正确区分同一周的成功观测和失败重跑，保存修改历史。",
+      "headers": [
+        "周",
+        "星期",
+        "观测状态",
+        "名次"
+      ],
+      "rows": [
+        [
+          "W1",
+          "Mon",
+          "complete",
+          "8"
+        ],
+        [
+          "W1",
+          "Thu",
+          "complete",
+          "5"
+        ],
+        [
+          "W1",
+          "Fri",
+          "failed",
+          ""
+        ],
+        [
+          "W2",
+          "",
+          "no observation",
+          ""
+        ]
+      ],
+      "steps": [
+        "保持 weeklyReport、compareWithLastRun、精准 targetOnly 网址和独立 historyStoreName，按韩国周一至周日计周。",
+        "使用同周最新成功观测，周五失败不能删除周四成功。已交报告标注版本和观测时间。",
+        "CSV/XLSX 的 weekChange 比较相邻周，缺下一周就留空而不是用单次 rankChange。"
+      ],
+      "caution": "改变范围可能形成新序列。确认搜索留存权，历史文件不会自动清除。"
+    }
+  },
+  {
+    "slug": "naver-integrated-search-keyword-priority-budget",
+    "actor": "naver-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-search-scraper",
+    "ko": {
+      "topic": "검색 예산",
+      "title": "네이버 통합검색 예산이 부족할 때 핵심 키워드 관측부터 확보하기",
+      "summary": "선택적 제안어 행으로 인해 핵심 검색 보고서가 누락되지 않게 작업을 나눕니다.",
+      "headers": [
+        "묶음",
+        "키워드 수",
+        "제안어",
+        "SUMMARY 상태"
+      ],
+      "rows": [
+        [
+          "A",
+          "10",
+          "off",
+          "complete"
+        ],
+        [
+          "B",
+          "5",
+          "on",
+          "budgetLimited"
+        ],
+        [
+          "C",
+          "5",
+          "off",
+          "notStartedChargeLimit"
+        ]
+      ],
+      "steps": [
+        "핵심 보고서 검색어 A와 탐색용 B·예비 C를 별도 작업으로 준비하고 queries, maxPages와 관측 시각을 기록합니다.",
+        "핵심 작업에서 includeRelatedSearches와 includeAutocomplete를 끕니다. 필요한 광고 범위를 고정하고 콘솔의 승인된 최대 비용과 가격을 확인합니다.",
+        "RUN_SUMMARY에서 budgetLimited와 notStartedChargeLimit를 분리합니다. 미시작 키워드를 노출 없음으로 기록하지 않습니다."
+      ],
+      "caution": "가상 값입니다. 분리 실행은 시작 비용이 추가될 수 있습니다. 순서나 금액을 보장하지 않으며 권한 있는 범위만 수집하세요."
+    },
+    "en": {
+      "topic": "Search budgets",
+      "title": "Secure priority Naver integrated-search observations before optional exploration",
+      "summary": "Separate report-critical observations from optional suggestions to protect the stored-row budget.",
+      "headers": [
+        "Batch",
+        "Keyword count",
+        "Suggestions",
+        "SUMMARY status"
+      ],
+      "rows": [
+        [
+          "A",
+          "10",
+          "off",
+          "complete"
+        ],
+        [
+          "B",
+          "5",
+          "on",
+          "budgetLimited"
+        ],
+        [
+          "C",
+          "5",
+          "off",
+          "notStartedChargeLimit"
+        ]
+      ],
+      "steps": [
+        "Prepare critical, exploratory and spare tasks separately. Record queries, maxPages and observation time.",
+        "Disable includeRelatedSearches and includeAutocomplete in the critical task, retain required ad scope, and check the approved maximum cost and price in Console.",
+        "Use RUN_SUMMARY to separate budgetLimited from notStartedChargeLimit. An unstarted keyword is not a missing result."
+      ],
+      "caution": "Fictional. Separate runs may add start charges. No promised order or bill; use only authorized collection."
+    },
+    "zh": {
+      "topic": "搜索预算",
+      "title": "Naver 综合搜索预算有限时先保证核心查询",
+      "summary": "分开核心报告和可选建议词，避免建议行耗尽保存预算。",
+      "headers": [
+        "批次",
+        "关键词数",
+        "建议词",
+        "SUMMARY 状态"
+      ],
+      "rows": [
+        [
+          "A",
+          "10",
+          "off",
+          "complete"
+        ],
+        [
+          "B",
+          "5",
+          "on",
+          "budgetLimited"
+        ],
+        [
+          "C",
+          "5",
+          "off",
+          "notStartedChargeLimit"
+        ]
+      ],
+      "steps": [
+        "核心、探索、备用查询独立分组，记录 queries、maxPages 及观测时间。",
+        "核心任务关闭 includeRelatedSearches、includeAutocomplete，固定所需广告范围并核对获准的控制台费用上限。",
+        "在 RUN_SUMMARY 中区分 budgetLimited 和 notStartedChargeLimit，未启动不等于没有结果。"
+      ],
+      "caution": "虚构值。分开运行可能增加启动费，不保证顺序或费用，只做获准采集。"
+    }
+  },
+  {
+    "slug": "naver-search-cross-section-destination-handoff",
+    "actor": "naver-search-scraper",
+    "source": "https://apify.com/magenta_courser/naver-search-scraper",
+    "ko": {
+      "topic": "검색 보고서",
+      "title": "네이버 통합검색 여러 섹션의 같은 랜딩페이지를 수정 티켓 하나로 연결하기",
+      "summary": "배치 위치는 보존하되 웹팀 작업의 중복을 피합니다.",
+      "headers": [
+        "관측",
+        "섹션",
+        "URL 키",
+        "티켓"
+      ],
+      "rows": [
+        [
+          "OBS1",
+          "web",
+          "PAGE-A",
+          "T1"
+        ],
+        [
+          "OBS1",
+          "news",
+          "PAGE-A",
+          "T1"
+        ],
+        [
+          "OBS1",
+          "web",
+          "PAGE-B",
+          "T2"
+        ],
+        [
+          "OBS1",
+          "section",
+          "",
+          ""
+        ]
+      ],
+      "steps": [
+        "같은 query와 관측의 rowType=result, sectionType, rank, URL, isAd를 저장합니다. 광고 행은 별도 관리합니다.",
+        "정확히 동일한 URL에 동일한 수정이 필요하면 하나의 티켓을 연결합니다. 리디렉션이나 다른 경로는 검증 전 합치지 않습니다.",
+        "예시에서 결과 위치 3개, 링크 수정 티켓 2개를 따로 셉니다. 개별 결과가 없는 section 행은 티켓으로 세지 않습니다."
+      ],
+      "caution": "가상 편집 표입니다. 실제 노출·클릭·고유 방문자 수가 아닙니다. 원문 사용 권한을 확인하세요."
+    },
+    "en": {
+      "topic": "Search reporting",
+      "title": "Map the same Naver search destination across sections to one edit ticket",
+      "summary": "Preserve placement records while avoiding duplicate website edits.",
+      "headers": [
+        "Observation",
+        "Section",
+        "URL key",
+        "Ticket"
+      ],
+      "rows": [
+        [
+          "OBS1",
+          "web",
+          "PAGE-A",
+          "T1"
+        ],
+        [
+          "OBS1",
+          "news",
+          "PAGE-A",
+          "T1"
+        ],
+        [
+          "OBS1",
+          "web",
+          "PAGE-B",
+          "T2"
+        ],
+        [
+          "OBS1",
+          "section",
+          "",
+          ""
+        ]
+      ],
+      "steps": [
+        "Keep query, observation, rowType=result, sectionType, rank, URL and isAd. Keep ads separate.",
+        "Assign one ticket where an identical verified URL needs the same change; do not merge redirects or different paths before verification.",
+        "The example has three result placements but two edit tickets. Non-itemized section rows are not tickets."
+      ],
+      "caution": "Fictional editorial report, not impressions, clicks or unique visitors. Verify source rights."
+    },
+    "zh": {
+      "topic": "搜索报告",
+      "title": "将 Naver 搜索不同板块中的同一目标页归到一个修改工单",
+      "summary": "保留各曝光位置记录，但不重复分配网页修改任务。",
+      "headers": [
+        "观测",
+        "板块",
+        "网址键",
+        "工单"
+      ],
+      "rows": [
+        [
+          "OBS1",
+          "web",
+          "PAGE-A",
+          "T1"
+        ],
+        [
+          "OBS1",
+          "news",
+          "PAGE-A",
+          "T1"
+        ],
+        [
+          "OBS1",
+          "web",
+          "PAGE-B",
+          "T2"
+        ],
+        [
+          "OBS1",
+          "section",
+          "",
+          ""
+        ]
+      ],
+      "steps": [
+        "保留 query、观测、rowType=result、sectionType、rank、URL、isAd；广告另列。",
+        "确切相同网址需要同一修改时共用工单键；重定向或不同路径先核验。",
+        "示例三个结果位置、两个修改工单。非逐项展示的 section 行不是工单。"
+      ],
+      "caution": "虚构编辑表，不是曝光、点击或独立访客。确认来源使用权限。"
+    }
+  },
+  {
+    "slug": "daiso-review-survey-versus-text-sample",
+    "actor": "daiso-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/daiso-ranking-scraper",
+    "ko": {
+      "topic": "리뷰 분석",
+      "title": "다이소 상품 설문 응답 수와 실제 리뷰 본문 표본을 분리하기",
+      "summary": "한 상품 개선 질문에 두 종류의 리뷰 근거를 혼용하지 않습니다.",
+      "headers": [
+        "근거",
+        "항목",
+        "건수",
+        "분모"
+      ],
+      "rows": [
+        [
+          "survey",
+          "thickness",
+          "60",
+          ""
+        ],
+        [
+          "text sample",
+          "thickness",
+          "4",
+          "20"
+        ],
+        [
+          "other SKU",
+          "thickness",
+          "3",
+          "15"
+        ]
+      ],
+      "steps": [
+        "제품 목록의 includeReviewSummary는 설문 집계이며 본문이 아닙니다. 제품 ID와 판매 단위를 확인합니다.",
+        "문서의 mode=reviews와 productIds로 별도 리뷰 모드를 확인합니다. 현재 성공을 가정하지 말고 허가된 rating, text, optionText, 날짜 표본만 사용합니다.",
+        "동일 제품 본문 20행 중 두께 언급 4행은 표본 20%로 표기합니다. 설문 응답 분모가 없으면 설문 비율을 계산하지 않습니다."
+      ],
+      "caution": "가상 수치입니다. 모집단 불만률이 아니며 리뷰 모드의 현재 성공은 미검증입니다. 권한 없는 수집은 진행하지 않습니다."
+    },
+    "en": {
+      "topic": "Review research",
+      "title": "Separate Daiso product survey totals from text-review samples",
+      "summary": "Use different evidence types to answer one product improvement question.",
+      "headers": [
+        "Evidence",
+        "Attribute",
+        "Count",
+        "Denominator"
+      ],
+      "rows": [
+        [
+          "survey",
+          "thickness",
+          "60",
+          ""
+        ],
+        [
+          "text sample",
+          "thickness",
+          "4",
+          "20"
+        ],
+        [
+          "other SKU",
+          "thickness",
+          "3",
+          "15"
+        ]
+      ],
+      "steps": [
+        "includeReviewSummary in product modes is survey aggregates, not review bodies. Verify product identity and selling unit.",
+        "Check the separate documented mode=reviews using productIds. Do not presume live success; use only authorized rating, text, option and date samples.",
+        "Four thickness mentions among 20 text reviews is 20% of that sample. A survey share requires a known survey denominator."
+      ],
+      "caution": "Fictional counts; not the population complaint rate. Current review-mode success is unverified. Do not collect without permission."
+    },
+    "zh": {
+      "topic": "评论研究",
+      "title": "区分大创商品调查汇总与评论正文样本",
+      "summary": "使用两类不同证据回答一个产品改进问题，不混淆分母。",
+      "headers": [
+        "证据",
+        "属性",
+        "数量",
+        "分母"
+      ],
+      "rows": [
+        [
+          "survey",
+          "thickness",
+          "60",
+          ""
+        ],
+        [
+          "text sample",
+          "thickness",
+          "4",
+          "20"
+        ],
+        [
+          "other SKU",
+          "thickness",
+          "3",
+          "15"
+        ]
+      ],
+      "steps": [
+        "商品模式 includeReviewSummary 是调查汇总，不是正文。确认商品ID与销售单位。",
+        "查看独立 mode=reviews 与 productIds 文档。不能预设实时成功，只用获准的评分、正文、选项、日期样本。",
+        "20条正文中4条提厚度只等于样本20%；调查分母未知就不计算比例。"
+      ],
+      "caution": "虚构数量，不是所有买家的投诉率。未验证当前评论模式成功；无授权不采集。"
+    }
+  },
+  {
+    "slug": "daiso-case-sku-review-attribution",
+    "actor": "daiso-ranking-scraper",
+    "source": "https://apify.com/magenta_courser/daiso-ranking-scraper",
+    "ko": {
+      "topic": "상품 리서치",
+      "title": "다이소 박스 판매 상품 리뷰를 낱개 개선 근거로 사용하기 전 확인하기",
+      "summary": "판매 단위와 정확한 상품을 확인해 박스 손상을 낱개 결함으로 잘못 집계하지 않습니다.",
+      "headers": [
+        "리뷰 대상",
+        "판매 단위",
+        "가상 불만",
+        "담당"
+      ],
+      "rows": [
+        [
+          "P101",
+          "single",
+          "handle finish",
+          "product"
+        ],
+        [
+          "B101",
+          "case",
+          "crushed case",
+          "packaging"
+        ],
+        [
+          "P102",
+          "unknown",
+          "missing item",
+          "recheck"
+        ]
+      ],
+      "steps": [
+        "isBoxProduct와 박스 상품 제외 설정의 문서 정의를 확인합니다. 이름이 비슷해도 판매 단위와 상품 ID가 다를 수 있습니다.",
+        "허가된 리뷰 모드에 정확한 productIds를 사용하고 옵션 또는 상품 근거를 확인합니다. 판매 단위 미확인 행은 보류합니다.",
+        "낱개 마감과 묶음 외부 포장을 다른 점검표로 넘깁니다. 하나의 판매 단위에서 관측된 불만을 다른 단위에 자동 적용하지 않습니다."
+      ],
+      "caution": "상품 ID와 사례는 가상입니다. 실제 리뷰 모드 안정성 및 데이터 이용권한 확인이 필요합니다."
+    },
+    "en": {
+      "topic": "Product research",
+      "title": "Check Daiso case-SKU review attribution before reporting single-item defects",
+      "summary": "Avoid categorizing case-pack damage as a single-unit defect.",
+      "headers": [
+        "Review target",
+        "Selling unit",
+        "Example issue",
+        "Owner"
+      ],
+      "rows": [
+        [
+          "P101",
+          "single",
+          "handle finish",
+          "product"
+        ],
+        [
+          "B101",
+          "case",
+          "crushed case",
+          "packaging"
+        ],
+        [
+          "P102",
+          "unknown",
+          "missing item",
+          "recheck"
+        ]
+      ],
+      "steps": [
+        "Check documented isBoxProduct and the case-exclusion setting. Similar names can have different product IDs and selling units.",
+        "In authorized review mode use exact productIds and verify option or product evidence. Hold rows with unknown selling units.",
+        "Route unit finish and case exterior damage to different owners. Do not transfer complaint counts between selling units."
+      ],
+      "caution": "Fictional IDs and examples. Verify live review-mode stability and data-use authorization."
+    },
+    "zh": {
+      "topic": "商品研究",
+      "title": "把大创整箱评论用于单件改进前先核验销售单位",
+      "summary": "避免把外箱损坏计成单件商品缺陷。",
+      "headers": [
+        "评论目标",
+        "销售单位",
+        "示例问题",
+        "负责方"
+      ],
+      "rows": [
+        [
+          "P101",
+          "single",
+          "handle finish",
+          "product"
+        ],
+        [
+          "B101",
+          "case",
+          "crushed case",
+          "packaging"
+        ],
+        [
+          "P102",
+          "unknown",
+          "missing item",
+          "recheck"
+        ]
+      ],
+      "steps": [
+        "查看 isBoxProduct 和整箱排除设置的定义。同名商品的ID与销售单位可能不同。",
+        "获准评论模式用确切 productIds，核对选项或商品证据；单位不明先复核。",
+        "单件做工与整箱外箱损伤分给不同责任方，不把一种销售单位的投诉自动累计到另一单位。"
+      ],
+      "caution": "虚构ID、案例。需验证当前评论模式稳定性和数据使用授权。"
+    }
+  },
+  {
+    "slug": "oliveyoung-review-brand-discovery-roster-gap",
+    "actor": "oliveyoung-reviews-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-reviews-scraper",
+    "ko": {
+      "topic": "리뷰 분석",
+      "title": "올리브영 브랜드 리뷰 탐색에서 누락된 승인 SKU를 따로 관리하기",
+      "summary": "인기 검색 결과를 실제로 승인된 분석 상품 명단과 대조합니다.",
+      "headers": [
+        "승인 SKU",
+        "발견 상태",
+        "리뷰 저장 수",
+        "조치"
+      ],
+      "rows": [
+        [
+          "P-A",
+          "matched",
+          "10",
+          "review"
+        ],
+        [
+          "P-B",
+          "not included",
+          "",
+          "verify ID"
+        ],
+        [
+          "P-C",
+          "failure",
+          "",
+          "recheck"
+        ]
+      ],
+      "steps": [
+        "정확한 상품 ID와 브랜드·몰을 내부 승인 명단에 남깁니다. brands 탐색은 인기 검색 결과 첫 100개에서 라벨 일치를 확인합니다.",
+        "SUMMARY discovery의 matchedIds와 products 상태를 명단에 연결합니다. productsPerBrand 제한과 실패를 구분합니다.",
+        "발견되지 않은 승인 상품을 삭제하지 않고 정확한 products 입력 후보로 둡니다. 데이터 권한과 별도 실행 비용 승인 후에만 진행합니다."
+      ],
+      "caution": "가상 목록입니다. 탐색 표본 미포함이 전체 매장의 미판매·리뷰 0을 증명하지 않습니다."
+    },
+    "en": {
+      "topic": "Review research",
+      "title": "Track approved SKUs missing from Olive Young brand discovery",
+      "summary": "Reconcile the popular-search discovery sample against the agreed product roster.",
+      "headers": [
+        "Approved SKU",
+        "Discovery",
+        "Saved reviews",
+        "Action"
+      ],
+      "rows": [
+        [
+          "P-A",
+          "matched",
+          "10",
+          "review"
+        ],
+        [
+          "P-B",
+          "not included",
+          "",
+          "verify ID"
+        ],
+        [
+          "P-C",
+          "failure",
+          "",
+          "recheck"
+        ]
+      ],
+      "steps": [
+        "Record exact ID, brand and store in the approved roster. brands matches labels among the first 100 popular search results.",
+        "Reconcile SUMMARY discovery matchedIds and products status. Distinguish productsPerBrand limits from failed discovery.",
+        "Keep missing approved products as candidates for exact products input. Check rights and obtain approval for any separate run and cost."
+      ],
+      "caution": "Fictional roster. Absence from discovery does not prove store-wide absence or zero reviews."
+    },
+    "zh": {
+      "topic": "评论研究",
+      "title": "单独管理 Olive Young 品牌发现中遗漏的已批准 SKU",
+      "summary": "把热门搜索发现样本与获准研究的商品名册核对。",
+      "headers": [
+        "获准SKU",
+        "发现状态",
+        "保存评论",
+        "处理"
+      ],
+      "rows": [
+        [
+          "P-A",
+          "matched",
+          "10",
+          "review"
+        ],
+        [
+          "P-B",
+          "not included",
+          "",
+          "verify ID"
+        ],
+        [
+          "P-C",
+          "failure",
+          "",
+          "recheck"
+        ]
+      ],
+      "steps": [
+        "记录确切商品ID、品牌和商城。brands 从前100个热门搜索结果匹配标签。",
+        "对照 SUMMARY discovery 的 matchedIds 与 products 状态；区分 productsPerBrand 限制与发现失败。",
+        "保留未发现的获准商品作为 exact products 输入候选，确认授权且另获运行费用批准后才进行。"
+      ],
+      "caution": "虚构名册。发现样本中缺失不意味着商城无销售或零评论。"
+    }
+  },
+  {
+    "slug": "oliveyoung-product-manufacturer-supplier-origin-roles",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper",
+    "ko": {
+      "topic": "상품 리서치",
+      "title": "올리브영 제조원·공급사·원산지 표기를 검증 요청서에서 분리하기",
+      "summary": "소매 상세 표기를 제조사 인증이나 공급계약으로 과대 해석하지 않습니다.",
+      "headers": [
+        "상품",
+        "제조원 표기",
+        "공급사 표기",
+        "원산지 표기",
+        "검토"
+      ],
+      "rows": [
+        [
+          "P1",
+          "M",
+          "S",
+          "KR",
+          "verify roles"
+        ],
+        [
+          "P2",
+          "M",
+          "",
+          "",
+          "request proof"
+        ],
+        [
+          "P3",
+          "",
+          "S",
+          "KR",
+          "maker unknown"
+        ]
+      ],
+      "steps": [
+        "허가된 products 상세에서 manufacturer, supplierName, countryOfOrigin을 기록합니다. supplierName은 한국몰 필드입니다.",
+        "productInfo의 관련 항목과 원문을 보존합니다. 같은 회사명이 여러 역할로 등장해도 동일 계약을 가정하지 않습니다.",
+        "빈 값이나 변경된 표기는 담당자 확인 목록으로 분리하고 승인된 공급 서류 또는 실물 라벨과 대조합니다."
+      ],
+      "caution": "가상 행입니다. 제조·원산지·규제 준수 또는 유통권 인증이 아닙니다. 최신 공식 서류로 확인하세요."
+    },
+    "en": {
+      "topic": "Product research",
+      "title": "Separate manufacturer, supplier and origin labels in Olive Young verification requests",
+      "summary": "Retail disclosures are evidence to check, not certificates or supply contracts.",
+      "headers": [
+        "Product",
+        "Manufacturer label",
+        "Supplier label",
+        "Origin label",
+        "Review"
+      ],
+      "rows": [
+        [
+          "P1",
+          "M",
+          "S",
+          "KR",
+          "verify roles"
+        ],
+        [
+          "P2",
+          "M",
+          "",
+          "",
+          "request proof"
+        ],
+        [
+          "P3",
+          "",
+          "S",
+          "KR",
+          "maker unknown"
+        ]
+      ],
+      "steps": [
+        "Use authorized products details for manufacturer, supplierName and countryOfOrigin. supplierName is a Korean-store field.",
+        "Preserve relevant productInfo and original wording. One company appearing in several roles does not prove a single contract.",
+        "Route missing or changed wording for verification against approved supplier documents or physical packaging."
+      ],
+      "caution": "Fictional rows, not proof of manufacture, origin, compliance or distribution rights. Verify current official documents."
+    },
+    "zh": {
+      "topic": "商品研究",
+      "title": "在 Olive Young 核验请求中分开制造商、供应商和原产地标签",
+      "summary": "零售披露是待核证据，不等于证书或供应合同。",
+      "headers": [
+        "商品",
+        "制造商标签",
+        "供应商标签",
+        "原产地标签",
+        "审查"
+      ],
+      "rows": [
+        [
+          "P1",
+          "M",
+          "S",
+          "KR",
+          "verify roles"
+        ],
+        [
+          "P2",
+          "M",
+          "",
+          "",
+          "request proof"
+        ],
+        [
+          "P3",
+          "",
+          "S",
+          "KR",
+          "maker unknown"
+        ]
+      ],
+      "steps": [
+        "从获准 products 详情记录 manufacturer、supplierName、countryOfOrigin；supplierName 为韩国商城字段。",
+        "保留相关 productInfo 与原文，同一公司出现在多个角色不代表同一合同。",
+        "空值或变更列入核验清单，与批准供应商文件或实物标签对照。"
+      ],
+      "caution": "虚构行，不证明制造、原产地、合规或分销权；核验最新官方文件。"
+    }
+  },
+  {
+    "slug": "oliveyoung-product-listing-date-lot-expiry-gate",
+    "actor": "oliveyoung-product-scraper",
+    "source": "https://apify.com/magenta_courser/oliveyoung-product-scraper",
+    "ko": {
+      "topic": "재고 운영",
+      "title": "올리브영 상품 등록일을 실제 로트 유통기한으로 계산하지 않는 입고 확인표",
+      "summary": "몰 등록 시각과 상품 보존기간 문구를 분리해 실제 배치 라벨을 확인합니다.",
+      "headers": [
+        "품목",
+        "registeredAt",
+        "shelfLife 문구",
+        "실물 기한",
+        "조치"
+      ],
+      "rows": [
+        [
+          "P1",
+          "2025-08-01",
+          "36 months after manufacture",
+          "",
+          "check lot"
+        ],
+        [
+          "P2",
+          "2025-09-01",
+          "12 months after opening",
+          "2027-06-01",
+          "check label"
+        ],
+        [
+          "P3",
+          "",
+          "",
+          "",
+          "review hold"
+        ]
+      ],
+      "steps": [
+        "허가된 상세에서 registeredAt은 한국몰 상품 등록 시각, shelfLife는 게시된 보존기간 문구로 별도 보관합니다.",
+        "포장이나 공급사 증빙으로 실제 로트의 제조일 및 사용기한을 확인합니다. 몰 등록일에 개월 수를 더하지 않습니다.",
+        "기간 문구뿐인 행을 로트 확인 큐로 분리하고 확인된 실물 기한을 내부 입고 정책과 대조합니다."
+      ],
+      "caution": "가상 값입니다. 실제 판매 가능 기한·제품 안전 또는 규제 준수의 증명이 아니므로 담당자가 라벨을 확인해야 합니다."
+    },
+    "en": {
+      "topic": "Inventory operations",
+      "title": "Do not turn Olive Young listing registration into a lot expiry date",
+      "summary": "Separate the retail registration timestamp from shelf-life wording when receiving physical inventory.",
+      "headers": [
+        "SKU",
+        "registeredAt",
+        "shelfLife wording",
+        "Physical expiry",
+        "Action"
+      ],
+      "rows": [
+        [
+          "P1",
+          "2025-08-01",
+          "36 months after manufacture",
+          "",
+          "check lot"
+        ],
+        [
+          "P2",
+          "2025-09-01",
+          "12 months after opening",
+          "2027-06-01",
+          "check label"
+        ],
+        [
+          "P3",
+          "",
+          "",
+          "",
+          "review hold"
+        ]
+      ],
+      "steps": [
+        "From authorized details keep registeredAt as Korean-store registration time and shelfLife as published wording.",
+        "Record actual lot manufacture and expiry from its package or supplier evidence. Never add shelf-life months to a web listing date.",
+        "Route wording-only rows for lot verification, then compare verified expiry against your receiving policy."
+      ],
+      "caution": "Fictional values, not proof of saleable shelf life, product safety or compliance. Verify the physical label."
+    },
+    "zh": {
+      "topic": "库存运营",
+      "title": "不要把 Olive Young 商品登记时间计算成实际批次到期日",
+      "summary": "收货时分开商城登记时间与保质期说明，核验实物批次。",
+      "headers": [
+        "品目",
+        "registeredAt",
+        "shelfLife 说明",
+        "实物期限",
+        "处理"
+      ],
+      "rows": [
+        [
+          "P1",
+          "2025-08-01",
+          "36 months after manufacture",
+          "",
+          "check lot"
+        ],
+        [
+          "P2",
+          "2025-09-01",
+          "12 months after opening",
+          "2027-06-01",
+          "check label"
+        ],
+        [
+          "P3",
+          "",
+          "",
+          "",
+          "review hold"
+        ]
+      ],
+      "steps": [
+        "从获准详情保存 registeredAt 韩国商城登记时间与 shelfLife 网页保质期原文，分别记录。",
+        "通过包装或供应商文件核对实际批次制造日和有效期，不能用网页登记日加月份。",
+        "只有期限文字先列批次核验，再将确认的实物期限与内部收货政策对照。"
+      ],
+      "caution": "虚构值，不证明可售期限、安全或合规，必须核验实物标签。"
+    }
+  },
+  {
+    "slug": "naver-ai-briefing-followup-question-faq-owner",
+    "actor": "naver-ai-briefing-scraper",
+    "source": "https://apify.com/magenta_courser/naver-ai-briefing-scraper",
+    "ko": {
+      "topic": "콘텐츠 기획",
+      "title": "네이버 AI 브리핑 후속 검색·관련 질문을 고객지원 FAQ 후보로 분리하기",
+      "summary": "본문의 후속 검색어와 별도 관련 질문의 답변·출처는 다른 단서입니다.",
+      "headers": [
+        "검색어",
+        "단서 유형",
+        "가상 질문",
+        "담당"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "followUpQueries",
+          "cleaning",
+          "explore"
+        ],
+        [
+          "Q1",
+          "relatedQuestions",
+          "cleaning temperature",
+          "verify guide"
+        ],
+        [
+          "Q2",
+          "relatedQuestions; no briefing",
+          "storage",
+          "separate review"
+        ]
+      ],
+      "steps": [
+        "허가된 관측에서 query, RUN_SUMMARY 완료 상태와 followUpQueries 및 relatedQuestions의 question을 별도 열로 펼칩니다.",
+        "relatedQuestions의 answer와 sources는 해당 질문의 근거로만 표시합니다. 본문 인용 목록과 합치거나 생성 답변을 그대로 게시하지 않습니다.",
+        "기존 공식 FAQ와 대조해 누락 질문과 제품 확인 항목을 담당자에게 전달합니다. 주 브리핑 없어도 관련 질문이 있으면 별도 검토합니다."
+      ],
+      "caution": "가상 질문입니다. AI 제안을 실제 수요·질문 빈도로 보지 말고 정확성과 출처 이용권한을 독립 확인하세요."
+    },
+    "en": {
+      "topic": "Editorial research",
+      "title": "Route Naver AI Briefing follow-up links and related questions into a support FAQ backlog",
+      "summary": "In-answer follow-up searches and separate related-question answers are different signals.",
+      "headers": [
+        "Query",
+        "Signal type",
+        "Example question",
+        "Owner"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "followUpQueries",
+          "cleaning",
+          "explore"
+        ],
+        [
+          "Q1",
+          "relatedQuestions",
+          "cleaning temperature",
+          "verify guide"
+        ],
+        [
+          "Q2",
+          "relatedQuestions; no briefing",
+          "storage",
+          "separate review"
+        ]
+      ],
+      "steps": [
+        "From an authorized completed observation, flatten query, RUN_SUMMARY status, followUpQueries and relatedQuestions.question separately.",
+        "Treat each related question answer and sources as evidence for that question only. Do not merge with the main briefing citations or republish generated answers verbatim.",
+        "Check existing official FAQs and route only unresolved questions or product checks. Related questions may exist even without a main briefing."
+      ],
+      "caution": "Fictional questions. AI suggestions are not actual demand or frequency; verify accuracy and source rights independently."
+    },
+    "zh": {
+      "topic": "内容研究",
+      "title": "将 Naver AI Briefing 后续搜索与相关问题分流为客服FAQ候选",
+      "summary": "答案内部后续查询与独立相关问题的答案和来源是不同线索。",
+      "headers": [
+        "查询",
+        "线索类型",
+        "示例问题",
+        "负责方"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "followUpQueries",
+          "cleaning",
+          "explore"
+        ],
+        [
+          "Q1",
+          "relatedQuestions",
+          "cleaning temperature",
+          "verify guide"
+        ],
+        [
+          "Q2",
+          "relatedQuestions; no briefing",
+          "storage",
+          "separate review"
+        ]
+      ],
+      "steps": [
+        "对获准完成的观测分别展开 query、RUN_SUMMARY 状态、followUpQueries 与 relatedQuestions.question。",
+        "相关问题的 answer 与 sources 只作为该问题证据，不混入主简报引文，更不直接发布生成答案。",
+        "对照已有官方FAQ，仅分配未解决问题和产品核查。无主简报也可能有相关问题，须单独审查。"
+      ],
+      "caution": "虚构问题。AI建议不代表真实需求或频率；独立核验准确性与来源使用权。"
+    }
+  }
+]

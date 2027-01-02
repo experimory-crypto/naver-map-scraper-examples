@@ -1,0 +1,4 @@
+﻿승인 SKU,발견 상태,리뷰 저장 수,조치
+P-A,matched,10,review
+P-B,not included,,verify ID
+P-C,failure,,recheck
